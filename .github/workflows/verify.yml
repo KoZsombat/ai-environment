@@ -20,4 +20,4 @@ jobs:
       - name: Check benchmark scripts
         run: |
           node --check benchmark/acceptance.mjs
-          python -m py_compile benchmark/run.py benchmark/report.py benchmark/report_v2.py
+          python -m py_compile benchmark/run.py benchmark/quality.py benchmark/workflow.py
