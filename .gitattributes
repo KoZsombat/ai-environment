@@ -1,0 +1,4 @@
+* text=auto
+
+# Scripts run under sh; CRLF breaks the shebang and regexes on other machines.
+*.sh text eol=lf

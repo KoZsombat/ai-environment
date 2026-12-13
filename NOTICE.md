@@ -1,0 +1,70 @@
+# Attribution
+
+This repo contains adapted copies of MIT-licensed skills. Every copied skill starts with a source line naming the upstream repo, commit, license and the changes made. The full upstream license texts are in `licenses/`.
+
+If you redistribute this skill set or a substantial part of it, keep this notice and the licenses.
+
+## mattpocock/skills
+
+- Repo: https://github.com/mattpocock/skills
+- Pinned commit: `7dd7987c1ed67ba8703b93955830fc755546ec21`
+- License: MIT, Copyright (c) 2026 Matt Pocock
+- Adapted skills:
+  - `grill-me` from `skills/productivity/grilling` (the `grill-me` alias is merged in)
+  - `domain-modeling` from `skills/engineering/domain-modeling`, including `GLOSSARY-FORMAT.md` and `ADR-FORMAT.md`
+  - `writing-for-agents` from `skills/productivity/writing-for-agents`, including `SKILL-MECHANICS.md`
+  - `tdd` from `skills/engineering/tdd`, including `tests.md` and `mocking.md`
+  - `code-review` from `skills/engineering/code-review`
+  - `diagnosing-bugs` from `skills/engineering/diagnosing-bugs`
+  - `prototype` from `skills/engineering/prototype`, including `LOGIC.md` and `UI.md`
+  - `research` from `skills/engineering/research`
+  - `teach` from `skills/productivity/teach`, including the three format references
+  - `principles/references/codebase-design.md` from `skills/engineering/codebase-design`
+  - `retro` from `skills/engineering/retro`, merged into the pstack-based `retro`
+  - `loop/references/pr.md` from `skills/engineering/pr`
+- Upstream `pr` credits Dex Horthy and Humanlayer's `show-me` skill. That credit is kept in the reference.
+
+## addyosmani/agent-skills
+
+- Repo: https://github.com/addyosmani/agent-skills
+- Pinned commit: `57d90c8b288b6d87787e6451f24af6e095ef4488`
+- License: MIT, Copyright (c) 2025 Addy Osmani
+- Adapted skills:
+  - `planning-and-task-breakdown` from `skills/planning-and-task-breakdown`
+  - `code-review/references/quality-bar.md` from `skills/constraint-driven-development`
+
+## cursor/plugins (pstack)
+
+- Repo: https://github.com/cursor/plugins
+- Pinned commit: `67f6abcbeaa4b549c30f7fd7074424b3f747dcab`
+- Path: `pstack/`
+- License: MIT, Copyright (c) 2026 Lauren Tan
+- Adapted skills:
+  - `unslop` from `pstack/skills/unslop`
+  - `swarm` from `pstack/skills/swarm`
+  - `interrogate` from `pstack/skills/interrogate`, including `references/blast-radius.md`
+  - `create-verification-skill` from `pstack/skills/create-verification-skill`, including `references/feature-map-example.md`
+  - `retro` from `pstack/skills/correct` and `pstack/skills/no-prose`, merged with `mattpocock/skills` `skills/engineering/retro`
+  - `verify/references/benchmark-checklist.md` from `pstack/skills/benchmark-checklist`
+  - `principles` aggregates the 24 principles from `pstack/skills/principle-*` and the README table
+
+## Ideas, not copied code
+
+- Dex Horthy, "12 Rules for a Software Factory That Doesn't Ship Slop", AI Engineer CODE 2026. https://www.youtube.com/watch?v=-NFMsM2y0Vk. The anti-slop section of `principles`, the expected-pain planning rule in `loop`, and the run-the-artifact rule in `verify` are adapted from the talk.
+- Cindy Sridharan's testing taxonomy, as shown in the slide supplied with this repo. `skills/verify/references/verification-ladder.md` uses it as the menu of check types.
+- Lauren Tan, "All Code Is Slop (Except Mine)", AI Engineer CODE 2026. https://www.youtube.com/watch?v=O_zcc6Xl12g. The runtime-verification ladder, the feature map and the Chrome DevTools Protocol evidence path in `verify` and `code-review` are adapted from the talk.
+- The loop/review/verify framing also draws on the three repos above.
+
+## Original to this repo
+
+- `loop`
+- `verify`, including `references/verification-ladder.md`
+
+## What changed in the copies
+
+- Removed runtime-specific invocation, model, subagent and issue-tracker fields.
+- Replaced issue-tracker output with local `.agents/specs/`, `.agents/research/` and `.agents/learning/` state.
+- Removed project-specific stack assumptions (language, framework, component library).
+- Kept the method, tightened the prose, and applied this repo's 35-word description and 150-line body budget.
+- `create-verification-skill` writes its output into the consuming repo, not into this one.
+- Added a serial fallback wherever the original assumed subagents.

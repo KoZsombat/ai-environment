@@ -1,0 +1,64 @@
+---
+name: loop
+description: Run one feature from vague request to verified done: grill, spec, user approval, plan, build test-first, review, verify. Use for non-trivial features or an unfinished spec.
+---
+
+# loop
+
+You own one feature from a vague request to verified done. State lives in `.agents/`, not in this chat. A fresh session must resume from the spec and log.
+
+> Original to this repo. Built on ideas from mattpocock/skills, addyosmani/agent-skills, pstack, and Dex Horthy's anti-slop talk. See `NOTICE.md`.
+
+## 0. Size the ceremony
+
+Planning budget = probability the decision changes x cost to change it. A typo or a one-file change gets a test and a commit. A schema, public API, migration or cross-module feature gets a spec. Do not run a six-hour ceremony for a two-prompt change; do not guess at a schema.
+
+## 1. Clarify
+
+If the request is vague, non-trivial or the user says "grill me", run the `grill-me` skill. It interviews in rounds, one recommended answer per question, until the design tree is empty.
+
+Facts are your job: read the code, run the command, search the docs. Decisions are the user's: ask, do not guess. If the user is unreachable, decide only reversible things, mark each assumption in the spec, and stop before an irreversible action (schema, data deletion, external write, publish).
+
+## 2. Spec
+
+If `.agents/specs/<slug>.md` already exists with `Status: ready`, skip to step 3. Otherwise write it. If `grill-me` ran, use the template it wrote; otherwise write the same sections. Required: one-sentence problem, observable outcome, non-goals, constraints, tasks, and one `ACCEPT:` command that exits 0 when the outcome is true. No acceptance check, no build.
+
+Show the spec. Wait for explicit approval. Set `Status: ready` only then. Open questions must be empty.
+
+## 3. Plan
+
+Run `planning-and-task-breakdown`. It turns the spec into small tasks with acceptance criteria, dependencies and a build order. Each task must be verifiable on its own. Update the spec's `## Tasks`; do not create a second task list.
+
+## 4. Build
+
+Work one task at a time. For each task, run `tdd` at the seam agreed in the spec/plan: red, minimal green, next slice. Keep the diff inside the task.
+
+If tasks are independent and the runtime supports subagents, run `swarm` with one worker per ready task. Each brief is standalone: spec path, task, acceptance, seam, how to report. Workers report `PASS`, `ISSUES` or `BLOCKED` with evidence. Keep raw output in the worker; bring summaries and `file:line` into the main thread.
+
+If there are no subagents, work serially in dependency order. Do not fake parallelism.
+
+## 5. Review
+
+When every task is ticked, run `code-review` on the diff since the spec started. Fix the findings in one small pass. Do not rerank the two axes. A human still reviews a stake-dependent subset; agent review is not sufficient.
+
+## 6. Verify
+
+Run `verify`. The spec's `ACCEPT` command comes first, then the project's own checks, then run the artifact and look. A green build is not evidence. For UI, capture 1440px and 390px. For a CLI or API, run it with a real input.
+
+## 7. Done
+
+Set `Status: done` only when `ACCEPT` exits 0 and `verify` passes. Append `.agents/specs/<slug>.log.md` with the task, files, each check and result, and the next step. If the user wants a commit or PR, use `references/pr.md`; never commit, push or open a PR without approval.
+
+## Blocked
+
+Ask the exact question a human must answer. Do not guess. If the user is away, record the question in the spec's `## Open questions` and stop at a reversible point.
+
+## Output
+
+```text
+## Spec      path, Status
+## Tasks     done/total
+## Checks    command -> result
+## Review    findings fixed, open
+## Done      yes/no, or the one question blocking
+```

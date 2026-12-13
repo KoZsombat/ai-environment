@@ -1,0 +1,53 @@
+---
+name: retro
+description: Turn repeated agent mistakes into the strongest gate that prevents them: architecture, type, lint, test, then docs. Use after a session, a correction, or a long run.
+---
+
+# retro
+
+Assume every contributor is an agent that sees only the files it opened, copies the nearest example, and takes the shortest path that compiles. Change the repo so the next agent cannot make the mistake.
+
+> Adapted from [pstack `correct`](https://github.com/cursor/plugins/blob/67f6abcbeaa4b549c30f7fd7074424b3f747dcab/pstack/skills/correct/SKILL.md) and [`no-prose`](https://github.com/cursor/plugins/blob/67f6abcbeaa4b549c30f7fd7074424b3f747dcab/pstack/skills/no-prose/SKILL.md), MIT, (c) Lauren Tan, and [mattpocock/skills `retro`](https://github.com/mattpocock/skills/blob/7dd7987c1ed67ba8703b93955830fc755546ec21/skills/engineering/retro/SKILL.md), MIT. Changes: one skill, local state, no eval-harness requirement.
+
+## 1. Find the mistake classes
+
+Read the session, recent commits, reverts, review comments, and comments that explain workarounds. Group the mistakes into classes. A class counts once it has happened twice.
+
+## 2. Fix each class at the highest level that works
+
+1. **Architecture.** Give each piece of state one owner and each task one supported way. Hide internals so the wrong import fails. Delete the old way and the dead code an agent would copy.
+2. **Types or a check.** Make the bad state unrepresentable. Otherwise add a lint or CI check whose error names the replacement. If the pattern is already common, fail only when a change adds more.
+3. **A test.** Fix or delete any test that passes while the behavior it checks breaks, or fails when only internals change.
+4. **Docs or agent rules, last, and only for judgment calls.** Nothing fails when an agent skips them.
+
+Prefer a deterministic gate over another prose line every time. A checker the agent can silence is weaker than a type or an architecture change.
+
+## 3. Prove it
+
+Fix the most frequent classes now, one commit each. Prove each new check fails on a real past mistake, then passes on the fixed code. Run the same command locally and in CI.
+
+Exceptions go on the offending line with a reason, an expiry date, and an owner.
+
+## 4. Audit agent-facing prose
+
+For agent-facing text in scope:
+
+- Delete claims that restate code, types, package scripts, or a check that already exists.
+- Replace mechanically enforceable claims with a type, a lint whose message names the fix, or a test. Prove the check fails on a real violation, then delete the prose beside it.
+- Keep operational, security and policy rules until real enforcing code exists.
+- Keep judgment calls in on-demand skills or path-scoped rules, not in an always-loaded file.
+
+Do not run a blinded ablation experiment by default; that needs replicates and a grader. Use one only when the user asks whether a doc earns its tokens. Otherwise prune by the rules above and report the byte change.
+
+## 5. Keep the rule table
+
+Keep one table in `AGENTS.md` pairing each rule with what enforces it. Add a rule only with its gate. Drop a rule once its mistake cannot happen.
+
+## Output
+
+```text
+## Classes   each with evidence, the level chosen, why a higher level failed
+## Gates     file, command, fails-before / proves-after
+## Prose     deleted, converted, kept
+## Table     rules added or dropped
+```

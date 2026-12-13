@@ -1,0 +1,64 @@
+---
+name: verify
+description: Prove a change works with the project's own checks and the real artifact. Use before saying done, inside the loop, or when asked if it works.
+---
+
+# verify
+
+Prove it or say you could not. Never report success from reading the code.
+
+> Original to this repo. The ladder draws on Cindy Sridharan's testing taxonomy and Lauren Tan's "All Code Is Slop (Except Mine)" talk; see `NOTICE.md`.
+
+## The ladder
+
+Run the rungs the change needs. Stop when the change is covered. The full menu is in [references/verification-ladder.md](references/verification-ladder.md).
+
+1. **The spec's check.** The `ACCEPT:` command and any `Also:` checks in `.agents/specs/<slug>.md`.
+2. **Static checks.** Lint, format, typecheck, compile, build, dependency graph. Run what the repo has; they are fast and deterministic.
+3. **Tests by risk.** The lowest layer that can fail for the right reason:
+   - pure logic: unit, property or fuzz
+   - API, MCP server or tool contract: contract or integration test, plus one real client call
+   - user flow: component or end-to-end test
+   - concurrency or state machine: model or property test; formal (TLA+, Lean) only when the risk justifies it
+   - performance: benchmark against a baseline
+   - security: threat model or audit when the change touches untrusted input, auth or data
+4. **Runtime.** Run the artifact. For a CLI or API, use a real input. For UI, drive a real browser, ideally through Chrome DevTools Protocol or the project's browser runner. Capture a screenshot at 1440 and 390, or a short video for an interaction. If a feature map exists, use it to pick the user path.
+5. **Nothing available.** Say so and propose the cheapest check to add. Do not invent one and do not skip silently.
+
+Not every change runs every rung. A typo gets lint and one focused test. A schema, a public API, an MCP tool or a UI flow gets the deeper rungs. Verification is where tokens belong when the change is risky.
+
+## Feature map
+
+If `.agents/feature-map.md` exists, use it. It maps each feature to the user path and the evidence that proves it. If a UI-heavy change has no feature map, propose one; do not invent a test that only proves a proxy.
+
+## Pick the check
+
+- The lowest layer that can fail for the right reason.
+- Assert behavior, not implementation. Mock external services, never the thing under test.
+- No sleeps: wait on a condition.
+- A check that did not run is not a pass. A test written but never run is a draft.
+
+## Report
+
+Evidence is a command and its exit code, `file:line`, a number, or `I did not check`. A green build alone is not evidence.
+
+```text
+ACCEPT   npm test -- csv      PASS   12 passed
+lint     npm run lint         PASS
+types    npm run typecheck    PASS
+test     npm test             PASS   42 passed
+contract mcp tool list        PASS   3 tools, 1 real call
+runtime  GET /report.csv      PASS   200, 3 rows
+ui       screenshot.png       PASS   table renders, button works
+perf     benchmark            PASS   120ms -> 35ms
+```
+
+Mark anything you could not run as `not run`, with the reason. If a check fails, show the failure first.
+
+## Rules
+
+- Do not weaken, skip or delete a check to get green. If a check looks wrong, report that instead.
+- Do not read `.env*`, `*.pem`, `*.key`, `id_rsa*`, `.npmrc`, `.netrc` or `credentials*`; redact secrets from anything you paste.
+- Scale to the task: a small change gets one or two rungs, not all of them.
+- When the same failure repeats, add a deterministic gate (test, lint, check) instead of another prose reminder.
+- Verification is not code review. `code-review` reads the diff; this skill runs the proof.

@@ -1,0 +1,143 @@
+#!/bin/sh
+# Budget, frontmatter, attribution and portability checks for the skill set.
+# usage: sh tests/skills-test.sh
+
+set -u
+
+ROOT=$(CDPATH= cd -- "$(dirname -- "$0")/.." && pwd)
+SKILLS="$ROOT/skills"
+RULES="$ROOT/rules/global.md"
+MAX_SKILLS=24
+MAX_DESC_WORDS=35
+MAX_BODY_LINES=150
+MAX_RULE_LINES=20
+FORBIDDEN='disable-model-invocation|argument-hint|Claude Code|Codex|~/\\.|subagent_type|Skill tool|Task tool|TypeScript|React|Next\\.js|Tailwind|shadcn|pstack-models'
+
+pass=0
+fail=0
+
+ok()   { pass=$((pass + 1)); printf 'ok    %s\n' "$1"; }
+bad()  { fail=$((fail + 1)); printf 'FAIL  %s\n' "$1"; }
+
+count=0
+for dir in "$SKILLS"/*/; do
+  [ -f "$dir/SKILL.md" ] || continue
+  count=$((count + 1))
+  name=$(basename "$dir")
+  file="$dir/SKILL.md"
+
+  fm_name=$(sed -n 's/^name: *//p' "$file" | head -n 1)
+  if [ "$fm_name" = "$name" ]; then
+    ok "$name: name matches the directory"
+  else
+    bad "$name: name is '$fm_name', expected '$name'"
+  fi
+
+  desc=$(sed -n 's/^description: *//p' "$file" | head -n 1)
+  if [ -n "$desc" ]; then
+    words=$(printf '%s' "$desc" | wc -w | tr -d ' ')
+    if [ "$words" -le "$MAX_DESC_WORDS" ]; then
+      ok "$name: description is $words words"
+    else
+      bad "$name: description is $words words (max $MAX_DESC_WORDS)"
+    fi
+  else
+    bad "$name: missing description"
+  fi
+
+  body_start=$(awk 'BEGIN { n = 0 } /^---$/ { n++; if (n == 2) { print NR + 1; exit } }' "$file")
+  if [ -n "$body_start" ]; then
+    body_lines=$(awk -v s="$body_start" 'NR >= s' "$file" | wc -l | tr -d ' ')
+    if [ "$body_lines" -le "$MAX_BODY_LINES" ]; then
+      ok "$name: body is $body_lines lines"
+    else
+      bad "$name: body is $body_lines lines (max $MAX_BODY_LINES)"
+    fi
+  else
+    bad "$name: no closing frontmatter"
+  fi
+
+  if grep -q '^> Adapted from' "$file"; then
+    if grep -qE 'mattpocock|addyosmani|pstack' "$file"; then
+      ok "$name: adapted source is named"
+    else
+      bad "$name: adapted source does not name the upstream"
+    fi
+  elif grep -q '^> Original to this repo' "$file"; then
+    ok "$name: marked original"
+  else
+    bad "$name: missing source line"
+  fi
+
+  hit=$(grep -nE "$FORBIDDEN" "$file" | head -n 1)
+  if [ -z "$hit" ]; then
+    ok "$name: no runtime or stack token"
+  else
+    bad "$name: forbidden token at $hit"
+  fi
+done
+
+if [ "$count" -le "$MAX_SKILLS" ]; then
+  ok "skill count is $count (max $MAX_SKILLS)"
+else
+  bad "skill count is $count (max $MAX_SKILLS)"
+fi
+
+# The README is the index; a skill missing from it is invisible.
+for dir in "$SKILLS"/*/; do
+  [ -f "$dir/SKILL.md" ] || continue
+  name=$(basename "$dir")
+  if grep -qF "\`$name\`" "$ROOT/README.md"; then
+    ok "README lists $name"
+  else
+    bad "README does not list $name"
+  fi
+done
+
+# Every reference must be reachable from its skill; an unlinked file is dead weight.
+for f in $(find "$SKILLS" -type f ! -name SKILL.md); do
+  rel=${f#"$SKILLS"/}
+  skill=${rel%%/*}
+  name=$(basename "$f")
+  linked=0
+  if grep -qF "$name" "$SKILLS/$skill/SKILL.md"; then
+    linked=1
+  else
+    for other in $(find "$SKILLS/$skill" -type f ! -path "$f"); do
+      if grep -qF "$name" "$other"; then linked=1; break; fi
+    done
+  fi
+  if [ "$linked" -eq 1 ]; then
+    ok "reference is linked: $rel"
+  else
+    bad "unlinked reference: $rel"
+  fi
+done
+
+if [ -f "$RULES" ]; then
+  rule_lines=$(wc -l < "$RULES" | tr -d ' ')
+  if [ "$rule_lines" -le "$MAX_RULE_LINES" ]; then
+    ok "rules/global.md is $rule_lines lines"
+  else
+    bad "rules/global.md is $rule_lines lines (max $MAX_RULE_LINES)"
+  fi
+else
+  bad "missing rules/global.md"
+fi
+
+for f in NOTICE.md licenses/mattpocock-skills.txt licenses/addyosmani-agent-skills.txt licenses/pstack.txt; do
+  if [ -f "$ROOT/$f" ]; then
+    ok "attribution: $f"
+  else
+    bad "missing $f"
+  fi
+done
+
+if [ -f "$ROOT/install.sh" ] && ! grep -q -- '--bin' "$ROOT/install.sh"; then
+  ok "install.sh has no binary install"
+else
+  bad "install.sh still mentions --bin"
+fi
+
+printf '\n%s passed, %s failed\n' "$pass" "$fail"
+[ "$fail" -eq 0 ]
