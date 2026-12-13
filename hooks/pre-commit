@@ -1,0 +1,14 @@
+#!/bin/sh
+# Block a commit that fails the repo's one verify command.
+set -eu
+ROOT=$(CDPATH= cd -- "$(dirname -- "$0")/.." && pwd)
+
+if [ -n "${VERIFY_CMD:-}" ]; then
+  cd "$ROOT"
+  sh -c "$VERIFY_CMD"
+elif [ -f "$ROOT/verify.sh" ]; then
+  sh "$ROOT/verify.sh"
+else
+  echo "pre-commit: set VERIFY_CMD or add verify.sh" >&2
+  exit 64
+fi

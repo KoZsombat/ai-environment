@@ -11,7 +11,7 @@ If you redistribute this skill set or a substantial part of it, keep this notice
 - License: MIT, Copyright (c) 2026 Matt Pocock
 - Adapted skills:
   - `grill-me` from `skills/productivity/grilling` (the `grill-me` alias is merged in)
-  - `domain-modeling` from `skills/engineering/domain-modeling`, including `GLOSSARY-FORMAT.md` and `ADR-FORMAT.md`
+  - `domain-modeling` from `skills/engineering/domain-modeling`, including `CONTEXT-FORMAT.md` and `DECISIONS-FORMAT.md`
   - `writing-for-agents` from `skills/productivity/writing-for-agents`, including `SKILL-MECHANICS.md`
   - `tdd` from `skills/engineering/tdd`, including `tests.md` and `mocking.md`
   - `code-review` from `skills/engineering/code-review`
@@ -48,22 +48,32 @@ If you redistribute this skill set or a substantial part of it, keep this notice
   - `verify/references/benchmark-checklist.md` from `pstack/skills/benchmark-checklist`
   - `principles` aggregates the 24 principles from `pstack/skills/principle-*` and the README table
 
+## janestreet/agent_skills
+
+- Repo: https://github.com/janestreet/agent_skills
+- Pinned commit: `45a7e47ad18b692e0df94df5619bc38b482f3d51`
+- License: MIT, Copyright (c) 2026 Jane Street
+- Adapted skill:
+  - `socratic-tutor` from `socratic-tutor/SKILL.md`
+
 ## Ideas, not copied code
 
 - Dex Horthy, "12 Rules for a Software Factory That Doesn't Ship Slop", AI Engineer CODE 2026. https://www.youtube.com/watch?v=-NFMsM2y0Vk. The anti-slop section of `principles`, the expected-pain planning rule in `loop`, and the run-the-artifact rule in `verify` are adapted from the talk.
 - Cindy Sridharan's testing taxonomy, as shown in the slide supplied with this repo. `skills/verify/references/verification-ladder.md` uses it as the menu of check types.
 - Lauren Tan, "All Code Is Slop (Except Mine)", AI Engineer CODE 2026. https://www.youtube.com/watch?v=O_zcc6Xl12g. The runtime-verification ladder, the feature map and the Chrome DevTools Protocol evidence path in `verify` and `code-review` are adapted from the talk.
-- The loop/review/verify framing also draws on the three repos above.
+- The loop/review/verify framing also draws on the four repos above.
 
 ## Original to this repo
 
 - `loop`
 - `verify`, including `references/verification-ladder.md`
+- `debate`
+- `agent-lab`, including `references/loop.py`
 
 ## What changed in the copies
 
 - Removed runtime-specific invocation, model, subagent and issue-tracker fields.
-- Replaced issue-tracker output with local `.agents/specs/`, `.agents/research/` and `.agents/learning/` state.
+- Replaced issue-tracker output with local `docs/specs/`, `docs/research/` and `learning/` state.
 - Removed project-specific stack assumptions (language, framework, component library).
 - Kept the method, tightened the prose, and applied this repo's 35-word description and 150-line body budget.
 - `create-verification-skill` writes its output into the consuming repo, not into this one.

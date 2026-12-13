@@ -9,7 +9,7 @@ Every project needs a scripted way to drive the real app and prove behavior: lau
 
 Write the output for the next agent, not for a human: it will be read cold, mid-task, by an agent that has never seen the app.
 
-> Adapted from [pstack](https://github.com/cursor/plugins/blob/67f6abcbeaa4b549c30f7fd7074424b3f747dcab/pstack/skills/create-verification-skill/SKILL.md), MIT, (c) Lauren Tan. Changes: runtime-neutral paths, `.agents/feature-map.md`, portable driver choices.
+> Adapted from [pstack](https://github.com/cursor/plugins/blob/67f6abcbeaa4b549c30f7fd7074424b3f747dcab/pstack/skills/create-verification-skill/SKILL.md), MIT, (c) Lauren Tan. Changes: runtime-neutral paths, `docs/feature-map.md`, portable driver choices.
 
 ## 1. Interview the repo, not the user
 
@@ -38,7 +38,7 @@ Do not leave placeholders. A reader should be able to run the skill without reve
 
 ## 3. Seed the feature map
 
-Write `.agents/feature-map.md`: one row per user-facing feature, starting with the top 3 to 5 from routes, commands, menus or docs.
+Write `docs/feature-map.md`: one row per user-facing feature, starting with the top 3 to 5 from routes, commands, menus or docs.
 
 ```markdown
 | Feature | How a user reaches it | How to drive it | Evidence that proves it |

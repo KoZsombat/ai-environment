@@ -7,14 +7,14 @@ description: Teach me a topic over sessions with a stateful workspace: mission, 
 
 Learning is an artifact, not a feeling. The next session must resume from files.
 
-> Adapted from [mattpocock/skills](https://github.com/mattpocock/skills/blob/7dd7987c1ed67ba8703b93955830fc755546ec21/skills/productivity/teach/SKILL.md), MIT. Changes: workspace under `.agents/learning/`, no runtime-specific invocation flags.
+> Adapted from [mattpocock/skills](https://github.com/mattpocock/skills/blob/7dd7987c1ed67ba8703b93955830fc755546ec21/skills/productivity/teach/SKILL.md), MIT. Changes: workspace at `learning/`, no runtime-specific invocation flags.
 
 ## Workspace
 
-Create `.agents/learning/<topic>/`:
+Create `learning/` at the repo root:
 
 ```text
-.agents/learning/<topic>/
+learning/
   MISSION.md            why this matters, dated
   RESOURCES.md          trusted sources: title, type, URL, why, accessed date
   lessons/              0001-<name>.html, 0002-...
@@ -23,6 +23,8 @@ Create `.agents/learning/<topic>/`:
   assets/               shared stylesheet, diagrams, quiz widgets
   NOTES.md              my preferences and your working notes
 ```
+
+If the repo teaches several unrelated topics, use `learning/<topic>/` and keep one `MISSION.md` per topic. For strict one-question drilling, use `socratic-tutor`; `teach` builds the curriculum.
 
 Write the mission first. If I cannot say why I want this, ask; do not teach an ungrounded topic. Use the formats in `MISSION-FORMAT.md`, `RESOURCES-FORMAT.md` and `LEARNING-RECORD-FORMAT.md`.
 

@@ -13,7 +13,7 @@ Prove it or say you could not. Never report success from reading the code.
 
 Run the rungs the change needs. Stop when the change is covered. The full menu is in [references/verification-ladder.md](references/verification-ladder.md).
 
-1. **The spec's check.** The `ACCEPT:` command and any `Also:` checks in `.agents/specs/<slug>.md`.
+1. **The spec's check.** The `ACCEPT:` command and any `Also:` checks in `docs/specs/<slug>.md`.
 2. **Static checks.** Lint, format, typecheck, compile, build, dependency graph. Run what the repo has; they are fast and deterministic.
 3. **Tests by risk.** The lowest layer that can fail for the right reason:
    - pure logic: unit, property or fuzz
@@ -29,7 +29,7 @@ Not every change runs every rung. A typo gets lint and one focused test. A schem
 
 ## Feature map
 
-If `.agents/feature-map.md` exists, use it. It maps each feature to the user path and the evidence that proves it. If a UI-heavy change has no feature map, propose one; do not invent a test that only proves a proxy.
+If `docs/feature-map.md` exists, use it. It maps each feature to the user path and the evidence that proves it. If a UI-heavy change has no feature map, propose one; do not invent a test that only proves a proxy.
 
 ## Pick the check
 

@@ -1,55 +1,54 @@
 ---
 name: domain-modeling
-description: Sharpen a project's language: challenge terms, write .agents/GLOSSARY.md, record hard-to-reverse decisions as ADRs. Use when naming, discussing architecture, or recording a decision.
+description: Sharpen a project's language in docs/CONTEXT.md and record hard-to-reverse decisions in docs/decisions.md. Use when naming, discussing architecture, or recording a decision.
 ---
 
 # domain-modeling
 
-Build and sharpen the project's domain model while you design. This is the active discipline: challenge terms, invent edge cases, and write the glossary and decisions down the moment they crystallise. Merely reading the glossary for vocabulary is a one-line habit; this skill is for changing the model.
+Build and sharpen the project's domain model while you design. Challenge terms, invent edge cases, and write the glossary and decisions down the moment they crystallise.
 
-> Adapted from [mattpocock/skills](https://github.com/mattpocock/skills/blob/7dd7987c1ed67ba8703b93955830fc755546ec21/skills/engineering/domain-modeling/SKILL.md), MIT. Changes: state under `.agents/`, no root-level `GLOSSARY.md` or `docs/adr/`, local formats.
+> Adapted from [mattpocock/skills](https://github.com/mattpocock/skills/blob/7dd7987c1ed67ba8703b93955830fc755546ec21/skills/engineering/domain-modeling/SKILL.md), MIT. Changes: `docs/CONTEXT.md` and append-only `docs/decisions.md`, local formats.
 
 ## Files
 
 ```text
-.agents/GLOSSARY.md          one meaning per term
-.agents/GLOSSARY-MAP.md      only when the repo has several bounded contexts
-.agents/adr/0001-<slug>.md   hard-to-reverse decisions
+docs/CONTEXT.md      term, one meaning, and the trap
+docs/decisions.md    append-only decision log
 ```
 
-Create lazily: a file appears when there is something to write. Most repos are one context; use a map only when `src/` holds several areas with their own language.
+Create lazily: a file appears when there is something to write. Most repos need one context file.
 
 ## In a session
 
-- **Challenge conflicts.** "Your glossary defines cancellation as X, but you seem to mean Y. Which?"
+- **Challenge conflicts.** "Your context defines cancellation as X, but you seem to mean Y. Which?"
 - **Sharpen fuzzy words.** "You said account: Customer or User? They are different things."
 - **Stress-test with scenarios.** Invent an edge case that forces precision about a boundary.
 - **Cross-check the code.** If the code and the words disagree, surface it.
-- **Write inline.** Update the glossary as each term resolves; do not batch.
+- **Write inline.** Update the context file as each term resolves; do not batch.
 
-The glossary holds meaning, not implementation. No specs, no scratch notes, no decisions. Format: [GLOSSARY-FORMAT.md](GLOSSARY-FORMAT.md).
+The context file holds meaning, not implementation. No specs, no scratch notes. Format: [CONTEXT-FORMAT.md](CONTEXT-FORMAT.md).
 
-## ADRs
+## Decisions
 
-Offer one only when all three hold:
+Record a decision only when all three hold:
 
 1. Hard to reverse: changing your mind later costs something real.
 2. Surprising without context: a future reader will ask why.
 3. The result of a real trade-off: alternatives existed and you picked one.
 
-Otherwise skip. Format and the test for what qualifies: [ADR-FORMAT.md](ADR-FORMAT.md).
+Otherwise skip. Append one line per decision: date, decision, why, and the condition that would reopen it. Format: [DECISIONS-FORMAT.md](DECISIONS-FORMAT.md).
 
-When a decision changes, write a new ADR, list the old approach under Considered Options, delete the old file. Git keeps it.
+Never rewrite an old decision. Append the change and point at the entry it replaces. Git keeps the history.
 
 ## Use from other skills
 
-`grill-me` reads the glossary before asking and writes new terms. `tdd` uses glossary words in test names. `code-review` checks the diff against it. `loop` reads it before planning. When a term is resolved mid-build, update the glossary in the same change.
+`grill-me` reads the context before asking and writes new terms. `tdd` uses its words in test names. `code-review` checks the diff against it. `loop` reads it before planning. `retro` appends a decision when a gate changes policy.
 
 ## Output
 
 ```text
 ## Terms     added or changed, with the one meaning
 ## Avoid     words now banned for that concept
-## ADR       path, or none
+## Decision  line appended, or none
 ## Conflict  code vs words, or none
 ```

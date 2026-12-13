@@ -5,7 +5,7 @@ description: Run one feature from vague request to verified done: grill, spec, u
 
 # loop
 
-You own one feature from a vague request to verified done. State lives in `.agents/`, not in this chat. A fresh session must resume from the spec and log.
+You own one feature from a vague request to verified done. State lives in `docs/`, not in this chat. A fresh session must resume from the spec and log.
 
 > Original to this repo. Built on ideas from mattpocock/skills, addyosmani/agent-skills, pstack, and Dex Horthy's anti-slop talk. See `NOTICE.md`.
 
@@ -21,7 +21,7 @@ Facts are your job: read the code, run the command, search the docs. Decisions a
 
 ## 2. Spec
 
-If `.agents/specs/<slug>.md` already exists with `Status: ready`, skip to step 3. Otherwise write it. If `grill-me` ran, use the template it wrote; otherwise write the same sections. Required: one-sentence problem, observable outcome, non-goals, constraints, tasks, and one `ACCEPT:` command that exits 0 when the outcome is true. No acceptance check, no build.
+If `docs/specs/<slug>.md` already exists with `Status: ready`, skip to step 3. Otherwise write it. If `grill-me` ran, use the template it wrote; otherwise write the same sections. Required: one-sentence problem, observable outcome, non-goals, constraints, tasks, and one `ACCEPT:` command that exits 0 when the outcome is true. No acceptance check, no build.
 
 Show the spec. Wait for explicit approval. Set `Status: ready` only then. Open questions must be empty.
 
@@ -47,7 +47,7 @@ Run `verify`. The spec's `ACCEPT` command comes first, then the project's own ch
 
 ## 7. Done
 
-Set `Status: done` only when `ACCEPT` exits 0 and `verify` passes. Append `.agents/specs/<slug>.log.md` with the task, files, each check and result, and the next step. If the user wants a commit or PR, use `references/pr.md`; never commit, push or open a PR without approval.
+Set `Status: done` only when `ACCEPT` exits 0 and `verify` passes. Append `docs/specs/<slug>.log.md` with the task, files, each check and result, and the next step. If the user wants a commit or PR, use `references/pr.md`; never commit, push or open a PR without approval.
 
 ## Blocked
 

@@ -7,9 +7,9 @@ description: Build features or fix bugs test-first in vertical slices at pre-agr
 
 TDD is the red -> green loop. This skill makes that loop produce tests worth keeping: what a good test is, where it goes, the anti-patterns, and the rules of the loop. Every section applies on every cycle.
 
-> Adapted from [mattpocock/skills](https://github.com/mattpocock/skills/blob/7dd7987c1ed67ba8703b93955830fc755546ec21/skills/engineering/tdd/SKILL.md), MIT. Changes: no `codebase-design` dependency, local `.agents/GLOSSARY.md`, language-neutral examples.
+> Adapted from [mattpocock/skills](https://github.com/mattpocock/skills/blob/7dd7987c1ed67ba8703b93955830fc755546ec21/skills/engineering/tdd/SKILL.md), MIT. Changes: no `codebase-design` dependency, local `docs/CONTEXT.md`, language-neutral examples.
 
-Read `.agents/GLOSSARY.md` if it exists so test names match the project's domain language.
+Read `docs/CONTEXT.md` if it exists so test names match the project's domain language.
 
 ## What a good test is
 

@@ -7,7 +7,7 @@ description: Diagnose a hard bug or regression with a tight red-capable loop, mi
 
 A discipline for hard bugs. Skip a phase only when you can justify it in one line.
 
-> Adapted from [mattpocock/skills](https://github.com/mattpocock/skills/blob/7dd7987c1ed67ba8703b93955830fc755546ec21/skills/engineering/diagnosing-bugs/SKILL.md), MIT. Changes: no bundled HITL script, local `.agents/GLOSSARY.md`, `tdd` for the regression test.
+> Adapted from [mattpocock/skills](https://github.com/mattpocock/skills/blob/7dd7987c1ed67ba8703b93955830fc755546ec21/skills/engineering/diagnosing-bugs/SKILL.md), MIT. Changes: no bundled HITL script, local `docs/CONTEXT.md`, `tdd` for the regression test.
 
 ## Redact
 

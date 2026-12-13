@@ -20,7 +20,7 @@ description: Prove a change works with the project's own checks and the real art
 Every copied skill starts with one line after the frontmatter:
 
 ```markdown
-> Adapted from [mattpocock/skills](https://github.com/.../commit/.../skills/...), MIT. Changes: local `.agents/` state, no runtime flags.
+> Adapted from [mattpocock/skills](https://github.com/.../commit/.../skills/...), MIT. Changes: local `docs/` state, no runtime flags.
 ```
 
 An original skill says `> Original to this repo.` The line names the repo, the pinned commit, the license and the changes. `NOTICE.md` lists every source; `licenses/` holds the full texts.
@@ -30,7 +30,7 @@ An original skill says `> Original to this repo.` The line names the repo, the p
 - Description: 35 words or fewer.
 - Body: 150 lines or fewer, including the source line.
 - Reference material goes in a sibling file and is reached by a pointer. It loads only when needed.
-- 24 skills maximum. The current set has 18.
+- 24 skills maximum. The current set has 21.
 
 ## Shape
 
@@ -56,22 +56,26 @@ body          inputs, numbered steps, output contract, hard rules
 
 ## State
 
-Per-repo state goes under `.agents/`:
+Project memory goes under `docs/`; the teaching workspace under `learning/`:
 
 ```text
-.agents/specs/<slug>.md
-.agents/specs/<slug>.log.md
-.agents/specs/<slug>.plan.md
-.agents/GLOSSARY.md
-.agents/GLOSSARY-MAP.md
-.agents/CONSTRAINTS.md
-.agents/adr/<nnnn>-<slug>.md
-.agents/feature-map.md
-.agents/research/<slug>.md
-.agents/learning/<topic>/
+docs/specs/<slug>.md
+docs/specs/<slug>.log.md
+docs/specs/<slug>.plan.md
+docs/CONTEXT.md
+docs/decisions.md
+docs/mistakes.md
+docs/CONSTRAINTS.md
+docs/feature-map.md
+docs/research/<slug>.md
+docs/security.md
+learning/MISSION.md
+learning/RESOURCES.md
+learning/lessons/
+learning/learning-records/
 ```
 
-Do not write to `docs/`, the repo root or the skill folder unless the user asks.
+Do not write to the repo root or the skill folder unless the user asks.
 
 ## Test it
 
@@ -79,4 +83,4 @@ Do not write to `docs/`, the repo root or the skill folder unless the user asks.
 sh tests/skills-test.sh
 ```
 
-The test checks the budget, frontmatter, source lines, forbidden runtime and stack tokens, the skill count, the README index and the rules line count. Then run the skill on a real task. A step that never changed an outcome is decoration; a description that never got matched means the wording is wrong.
+The test checks the budget, frontmatter, source lines, forbidden runtime and stack tokens, the skill count, the README index, reference reachability and the rules line count. Then run the skill on a real task. A step that never changed an outcome is decoration; a description that never got matched means the wording is wrong.

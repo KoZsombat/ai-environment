@@ -6,7 +6,7 @@ A green build proves the tests passed. It does not prove the bar stayed where it
 
 ## The bar file
 
-Keep `.agents/CONSTRAINTS.md` in the repo. A change to it shows up in review, where it belongs.
+Keep `docs/CONSTRAINTS.md` in the repo. A change to it shows up in review, where it belongs.
 
 ```md
 # Constraints

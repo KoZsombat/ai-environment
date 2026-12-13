@@ -14,7 +14,7 @@ Run the axes in parallel subagents when the runtime supports them, so one does n
 
 Code review reads the diff and the evidence. It does not replace `verify`; it checks that the right proof exists. For the quality floor, the five moves that weaken it, and how to rank checks, see [references/quality-bar.md](references/quality-bar.md).
 
-> Adapted from [mattpocock/skills](https://github.com/mattpocock/skills/blob/7dd7987c1ed67ba8703b93955830fc755546ec21/skills/engineering/code-review/SKILL.md), MIT. Changes: local `.agents/specs/` source, no issue tracker or setup skill, serial fallback, verification-evidence gate.
+> Adapted from [mattpocock/skills](https://github.com/mattpocock/skills/blob/7dd7987c1ed67ba8703b93955830fc755546ec21/skills/engineering/code-review/SKILL.md), MIT. Changes: local `docs/specs/` source, no issue tracker or setup skill, serial fallback, verification-evidence gate.
 
 ## 1. Pin the fixed point
 
@@ -27,7 +27,7 @@ Confirm the ref resolves and the diff is non-empty before spawning anything. A b
 Look in this order:
 
 1. A path the user passed.
-2. `.agents/specs/<slug>.md` matching the branch or feature.
+2. `docs/specs/<slug>.md` matching the branch or feature.
 3. A spec linked from the commit messages.
 4. Ask. If there is none, the Spec axis reports "no spec available".
 
@@ -63,7 +63,7 @@ A diff is not proof. Check the evidence the change carries:
 - A changed behavior has a test or runtime check that fails without the change.
 - Static checks ran: lint, typecheck, build. A green unit test does not cover a type error or a broken build.
 - An API or MCP tool change has a contract test or one real client call.
-- A UI change has a screenshot, video or end-to-end check, and a named user path. If `.agents/feature-map.md` exists, the path is from it.
+- A UI change has a screenshot, video or end-to-end check, and a named user path. If `docs/feature-map.md` exists, the path is from it.
 - A performance change has a before and after number.
 - A security-sensitive change names the threat and the check.
 - No check was skipped, weakened or deleted to get green.

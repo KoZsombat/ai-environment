@@ -58,7 +58,7 @@ for dir in "$SKILLS"/*/; do
   fi
 
   if grep -q '^> Adapted from' "$file"; then
-    if grep -qE 'mattpocock|addyosmani|pstack' "$file"; then
+    if grep -qE 'mattpocock|addyosmani|pstack|janestreet' "$file"; then
       ok "$name: adapted source is named"
     else
       bad "$name: adapted source does not name the upstream"
@@ -125,7 +125,7 @@ else
   bad "missing rules/global.md"
 fi
 
-for f in NOTICE.md licenses/mattpocock-skills.txt licenses/addyosmani-agent-skills.txt licenses/pstack.txt; do
+for f in NOTICE.md licenses/mattpocock-skills.txt licenses/addyosmani-agent-skills.txt licenses/pstack.txt licenses/janestreet-agent-skills.txt; do
   if [ -f "$ROOT/$f" ]; then
     ok "attribution: $f"
   else
@@ -138,6 +138,14 @@ if [ -f "$ROOT/install.sh" ] && ! grep -q -- '--bin' "$ROOT/install.sh"; then
 else
   bad "install.sh still mentions --bin"
 fi
+
+for f in verify.sh eval/run.sh hooks/pre-commit rules/repo-AGENTS.md models.md docs/CONTEXT.md docs/decisions.md docs/mistakes.md docs/CONSTRAINTS.md docs/security.md; do
+  if [ -f "$ROOT/$f" ]; then
+    ok "kit: $f"
+  else
+    bad "missing $f"
+  fi
+done
 
 printf '\n%s passed, %s failed\n' "$pass" "$fail"
 [ "$fail" -eq 0 ]

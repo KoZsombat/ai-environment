@@ -1,13 +1,13 @@
 ---
 name: grill-me
-description: Relentlessly interview me about a plan or design until every branch is resolved, then write .agents/specs/<slug>.md. Use for non-trivial changes or when I say grill me.
+description: Relentlessly interview me about a plan or design until every branch is resolved, then write docs/specs/<slug>.md. Use for non-trivial changes or when I say grill me.
 ---
 
 # grill-me
 
 Turn a vague problem into a shared understanding and one spec file. Do not write code. No praise, no preamble, no restating my request; if the plan is wrong, say so in the first line.
 
-> Adapted from [mattpocock/skills](https://github.com/mattpocock/skills/blob/7dd7987c1ed67ba8703b93955830fc755546ec21/skills/productivity/grilling/SKILL.md), MIT. Changes: merges the `grill-me` alias, writes a local `.agents/specs/` file, no runtime-specific invocation flags.
+> Adapted from [mattpocock/skills](https://github.com/mattpocock/skills/blob/7dd7987c1ed67ba8703b93955830fc755546ec21/skills/productivity/grilling/SKILL.md), MIT. Changes: merges the `grill-me` alias, writes a local `docs/specs/` file, no runtime-specific invocation flags.
 
 ## The design tree
 
@@ -40,7 +40,7 @@ Word each question so "yes" accepts your recommendation. A question whose answer
 
 ## Write the spec
 
-Write `.agents/specs/<slug>.md`:
+Write `docs/specs/<slug>.md`:
 
 ```markdown
 # <title>

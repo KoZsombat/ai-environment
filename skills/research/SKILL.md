@@ -7,7 +7,7 @@ description: Investigate a question against primary sources and save a cited not
 
 Answer from primary sources, or say you could not. A secondary write-up is a lead, not evidence.
 
-> Adapted from [mattpocock/skills](https://github.com/mattpocock/skills/blob/7dd7987c1ed67ba8703b93955830fc755546ec21/skills/engineering/research/SKILL.md), MIT. Changes: local `.agents/research/` output, no background-agent assumption.
+> Adapted from [mattpocock/skills](https://github.com/mattpocock/skills/blob/7dd7987c1ed67ba8703b93955830fc755546ec21/skills/engineering/research/SKILL.md), MIT. Changes: local `docs/research/` output, no background-agent assumption.
 
 ## Inputs
 
@@ -20,7 +20,7 @@ The question, and the decision it feeds. If the answer cannot change a decision,
 3. Read the source, not a snippet. Record the URL and access date for every claim.
 4. Separate what the source says from what you infer. An undated source is weak for a current-behavior claim.
 5. Note disagreements between sources instead of averaging them.
-6. Save to `.agents/research/<slug>.md` with the answer first, then the evidence.
+6. Save to `docs/research/<slug>.md` with the answer first, then the evidence.
 
 If the runtime supports a background subagent, hand the reading to it and keep working. The subagent gets the question, the primary-source rule, and the output path. Otherwise do it inline.
 

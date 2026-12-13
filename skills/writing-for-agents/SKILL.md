@@ -75,5 +75,5 @@ A **leading word** is a compact concept already in the model's pretraining that 
 - The description says when to use the skill, in the words a request would use. Keep it at 35 words or fewer.
 - Body: 150 lines or fewer. Inputs, numbered steps, output contract, hard rules.
 - Every copied skill carries a source line naming the repo, commit, license and what changed. See `NOTICE.md`.
-- State lives in `.agents/`, never in the skill folder.
+- State lives in `docs/` or `learning/`, never in the skill folder.
 - No runtime names, model ids, hook names or installed paths.

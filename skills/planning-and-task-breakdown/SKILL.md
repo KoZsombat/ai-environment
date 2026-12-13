@@ -7,7 +7,7 @@ description: Turn a spec into small, ordered, verifiable tasks with acceptance c
 
 Decompose work into small, verifiable tasks with explicit acceptance criteria. Good breakdown is the difference between an agent that finishes reliably and one that produces a tangle. Every task should fit one focused session.
 
-> Adapted from [addyosmani/agent-skills](https://github.com/addyosmani/agent-skills/blob/57d90c8b288b6d87787e6451f24af6e095ef4488/skills/planning-and-task-breakdown/SKILL.md), MIT, (c) Addy Osmani. Changes: local `.agents/specs/` state, no external tracker or `tasks/` files, references trimmed to this set.
+> Adapted from [addyosmani/agent-skills](https://github.com/addyosmani/agent-skills/blob/57d90c8b288b6d87787e6451f24af6e095ef4488/skills/planning-and-task-breakdown/SKILL.md), MIT, (c) Addy Osmani. Changes: local `docs/specs/` state, no external tracker or `tasks/` files, references trimmed to this set.
 
 ## When to use
 
@@ -27,7 +27,7 @@ Before writing code:
 - Map dependencies between components.
 - Note risks and unknowns.
 
-Do not write code during planning. The output is an updated task list in the spec, or a short `.agents/specs/<slug>.plan.md` when the spec is already long.
+Do not write code during planning. The output is an updated task list in the spec, or a short `docs/specs/<slug>.plan.md` when the spec is already long.
 
 ## Step 2: Dependency graph
 
@@ -110,7 +110,7 @@ Split when a task would take more than one focused session, needs more than thre
 
 ## Never overwrite an incomplete plan
 
-Before writing `.agents/specs/<slug>.plan.md` or replacing `## Tasks`, check for unchecked tasks. Same work: update in place. Different work: stop and ask; another session may be building it.
+Before writing `docs/specs/<slug>.plan.md` or replacing `## Tasks`, check for unchecked tasks. Same work: update in place. Different work: stop and ask; another session may be building it.
 
 ## Output
 
