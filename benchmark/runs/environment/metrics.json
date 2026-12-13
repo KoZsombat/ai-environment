@@ -1,36 +1,40 @@
 {
   "label": "environment",
-  "mode": "environment",
-  "startedAt": "2026-12-13T11:35:10.551153+00:00",
-  "wallSeconds": 320.2,
+  "mode": "both",
+  "startedAt": "2026-12-13T12:28:15.956273+00:00",
+  "wallSeconds": 365.6,
   "timedOut": false,
   "agentExit": 0,
   "model": "deepseek/deepseek-v4.1-flash",
-  "turns": 56,
-  "toolCalls": 70,
-  "assistantMessages": 56,
+  "turns": 55,
+  "toolCalls": 69,
+  "assistantMessages": 55,
   "usage": {
-    "input": 56583,
-    "output": 30604,
-    "cacheRead": 1955584,
+    "input": 61660,
+    "output": 35788,
+    "cacheRead": 2070144,
     "cacheWrite": 0,
-    "total": 2042771,
-    "cost": 0.032717
+    "total": 2167592,
+    "cost": 0.036932
   },
   "build": {
     "exit": 0,
-    "seconds": 4.5,
-    "stdout": "\n> bank-app@1.0.0 build\n> next build\n\n\u25b2 Next.js 16.5.1 (Turbopack)\n\u2713 Running next.config.ts took 58ms\n\n  Creating an optimized production build ...\n\u2713 Compiled successfully in 420ms\n  Running TypeScript ...\n  Finished TypeScript in 539ms ...\n  Collecting page data using 10 workers ...\n  Generating static pages using 10 workers (0/3) ...\n\u2713 Generating static pages using 10 workers (3/3) in 262ms\n  Finalizing page optimization ...\n\nRoute (app)\n\u250c \u25cb /\n\u251c \u25cb /_not-found\n\u251c \u0192 /api/accounts\n\u251c \u0192 /api/accounts/[id]/deposit\n\u251c \u0192 /api/accounts/[id]/transactions\n\u251c \u0192 /api/accounts/[id]/withdraw\n\u251c \u0192 /api/health\n\u2514 \u0192 /api/transfers\n\n\n\u25cb  (Static)   prerendered as static content\n\u0192  (Dynamic)  server-rendered on demand\n\n",
-    "stderr": "(node:7276) ExperimentalWarning: SQLite is an experimental feature and might change at any time\n(Use `node --trace-warnings ...` to show where the warning was created)\n(node:18160) ExperimentalWarning: SQLite is an experimental feature and might change at any time\n(Use `node --trace-warnings ...` to show where the warning was created)\n(node:13872) ExperimentalWarning: SQLite is an experimental feature and might change at any time\n(Use `node --trace-warnings ...` to show where the warning was created)\n"
+    "seconds": 6.0,
+    "stdout": "\n> bank@1.0.0 build\n> next build\n\n\u25b2 Next.js 16.5.1 (Turbopack)\n\u2713 Running next.config took 46ms\n\n  Creating an optimized production build ...\n\u2713 Compiled successfully in 347ms\n  Running TypeScript ...\n  Finished TypeScript in 1754ms ...\n  Collecting page data using 10 workers ...\n  Generating static pages using 10 workers (0/3) ...\n\u2713 Generating static pages using 10 workers (3/3) in 412ms\n  Finalizing page optimization ...\n\nRoute (app)\n\u250c \u25cb /\n\u251c \u25cb /_not-found\n\u251c \u0192 /api/accounts\n\u251c \u0192 /api/accounts/[id]/deposit\n\u251c \u0192 /api/accounts/[id]/transactions\n\u251c \u0192 /api/accounts/[id]/withdraw\n\u251c \u0192 /api/health\n\u2514 \u0192 /api/transfers\n\n\n\u25cb  (Static)   prerendered as static content\n\u0192  (Dynamic)  server-rendered on demand\n\n",
+    "stderr": "(node:6692) ExperimentalWarning: SQLite is an experimental feature and might change at any time\n(Use `node --trace-warnings ...` to show where the warning was created)\n(node:1580) ExperimentalWarning: SQLite is an experimental feature and might change at any time\n(Use `node --trace-warnings ...` to show where the warning was created)\n(node:16732) ExperimentalWarning: SQLite is an experimental feature and might change at any time\n(Use `node --trace-warnings ...` to show where the warning was created)\n"
   },
   "acceptance": {
     "exit": 0,
-    "seconds": 5.5,
+    "seconds": 9.7,
     "result": {
-      "passed": 12,
-      "total": 12,
+      "passed": 14,
+      "total": 14,
       "ok": true,
       "results": [
+        {
+          "name": "unit tests",
+          "pass": true
+        },
         {
           "name": "health",
           "pass": true
@@ -76,42 +80,47 @@
           "pass": true
         },
         {
+          "name": "browser flow",
+          "pass": true
+        },
+        {
           "name": "persistence",
           "pass": true
         }
       ],
-      "logs": "\n> bank-app@1.0.0 start\n> next start\n\n\u25b2 Next.js 16.5.1\n- Local:         http://localhost:52465\n- Network:       http://172.23.144.1:52465\n\u2713 Ready in 470ms\n\u2713 Running next.config.ts took 68ms\n(node:20104) ExperimentalWarning: SQLite is an experimental feature and might change at any time\n(Use `node --trace-warnings ...` to show where the warning was created)\n\n> bank-app@1.0.0 start\n> next start\n\n\u25b2 Next.js 16.5.1\n- Local:         http://localhost:52465\n- Network:       http://172.23.144.1:52465\n\u2713 Ready in 489ms\n\u2713 Running next.config.ts took 69ms\n(node:26768) ExperimentalWarning: SQLite is an experimental feature and might change at any time\n(Use `node --trace-warnings ...` to show where the warning was created)\n"
+      "logs": "\n> bank@1.0.0 start\n> next start\n\n\u25b2 Next.js 16.5.1\n- Local:         http://localhost:49615\n- Network:       http://172.23.144.1:49615\n\u2713 Ready in 531ms\n\u2713 Running next.config took 52ms\n(node:10056) ExperimentalWarning: SQLite is an experimental feature and might change at any time\n(Use `node --trace-warnings ...` to show where the warning was created)\n\n> bank@1.0.0 start\n> next start\n\n\u25b2 Next.js 16.5.1\n- Local:         http://localhost:49615\n- Network:       http://172.23.144.1:49615\n\u2713 Ready in 472ms\n\u2713 Running next.config took 32ms\n(node:18664) ExperimentalWarning: SQLite is an experimental feature and might change at any time\n(Use `node --trace-warnings ...` to show where the warning was created)\n"
     }
   },
   "source": {
-    "files": 19,
-    "lines": 2664,
-    "bytes": 79339,
+    "files": 23,
+    "lines": 2647,
+    "bytes": 87467,
     "suffixes": {
-      "<none>": 1,
       ".ts": 11,
-      ".json": 3,
+      ".json": 4,
       ".md": 1,
       ".css": 1,
-      ".tsx": 2
+      ".tsx": 2,
+      ".js": 4
     }
   },
   "package": {
     "dependencies": {
-      "next": "^16.5.1",
-      "react": "^19.3.1",
-      "react-dom": "^19.3.1"
+      "next": "16.5.1",
+      "react": "19.3.1",
+      "react-dom": "19.3.1"
     },
     "devDependencies": {
-      "@types/node": "^26.6.12",
-      "@types/react": "^19.3.3",
-      "@types/react-dom": "^19.3.0",
-      "typescript": "^7.0.2"
+      "@types/node": "^24.10.1",
+      "@types/react": "^19.2.0",
+      "@types/react-dom": "^19.2.0",
+      "typescript": "^5.9.0"
     },
     "scripts": {
       "dev": "next dev",
       "build": "next build",
-      "start": "next start"
+      "start": "next start",
+      "test": "tsc -p tsconfig.test.json && node --test dist-test/test/store.test.js"
     }
   }
 }

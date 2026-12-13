@@ -1,36 +1,25 @@
-import {
-  errorResponse,
-  json,
-  parseAmount,
-  parsePositiveInt,
-  readJsonBody,
-  toErrorResponse,
-} from "@/lib/api";
-import { transfer } from "@/lib/bank";
+import { NextResponse } from 'next/server';
+import { store } from '@/lib/db';
+import { errorResponse, readJsonBody } from '@/lib/http';
+import { StoreError } from '@/lib/store';
 
-export const runtime = "nodejs";
-export const dynamic = "force-dynamic";
+export const dynamic = 'force-dynamic';
 
-export async function POST(request: Request): Promise<Response> {
+function parseId(value: unknown, field: string): number {
+  if (typeof value !== 'number' || !Number.isSafeInteger(value) || value <= 0) {
+    throw new StoreError(400, `${field} must be a positive integer account id`);
+  }
+  return value;
+}
+
+export async function POST(request: Request) {
   try {
     const body = await readJsonBody(request);
-    if (!body) {
-      return errorResponse("Invalid JSON body");
-    }
-
-    const fromId = parsePositiveInt(body.fromId);
-    const toId = parsePositiveInt(body.toId);
-    if (fromId === null || toId === null) {
-      return errorResponse("fromId and toId must be positive integer account ids");
-    }
-
-    const amountCents = parseAmount(body.amountCents);
-    if (amountCents === null) {
-      return errorResponse("amountCents must be a positive integer");
-    }
-
-    return json(transfer(fromId, toId, amountCents));
+    const fromId = parseId(body.fromId, 'fromId');
+    const toId = parseId(body.toId, 'toId');
+    const result = store.transfer(fromId, toId, body.amountCents);
+    return NextResponse.json(result);
   } catch (error) {
-    return toErrorResponse(error);
+    return errorResponse(error);
   }
 }

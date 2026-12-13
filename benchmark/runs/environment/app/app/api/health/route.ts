@@ -1,8 +1,7 @@
-import { json } from "@/lib/api";
+import { NextResponse } from 'next/server';
 
-export const runtime = "nodejs";
-export const dynamic = "force-dynamic";
+export const dynamic = 'force-dynamic';
 
-export function GET(): Response {
-  return json({ ok: true });
+export async function GET() {
+  return NextResponse.json({ ok: true });
 }

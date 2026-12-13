@@ -1,25 +1,14 @@
-import {
-  errorResponse,
-  json,
-  parseAccountId,
-  toErrorResponse,
-} from "@/lib/api";
-import { listTransactions } from "@/lib/bank";
+import { NextResponse } from 'next/server';
+import { store } from '@/lib/db';
+import { errorResponse, parseAccountId } from '@/lib/http';
 
-export const runtime = "nodejs";
-export const dynamic = "force-dynamic";
+export const dynamic = 'force-dynamic';
 
-export async function GET(
-  _request: Request,
-  { params }: { params: Promise<{ id: string }> },
-): Promise<Response> {
+export async function GET(_request: Request, context: { params: Promise<{ id: string }> }) {
   try {
-    const accountId = parseAccountId((await params).id);
-    if (accountId === null) {
-      return errorResponse("Invalid account id");
-    }
-    return json({ transactions: listTransactions(accountId) });
+    const { id } = await context.params;
+    return NextResponse.json({ transactions: store.listTransactions(parseAccountId(id)) });
   } catch (error) {
-    return toErrorResponse(error);
+    return errorResponse(error);
   }
 }

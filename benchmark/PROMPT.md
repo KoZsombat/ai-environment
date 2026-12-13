@@ -1,0 +1,1 @@
+Read TASK.md. Build the app in this directory. Work autonomously; do not ask questions. Run npm install, npm run build, and npm test. If your runtime provides the tdd and verify skills, read and use them. Do not stop until the build and tests pass and the app works.

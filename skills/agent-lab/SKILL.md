@@ -46,3 +46,5 @@ Build the loop by hand, not with a framework. The lab proves you can read any fr
 - `write_note` without a source fails. Do not relax this to make a task pass.
 - Stop on budget, done-criteria or a human decision. Never on "the agent says done".
 - Keep the trace. A failure you cannot point at in a trace is a guess.
+
+Run [references/selftest.py](references/selftest.py) to prove the loop with a deterministic mock model.

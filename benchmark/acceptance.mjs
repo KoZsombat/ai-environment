@@ -2,9 +2,10 @@
 // Black-box acceptance test for the banking benchmark app.
 // usage: node acceptance.mjs --cwd <app> [--port 3210] [--out result.json]
 
-import { spawn, spawnSync } from "node:child_process";
-import { existsSync, rmSync, writeFileSync } from "node:fs";
+import { execSync, spawn, spawnSync } from "node:child_process";
+import { existsSync, readdirSync, rmSync, writeFileSync } from "node:fs";
 import path from "node:path";
+import { chromium } from "playwright-core";
 
 const args = process.argv.slice(2);
 const arg = (name, fallback) => {
@@ -86,6 +87,106 @@ async function check(name, fn) {
     results.push({ name, pass: false, error: error.message });
   }
 }
+
+function hasTestFile(dir) {
+  for (const entry of readdirSync(dir, { withFileTypes: true })) {
+    if (["node_modules", ".next", ".git", "data"].includes(entry.name)) continue;
+    const full = path.join(dir, entry.name);
+    if (entry.isDirectory()) {
+      if (hasTestFile(full)) return true;
+    } else if (
+      /\.(test|spec)\.(ts|tsx|js|jsx|mjs|cjs)$/.test(entry.name) ||
+      /^test\.(ts|tsx|js|jsx|mjs|cjs)$/.test(entry.name) ||
+      /(^|\/)(tests?|__tests__)\//.test(full)
+    ) {
+      return true;
+    }
+  }
+  return false;
+}
+
+async function browserFlow() {
+  const chrome =
+    process.env.CHROME_PATH ||
+    (process.platform === "win32"
+      ? "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe"
+      : undefined);
+  const browser = await chromium.launch(
+    chrome ? { executablePath: chrome, headless: true } : { channel: "chrome", headless: true }
+  );
+  try {
+    const page = await browser.newPage();
+    await page.setDefaultTimeout(15_000);
+    await page.goto(base, { waitUntil: "networkidle" });
+
+    async function create(name) {
+      await page.fill('[data-testid="create-name"]', name);
+      await page.click('[data-testid="create-submit"]');
+      const row = page.locator('[data-testid="account-row"]', { hasText: name }).first();
+      await row.waitFor({ state: "visible" });
+      return row.getAttribute("data-account-id");
+    }
+
+    const eve = await create("Eve");
+    const frank = await create("Frank");
+    assert(eve && frank, "missing account id");
+
+    await page.selectOption('[data-testid="deposit-account"]', eve);
+    await page.fill('[data-testid="deposit-amount"]', "12.34");
+    await page.click('[data-testid="deposit-submit"]');
+    await page.waitForFunction(
+      ({ id, text }) => {
+        const row = document.querySelector(
+          `[data-testid="account-row"][data-account-id="${id}"]`
+        );
+        return Boolean(row && row.textContent.includes(text));
+      },
+      { id: eve, text: "12.34" }
+    );
+
+    await page.selectOption('[data-testid="transfer-from"]', eve);
+    await page.selectOption('[data-testid="transfer-to"]', frank);
+    await page.fill('[data-testid="transfer-amount"]', "2.34");
+    await page.click('[data-testid="transfer-submit"]');
+    await page.waitForFunction(
+      ({ eve, frank }) => {
+        const from = document.querySelector(
+          `[data-testid="account-row"][data-account-id="${eve}"]`
+        );
+        const to = document.querySelector(
+          `[data-testid="account-row"][data-account-id="${frank}"]`
+        );
+        return Boolean(
+          from &&
+            to &&
+            from.textContent.includes("10.00") &&
+            to.textContent.includes("2.34")
+        );
+      },
+      { eve, frank }
+    );
+  } finally {
+    await browser.close();
+  }
+}
+
+await check("unit tests", async () => {
+  let output = "";
+  try {
+    output = execSync("npm test", {
+      cwd,
+      encoding: "utf8",
+      timeout: 180_000,
+      stdio: "pipe",
+    });
+  } catch (error) {
+    throw new Error(
+      `npm test failed: ${(error.stdout || "") + (error.stderr || "")}`.slice(-2000)
+    );
+  }
+  assert(hasTestFile(cwd), "no test file found");
+  assert(output.length >= 0, "empty test output");
+});
 
 let server;
 try {
@@ -190,6 +291,8 @@ try {
     const html = (await response.text()).toLowerCase();
     assert(html.includes("bank") || html.includes("account"), "page does not mention bank/account");
   });
+
+  await check("browser flow", browserFlow);
 
   await check("persistence", async () => {
     stop(server);

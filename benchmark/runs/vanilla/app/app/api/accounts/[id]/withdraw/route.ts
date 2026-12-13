@@ -1,15 +1,22 @@
-import { withdraw } from "@/lib/db";
-import { errorResponse, parseAmount, parsePathId, readJson } from "@/lib/http";
+import { NextResponse } from 'next/server';
+import { assertPositiveCents, parseAccountId, withdraw } from '../../../../../lib/bank.ts';
+import { getDb } from '../../../../../lib/db.ts';
+import { errorResponse, readJsonBody } from '../../../../../lib/http.ts';
 
-export const runtime = "nodejs";
-export const dynamic = "force-dynamic";
+export const dynamic = 'force-dynamic';
+export const runtime = 'nodejs';
 
-export async function POST(req: Request, ctx: { params: Promise<{ id: string }> }) {
+export async function POST(
+  request: Request,
+  context: { params: Promise<{ id: string }> },
+) {
   try {
-    const { id } = await ctx.params;
-    const body = await readJson(req);
-    const account = withdraw(parsePathId(id), parseAmount(body.amountCents));
-    return Response.json({ account });
+    const { id } = await context.params;
+    const accountId = parseAccountId(id);
+    const body = await readJsonBody(request);
+    assertPositiveCents(body.amountCents);
+    const account = withdraw(getDb(), accountId, body.amountCents);
+    return NextResponse.json({ account });
   } catch (error) {
     return errorResponse(error);
   }

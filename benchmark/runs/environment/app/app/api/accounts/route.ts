@@ -1,35 +1,19 @@
-import {
-  errorResponse,
-  json,
-  parseName,
-  readJsonBody,
-  toErrorResponse,
-} from "@/lib/api";
-import { createAccount, listAccounts } from "@/lib/bank";
+import { NextResponse } from 'next/server';
+import { store } from '@/lib/db';
+import { errorResponse, readJsonBody } from '@/lib/http';
 
-export const runtime = "nodejs";
-export const dynamic = "force-dynamic";
+export const dynamic = 'force-dynamic';
 
-export function GET(): Response {
-  try {
-    return json({ accounts: listAccounts() });
-  } catch (error) {
-    return toErrorResponse(error);
-  }
+export async function GET() {
+  return NextResponse.json({ accounts: store.listAccounts() });
 }
 
-export async function POST(request: Request): Promise<Response> {
+export async function POST(request: Request) {
   try {
     const body = await readJsonBody(request);
-    if (!body) {
-      return errorResponse("Invalid JSON body");
-    }
-    const name = parseName(body.name);
-    if (name === null) {
-      return errorResponse("name must be a non-empty string of at most 100 characters");
-    }
-    return json({ account: createAccount(name) }, 201);
+    const account = store.createAccount(body.name);
+    return NextResponse.json({ account }, { status: 201 });
   } catch (error) {
-    return toErrorResponse(error);
+    return errorResponse(error);
   }
 }

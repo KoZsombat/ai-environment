@@ -1,10 +1,10 @@
-import type { Metadata } from "next";
-import type { ReactNode } from "react";
-import "./globals.css";
+import type { Metadata } from 'next';
+import type { ReactNode } from 'react';
+import './globals.css';
 
 export const metadata: Metadata = {
-  title: "Bank",
-  description: "A small banking app",
+  title: 'Bank',
+  description: 'A small banking app',
 };
 
 export default function RootLayout({ children }: { children: ReactNode }) {

@@ -17,6 +17,8 @@ Ask before anything irreversible or externally visible:
 - force-push, rewrite history, change a remote
 - new dependency, schema change, CI or permission change
 
+An optional omp guard in `extras/omp/hooks/pre/guard.js` blocks secret reads, destructive shell commands and writes outside the project when no UI is available. It is a guard, not a sandbox.
+
 ## Checkpoints
 
 Before a multi-file change: `git status`, a clean branch, and a commit or stash you can revert to. Revert is one command, not a review.

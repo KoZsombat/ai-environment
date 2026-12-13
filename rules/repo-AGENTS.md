@@ -42,3 +42,4 @@ edit tests to pass · commit secrets · suppress a check without a reason and an
 - Mistakes and gates: `docs/mistakes.md`
 - Verification: `docs/CONSTRAINTS.md`, `docs/feature-map.md`
 - Learning: `learning/`
+- Delete a done spec after its PR merges: `sh scripts/prune-specs.sh --delete`.

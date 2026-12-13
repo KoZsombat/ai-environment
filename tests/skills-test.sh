@@ -96,6 +96,9 @@ done
 
 # Every reference must be reachable from its skill; an unlinked file is dead weight.
 for f in $(find "$SKILLS" -type f ! -name SKILL.md); do
+  case "$f" in
+    *__pycache__*|*.pyc) continue ;;
+  esac
   rel=${f#"$SKILLS"/}
   skill=${rel%%/*}
   name=$(basename "$f")
@@ -139,7 +142,7 @@ else
   bad "install.sh still mentions --bin"
 fi
 
-for f in verify.sh eval/run.sh hooks/pre-commit rules/repo-AGENTS.md models.md docs/CONTEXT.md docs/decisions.md docs/mistakes.md docs/CONSTRAINTS.md docs/security.md; do
+for f in verify.sh eval/run.sh hooks/pre-commit rules/repo-AGENTS.md models.md docs/CONTEXT.md docs/decisions.md docs/mistakes.md docs/CONSTRAINTS.md docs/security.md scripts/prune-specs.sh scripts/check-upstream.sh .github/workflows/verify.yml extras/omp/hooks/pre/guard.js skills/agent-lab/references/selftest.py; do
   if [ -f "$ROOT/$f" ]; then
     ok "kit: $f"
   else

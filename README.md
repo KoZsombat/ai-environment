@@ -115,13 +115,99 @@ One command:
 sh verify.sh
 ```
 
-It runs `tests/skills-test.sh` (budgets, frontmatter, source lines, README index, reference reachability, rules length) and `eval/selftest.sh` (the eval harness green and red paths).
+It runs `tests/skills-test.sh` (budgets, frontmatter, source lines, README index, reference reachability, rules length), `eval/selftest.sh` (the eval harness green and red paths), the agent-lab mock-model test and the omp guard test.
 
-- `hooks/pre-commit` runs `verify.sh`, or `VERIFY_CMD` when set. Copy it to `.git/hooks/pre-commit` in a repo.
+- `hooks/pre-commit` runs `verify.sh`, or `VERIFY_CMD` when set. It is installed at `.git/hooks/pre-commit` on this machine; `.github/workflows/verify.yml` runs the same command in CI.
 - `eval/cases.jsonl` holds five fresh-session tasks with machine checks. `eval/run.sh` runs them in a temp repo; set `AGENT_CMD`, for example `AGENT_CMD='omp -p' sh eval/run.sh`.
 - `docs/CONSTRAINTS.md` is the quality floor `code-review` reads.
 - `rules/repo-AGENTS.md` is the per-repo rules template.
-- `models.md` is the routing policy and measurement card.
+- `models.md` is the routing policy, a measured model card and the configured roles.
+- `extras/omp/hooks/pre/guard.js` is an optional omp guard: secret reads, destructive commands and writes outside the project.
+
+## Benchmark: prompting vs environment
+
+Same task, same model, same prompt, fresh sessions. **Vanilla** disables skills, rules and context files. **Environment** is the installed 21 skills + rules. Both build and pass the same 14 acceptance checks, including `npm test` and a Playwright browser flow.
+
+| Metric | Vanilla | Environment | Change |
+| --- | --- | --- | --- |
+| Wall time | 625.0 s | 365.6 s | **-41.5%** |
+| Turns | 94 | 55 | -41.5% |
+| Tool calls | 120 | 69 | -42.5% |
+| Successful skill reads | 0 | 2 | `tdd`, `verify` |
+| Input tokens | 113,630 | 61,660 | -45.7% |
+| Output tokens | 48,637 | 35,788 | -26.4% |
+| Cache-read tokens | 7,078,144 | 2,070,144 | **-70.8%** |
+| Total tokens | 7,240,411 | 2,167,592 | **-70.1%** |
+| Cost | $0.0675 | $0.0369 | **-45.3%** |
+| Build | 21.7 s | 6.0 s | -72.4% |
+| Acceptance | 14/14 | 14/14 | equal |
+| Source | 20 files, 2,246 lines | 23 files, 2,647 lines | +17.9% lines |
+
+### Code quality indicators
+
+Static pass over the app source, excluding `node_modules`, `.next`, `data` and compiled test output.
+
+| Indicator | Vanilla | Environment |
+| --- | --- | --- |
+| Source lines (excl. tests) | 807 | 754 |
+| Test lines | 178 | 138 |
+| Test cases | 6 | 7 |
+| Test / source line ratio | 0.22 | 0.18 |
+| `any` | 0 | 0 |
+| Suppressions | 0 | 0 |
+| TODO/FIXME | 0 | 0 |
+| `console.log` | 0 | 0 |
+| Static flags per 1k source lines | 0.0 | 0.0 |
+| Largest source file | 363 lines | 360 lines |
+| API routes | 6 | 6 |
+| Transaction sites | 5 | 5 |
+| Dependencies | 7 | 7 |
+| TypeScript strict | yes | yes |
+
+Both are clean on the static flags. The environment has 53 fewer source lines and one more test case; its lower test-to-source ratio comes from a shorter test file, not weaker coverage claims. Neither app uses `any`, suppressions, TODOs or `console.log`.
+
+**What the trace shows**
+
+- The environment agent read `skill://tdd` and `skill://verify` before implementing. The vanilla agent searched for the skills, then got `Unknown skill: tdd` and `Unknown skill: verify` because they were disabled.
+- The environment spent 70% fewer tokens and 41% less wall time for the same 14/14 result. Output tokens fell 26%.
+- Both added unit tests and a working UI. The environment app is slightly larger because it keeps compiled test output under `dist-test/` alongside the TypeScript source.
+- Confound: the environment chose Next.js 16.5.1 with Turbopack; vanilla chose Next.js 15.5.29. Build time reflects that as well as the code.
+- One run per arm. Model nondeterminism applies; treat the numbers as a direction.
+
+### Screenshots
+
+| Vanilla | Environment |
+| --- | --- |
+| ![vanilla initial](benchmark/evidence/vanilla/01-initial.png) | ![environment initial](benchmark/evidence/environment/01-initial.png) |
+| ![vanilla after transfer](benchmark/evidence/vanilla/02-after-transfer.png) | ![environment after transfer](benchmark/evidence/environment/02-after-transfer.png) |
+
+Mobile evidence: [vanilla](benchmark/evidence/vanilla/03-mobile.png) · [environment](benchmark/evidence/environment/03-mobile.png). API state: [vanilla](benchmark/evidence/vanilla/api.json) · [environment](benchmark/evidence/environment/api.json).
+
+### Workflow and raw data
+
+- Prompt: [`benchmark/PROMPT.md`](benchmark/PROMPT.md); task: [`benchmark/TASK.md`](benchmark/TASK.md).
+- Vanilla workflow: [`benchmark/runs/vanilla/workflow.md`](benchmark/runs/vanilla/workflow.md); metrics: [`metrics.json`](benchmark/runs/vanilla/metrics.json); acceptance: [`acceptance.json`](benchmark/runs/vanilla/acceptance.json); app: [`app/`](benchmark/runs/vanilla/app/); event stream: [`omp.jsonl.gz`](benchmark/runs/vanilla/omp.jsonl.gz).
+- Environment workflow: [`benchmark/runs/environment/workflow.md`](benchmark/runs/environment/workflow.md); metrics: [`metrics.json`](benchmark/runs/environment/metrics.json); acceptance: [`acceptance.json`](benchmark/runs/environment/acceptance.json); app: [`app/`](benchmark/runs/environment/app/).
+- Static quality data: [`benchmark/quality.json`](benchmark/quality.json).
+
+Reproduce:
+
+```bash
+npm install --prefix benchmark
+python benchmark/run.py --label vanilla --mode vanilla
+python benchmark/run.py --label environment --mode both
+python benchmark/workflow.py vanilla environment
+node benchmark/screenshots.mjs --label vanilla
+node benchmark/screenshots.mjs --label environment
+python benchmark/quality.py
+```
+
+The optional omp guard is not installed for the benchmark, so the vanilla arm stays vanilla.
+
+## Maintenance
+
+- `sh scripts/prune-specs.sh --delete` removes done specs and their logs after the PR merges.
+- `sh scripts/check-upstream.sh` compares the four pinned upstream commits with their remotes.
 
 ## Context budget
 
@@ -190,7 +276,7 @@ Each copied skill starts with a source line naming the upstream repo, commit, li
 
 - Do `debate redteam` and `interrogate` stay separate, or does one absorb the other?
 - Should the eval suite grow past five cases before the first prompt change?
-- What is the first measured before/after number for this repo?
+- Should the benchmark repeat on a second model and a second task?
 - Should `loop` hand off to an issue tracker, or stay local until ShipLARP owns that seam?
 
 What is still missing: [`future.md`](future.md).

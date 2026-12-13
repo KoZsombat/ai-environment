@@ -41,3 +41,35 @@ Fill one card per model you can actually call. Date every row.
 Output length cap, context size, cacheable prefix, retrieval quality, and whether the task needed a reasoning model at all.
 
 For a 300-token answer at 40 tok/s, output is 7.5 s and TTFT is noise: shorten the output before tuning anything else.
+
+## Measured card: `commandcode/deepseek/deepseek-v4.1-flash`
+
+Measured 2026-12-13 on this machine, from the banking benchmark traces.
+
+| field | measured |
+| --- | --- |
+| p50 TTFT | 1.16-1.17 s |
+| p50 decode | 80-87 tok/s |
+| p50 output | 162-171 tokens per assistant message |
+| banking run | 2.04-2.83M total tokens; $0.033-0.037; 320-335 s wall |
+| structured-output reliability | not measured |
+| tool-call argument reliability | not audited |
+| verbosity/refusal habits | not measured |
+
+## Configured roles on this machine
+
+From `~/.omp/agent/config.yml`; the runtime routes by role, not by a single model.
+
+| Role | Model |
+| --- | --- |
+| default | `commandcode/deepseek/deepseek-v4.1-flash` |
+| code | `commandcode/deepseek/deepseek-v4.1-flash` |
+| smol | `commandcode/deepseek/deepseek-v4.1-flash-fast` |
+| slow | `commandcode/claude-sonnet-5-5:high` |
+| plan | `commandcode/google/gemini-4-carbon:high` |
+| review | `commandcode/claude-sonnet-5-5:high` |
+| vision | `commandcode/google/gemini-3.8-flash` |
+| commit | `commandcode/deepseek/deepseek-v4.1-flash-fast` |
+| learn | `commandcode/claude-sonnet-5-5:high` |
+
+This is a snapshot of one machine. The routing policy above is the durable part; the model ids are perishable.

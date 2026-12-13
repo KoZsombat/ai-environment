@@ -1,13 +1,19 @@
-import { listTransactions } from "@/lib/db";
-import { errorResponse, parsePathId } from "@/lib/http";
+import { NextResponse } from 'next/server';
+import { listTransactions, parseAccountId } from '../../../../../lib/bank.ts';
+import { getDb } from '../../../../../lib/db.ts';
+import { errorResponse } from '../../../../../lib/http.ts';
 
-export const runtime = "nodejs";
-export const dynamic = "force-dynamic";
+export const dynamic = 'force-dynamic';
+export const runtime = 'nodejs';
 
-export async function GET(_req: Request, ctx: { params: Promise<{ id: string }> }) {
+export async function GET(
+  _request: Request,
+  context: { params: Promise<{ id: string }> },
+) {
   try {
-    const { id } = await ctx.params;
-    return Response.json({ transactions: listTransactions(parsePathId(id)) });
+    const { id } = await context.params;
+    const accountId = parseAccountId(id);
+    return NextResponse.json({ transactions: listTransactions(getDb(), accountId) });
   } catch (error) {
     return errorResponse(error);
   }

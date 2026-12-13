@@ -1,0 +1,42 @@
+{
+  "vanilla": {
+    "label": "vanilla",
+    "sourceFiles": 13,
+    "sourceLines": 807,
+    "testFiles": 1,
+    "testLines": 178,
+    "testCases": 6,
+    "testToSource": 0.22,
+    "any": 0,
+    "suppressions": 0,
+    "todos": 0,
+    "consoleLogs": 0,
+    "flags": 0,
+    "flagsPerKloc": 0.0,
+    "largestFile": 363,
+    "apiRoutes": 6,
+    "transactionSites": 5,
+    "dependencies": 7,
+    "strict": true
+  },
+  "environment": {
+    "label": "environment",
+    "sourceFiles": 12,
+    "sourceLines": 754,
+    "testFiles": 1,
+    "testLines": 138,
+    "testCases": 7,
+    "testToSource": 0.18,
+    "any": 0,
+    "suppressions": 0,
+    "todos": 0,
+    "consoleLogs": 0,
+    "flags": 0,
+    "flagsPerKloc": 0.0,
+    "largestFile": 360,
+    "apiRoutes": 6,
+    "transactionSites": 5,
+    "dependencies": 7,
+    "strict": true
+  }
+}

@@ -1,6 +1,7 @@
-"use client";
+'use client';
 
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from 'react';
+import type { FormEvent } from 'react';
 
 type Account = {
   id: number;
@@ -8,348 +9,355 @@ type Account = {
   balanceCents: number;
 };
 
-type TransactionType = "deposit" | "withdraw" | "transfer_in" | "transfer_out";
-
-type Transaction = {
-  id: number;
-  type: TransactionType;
-  amountCents: number;
-  createdAt: string;
-};
-
-const currency = new Intl.NumberFormat("en-US", { style: "currency", currency: "USD" });
+type AccountsResponse = { accounts: Account[] };
 
 function formatCents(cents: number): string {
-  return currency.format(cents / 100);
+  return `$${(cents / 100).toFixed(2)}`;
 }
 
-function parseDollars(input: string): number | null {
-  const value = input.trim();
-  if (!/^\d+(\.\d{1,2})?$/.test(value)) return null;
-  const [whole, fraction = ""] = value.split(".");
-  const cents = Number(whole) * 100 + Number(fraction.padEnd(2, "0"));
-  return Number.isSafeInteger(cents) && cents > 0 ? cents : null;
-}
-
-async function api<T>(path: string, body?: unknown): Promise<T> {
-  const response = await fetch(
-    path,
-    body === undefined
-      ? { cache: "no-store" }
-      : {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify(body),
-        }
-  );
-  const data: unknown = await response.json().catch(() => null);
-  if (!response.ok) {
-    const message =
-      data !== null && typeof data === "object" && "error" in data
-        ? String((data as { error: unknown }).error)
-        : `Request failed with status ${response.status}`;
-    throw new Error(message);
+function dollarsToCents(value: string): number | null {
+  const text = value.trim();
+  if (!/^\d+(?:\.\d{1,2})?$/.test(text)) {
+    return null;
   }
-  return data as T;
+  const [whole, fraction = ''] = text.split('.');
+  const cents = Number(whole) * 100 + Number((fraction + '00').slice(0, 2));
+  if (!Number.isSafeInteger(cents) || cents <= 0) {
+    return null;
+  }
+  return cents;
 }
 
-function errorMessage(error: unknown): string {
-  return error instanceof Error ? error.message : "Something went wrong";
+async function responseError(response: Response): Promise<string> {
+  try {
+    const data = (await response.json()) as { error?: unknown };
+    if (typeof data.error === 'string' && data.error.length > 0) {
+      return data.error;
+    }
+  } catch {
+    // Fall through to the generic message.
+  }
+  return `Request failed with status ${response.status}`;
 }
 
-export default function Home() {
+export default function HomePage() {
   const [accounts, setAccounts] = useState<Account[]>([]);
-  const [loading, setLoading] = useState(true);
-  const [busy, setBusy] = useState(false);
-  const [notice, setNotice] = useState<{ kind: "error" | "success"; text: string } | null>(null);
+  const [notice, setNotice] = useState('');
 
-  const [name, setName] = useState("");
-  const [amounts, setAmounts] = useState<Record<number, string>>({});
+  const [createName, setCreateName] = useState('');
 
-  const [transferFrom, setTransferFrom] = useState("");
-  const [transferTo, setTransferTo] = useState("");
-  const [transferAmount, setTransferAmount] = useState("");
+  const [depositId, setDepositId] = useState('');
+  const [depositAmount, setDepositAmount] = useState('');
 
-  const [historyId, setHistoryId] = useState<number | null>(null);
-  const [history, setHistory] = useState<Transaction[]>([]);
+  const [withdrawId, setWithdrawId] = useState('');
+  const [withdrawAmount, setWithdrawAmount] = useState('');
 
-  const refresh = useCallback(async () => {
-    const data = await api<{ accounts: Account[] }>("/api/accounts");
+  const [transferFrom, setTransferFrom] = useState('');
+  const [transferTo, setTransferTo] = useState('');
+  const [transferAmount, setTransferAmount] = useState('');
+
+  const loadAccounts = useCallback(async () => {
+    const response = await fetch('/api/accounts', { cache: 'no-store' });
+    if (!response.ok) {
+      setNotice(await responseError(response));
+      return;
+    }
+    const data = (await response.json()) as AccountsResponse;
     setAccounts(data.accounts);
   }, []);
 
   useEffect(() => {
-    refresh()
-      .catch((error) => setNotice({ kind: "error", text: errorMessage(error) }))
-      .finally(() => setLoading(false));
-  }, [refresh]);
+    void loadAccounts();
+  }, [loadAccounts]);
 
   useEffect(() => {
-    if (accounts.length === 0) return;
-    setTransferFrom((current) =>
-      accounts.some((account) => String(account.id) === current)
-        ? current
-        : String(accounts[0].id)
-    );
-    setTransferTo((current) =>
-      accounts.some((account) => String(account.id) === current)
-        ? current
-        : String(accounts[accounts.length - 1].id)
-    );
+    if (accounts.length === 0) {
+      return;
+    }
+    const ids = accounts.map((account) => String(account.id));
+    const first = ids[0];
+    const validFrom = ids.includes(transferFrom) ? transferFrom : first;
+
+    setDepositId((current) => (ids.includes(current) ? current : first));
+    setWithdrawId((current) => (ids.includes(current) ? current : first));
+    setTransferFrom(validFrom);
+    setTransferTo((current) => {
+      if (ids.includes(current) && current !== validFrom) {
+        return current;
+      }
+      return ids.find((id) => id !== validFrom) ?? validFrom;
+    });
   }, [accounts]);
 
-  const run = useCallback(async (action: () => Promise<void>) => {
-    setBusy(true);
-    setNotice(null);
-    try {
-      await action();
-    } catch (error) {
-      setNotice({ kind: "error", text: errorMessage(error) });
-    } finally {
-      setBusy(false);
-    }
-  }, []);
-
-  const loadHistory = useCallback(async (accountId: number) => {
-    const data = await api<{ transactions: Transaction[] }>(
-      `/api/accounts/${accountId}/transactions`
-    );
-    setHistory(data.transactions);
-  }, []);
-
-  const handleCreate = (event: React.FormEvent<HTMLFormElement>) => {
+  async function handleCreate(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    void run(async () => {
-      const data = await api<{ account: Account }>("/api/accounts", { name });
-      setName("");
-      setNotice({ kind: "success", text: `Created account ${data.account.name}` });
-      await refresh();
-    });
-  };
-
-  const handleMove = (account: Account, kind: "deposit" | "withdraw") => {
-    const amountCents = parseDollars(amounts[account.id] ?? "");
-    if (amountCents === null) {
-      setNotice({ kind: "error", text: "Enter a positive amount with at most two decimals." });
+    const name = createName.trim();
+    if (!name) {
+      setNotice('Enter an account name.');
       return;
     }
-    void run(async () => {
-      const data = await api<{ account: Account }>(
-        `/api/accounts/${account.id}/${kind}`,
-        { amountCents }
-      );
-      setAmounts((current) => ({ ...current, [account.id]: "" }));
-      setNotice({
-        kind: "success",
-        text: `${kind === "deposit" ? "Deposited" : "Withdrew"} ${formatCents(amountCents)} ${
-          kind === "deposit" ? "into" : "from"
-        } ${data.account.name}`,
-      });
-      await refresh();
-      if (historyId === account.id) await loadHistory(account.id);
-    });
-  };
 
-  const handleTransfer = (event: React.FormEvent<HTMLFormElement>) => {
+    const response = await fetch('/api/accounts', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ name }),
+    });
+    if (!response.ok) {
+      setNotice(await responseError(response));
+      return;
+    }
+
+    setCreateName('');
+    await loadAccounts();
+    setNotice(`Created account "${name}".`);
+  }
+
+  async function handleDeposit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    const amountCents = parseDollars(transferAmount);
-    const fromId = Number(transferFrom);
-    const toId = Number(transferTo);
-    if (amountCents === null) {
-      setNotice({ kind: "error", text: "Enter a positive amount with at most two decimals." });
+    if (!depositId) {
+      setNotice('Select an account to deposit into.');
       return;
     }
-    if (!fromId || !toId || fromId === toId) {
-      setNotice({ kind: "error", text: "Choose two different accounts." });
+    const cents = dollarsToCents(depositAmount);
+    if (cents === null) {
+      setNotice('Enter a positive dollar amount with up to two decimals, e.g. 12.34.');
       return;
     }
-    void run(async () => {
-      const data = await api<{ from: Account; to: Account }>("/api/transfers", {
-        fromId,
-        toId,
-        amountCents,
-      });
-      setTransferAmount("");
-      setNotice({
-        kind: "success",
-        text: `Transferred ${formatCents(amountCents)} from ${data.from.name} to ${data.to.name}`,
-      });
-      await refresh();
-      if (historyId === fromId || historyId === toId) await loadHistory(historyId);
-    });
-  };
 
-  const toggleHistory = (accountId: number) => {
-    if (historyId === accountId) {
-      setHistoryId(null);
-      setHistory([]);
+    const response = await fetch(`/api/accounts/${depositId}/deposit`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ amountCents: cents }),
+    });
+    if (!response.ok) {
+      setNotice(await responseError(response));
       return;
     }
-    setHistoryId(accountId);
-    setHistory([]);
-    void run(async () => {
-      await loadHistory(accountId);
+
+    setDepositAmount('');
+    await loadAccounts();
+    setNotice(`Deposited ${formatCents(cents)}.`);
+  }
+
+  async function handleWithdraw(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    if (!withdrawId) {
+      setNotice('Select an account to withdraw from.');
+      return;
+    }
+    const cents = dollarsToCents(withdrawAmount);
+    if (cents === null) {
+      setNotice('Enter a positive dollar amount with up to two decimals, e.g. 12.34.');
+      return;
+    }
+
+    const response = await fetch(`/api/accounts/${withdrawId}/withdraw`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ amountCents: cents }),
     });
-  };
+    if (!response.ok) {
+      setNotice(await responseError(response));
+      return;
+    }
+
+    setWithdrawAmount('');
+    await loadAccounts();
+    setNotice(`Withdrew ${formatCents(cents)}.`);
+  }
+
+  async function handleTransfer(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    if (!transferFrom || !transferTo) {
+      setNotice('Select both a source and a destination account.');
+      return;
+    }
+    if (transferFrom === transferTo) {
+      setNotice('Choose two different accounts for a transfer.');
+      return;
+    }
+    const cents = dollarsToCents(transferAmount);
+    if (cents === null) {
+      setNotice('Enter a positive dollar amount with up to two decimals, e.g. 12.34.');
+      return;
+    }
+
+    const response = await fetch('/api/transfers', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        fromId: Number(transferFrom),
+        toId: Number(transferTo),
+        amountCents: cents,
+      }),
+    });
+    if (!response.ok) {
+      setNotice(await responseError(response));
+      return;
+    }
+
+    setTransferAmount('');
+    await loadAccounts();
+    setNotice(`Transferred ${formatCents(cents)}.`);
+  }
 
   return (
     <main>
       <h1>Bank</h1>
-      <p className="subtitle">Create accounts, move money, and check balances.</p>
+      <p className="subtitle">Create accounts, move money, and watch the balances update.</p>
 
-      {notice ? <div className={`notice ${notice.kind}`}>{notice.text}</div> : null}
+      <div id="notice" data-testid="notice" role="status" aria-live="polite">
+        {notice}
+      </div>
 
-      <section className="card">
-        <h2>New account</h2>
-        <form className="row" onSubmit={handleCreate}>
-          <input
-            type="text"
-            placeholder="Account name"
-            value={name}
-            onChange={(event) => setName(event.target.value)}
-            required
-            maxLength={200}
-          />
-          <button type="submit" disabled={busy || name.trim().length === 0}>
+      <section className="panel">
+        <h2>Accounts</h2>
+        <ul id="account-list" data-testid="account-list">
+          {accounts.length === 0 ? (
+            <li className="empty">No accounts yet.</li>
+          ) : (
+            accounts.map((account) => (
+              <li key={account.id} data-testid="account-row" data-account-id={account.id}>
+                <span className="account-name">{account.name}</span>
+                <span className="account-balance">{formatCents(account.balanceCents)}</span>
+              </li>
+            ))
+          )}
+        </ul>
+      </section>
+
+      <section className="panel">
+        <h2>Create account</h2>
+        <form onSubmit={handleCreate}>
+          <label>
+            Account name
+            <input
+              data-testid="create-name"
+              value={createName}
+              onChange={(event) => setCreateName(event.target.value)}
+              placeholder="Checking"
+            />
+          </label>
+          <button type="submit" data-testid="create-submit">
             Create account
           </button>
         </form>
       </section>
 
-      <section className="card">
-        <h2>Accounts</h2>
-        {loading ? (
-          <p className="empty">Loading…</p>
-        ) : accounts.length === 0 ? (
-          <p className="empty">No accounts yet.</p>
-        ) : (
-          <div className="account-list">
-            {accounts.map((account) => (
-              <div className="account" key={account.id}>
-                <div className="account-head">
-                  <span className="account-name">{account.name}</span>
-                  <span className="balance">{formatCents(account.balanceCents)}</span>
-                </div>
-                <div className="account-actions">
-                  <input
-                    type="text"
-                    inputMode="decimal"
-                    placeholder="Amount (USD)"
-                    aria-label={`Amount for ${account.name}`}
-                    value={amounts[account.id] ?? ""}
-                    onChange={(event) =>
-                      setAmounts((current) => ({
-                        ...current,
-                        [account.id]: event.target.value,
-                      }))
-                    }
-                  />
-                  <button
-                    type="button"
-                    disabled={busy}
-                    onClick={() => handleMove(account, "deposit")}
-                  >
-                    Deposit
-                  </button>
-                  <button
-                    type="button"
-                    className="secondary"
-                    disabled={busy}
-                    onClick={() => handleMove(account, "withdraw")}
-                  >
-                    Withdraw
-                  </button>
-                  <button
-                    type="button"
-                    className="secondary"
-                    disabled={busy}
-                    onClick={() => toggleHistory(account.id)}
-                  >
-                    {historyId === account.id ? "Hide history" : "History"}
-                  </button>
-                </div>
-                {historyId === account.id ? (
-                  <div className="transactions">
-                    {history.length === 0 ? (
-                      <p className="empty">No transactions yet.</p>
-                    ) : (
-                      <table>
-                        <thead>
-                          <tr>
-                            <th>Type</th>
-                            <th>Amount</th>
-                            <th>Date</th>
-                          </tr>
-                        </thead>
-                        <tbody>
-                          {history.map((transaction) => {
-                            const incoming =
-                              transaction.type === "deposit" ||
-                              transaction.type === "transfer_in";
-                            return (
-                              <tr key={transaction.id}>
-                                <td>{transaction.type.replace("_", " ")}</td>
-                                <td className={incoming ? "amount-in" : "amount-out"}>
-                                  {incoming ? "+" : "−"}
-                                  {formatCents(transaction.amountCents)}
-                                </td>
-                                <td className="muted">
-                                  {new Date(transaction.createdAt).toLocaleString()}
-                                </td>
-                              </tr>
-                            );
-                          })}
-                        </tbody>
-                      </table>
-                    )}
-                  </div>
-                ) : null}
-              </div>
-            ))}
-          </div>
-        )}
-      </section>
+      <div className="grid">
+        <section className="panel">
+          <h2>Deposit</h2>
+          <form onSubmit={handleDeposit}>
+            <label>
+              Account
+              <select
+                data-testid="deposit-account"
+                value={depositId}
+                onChange={(event) => setDepositId(event.target.value)}
+              >
+                {accounts.map((account) => (
+                  <option key={account.id} value={String(account.id)}>
+                    {account.name}
+                  </option>
+                ))}
+              </select>
+            </label>
+            <label>
+              Amount (dollars)
+              <input
+                data-testid="deposit-amount"
+                inputMode="decimal"
+                value={depositAmount}
+                onChange={(event) => setDepositAmount(event.target.value)}
+                placeholder="12.34"
+              />
+            </label>
+            <button type="submit" data-testid="deposit-submit">
+              Deposit
+            </button>
+          </form>
+        </section>
 
-      <section className="card">
-        <h2>Transfer</h2>
-        <form className="row" onSubmit={handleTransfer}>
-          <select
-            aria-label="From account"
-            value={transferFrom}
-            onChange={(event) => setTransferFrom(event.target.value)}
-            disabled={accounts.length === 0}
-          >
-            {accounts.map((account) => (
-              <option key={account.id} value={account.id}>
-                From: {account.name}
-              </option>
-            ))}
-          </select>
-          <select
-            aria-label="To account"
-            value={transferTo}
-            onChange={(event) => setTransferTo(event.target.value)}
-            disabled={accounts.length === 0}
-          >
-            {accounts.map((account) => (
-              <option key={account.id} value={account.id}>
-                To: {account.name}
-              </option>
-            ))}
-          </select>
-          <input
-            type="text"
-            inputMode="decimal"
-            placeholder="Amount (USD)"
-            aria-label="Transfer amount"
-            value={transferAmount}
-            onChange={(event) => setTransferAmount(event.target.value)}
-          />
-          <button type="submit" disabled={busy || accounts.length === 0}>
-            Transfer
-          </button>
-        </form>
-      </section>
+        <section className="panel">
+          <h2>Withdraw</h2>
+          <form onSubmit={handleWithdraw}>
+            <label>
+              Account
+              <select
+                data-testid="withdraw-account"
+                value={withdrawId}
+                onChange={(event) => setWithdrawId(event.target.value)}
+              >
+                {accounts.map((account) => (
+                  <option key={account.id} value={String(account.id)}>
+                    {account.name}
+                  </option>
+                ))}
+              </select>
+            </label>
+            <label>
+              Amount (dollars)
+              <input
+                data-testid="withdraw-amount"
+                inputMode="decimal"
+                value={withdrawAmount}
+                onChange={(event) => setWithdrawAmount(event.target.value)}
+                placeholder="12.34"
+              />
+            </label>
+            <button type="submit" data-testid="withdraw-submit">
+              Withdraw
+            </button>
+          </form>
+        </section>
+
+        <section className="panel">
+          <h2>Transfer</h2>
+          <form onSubmit={handleTransfer}>
+            <label>
+              From
+              <select
+                data-testid="transfer-from"
+                value={transferFrom}
+                onChange={(event) => setTransferFrom(event.target.value)}
+              >
+                {accounts.map((account) => (
+                  <option key={account.id} value={String(account.id)}>
+                    {account.name}
+                  </option>
+                ))}
+              </select>
+            </label>
+            <label>
+              To
+              <select
+                data-testid="transfer-to"
+                value={transferTo}
+                onChange={(event) => setTransferTo(event.target.value)}
+              >
+                {accounts.map((account) => (
+                  <option key={account.id} value={String(account.id)}>
+                    {account.name}
+                  </option>
+                ))}
+              </select>
+            </label>
+            <label>
+              Amount (dollars)
+              <input
+                data-testid="transfer-amount"
+                inputMode="decimal"
+                value={transferAmount}
+                onChange={(event) => setTransferAmount(event.target.value)}
+                placeholder="12.34"
+              />
+            </label>
+            <button type="submit" data-testid="transfer-submit">
+              Transfer
+            </button>
+          </form>
+        </section>
+      </div>
     </main>
   );
 }

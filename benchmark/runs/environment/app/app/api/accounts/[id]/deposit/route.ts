@@ -1,35 +1,16 @@
-import {
-  errorResponse,
-  json,
-  parseAccountId,
-  parseAmount,
-  readJsonBody,
-  toErrorResponse,
-} from "@/lib/api";
-import { deposit } from "@/lib/bank";
+import { NextResponse } from 'next/server';
+import { store } from '@/lib/db';
+import { errorResponse, parseAccountId, readJsonBody } from '@/lib/http';
 
-export const runtime = "nodejs";
-export const dynamic = "force-dynamic";
+export const dynamic = 'force-dynamic';
 
-export async function POST(
-  request: Request,
-  { params }: { params: Promise<{ id: string }> },
-): Promise<Response> {
+export async function POST(request: Request, context: { params: Promise<{ id: string }> }) {
   try {
-    const accountId = parseAccountId((await params).id);
-    if (accountId === null) {
-      return errorResponse("Invalid account id");
-    }
+    const { id } = await context.params;
     const body = await readJsonBody(request);
-    if (!body) {
-      return errorResponse("Invalid JSON body");
-    }
-    const amountCents = parseAmount(body.amountCents);
-    if (amountCents === null) {
-      return errorResponse("amountCents must be a positive integer");
-    }
-    return json({ account: deposit(accountId, amountCents) });
+    const account = store.deposit(parseAccountId(id), body.amountCents);
+    return NextResponse.json({ account });
   } catch (error) {
-    return toErrorResponse(error);
+    return errorResponse(error);
   }
 }

@@ -1,0 +1,44 @@
+{
+  "accounts": {
+    "accounts": [
+      {
+        "id": 1,
+        "name": "Eve",
+        "balanceCents": 1000
+      },
+      {
+        "id": 2,
+        "name": "Frank",
+        "balanceCents": 234
+      }
+    ]
+  },
+  "transactions": {
+    "1": {
+      "transactions": [
+        {
+          "id": 1,
+          "type": "deposit",
+          "amountCents": 1234,
+          "createdAt": "2026-12-13T12:35:34.166Z"
+        },
+        {
+          "id": 2,
+          "type": "transfer_out",
+          "amountCents": 234,
+          "createdAt": "2026-12-13T12:35:34.243Z"
+        }
+      ]
+    },
+    "2": {
+      "transactions": [
+        {
+          "id": 3,
+          "type": "transfer_in",
+          "amountCents": 234,
+          "createdAt": "2026-12-13T12:35:34.243Z"
+        }
+      ]
+    }
+  }
+}

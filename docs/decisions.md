@@ -10,4 +10,9 @@ Append-only. One line per decision; never rewrite history.
 2026-12-13  added socratic-tutor from Jane Street  because teach builds a curriculum and the tutor drills understanding  revisit if: teach absorbs the one-question protocol cleanly
 2026-12-13  added eval/ and hooks/pre-commit  because prose gates do not hold  revisit if: the harness costs more than the defects it catches
 2026-12-13  added agent-lab as a generator skill  because the loop should be built once by hand, then adapted  revisit if: a framework demonstrably produces better traces
+2026-12-13  moved the benchmark to four arms and two repeats  because one run with no skill reads could not attribute the difference  revisit if: the next matrix shows no separation
+2026-12-13  required npm test and a Playwright browser flow in the benchmark task  because the v1 artifact had no tests and only a root-page check  revisit if: the browser flow is flaky on the target machine
+2026-12-13  installed the pre-commit hook and added CI  because a manual verify command is not a gate  revisit if: the hook slows routine commits enough to be bypassed
+2026-12-13  added an optional omp guard  because secret and destructive-command policy was prose only  revisit if: the guard blocks legitimate work without a clear reason
+2026-12-13  added spec retention and upstream refresh scripts  because both were manual conventions  revisit if: the upstream pins move faster than the script is run
 ```

@@ -1,8 +1,12 @@
 {
-  "passed": 12,
-  "total": 12,
+  "passed": 14,
+  "total": 14,
   "ok": true,
   "results": [
+    {
+      "name": "unit tests",
+      "pass": true
+    },
     {
       "name": "health",
       "pass": true
@@ -48,9 +52,13 @@
       "pass": true
     },
     {
+      "name": "browser flow",
+      "pass": true
+    },
+    {
       "name": "persistence",
       "pass": true
     }
   ],
-  "logs": "\n> bank-app@1.0.0 start\n> next start\n\n▲ Next.js 16.5.1\n- Local:         http://localhost:54819\n- Network:       http://172.23.144.1:54819\n✓ Ready in 470ms\n✓ Running next.config took 35ms\n(node:29176) ExperimentalWarning: SQLite is an experimental feature and might change at any time\n(Use `node --trace-warnings ...` to show where the warning was created)\n\n> bank-app@1.0.0 start\n> next start\n\n▲ Next.js 16.5.1\n- Local:         http://localhost:54819\n- Network:       http://172.23.144.1:54819\n✓ Ready in 506ms\n✓ Running next.config took 49ms\n(node:14848) ExperimentalWarning: SQLite is an experimental feature and might change at any time\n(Use `node --trace-warnings ...` to show where the warning was created)\n"
+  "logs": "\n> bank-app@1.0.0 start\n> next start\n\n   ▲ Next.js 15.5.29\n   - Local:        http://localhost:51227\n   - Network:      http://172.23.144.1:51227\n\n ✓ Starting...\n ✓ Ready in 828ms\n(node:28204) ExperimentalWarning: SQLite is an experimental feature and might change at any time\n(Use `node --trace-warnings ...` to show where the warning was created)\n\n> bank-app@1.0.0 start\n> next start\n\n   ▲ Next.js 15.5.29\n   - Local:        http://localhost:51227\n   - Network:      http://172.23.144.1:51227\n\n ✓ Starting...\n ✓ Ready in 833ms\n"
 }

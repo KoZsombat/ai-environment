@@ -1,6 +1,8 @@
-export const runtime = "nodejs";
-export const dynamic = "force-dynamic";
+import { NextResponse } from 'next/server';
+
+export const dynamic = 'force-dynamic';
+export const runtime = 'nodejs';
 
 export function GET() {
-  return Response.json({ ok: true });
+  return NextResponse.json({ ok: true });
 }

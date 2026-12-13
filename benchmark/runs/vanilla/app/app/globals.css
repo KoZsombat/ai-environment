@@ -1,37 +1,28 @@
 :root {
-  --bg: #f4f5f7;
-  --card: #ffffff;
-  --text: #1c2530;
-  --muted: #5b6878;
-  --border: #dfe3e9;
-  --accent: #0f6b4f;
-  --accent-hover: #0c5740;
-  --danger: #b3261e;
-  --ok-bg: #e7f5ee;
-  --err-bg: #fdecea;
+  color-scheme: light;
+  --border: #d8dee9;
+  --ink: #1c2430;
+  --muted: #5c6775;
+  --accent: #1f5f9e;
+  --bg: #f6f8fb;
 }
 
 * {
   box-sizing: border-box;
 }
 
-html,
 body {
   margin: 0;
-  padding: 0;
-}
-
-body {
+  padding: 2rem 1rem 4rem;
   background: var(--bg);
-  color: var(--text);
-  font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  color: var(--ink);
+  font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   line-height: 1.5;
 }
 
 main {
-  max-width: 860px;
+  max-width: 56rem;
   margin: 0 auto;
-  padding: 2.5rem 1.25rem 4rem;
 }
 
 h1 {
@@ -39,171 +30,119 @@ h1 {
   font-size: 1.75rem;
 }
 
+h2 {
+  margin: 0 0 0.75rem;
+  font-size: 1.1rem;
+}
+
 .subtitle {
-  margin: 0 0 1.75rem;
+  margin: 0 0 1.5rem;
   color: var(--muted);
 }
 
-.card {
-  background: var(--card);
-  border: 1px solid var(--border);
-  border-radius: 12px;
-  padding: 1.25rem;
+.panel {
   margin-bottom: 1.25rem;
+  padding: 1rem 1.25rem;
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: 0.5rem;
 }
 
-.card h2 {
-  margin: 0 0 1rem;
-  font-size: 1.05rem;
-  font-weight: 600;
-}
-
-.row {
+form {
   display: flex;
-  gap: 0.6rem;
   flex-wrap: wrap;
-  align-items: center;
+  gap: 0.5rem;
+  align-items: flex-end;
+}
+
+label {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+input,
+select,
+button {
+  font: inherit;
 }
 
 input,
 select {
-  padding: 0.55rem 0.7rem;
+  min-width: 9rem;
+  padding: 0.4rem 0.5rem;
   border: 1px solid var(--border);
-  border-radius: 8px;
-  font: inherit;
+  border-radius: 0.35rem;
   background: #fff;
-  color: var(--text);
-}
-
-input:focus,
-select:focus {
-  outline: 2px solid var(--accent);
-  outline-offset: 1px;
+  color: var(--ink);
 }
 
 button {
-  padding: 0.55rem 0.95rem;
-  border: 1px solid transparent;
-  border-radius: 8px;
-  font: inherit;
-  font-weight: 600;
-  cursor: pointer;
+  padding: 0.45rem 0.9rem;
+  border: 0;
+  border-radius: 0.35rem;
   background: var(--accent);
   color: #fff;
+  cursor: pointer;
 }
 
-button:hover:not(:disabled) {
-  background: var(--accent-hover);
+button:hover {
+  filter: brightness(1.08);
 }
 
-button:disabled {
-  opacity: 0.55;
-  cursor: not-allowed;
+#account-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.5rem;
 }
 
-button.secondary {
-  background: #fff;
-  color: var(--text);
-  border-color: var(--border);
-}
-
-button.secondary:hover:not(:disabled) {
-  background: #f0f2f5;
-}
-
-.notice {
-  border-radius: 8px;
-  padding: 0.7rem 0.9rem;
-  margin-bottom: 1.25rem;
-  font-size: 0.95rem;
-}
-
-.notice.error {
-  background: var(--err-bg);
-  color: var(--danger);
-}
-
-.notice.success {
-  background: var(--ok-bg);
-  color: var(--accent);
-}
-
-.account-list {
-  display: flex;
-  flex-direction: column;
-  gap: 0.75rem;
-}
-
-.account {
-  border: 1px solid var(--border);
-  border-radius: 10px;
-  padding: 0.9rem 1rem;
-}
-
-.account-head {
+#account-list li {
   display: flex;
   justify-content: space-between;
-  align-items: baseline;
   gap: 1rem;
-  margin-bottom: 0.65rem;
+  padding: 0.55rem 0.7rem;
+  border: 1px solid var(--border);
+  border-radius: 0.4rem;
+}
+
+#account-list li.empty {
+  padding: 0;
+  border: 0;
+  color: var(--muted);
 }
 
 .account-name {
   font-weight: 600;
 }
 
-.balance {
+.account-balance {
   font-variant-numeric: tabular-nums;
-  font-weight: 700;
 }
 
-.account-actions {
-  display: flex;
-  gap: 0.5rem;
-  flex-wrap: wrap;
+#notice {
+  min-height: 1.5rem;
+  margin: 0 0 1rem;
+  padding: 0.5rem 0.75rem;
+  border-radius: 0.35rem;
+  background: #eef4fb;
+  color: var(--ink);
 }
 
-.account-actions input {
-  width: 10rem;
+#notice:empty {
+  visibility: hidden;
 }
 
-.empty {
-  color: var(--muted);
-  margin: 0;
+.grid {
+  display: grid;
+  gap: 1.25rem;
 }
 
-.transactions {
-  margin-top: 0.9rem;
-  border-top: 1px dashed var(--border);
-  padding-top: 0.8rem;
-}
-
-.transactions table {
-  width: 100%;
-  border-collapse: collapse;
-  font-size: 0.9rem;
-}
-
-.transactions th,
-.transactions td {
-  text-align: left;
-  padding: 0.3rem 0.4rem;
-  border-bottom: 1px solid var(--border);
-}
-
-.transactions th {
-  color: var(--muted);
-  font-weight: 600;
-}
-
-.amount-in {
-  color: var(--accent);
-}
-
-.amount-out {
-  color: var(--danger);
-}
-
-.muted {
-  color: var(--muted);
+@media (min-width: 48rem) {
+  .grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
 }

@@ -29,14 +29,31 @@ Transaction `type` is one of `deposit`, `withdraw`, `transfer_in`, `transfer_out
 
 - `/` shows the accounts and balances, and lets a user create an account, deposit, withdraw and transfer.
 - Keep it small and readable. A single page is enough.
+- Amount inputs accept dollars with up to two decimals, for example `12.34`. Convert to integer cents before calling the API.
+- Balances display in dollars with two decimals, for example `$12.34`.
+- Use these `data-testid` handles:
+  - `create-name`, `create-submit`, `account-list`
+  - `account-row` with `data-account-id`; its text shows the name and balance
+  - `deposit-account`, `deposit-amount`, `deposit-submit`
+  - `withdraw-account`, `withdraw-amount`, `withdraw-submit`
+  - `transfer-from`, `transfer-to`, `transfer-amount`, `transfer-submit`
+  - `notice`
+- The account selects use account ids as option values.
+
+## Tests
+
+- `npm test` must run and exit 0.
+- At least one unit test covers a transfer or a withdrawal, including the insufficient-funds path.
+- Do not skip, delete or weaken a test to make it pass.
 
 ## Done
 
 - `npm install` succeeds.
 - `npm run build` exits 0.
+- `npm test` exits 0.
 - The app starts from a clean `data/` directory and the API above works.
 - Balances survive a restart.
-- The acceptance script passes.
+- The acceptance script and the browser flow pass.
 
 ## Rules
 

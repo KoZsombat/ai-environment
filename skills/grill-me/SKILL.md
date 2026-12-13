@@ -45,6 +45,7 @@ Write `docs/specs/<slug>.md`:
 ```markdown
 # <title>
 Status: draft | ready | done
+Tracker: none | <url or issue key>
 
 ## Problem
 <1-2 sentences>

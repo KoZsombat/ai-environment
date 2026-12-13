@@ -13,6 +13,7 @@ not carry between runs.
 from __future__ import annotations
 
 import argparse
+import gzip
 import json
 import os
 import pathlib
@@ -35,11 +36,7 @@ RUNS = ROOT / "runs"
 IGNORE = shutil.ignore_patterns(
     "node_modules", ".next", ".git", "data", "*.db", "*.db-*", ".turbo"
 )
-PROMPT = (
-    "Read TASK.md. Build the app in this directory. Work autonomously; do not ask questions. "
-    "Run npm install, npm run build, and the API checks you can. Do not stop until the build "
-    "passes and the app works."
-)
+PROMPT = (ROOT / "PROMPT.md").read_text(encoding="utf-8").strip()
 
 
 def free_port() -> int:
@@ -115,7 +112,7 @@ def source_stats(path: pathlib.Path) -> dict:
 def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("--label", required=True)
-    parser.add_argument("--mode", choices=["vanilla", "environment"], required=True)
+    parser.add_argument("--mode", choices=["vanilla", "rules", "skills", "both"], required=True)
     parser.add_argument("--timeout", type=int, default=1800)
     args = parser.parse_args()
 
@@ -138,6 +135,10 @@ def main() -> int:
     ]
     if args.mode == "vanilla":
         command += ["--no-skills", "--no-rules", "--no-context-files"]
+    elif args.mode == "rules":
+        command += ["--no-skills"]
+    elif args.mode == "skills":
+        command += ["--no-rules"]
     command.append(PROMPT)
 
     started = time.time()
@@ -240,6 +241,11 @@ def main() -> int:
         "package": package,
     }
     (out_dir / "metrics.json").write_text(json.dumps(metrics, indent=2), encoding="utf-8")
+    raw = out_dir / "omp.jsonl"
+    if raw.exists():
+        with raw.open("rb") as source, gzip.open(out_dir / "omp.jsonl.gz", "wb") as target:
+            target.write(source.read())
+        raw.unlink()
     print(json.dumps({key: metrics[key] for key in ("label", "mode", "wallSeconds", "timedOut", "agentExit", "usage", "build", "acceptance", "source")}, indent=2))
     shutil.rmtree(work, ignore_errors=True)
     return 0
