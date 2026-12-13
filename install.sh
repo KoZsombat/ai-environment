@@ -1,12 +1,15 @@
 #!/bin/sh
 # Install the skill set into a runtime's skills directory.
 #
-# usage: sh install.sh <skills-dir> [--force] [--rules <file>]
-#        sh install.sh --uninstall <skills-dir> [--rules <file>]
+# usage: sh install.sh <skills-dir> [--force] [--rules <file>] [--no-omp]
+#        sh install.sh --uninstall <skills-dir> [--rules <file>] [--no-omp]
 #        sh install.sh --list
 #
 # Copies skills/<name>/ folders and, on request, rules/global.md to the file you
 # name. Also copies NOTICE.md and licenses/ into <skills-dir>/_attribution/.
+# By default it also installs the omp extras: profiles into $OMP_HOME/profiles,
+# the guard into $OMP_HOME/agent/hooks/pre, and the launchers into $OMP_BIN.
+# --no-omp skips them. Defaults: OMP_HOME=$HOME/.omp, OMP_BIN=$HOME/.local/bin.
 # No symlinks, runtime settings, git config or network.
 
 set -u
@@ -16,10 +19,17 @@ SKILLS="$ROOT/skills"
 RULES_SRC="$ROOT/rules/global.md"
 NOTICE_SRC="$ROOT/NOTICE.md"
 LICENSES_SRC="$ROOT/licenses"
+OMP_SRC="$ROOT/extras/omp"
+
+OMP=1
+OMP_HOME=${OMP_HOME:-}
+OMP_BIN=${OMP_BIN:-}
+if [ -z "$OMP_HOME" ] && [ -n "${HOME:-}" ]; then OMP_HOME="$HOME/.omp"; fi
+if [ -z "$OMP_BIN" ] && [ -n "${HOME:-}" ]; then OMP_BIN="$HOME/.local/bin"; fi
 
 usage() {
-  echo "usage: sh install.sh <skills-dir> [--force] [--rules <file>]"
-  echo "       sh install.sh --uninstall <skills-dir> [--rules <file>]"
+  echo "usage: sh install.sh <skills-dir> [--force] [--rules <file>] [--no-omp]"
+  echo "       sh install.sh --uninstall <skills-dir> [--rules <file>] [--no-omp]"
   echo "       sh install.sh --list"
 }
 
@@ -37,6 +47,62 @@ attribution() {
   cp "$LICENSES_SRC"/*.txt "$dest/licenses/" || exit 1
 }
 
+put() {
+  src=$1
+  dest=$2
+  if [ -e "$dest" ]; then
+    if cmp -s "$src" "$dest"; then return 0; fi
+    if [ "$FORCE" -eq 0 ]; then
+      echo "exists    $dest (--force to overwrite)"
+      skipped=$((skipped + 1))
+      return 0
+    fi
+  fi
+  mkdir -p "$(dirname "$dest")" || exit 1
+  cp "$src" "$dest" || exit 1
+  echo "installed $dest"
+  installed=$((installed + 1))
+}
+
+remove_if_same() {
+  src=$1
+  dest=$2
+  [ -f "$dest" ] || return 0
+  if cmp -s "$src" "$dest"; then
+    rm -f "$dest" && echo "removed   $dest"
+  else
+    echo "kept      $dest (edited since install)"
+  fi
+}
+
+install_omp() {
+  [ "$OMP" -eq 1 ] || return 0
+  mkdir -p "$OMP_HOME/profiles" "$OMP_HOME/agent/hooks/pre" "$OMP_BIN" || exit 1
+  for src in "$OMP_SRC"/profiles/*.yml; do
+    [ -f "$src" ] || continue
+    put "$src" "$OMP_HOME/profiles/$(basename "$src")"
+  done
+  put "$OMP_SRC/hooks/pre/guard.js" "$OMP_HOME/agent/hooks/pre/guard.js"
+  for name in omp-normal omp-normal.cmd omp-auto omp-auto.cmd; do
+    src="$OMP_SRC/bin/$name"
+    [ -f "$src" ] || continue
+    put "$src" "$OMP_BIN/$name"
+    case "$name" in *.cmd) ;; *) chmod +x "$OMP_BIN/$name" ;; esac
+  done
+}
+
+uninstall_omp() {
+  [ "$OMP" -eq 1 ] || return 0
+  for src in "$OMP_SRC"/profiles/*.yml; do
+    [ -f "$src" ] || continue
+    remove_if_same "$src" "$OMP_HOME/profiles/$(basename "$src")"
+  done
+  remove_if_same "$OMP_SRC/hooks/pre/guard.js" "$OMP_HOME/agent/hooks/pre/guard.js"
+  for name in omp-normal omp-normal.cmd omp-auto omp-auto.cmd; do
+    remove_if_same "$OMP_SRC/bin/$name" "$OMP_BIN/$name"
+  done
+}
+
 ACTION=install
 FORCE=0
 RULES=""
@@ -47,6 +113,8 @@ while [ $# -gt 0 ]; do
     --list) ACTION=list; shift ;;
     --uninstall) ACTION=uninstall; shift ;;
     --force|-f) FORCE=1; shift ;;
+    --omp) OMP=1; shift ;;
+    --no-omp) OMP=0; shift ;;
     --rules)
       RULES="${2:-}"
       if [ -z "$RULES" ]; then echo "--rules needs a file path" >&2; exit 64; fi
@@ -68,6 +136,10 @@ if [ ! -f "$NOTICE_SRC" ] || [ ! -d "$LICENSES_SRC" ]; then
   echo "missing attribution files: NOTICE.md or licenses/" >&2
   exit 1
 fi
+if [ "$OMP" -eq 1 ] && { [ -z "$OMP_HOME" ] || [ -z "$OMP_BIN" ]; }; then
+  echo "set HOME, or OMP_HOME and OMP_BIN, to install the omp extras" >&2
+  exit 64
+fi
 
 if [ "$ACTION" = uninstall ]; then
   for name in $(names); do
@@ -78,6 +150,7 @@ if [ "$ACTION" = uninstall ]; then
   if [ -d "$TARGET/_attribution" ]; then
     rm -rf "$TARGET/_attribution" && echo "removed   _attribution"
   fi
+  uninstall_omp
   if [ -n "$RULES" ] && [ -f "$RULES" ]; then
     if cmp -s "$RULES" "$RULES_SRC"; then
       rm -f "$RULES" && echo "removed   $RULES"
@@ -116,5 +189,7 @@ if [ -n "$RULES" ]; then
   cp "$RULES_SRC" "$RULES" || exit 1
   echo "installed rules -> $RULES"
 fi
+
+install_omp
 
 echo "done. $installed installed, $skipped skipped, target $TARGET"

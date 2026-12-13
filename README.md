@@ -2,7 +2,7 @@
 
 **Grill a problem into a spec. Approve it. One interactive loop builds, tests, reviews and proves it.**
 
-Twenty-one plain `SKILL.md` folders, four original, seventeen adapted from four MIT-licensed packs. Rules, memory, eval, a pre-commit gate and model routing.
+Twenty-two plain `SKILL.md` folders, five original, seventeen adapted from four MIT-licensed packs. Rules, memory, eval, a pre-commit gate and model routing.
 
 ## What it is, and what it is not
 
@@ -22,7 +22,7 @@ flowchart LR
   B --> C{you approve?}
   C -->|no| A
   C -->|yes| D[planning-and-task-breakdown]
-  D --> E[tdd or swarm]
+  D --> E[tdd / split-build / swarm]
   E --> F[code-review]
   F --> G[verify]
   G -->|ACCEPT fails| E
@@ -32,7 +32,7 @@ flowchart LR
 1. **`grill-me`** interviews you in rounds until every branch is resolved, then writes `docs/specs/<slug>.md` with one `ACCEPT:` command.
 2. **You approve the spec.** `Status: ready` is the gate.
 3. **`planning-and-task-breakdown`** orders the work into small verifiable tasks.
-4. **`loop`** builds one task at a time with `tdd`. When tasks are independent and the runtime has subagents, `swarm` fans them out; otherwise it works serially.
+4. **`loop`** builds one task at a time with `tdd`. On a non-trivial change, `split-build` puts the tests and static checks in a different agent's hands, authored from the spec before the implementation. When tasks are independent and the runtime has subagents, `swarm` fans them out; otherwise it works serially.
 5. **`code-review`** reviews the diff on two axes: standards and spec. `interrogate` attacks a finished diff; `debate` attacks the decision before or after it.
 6. **`verify`** runs the `ACCEPT` command, the project's checks, then the real artifact.
 7. **Done** is `ACCEPT` exiting 0 plus a passing `verify`, not the agent saying so.
@@ -54,7 +54,7 @@ Small change? Skip the ceremony. Planning budget = probability the decision chan
 
 ## Skills
 
-Seventeen adapted, four original.
+Seventeen adapted, five original.
 
 | Skill | Use it when | Source |
 | --- | --- | --- |
@@ -65,6 +65,7 @@ Seventeen adapted, four original.
 | `writing-for-agents` | Editing a skill, `AGENTS.md`, or a pointer doc | mattpocock/skills |
 | `planning-and-task-breakdown` | A spec needs small ordered tasks | addyosmani/agent-skills |
 | `tdd` | Build test-first in vertical slices | mattpocock/skills |
+| `split-build` | One agent writes code, a different agent writes the tests and static checks | original |
 | `code-review` | Review a branch, PR or WIP on two axes | mattpocock/skills |
 | `interrogate` | A finished diff needs fresh-context adversaries | pstack |
 | `debate` | A decision is expensive to reverse, or I sound too confident | original |
@@ -126,7 +127,7 @@ It runs `tests/skills-test.sh` (budgets, frontmatter, source lines, README index
 
 ## Benchmark: prompting vs environment
 
-Same task, same model, same prompt, fresh sessions. **Vanilla** disables skills, rules and context files. **Environment** is the installed 21 skills + rules. Both build and pass the same 14 acceptance checks, including `npm test` and a Playwright browser flow.
+Same task, same model, same prompt, fresh sessions. **Vanilla** disables skills, rules and context files. **Environment** is the then-installed 21 skills + rules. Both build and pass the same 14 acceptance checks, including `npm test` and a Playwright browser flow.
 
 | Metric | Vanilla | Environment | Change |
 | --- | --- | --- | --- |
@@ -211,7 +212,7 @@ The optional omp guard is not installed for the benchmark, so the vanilla arm st
 
 ## Context budget
 
-- 21 skills, 17 adapted and 4 original. Fewer descriptions than a full pack.
+- 22 skills, 17 adapted and 5 original. Fewer descriptions than a full pack.
 - A description is 35 words or fewer; a body is 150 lines or fewer.
 - Reference material (examples, formats, the agent-lab loop) loads only when its skill points at it.
 - Bulk work goes to subagents when available; the main thread keeps summaries, not raw output.
@@ -227,7 +228,7 @@ sh install.sh --uninstall ~/.omp/agent/skills
 sh install.sh --list
 ```
 
-The script copies `skills/<name>/` folders and puts `NOTICE.md` plus `licenses/` in `<skills-dir>/_attribution/`. `--rules` writes exactly the file you name. No symlinks, no runtime settings, no network. An existing skill folder is left alone unless you pass `--force`.
+The script copies `skills/<name>/` folders and puts `NOTICE.md` plus `licenses/` in `<skills-dir>/_attribution/`. By default it also installs the omp extras: profiles into `~/.omp/profiles`, the guard into `~/.omp/agent/hooks/pre`, and `omp-normal`/`omp-auto` launchers into `~/.local/bin`. `--no-omp` skips them; `OMP_HOME` and `OMP_BIN` move those targets. `--rules` writes exactly the file you name. No symlinks, no runtime settings, no network. An existing skill folder is left alone unless you pass `--force`; extras are overwritten only when identical or with `--force`.
 
 `npx skills add <owner/repo>` also works, because it reads the same `skills/<name>/SKILL.md` layout. Or copy by hand: `cp -r skills/* <your-skills-dir>/`.
 

@@ -1,0 +1,22 @@
+# omp approval profile: auto.
+# No prompts for write or exec inside the project: commit, delete, install and
+# publish run. Four deny rules block env dumps. The guard blocks .env reads and
+# key material. Writes and destructive commands aimed outside the project root
+# ask when a UI exists and block when it does not.
+tools:
+  approvalMode: yolo
+  restrictedFolders: []
+  approval:
+    eval: allow
+    task: allow
+    web_search: allow
+bash:
+  patterns:
+    - match: printenv*
+      approval: deny
+    - match: env
+      approval: deny
+    - match: set
+      approval: deny
+    - match: export -p
+      approval: deny

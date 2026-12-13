@@ -4,6 +4,7 @@ set -eu
 ROOT=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
 PYTHON=${PYTHON:-python}
 sh "$ROOT/tests/skills-test.sh"
+sh "$ROOT/tests/install-test.sh"
 sh "$ROOT/eval/selftest.sh"
 "$PYTHON" "$ROOT/skills/agent-lab/references/selftest.py"
 if command -v node >/dev/null 2>&1; then

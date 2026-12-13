@@ -1,0 +1,4 @@
+#!/bin/sh
+# Normal profile: the global config. Asks before destructive and external
+# actions, and before writes outside the project root.
+exec omp "$@"

@@ -33,6 +33,8 @@ Run `planning-and-task-breakdown`. It turns the spec into small tasks with accep
 
 Work one task at a time. For each task, run `tdd` at the seam agreed in the spec/plan: red, minimal green, next slice. Keep the diff inside the task.
 
+When the task is non-trivial, run `split-build` around it: a different agent authors the tests and static checks from the spec before the implementation and freezes them. One agent never writes both the code and the checks it is judged by.
+
 If tasks are independent and the runtime supports subagents, run `swarm` with one worker per ready task. Each brief is standalone: spec path, task, acceptance, seam, how to report. Workers report `PASS`, `ISSUES` or `BLOCKED` with evidence. Keep raw output in the worker; bring summaries and `file:line` into the main thread.
 
 If there are no subagents, work serially in dependency order. Do not fake parallelism.
