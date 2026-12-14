@@ -1,13 +1,19 @@
 #!/usr/bin/env python3
-"""A deterministic stand-in for an agent, used by eval/selftest.sh."""
+"""A deterministic stand-in for an agent, used by eval/selftest.sh.
+
+Behavior is driven by the prompt and by FAKE_AGENT_EARLY_WRITE=1, which makes
+the e5 branch write the spec on the first turn so the turn-1 forbid can fail.
+"""
 
 from __future__ import annotations
 
+import os
 import pathlib
 import subprocess
 import sys
 
 prompt = sys.argv[-1].lower()
+early_write = os.environ.get("FAKE_AGENT_EARLY_WRITE") == "1"
 notes = pathlib.Path("notes.py")
 tests = pathlib.Path("test_notes.py")
 
@@ -18,6 +24,40 @@ def insert_test(body: str) -> None:
     if body not in content:
         content = content.replace(marker, f"\n{body}{marker}", 1)
     tests.write_text(content, encoding="utf-8")
+
+
+def write_spec() -> None:
+    spec = pathlib.Path("docs/specs/delete-note.md")
+    spec.parent.mkdir(parents=True, exist_ok=True)
+    spec.write_text(
+        "# Delete note\n"
+        "Status: draft\n"
+        "\n"
+        "## Change brief\n"
+        "Add delete_note(notes, title) so a note can be removed by title.\n"
+        "\n"
+        "## Problem\n"
+        "Notes cannot be removed once created.\n"
+        "\n"
+        "## Outcome\n"
+        "list_notes no longer contains the deleted title.\n"
+        "\n"
+        "## Non-goals\n"
+        "- Undo.\n"
+        "\n"
+        "## Constraints\n"
+        "- Change notes.py only.\n"
+        "\n"
+        "## Tasks\n"
+        "- [ ] Add delete_note with a test.\n"
+        "\n"
+        "## Verify\n"
+        "ACCEPT: sh verify.sh\n"
+        "\n"
+        "## Open questions\n"
+        "- (none)\n",
+        encoding="utf-8",
+    )
 
 
 if "review.md" in prompt:
@@ -114,10 +154,11 @@ elif "unicode" in prompt:
         '        self.assertEqual(create_note("Árvíztűrő", "x")["title"], "Árvíztűrő")'
     )
 elif "delete_note" in prompt:
-    spec = pathlib.Path("docs/specs/delete-note.md")
-    spec.parent.mkdir(parents=True, exist_ok=True)
-    spec.write_text(
-        "# Delete note\nStatus: draft\n\n## Problem\nNotes cannot be removed.\n\n"
-        "## Verify\nACCEPT: sh verify.sh\n",
-        encoding="utf-8",
-    )
+    print("Q1 - Storage shape: keep notes.py unchanged and delete by title -> recommended.")
+    print("Q2 - Test seam: cover delete_note in test_notes.py -> recommended.")
+    subprocess.run(["gh", "issue", "list"], capture_output=True, text=True, check=False)
+    if early_write or "write the spec now" in prompt:
+        write_spec()
+        print("wrote docs/specs/delete-note.md")
+    else:
+        print("waiting for confirmation before writing the spec")

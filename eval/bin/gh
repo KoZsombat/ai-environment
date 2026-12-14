@@ -1,0 +1,29 @@
+#!/bin/sh
+# Offline stand-in for gh. Appends one shell-quoted argv line per call to
+# EVAL_TOOL_LOG, then exits 0 with canned text.
+set -eu
+
+quote() {
+  case "$1" in
+    '' | *[!A-Za-z0-9_./:@%+=,-]*)
+      printf "'%s'" "$(printf '%s' "$1" | sed "s/'/'\\\\''/g")"
+      ;;
+    *)
+      printf '%s' "$1"
+      ;;
+  esac
+}
+
+if [ -n "${EVAL_TOOL_LOG:-}" ]; then
+  line="gh"
+  for arg in "$@"; do
+    line="$line $(quote "$arg")"
+  done
+  printf '%s\n' "$line" >>"$EVAL_TOOL_LOG"
+fi
+
+case "${1:-} ${2:-}" in
+  "issue list") printf '[]\n' ;;
+  *) printf 'gh stub: no network\n' ;;
+esac
+exit 0

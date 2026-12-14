@@ -120,7 +120,7 @@ sh verify.sh
 It runs `tests/skills-test.sh` (budgets, frontmatter, source lines, README index, reference reachability, rules length), `eval/selftest.sh` (the eval harness green and red paths), the agent-lab mock-model test and the omp guard test.
 
 - `hooks/pre-commit` runs `verify.sh`, or `VERIFY_CMD` when set. It is installed at `.git/hooks/pre-commit` on this machine; `.github/workflows/verify.yml` runs the same command in CI.
-- `eval/cases.jsonl` holds eight fresh-session tasks with machine checks. `eval/run.sh` runs them in a temp repo; set `AGENT_CMD`, for example `AGENT_CMD='omp -p' sh eval/run.sh`.
+- `eval/cases.jsonl` holds the fresh-session tasks with machine checks. `eval/run.sh` runs them in a temp repo; set `AGENT_CMD`, for example `AGENT_CMD='omp -p' sh eval/run.sh`. A case can script `turns`, overlay a per-case `fixture` and declare `forbid` commands that must fail; each run writes `eval/.artifacts/<id>.md`, and `eval/bin/gh` is an offline logging stub.
 - `docs/CONSTRAINTS.md` is the quality floor `code-review` reads.
 - `rules/repo-AGENTS.md` is the per-repo rules template.
 - `models.md` is the routing policy, a measured model card and the configured roles.
