@@ -35,6 +35,13 @@ Q2 - <question title>: <body>
 - If two terms mean different things, stop and pin one meaning.
 - Stop when the frontier is empty. Then show the change brief, not the spec file.
 
+## Read the project first
+
+- **Context:** if `docs/CONTEXT-MAP.md` exists, take the longest row whose path is a prefix of the files the change touches; otherwise read `docs/CONTEXT.md`. Use its words in the spec.
+- **Exemplars:** read `docs/EXEMPLARS.md` only when the change adds or alters a pattern, and only the rows for those patterns. The named golden file is the shape that pattern takes from now on.
+
+Record one line per pattern in the spec's `## Decided`: `Exemplar: <pattern> -> <file>`. With no row, ask one question before inventing anything: "which existing file should this follow?" Record the answer, or `Exemplar: none, asked`, before code is written. A tiny edit that adds no pattern needs no read and no question.
+
 ## Change brief
 
 Before writing any file, show the brief: at most 10 lines, four labeled lines, plain language, no jargon.
@@ -73,6 +80,7 @@ Tracker: none | <url or issue key>
 
 ## Decided
 - <each decision, one line>
+- Exemplar: <pattern> -> <file>, or `Exemplar: none, asked`
 
 ## Non-goals
 - <...>

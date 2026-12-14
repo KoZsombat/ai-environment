@@ -35,6 +35,8 @@ Run `planning-and-task-breakdown`. It turns the spec into small tasks with accep
 
 Work one task at a time. For each task, run `tdd` at the seam agreed in the spec/plan: red, minimal green, next slice. If it is not installed, keep the same discipline yourself: failing test first, then only enough code to pass it. Keep the diff inside the task.
 
+Before the first line of code, name the exemplar. Read the context for the files you touch: the longest row in `docs/CONTEXT-MAP.md` when it exists, otherwise `docs/CONTEXT.md`. Then read `docs/EXEMPLARS.md` for the pattern the task changes and follow the golden file's structure, naming and seams. Log `Exemplar: <pattern> -> <file>` in `docs/specs/<slug>.log.md` first. With no row, ask one question before inventing a shape, then log `Exemplar: none, asked`.
+
 When the task is non-trivial, run `split-build` around it: a different agent authors the tests and static checks from the spec before the implementation and freezes them. One agent never writes both the code and the checks it is judged by. If it is unavailable, write the checks from the spec yourself first, freeze them in the spec log, then write the code.
 
 If tasks are independent and the runtime supports subagents, run `swarm` with one worker per ready task. Each brief is standalone: spec path, task, acceptance, seam, how to report. Workers report `PASS`, `ISSUES` or `BLOCKED` with evidence. Keep raw output in the worker; bring summaries and `file:line` into the main thread.
@@ -51,7 +53,7 @@ Run `verify`. The spec's `ACCEPT` command comes first, then the project's own ch
 
 ## 7. Done
 
-Set `Status: done` only when `ACCEPT` exits 0 and `verify` passes. Append `docs/specs/<slug>.log.md` with the task, files, each check and result, the unchanged `## Review panel` block from the review skills, and the next step. Write no log when there is no spec. For a tracked spec, post the same summary as a PR comment. A fresh checkout resumes with `sh scripts/tracker.sh resume <issue>`: issue, branch `spec/<slug>`, PR and the latest log. If the user wants a commit or PR, use `references/pr.md`; never commit, push or open a PR without approval.
+Set `Status: done` only when `ACCEPT` exits 0 and `verify` passes. Append `docs/specs/<slug>.log.md` with the task, files, the `Exemplar:` line, each check and result, the unchanged `## Review panel` block from the review skills, and the next step. Write no log when there is no spec. For a tracked spec, post the same summary as a PR comment. A fresh checkout resumes with `sh scripts/tracker.sh resume <issue>`: issue, branch `spec/<slug>`, PR and the latest log. If the user wants a commit or PR, use `references/pr.md`; never commit, push or open a PR without approval.
 
 ## Blocked
 
@@ -62,7 +64,10 @@ Ask the exact question a human must answer. Do not guess. If the user is away, r
 ```text
 ## Spec      path, Status
 ## Tasks     done/total
+## Exemplar  pattern -> golden file, or "none, asked"
 ## Checks    command -> result
 ## Review    findings fixed, open
 ## Done      yes/no, or the one question blocking
 ```
+
+Related: `bootstrap` (fallback: copy `templates/starter/` by hand and run its `verify.sh` before the first task)

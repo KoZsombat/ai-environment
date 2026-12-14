@@ -10,6 +10,7 @@ sh "$ROOT/tests/retro-test.sh"
 sh "$ROOT/tests/install-test.sh"
 sh "$ROOT/tests/tracker-test.sh"
 sh "$ROOT/tests/feature-map-test.sh"
+sh "$ROOT/tests/t12-test.sh"
 sh "$ROOT/eval/selftest.sh"
 sh "$ROOT/eval/coverage-test.sh"
 "$PYTHON" "$ROOT/benchmark/run.py" --plan >/dev/null

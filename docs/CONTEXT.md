@@ -15,6 +15,9 @@
 | debate | adversarial review of a decision in five modes | not a tutor; it will happily explain and feel like learning |
 | socratic-tutor | one-question-at-a-time drilling with a level 0-5 map | not for one-off "explain X" questions |
 | eval | a fresh-session task with a machine-checkable pass condition | a green run without a baseline proves nothing |
+| exemplar | the golden file a pattern follows, named in `docs/EXEMPLARS.md` | a stale row teaches old code; promote only after verify and review |
+| context map | `docs/CONTEXT-MAP.md` rows of path -> context file | the longest match wins and it supersedes `docs/CONTEXT.md` |
+| bootstrap | the skill that copies `templates/starter/` into an empty directory | a scaffold with day-zero gates, not a codebase generator |
 
 ## Boundaries
 

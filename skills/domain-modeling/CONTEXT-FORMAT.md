@@ -25,7 +25,18 @@ One or two sentences on what this project is and why it exists.
 
 ## Several contexts
 
-Most repos have one `docs/CONTEXT.md`. When the repo has several bounded contexts, add a section per context and name the boundary:
+Most repos have one `docs/CONTEXT.md`. When the repo has several bounded contexts, give each its own file and map the paths in `docs/CONTEXT-MAP.md`, one row per boundary:
+
+```text
+| path | context file | why |
+| --- | --- | --- |
+| services/ordering | services/ordering/CONTEXT.md | ordering owns placements |
+| services/billing | services/billing/CONTEXT.md | billing has its own words |
+```
+
+The longest matching path wins, the map supersedes `docs/CONTEXT.md`, and `sh scripts/context-for.sh <path>` resolves one (the starter ships the script). A missing or stale row is a warning, not a blocked build.
+
+In a small repo that keeps one file, add a section per context and name the boundary:
 
 ```md
 ## Ordering

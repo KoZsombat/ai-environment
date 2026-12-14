@@ -30,7 +30,7 @@ An original skill says `> Original to this repo.` The line names the repo, the p
 - Description: 35 words or fewer.
 - Body: 150 lines or fewer, including the source line.
 - Reference material goes in a sibling file and is reached by a pointer. It loads only when needed.
-- 26 skills maximum. The current set has 23.
+- 26 skills maximum. The current set has 24.
 
 ## Shape
 
@@ -65,6 +65,8 @@ docs/specs/<slug>.md
 docs/specs/<slug>.log.md
 docs/specs/<slug>.plan.md
 docs/CONTEXT.md
+docs/CONTEXT-MAP.md
+docs/EXEMPLARS.md
 docs/decisions.md
 docs/mistakes.md
 docs/CONSTRAINTS.md

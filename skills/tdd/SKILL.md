@@ -11,7 +11,9 @@ TDD is the red -> green loop. This skill makes that loop produce tests worth kee
 
 Related: `principles` (fallback: reason in deep-module terms yourself), `code-review` (fallback: do the refactor in a separate review pass)
 
-Read `docs/CONTEXT.md` if it exists so test names match the project's domain language.
+Read the context so test names match the project's domain language: the longest matching row in `docs/CONTEXT-MAP.md` when it exists, otherwise `docs/CONTEXT.md`.
+
+Read `docs/EXEMPLARS.md` only when the slice adds or changes a pattern, and only that pattern's row: mirror the golden file's seam and naming. Record `Exemplar: <pattern> -> <file>` in the output block. No row means one question before you invent a shape, then `Exemplar: none, asked`. A rename or a one-line fix needs neither read.
 
 ## What a good test is
 
@@ -47,6 +49,7 @@ When the interface shape is itself in question, reason in deep-module terms (a m
 ## Output
 
 ```text
+## Exemplar  pattern -> golden file, or "none, asked"
 ## Seam      public interface under test
 ## Red       test name, command, failing output
 ## Green     minimal change, command, passing output

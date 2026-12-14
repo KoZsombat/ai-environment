@@ -14,7 +14,7 @@ Last reviewed: 2026-12-13
 
 | Dimension | Rule | Checked by | Runs at |
 | --- | --- | --- | --- |
-| Skill count | 24 or fewer | `tests/skills-test.sh` | every edit |
+| Skill count | 26 or fewer | `tests/skills-test.sh` | every edit |
 | Description | 35 words or fewer | `tests/skills-test.sh` | every edit |
 | Body | 150 lines or fewer | `tests/skills-test.sh` | every edit |
 | Rules | 20 lines or fewer | `tests/skills-test.sh` | every edit |

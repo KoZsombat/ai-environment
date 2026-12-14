@@ -70,6 +70,7 @@ If you redistribute this skill set or a substantial part of it, keep this notice
 - `debate`
 - `agent-lab`, including `references/loop.py`
 - `router`
+- `bootstrap`, including the vendored `templates/starter/` and `templates/init.sh`
 
 ## What changed in the copies
 

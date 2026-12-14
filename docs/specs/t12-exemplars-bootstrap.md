@@ -56,11 +56,11 @@ The agent invents patterns instead of copying the best existing code, and a new 
 
 ## Tasks
 
-- [ ] T12.1 Vendor `templates/starter/` with the listed files and day-zero gates; add the template case to `tests/t12-test.sh`: copy to an empty dir, commit, `sh verify.sh` exits 0, a second copy into a non-empty dir is refused. Check: `sh tests/t12-test.sh --case template`.
-- [ ] T12.2 Add `bootstrap` (original, ≤150 lines), its README row and its NOTICE `## Original skills` entry: copy, substitute name, `git init`, one commit, run the gates, print `scripts/manual-steps.sh` and never run it; the test asserts the script is executable, starts `set -eu`, and contains no secret-like assignment. Check: `sh tests/t12-test.sh --case bootstrap`.
-- [ ] T12.3 Add `docs/EXEMPLARS.md` format, promotion and prune to the starter; the test builds a fixture row, passes it, changes the golden file and asserts a stale warning, and rejects a row without a verify/review sha. Check: `sh tests/t12-test.sh --case exemplars`.
-- [ ] T12.4 Wire lazy reads and the name-or-stop rule into `grill-me`, `tdd` and `loop`, each with a one-line standalone fallback and only a Related mention; add eval cases `t12-exemplar-followed` and `t12-no-analogue`. Check: `AGENT_CMD=<agent> sh eval/run.sh --case t12-exemplar-followed --case t12-no-analogue`.
-- [ ] T12.5 Add the `code-review` Standards deviation check and `docs/CONTEXT-MAP.md` resolution (longest path wins) to `grill-me`, `tdd` and `loop`; tests cover map resolution and a diff that deviates from its cited exemplar. Check: `sh tests/t12-test.sh --case context-map` and the `t12-review-deviation` eval.
+- [x] T12.1 Vendor `templates/starter/` with the listed files and day-zero gates; add the template case to `tests/t12-test.sh`: copy to an empty dir, commit, `sh verify.sh` exits 0, a second copy into a non-empty dir is refused. Check: `sh tests/t12-test.sh --case template`.
+- [x] T12.2 Add `bootstrap` (original, ≤150 lines), its README row and its NOTICE `## Original skills` entry: copy, substitute name, `git init`, one commit, run the gates, print `scripts/manual-steps.sh` and never run it; the test asserts the script is executable, starts `set -eu`, and contains no secret-like assignment. Check: `sh tests/t12-test.sh --case bootstrap`.
+- [x] T12.3 Add `docs/EXEMPLARS.md` format, promotion and prune to the starter; the test builds a fixture row, passes it, changes the golden file and asserts a stale warning, and rejects a row without a verify/review sha. Check: `sh tests/t12-test.sh --case exemplars`.
+- [x] T12.4 Wire lazy reads and the name-or-stop rule into `grill-me`, `tdd` and `loop`, each with a one-line standalone fallback and only a Related mention; add eval cases `t12-exemplar-followed` and `t12-no-analogue`. Check: `AGENT_CMD=<agent> sh eval/run.sh --case t12-exemplar-followed --case t12-no-analogue`.
+- [x] T12.5 Add the `code-review` Standards deviation check and `docs/CONTEXT-MAP.md` resolution (longest path wins) to `grill-me`, `tdd` and `loop`; tests cover map resolution and a diff that deviates from its cited exemplar. Check: `sh tests/t12-test.sh --case context-map` and the `t12-review-deviation` eval.
 
 ## Verify
 
