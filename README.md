@@ -100,6 +100,10 @@ sh verify.sh
 
 Runs the skill budgets, install, model policy, change safety, review panel, retro, tracker, feature-map, eval, benchmark plan and both guard suites. The git pre-commit hook and CI run the same command. `eval/` holds the deterministic cases and the on-demand adherence suite; `benchmark/` holds the tasks, raw runs and checklist.
 
+## Releases
+
+A green `verify` on `main` cuts the next **patch** release automatically: it prepends a generated `CHANGELOG.md` entry, tags `vX.Y.(Z+1)` and publishes the release. Add `release:minor` or `release:major` to the PR before merge for a bigger or real release, or run `gh workflow run release.yml -f bump=minor|major`. Minor zeroes the patch; major zeroes both. The latest `vX.Y.Z` tag is the base; the changelog commit is `[skip ci]`, so it does not release itself.
+
 ## Compared
 
 - **pstack** has a broader catalogue (architecture scans, triage, formal verification) and is runtime-specific.

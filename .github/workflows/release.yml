@@ -1,0 +1,113 @@
+name: release
+
+on:
+  workflow_run:
+    workflows: ["verify"]
+    types: [completed]
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      bump:
+        description: "patch, minor or major"
+        type: choice
+        options: [patch, minor, major]
+        default: patch
+
+permissions:
+  contents: write
+  pull-requests: read
+
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+jobs:
+  release:
+    if: >
+      (github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main') ||
+      (github.event_name == 'workflow_run' &&
+       github.event.workflow_run.conclusion == 'success' &&
+       github.event.workflow_run.head_branch == 'main')
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          ref: ${{ github.event_name == 'workflow_run' && github.event.workflow_run.head_sha || github.sha }}
+
+      - name: Choose the bump
+        id: bump
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -eu
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            bump="${{ inputs.bump }}"
+          else
+            sha="${{ github.event.workflow_run.head_sha }}"
+            labels=$(gh api "repos/${{ github.repository }}/commits/$sha/pulls" \
+              --jq '.[].labels[].name' 2>/dev/null || true)
+            bump=patch
+            printf '%s\n' "$labels" | grep -qx 'release:minor' && bump=minor || true
+            printf '%s\n' "$labels" | grep -qx 'release:major' && bump=major || true
+          fi
+          echo "bump=$bump" >> "$GITHUB_OUTPUT"
+
+      - name: Skip when HEAD is already tagged
+        id: head
+        if: github.event_name == 'workflow_run'
+        run: |
+          if git tag --points-at HEAD | grep -q .; then
+            echo "skip=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "skip=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Compute the version
+        id: version
+        run: |
+          next=$(sh scripts/next-version.sh "${{ steps.bump.outputs.bump }}")
+          echo "next=$next" >> "$GITHUB_OUTPUT"
+          echo "next=$next"
+
+      - name: Skip when the tag exists
+        id: exists
+        run: |
+          if git rev-parse -q --verify "refs/tags/${{ steps.version.outputs.next }}" >/dev/null; then
+            echo "skip=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "skip=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Generate the changelog entry
+        if: steps.head.outputs.skip != 'true' && steps.exists.outputs.skip != 'true'
+        run: |
+          next="${{ steps.version.outputs.next }}"
+          version=${next#v}
+          prev=$(git tag --list 'v*' --sort=-v:refname | head -n 1 || true)
+          base="${{ github.event_name == 'workflow_run' && github.event.workflow_run.head_sha || github.sha }}"
+          sh scripts/changelog-entry.sh "$prev" "$base" "$version" > /tmp/entry.md
+          cat /tmp/entry.md
+
+      - name: Commit the changelog
+        if: steps.head.outputs.skip != 'true' && steps.exists.outputs.skip != 'true'
+        run: |
+          next="${{ steps.version.outputs.next }}"
+          sh scripts/changelog-prepend.sh /tmp/entry.md
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add CHANGELOG.md
+          git commit -m "chore(release): $next [skip ci]"
+          git fetch origin main
+          git rebase origin/main
+          git push origin HEAD:main
+
+      - name: Tag and publish
+        if: steps.head.outputs.skip != 'true' && steps.exists.outputs.skip != 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          next="${{ steps.version.outputs.next }}"
+          git tag -a "$next" -m "$next"
+          git push origin "$next"
+          gh release create "$next" --title "$next" --notes-file /tmp/entry.md --verify-tag

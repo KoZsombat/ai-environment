@@ -82,6 +82,3 @@ Plain `SKILL.md` files, deterministic gates, local state, no runtime lock-in.
   comment detects a spec changed after approval.
 - Install has no network and no dependencies; the guard is not a sandbox.
 
-## [Unreleased]
-
-Nothing yet.

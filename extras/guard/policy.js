@@ -16,7 +16,9 @@ const ABS_PATH = /(?:[A-Za-z]:[\\/][^\s"'|;&)]+|~[\\/][^\s"'|;&)]+|\/[^\s"'|;&)]
 const APPROVALS = [
   { id: "git-push", test: /\bgit\s+(?:-[Cc]\s+\S+\s+)*push\b/i },
   { id: "gh-pr-create", test: /\bgh\s+pr\s+create\b/i },
+  { id: "gh-pr-edit", test: /\bgh\s+pr\s+edit\b/i },
   { id: "gh-pr-merge", test: /\bgh\s+pr\s+merge\b/i },
+  { id: "gh-workflow-run", test: /\bgh\s+workflow\s+run\b/i },
   { id: "gh-repo-edit", test: /\bgh\s+repo\s+edit\b/i },
   { id: "gh-repo-delete", test: /\bgh\s+repo\s+delete\b/i },
   { id: "gh-api-write", test: /\bgh\s+api\b[^\n]*(?:(?:\s|^)(?:-X|--method)[\s=]+(?:POST|PUT|PATCH|DELETE)\b|\s(?:-f|--field)\s)/i },
@@ -36,7 +38,9 @@ const APPROVALS = [
 const LABELS = {
   "git-push": "git push",
   "gh-pr-create": "gh pr create",
+  "gh-pr-edit": "gh pr edit",
   "gh-pr-merge": "gh pr merge",
+  "gh-workflow-run": "gh workflow run",
   "gh-repo-edit": "gh repo edit",
   "gh-repo-delete": "gh repo delete",
   "gh-api-write": "gh api write",

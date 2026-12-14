@@ -6,6 +6,8 @@
 {"name":"gh-pr-merge-ui","tool":"bash","input":{"command":"gh pr merge 16 --squash"},"cwd":"/work","ui":true,"profile":"normal","expect":{"action":"ask","command":"gh pr merge"}}
 {"name":"gh-repo-edit-headless","tool":"bash","input":{"command":"gh repo edit --description x"},"cwd":"/work","ui":false,"profile":"normal","expect":{"action":"deny","command":"gh repo edit"}}
 {"name":"gh-api-write-headless","tool":"bash","input":{"command":"gh api -X PATCH repos/x"},"cwd":"/work","ui":false,"profile":"normal","expect":{"action":"deny","command":"gh api"}}
+{"name":"gh-pr-edit-headless","tool":"bash","input":{"command":"gh pr edit 1 --add-label release:minor"},"cwd":"/work","ui":false,"profile":"normal","expect":{"action":"deny","command":"gh pr edit"}}
+{"name":"gh-workflow-run-headless","tool":"bash","input":{"command":"gh workflow run release.yml -f bump=minor"},"cwd":"/work","ui":false,"profile":"normal","expect":{"action":"deny","command":"gh workflow run"}}
 {"name":"outside-write-headless","tool":"write","input":{"path":"/tmp/outside.txt"},"cwd":"/work","ui":false,"profile":"normal","expect":{"action":"deny"}}
 {"name":"allow-read","tool":"read","input":{"path":"README.md"},"cwd":"/work","ui":false,"profile":"normal","expect":{"action":"allow"}}
 {"name":"allow-relative-write","tool":"write","input":{"path":"src/app.ts"},"cwd":"/work","ui":false,"profile":"normal","expect":{"action":"allow"}}
