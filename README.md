@@ -27,6 +27,21 @@ flowchart LR
 6. **`verify`** runs the `ACCEPT` command, the project's checks, then the real artifact.
 7. Done is `ACCEPT` exiting 0 plus a passing `verify`, not the agent saying so.
 
+### What a run actually does
+
+The seven steps above are the happy path. The loop also enforces:
+
+- **Size the ceremony and pick a budget.** A typo gets a test and a commit; a schema gets a spec. `models.md` sets the review panel and effort (low/standard/high), recorded in the log.
+- **Gate before code.** No build until `Status: ready` — or, for a tracked spec, the issue has `spec:ready` and `sh scripts/tracker.sh gate <n>` passes; a spec body changed after approval is refused.
+- **Context and exemplar first.** Read `docs/CONTEXT.md`, or the longest `CONTEXT-MAP.md` row, then the `EXEMPLARS.md` pattern; log `Exemplar: <pattern> -> <file>` before the first line of code.
+- **One task at a time.** `tdd` at the agreed seam. With `split-build`, the tests and static checks are frozen by a different agent before the code; `swarm` only for independent slices, serially otherwise.
+- **A cost block per task.** Append `## Cost` (budget, panel, tokens, wall) to `docs/specs/<slug>.log.md`; write `not measured` when the host exposes no numbers, never an estimate.
+- **Review the diff on two axes.** `code-review` for standards and spec; `interrogate` or `debate` when the change warrants; a human reviews the stake-dependent subset.
+- **Verify in order.** The spec's `ACCEPT` first, then the project's checks, then the real artifact; UI at 1440 and 390, CLI or API with a real input.
+- **Done and handoff.** `Status: done` only after `ACCEPT` exits 0 and `verify` passes; the log gets the files, checks, cost and review panel. A fresh session resumes from the spec and log. The PR body is the evidence; push and PR need your approval.
+- **Cleanup is a question.** After the merge, the loop asks "Clean up now?" before removing worktrees, branches, done specs or logs.
+- **Blocked means ask.** If a human must decide, it asks the one question and stops at a reversible point.
+
 Small change? Skip the loop and name `tdd`, `code-review` or `verify` directly.
 
 ## Results (2026-12-14)
