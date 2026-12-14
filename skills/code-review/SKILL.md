@@ -29,7 +29,7 @@ Look in this order:
 1. A path the user passed.
 2. `docs/specs/<slug>.md` matching the branch or feature.
 3. A spec linked from the commit messages.
-4. Ask. If there is none, the Spec axis reports "no spec available".
+4. If there is none, the Spec axis reports `no spec available` and reviews against the stated intent: the request, the commit messages and the diff. No spec never blocks the review.
 
 ## 3. Find the standards
 
@@ -50,13 +50,29 @@ Always carry this smell baseline (Fowler, *Refactoring*, ch. 3). Each is a judgm
 - **Middle Man:** a class or function that mostly delegates. Cut it and call the target.
 - **Refused Bequest:** a subclass ignores most of what it inherits. Use composition.
 
-## 4. Run the axes
+## 4. Panel
+
+Read the review roles from `models.md`'s Review panel table: `reviewer-a` and `reviewer-b`, one per family, default panel size 2. Family comes from the Family column, never from a model id.
+
+Print one line per reviewer before the briefs start:
+
+```text
+reviewer -> model (family)
+```
+
+A runtime that hides its model or family prints `unknown` and says so; `unknown` is not a family and never counts as a second one. When only one family resolves, both reviewers still run and the output says `panel 2 reviewers, 1 family`: the cross-family panel was not met. A missing reviewer role shrinks the panel and the output states the final size. A failed reviewer is reported, never silently replaced by a same-family one.
+
+At size 2, reviewer-a takes the Standards brief and reviewer-b takes the Spec brief, each in a fresh context. A larger even panel puts both families on both axes. Run the reviewers in parallel when the runtime supports subagents; otherwise run them serially and say so.
+
+Each reviewer reports input tokens, output tokens and wall time. Print them per reviewer, then a `panel total` with the summed tokens and wall time. When the runtime does not expose tokens, print `tokens: unavailable`; never estimate tokens or wall time.
+
+## 5. Run the axes
 
 **Standards brief:** include both diff commands, the commit list, the standards files, and the smell baseline. Report per file or hunk: (a) every documented-standard violation, citing the standard; (b) every baseline smell, named, with the hunk quoted. Mark documented breaches as hard and baseline smells as judgment calls. Under 400 words.
 
 **Spec brief:** include both diff commands, the commit list, and the spec contents. Report: (a) requirements missing or partial; (b) behavior not asked for; (c) requirements that look implemented but look wrong; (d) a changed behavior with no check at the right layer. Quote the spec line for each finding. Under 400 words.
 
-## 5. Verification evidence
+## 6. Verification evidence
 
 A diff is not proof. Check the evidence the change carries:
 
@@ -70,11 +86,11 @@ A diff is not proof. Check the evidence the change carries:
 
 A missing check is a finding, not a reason to run the whole suite inside review. Send it back to `verify`.
 
-## 6. Aggregate
+## 7. Aggregate
 
 Present the two reports under `## Standards` and `## Spec`, then the evidence findings under `## Evidence`. Do not merge or rerank the two axes; the separation is the point. End with one line: total findings per axis and the worst issue within each axis.
 
-## 7. Human review
+## 8. Human review
 
 Agent review is useful, not sufficient. A human reviews a stake-dependent subset: the plan, the design, or the result. Say which part needs human eyes before merge.
 
@@ -82,6 +98,7 @@ Agent review is useful, not sufficient. A human reviews a stake-dependent subset
 
 ```text
 ## Fixed point    <ref>, N commits, N files
+## Panel          reviewer -> model (family) per reviewer, panel total
 ## Standards      N findings, worst: <one line>
 ## Spec           N findings, worst: <one line>
 ## Evidence       N findings, missing checks

@@ -49,7 +49,7 @@ Run `verify`. The spec's `ACCEPT` command comes first, then the project's own ch
 
 ## 7. Done
 
-Set `Status: done` only when `ACCEPT` exits 0 and `verify` passes. Append `docs/specs/<slug>.log.md` with the task, files, each check and result, and the next step. If the user wants a commit or PR, use `references/pr.md`; never commit, push or open a PR without approval.
+Set `Status: done` only when `ACCEPT` exits 0 and `verify` passes. Append `docs/specs/<slug>.log.md` with the task, files, each check and result, the unchanged `## Review panel` block from the review skills, and the next step. Write no log when there is no spec. If the user wants a commit or PR, use `references/pr.md`; never commit, push or open a PR without approval.
 
 ## Blocked
 
