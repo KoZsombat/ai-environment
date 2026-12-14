@@ -15,7 +15,7 @@ on:
 
 permissions:
   contents: write
-  pull-requests: read
+  pull-requests: write
 
 concurrency:
   group: release
@@ -53,7 +53,17 @@ jobs:
           fi
           echo "bump=$bump" >> "$GITHUB_OUTPUT"
 
-      - name: Skip when HEAD is already tagged
+      - name: Skip a release commit
+        id: release
+        if: github.event_name == 'workflow_run'
+        run: |
+          if git log -1 --format=%s | grep -qE '^chore\(release\):'; then
+            echo "skip=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "skip=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Skip when HEAD is tagged
         id: head
         if: github.event_name == 'workflow_run'
         run: |
@@ -79,35 +89,36 @@ jobs:
             echo "skip=false" >> "$GITHUB_OUTPUT"
           fi
 
-      - name: Generate the changelog entry
-        if: steps.head.outputs.skip != 'true' && steps.exists.outputs.skip != 'true'
+      - name: Open and merge the release PR
+        if: steps.release.outputs.skip != 'true' && steps.head.outputs.skip != 'true' && steps.exists.outputs.skip != 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
+          set -eu
           next="${{ steps.version.outputs.next }}"
           version=${next#v}
           prev=$(git tag --list 'v*' --sort=-v:refname | head -n 1 || true)
           base="${{ github.event_name == 'workflow_run' && github.event.workflow_run.head_sha || github.sha }}"
           sh scripts/changelog-entry.sh "$prev" "$base" "$version" > /tmp/entry.md
-          cat /tmp/entry.md
-
-      - name: Commit the changelog
-        if: steps.head.outputs.skip != 'true' && steps.exists.outputs.skip != 'true'
-        run: |
-          next="${{ steps.version.outputs.next }}"
-          sh scripts/changelog-prepend.sh /tmp/entry.md
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -b "release/$next"
+          sh scripts/changelog-prepend.sh /tmp/entry.md
           git add CHANGELOG.md
-          git commit -m "chore(release): $next [skip ci]"
+          git commit -m "chore(release): $next"
+          git push origin "release/$next"
+          gh pr create --base main --head "release/$next" \
+            --title "chore(release): $next" --body-file /tmp/entry.md
+          pr=$(gh pr view "release/$next" --json number --jq .number)
+          gh pr merge "$pr" --squash --auto --delete-branch
+          for _ in $(seq 1 60); do
+            state=$(gh pr view "$pr" --json state --jq .state)
+            [ "$state" = "MERGED" ] && break
+            sleep 5
+          done
+          [ "$state" = "MERGED" ] || { echo "release PR $pr did not merge"; exit 1; }
+          sha=$(gh pr view "$pr" --json mergeCommit --jq .mergeCommit.oid)
           git fetch origin main
-          git rebase origin/main
-          git push origin HEAD:main
-
-      - name: Tag and publish
-        if: steps.head.outputs.skip != 'true' && steps.exists.outputs.skip != 'true'
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          next="${{ steps.version.outputs.next }}"
-          git tag -a "$next" -m "$next"
+          git tag -a "$next" "$sha" -m "$next"
           git push origin "$next"
           gh release create "$next" --title "$next" --notes-file /tmp/entry.md --verify-tag
