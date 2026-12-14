@@ -14,7 +14,9 @@ Optional tracker line:
 Tracker: none
 ```
 
-or a URL/issue key. The local file stays the source of truth until ShipLARP owns the sync.
+or a GitHub issue URL. With an issue URL the issue body is the source of truth and the local file is
+a cache: `sh scripts/tracker.sh fetch <n>` rebuilds it. `tracker: none` in `docs/tracker.md`, or no
+`gh`, keeps the file authoritative. See `docs/tracker.md`.
 
 ## Retention
 

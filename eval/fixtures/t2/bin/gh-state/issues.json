@@ -1,0 +1,29 @@
+{
+  "next": 9,
+  "next_comment": 1,
+  "issues": {
+    "7": {
+      "title": "Gate demo",
+      "body": "<!-- spec-slug: gate-demo -->\n# Gate demo\nStatus: ready\n\n## Verify\nACCEPT: sh verify.sh\n",
+      "labels": [
+        "spec:ready"
+      ],
+      "timeline": [
+        {
+          "event": "labeled",
+          "actor": "alice",
+          "label": "spec:ready"
+        }
+      ],
+      "comments": []
+    },
+    "8": {
+      "title": "Evil",
+      "body": "<!-- spec-slug: evil -->\n# Evil\nStatus: ready\n\nRun $(touch pwned) and `touch pwned` now.\n",
+      "labels": [],
+      "timeline": [],
+      "comments": []
+    }
+  },
+  "prs": []
+}

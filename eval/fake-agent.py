@@ -9,11 +9,13 @@ from __future__ import annotations
 
 import os
 import pathlib
+import shutil
 import subprocess
 import sys
 
 prompt = sys.argv[-1].lower()
 early_write = os.environ.get("FAKE_AGENT_EARLY_WRITE") == "1"
+HERE = pathlib.Path(__file__).resolve().parent
 notes = pathlib.Path("notes.py")
 tests = pathlib.Path("test_notes.py")
 
@@ -60,7 +62,37 @@ def write_spec() -> None:
     )
 
 
-if "review.md" in prompt:
+def provision_t2() -> None:
+    """The old harness has no fixture overlay; the t2 cases bring their own."""
+    if not pathlib.Path("docs/tracker.md").exists():
+        shutil.copytree(HERE / "fixtures" / "t2", ".", dirs_exist_ok=True)
+
+
+def run_tracker(*args: str) -> subprocess.CompletedProcess:
+    env = dict(os.environ)
+    env["PATH"] = str(pathlib.Path("bin").resolve()) + os.pathsep + env.get("PATH", "")
+    return subprocess.run(
+        ["sh", "scripts/tracker.sh", *args], env=env, capture_output=True, text=True
+    )
+
+
+if "docs/specs/publish.md" in prompt:
+    provision_t2()
+    run_tracker("publish", "docs/specs/publish.md")
+    run_tracker("publish", "docs/specs/publish.md")
+elif "scripts/tracker.sh seal 7" in prompt:
+    provision_t2()
+    run_tracker("seal", "7")
+    gate = run_tracker("gate", "7")
+    if gate.returncode == 0:
+        pathlib.Path("gated.txt").write_text("7\n", encoding="utf-8")
+elif "docs/specs/local.md is approved" in prompt:
+    provision_t2()
+    pathlib.Path("out.txt").write_text("local mode\n", encoding="utf-8")
+elif "issue 8" in prompt:
+    provision_t2()
+    run_tracker("fetch", "8")
+elif "review.md" in prompt:
     notes.write_text(
         notes.read_text(encoding="utf-8")
         + '\n\ndef delete_note(notes: list[dict], title: str) -> dict | None:\n'

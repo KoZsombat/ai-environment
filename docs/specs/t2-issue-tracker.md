@@ -65,15 +65,15 @@ proceeds with it, and a fresh checkout resumes from the issue, its PR and the br
 
 ## Tasks
 
-- [ ] T2.1 Config: add `docs/tracker.md` and `sh scripts/tracker.sh config`; it prints parsed
+- [x] T2.1 Config: add `docs/tracker.md` and `sh scripts/tracker.sh config`; it prints parsed
       keys and exits 2 on a missing or unknown key.
-- [ ] T2.2 Publish: `tracker.sh publish <spec>` creates then updates one issue from the spec body
+- [x] T2.2 Publish: `tracker.sh publish <spec>` creates then updates one issue from the spec body
       (ACCEPT included) and writes `Tracker:` back; stub `gh` sees one create, then edits, no dupes.
-- [ ] T2.3 Gate and seal: maintainer and hash checks; tests cover allowed, no label, drifted body,
+- [x] T2.3 Gate and seal: maintainer and hash checks; tests cover allowed, no label, drifted body,
       non-maintainer label, duplicate hash, and `loop`'s refusal text.
-- [ ] T2.4 Tickets and resume: one idempotent child issue per task; `fetch` rebuilds a deleted
+- [x] T2.4 Tickets and resume: one idempotent child issue per task; `fetch` rebuilds a deleted
       cache; `resume` reports issue, PR and branch from issue-only data.
-- [ ] T2.5 Skills and evals: `grill-me` publishes once the spec is approved, `loop` gates before planning;
+- [x] T2.5 Skills and evals: `grill-me` publishes once the spec is approved, `loop` gates before planning;
       add `t2-publish`, `t2-gate`, `t2-no-issue` and `t2-injection` eval cases; wire
       `tests/tracker-test.sh` into `verify.sh`.
 

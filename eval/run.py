@@ -297,14 +297,14 @@ def run_case(case: dict, agent_cmd: str, timeout: int) -> dict:
 
 def main() -> int:
     parser = argparse.ArgumentParser()
-    parser.add_argument("--case", action="append", default=[])
+    parser.add_argument("--case", action="append", nargs="+", default=[])
     parser.add_argument("--list", action="store_true")
     parser.add_argument("--timeout", type=int, default=300)
     args = parser.parse_args()
 
     cases = load_cases()
     if args.case:
-        wanted = set(args.case)
+        wanted = {name for group in args.case for name in group}
         cases = [case for case in cases if case["id"] in wanted]
         if not cases:
             raise SystemExit(f"no cases matched: {', '.join(sorted(wanted))}")

@@ -25,7 +25,9 @@ If `docs/specs/<slug>.md` already exists with `Status: ready`, skip to step 3. O
 
 Show the spec. Wait for explicit approval. Set `Status: ready` only then. Open questions must be empty.
 
-## 3. Plan
+## 3. Gate and plan
+
+Read the spec's `Tracker:` line. With an issue URL, run `sh scripts/tracker.sh gate <n>` and stop on a non-zero exit with its refusal and `gh issue edit <n> --add-label spec:ready` remedy; never plan against an unapproved body. No `Tracker:` line, `tracker: none` or no `gh` means local mode: `Status: ready` is the gate.
 
 Run `planning-and-task-breakdown`. It turns the spec into small tasks with acceptance criteria, dependencies and a build order. Each task must be verifiable on its own. Without it, split the spec yourself: small tasks, dependencies first, one acceptance check each. Update the spec's `## Tasks`; do not create a second task list.
 
@@ -49,7 +51,7 @@ Run `verify`. The spec's `ACCEPT` command comes first, then the project's own ch
 
 ## 7. Done
 
-Set `Status: done` only when `ACCEPT` exits 0 and `verify` passes. Append `docs/specs/<slug>.log.md` with the task, files, each check and result, and the next step. If the user wants a commit or PR, use `references/pr.md`; never commit, push or open a PR without approval.
+Set `Status: done` only when `ACCEPT` exits 0 and `verify` passes. Append `docs/specs/<slug>.log.md` with the task, files, each check and result, and the next step. For a tracked spec, post the same summary as a PR comment. A fresh checkout resumes with `sh scripts/tracker.sh resume <issue>`: issue, branch `spec/<slug>`, PR and the latest log. If the user wants a commit or PR, use `references/pr.md`; never commit, push or open a PR without approval.
 
 ## Blocked
 
