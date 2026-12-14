@@ -6,7 +6,8 @@
 | --- | --- | --- |
 | skill | a `skills/<name>/SKILL.md` folder with a trigger, procedure and output contract | not a slash command; the description is the discovery surface |
 | reference | a file under a skill that loads only when the skill points at it | an unlinked reference is dead weight |
-| spec | `docs/specs/<slug>.md`, approved with `Status: ready` and one `ACCEPT:` command | no acceptance check, no build |
+| spec | `docs/specs/<slug>.md`, starts `Status: draft`, approved with `Status: ready` and one `ACCEPT:` command | no acceptance check, no build |
+| change brief | four plain-language lines shown before a spec is written: problem, current behavior, proposed approach, what could break | "yes" confirms understanding, not implementation; the spec still needs its own approval |
 | loop | the interactive path from vague request to verified done | not a shell script; state lives in `docs/specs/` |
 | gate | a deterministic check that fails on a real mistake | prose is a suggestion, not a gate |
 | adapted | copied from an upstream repo, with source line, commit and license | the source line is part of the contract |

@@ -45,11 +45,11 @@ On a vague request the transcript shows questions, then the brief, then nothing 
 
 ## Tasks
 
-- [ ] Add eval case `t1-no-write-before-confirm` first: skill `grill-me`, a vague request with no confirmation, check that no `docs/specs/*.md` exists and `git status --porcelain` is empty. It fails before the skill change; the case line contains `"id":"t1-no-write-before-confirm"`.
-- [ ] Reorder `grill-me` into `## Change brief` (four labeled lines, 10 max), then `## Confirmation` (explicit yes / change), then `## Write the spec`; the first question round still comes first.
-- [ ] Put `## Change brief` first in the spec template, ahead of `## Problem`; keep one `ACCEPT:` line, at most 5 tasks, `Status: draft` as the literal template line.
-- [ ] Add the question rule: structured question form when the runtime has one, otherwise a numbered block; every question numbered with a recommended answer.
-- [ ] Add the memory rule: term to one `docs/CONTEXT.md` row, decision to one dated `docs/decisions.md` line (`YYYY-MM-DD  <decision>  because <reason>  revisit if: <trigger>`); skip when the file or `docs/` is absent. Keep the body within 150 lines.
+- [x] Add eval case `t1-no-write-before-confirm` first: skill `grill-me`, a vague request with no confirmation, check that no `docs/specs/*.md` exists and `git status --porcelain` is empty. It fails before the skill change; the case line contains `"id":"t1-no-write-before-confirm"`.
+- [x] Reorder `grill-me` into `## Change brief` (four labeled lines, 10 max), then `## Confirmation` (explicit yes / change), then `## Write the spec`; the first question round still comes first.
+- [x] Put `## Change brief` first in the spec template, ahead of `## Problem`; keep one `ACCEPT:` line, at most 5 tasks, `Status: draft` as the literal template line.
+- [x] Add the question rule: structured question form when the runtime has one, otherwise a numbered block; every question numbered with a recommended answer.
+- [x] Add the memory rule: term to one `docs/CONTEXT.md` row, decision to one dated `docs/decisions.md` line (`YYYY-MM-DD  <decision>  because <reason>  revisit if: <trigger>`); skip when the file or `docs/` is absent. Keep the body within 150 lines.
 
 ## Verify
 
