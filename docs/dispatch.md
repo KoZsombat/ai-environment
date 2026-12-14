@@ -78,10 +78,10 @@ Verified means checked on this machine or by a test in this repo. Unverified mea
 | Extras and hooks | verified by `tests/install-test.sh` | install verified by `tests/install-test.sh`; loading unverified | none assumed |
 | Role routing | flags verified: `--model`, `--smol`, `--slow`, `--plan`; role-to-model resolution not probed | unverified | no role routing; resolve from the table by hand |
 | Model and family visible | unverified | unverified | prints `unknown` |
-| Token and wall accounting | unverified | unverified | `not measured` |
+| Token and wall accounting | `--mode json` writes `message_end` events with `message.usage`; `sh scripts/usage.sh <log>` prints total tokens, cost and wall; parser covered by `tests/usage-test.sh` | unverified | `not measured` |
 | Subagents | not verified here | not verified here | assume none; run serially |
 | Probe | `--probe` with `MODELS_PROBE_CMD`; opt-in only | same | same |
 
-`sh scripts/models-check.sh --probe` calls `MODELS_PROBE_CMD <model>` for every role and fails when a model does not answer. It is never part of `verify.sh` or `install.sh`, and it needs credentials, so run it by hand.
+`scripts/usage.sh` was checked against an `omp --mode json` event log from omp 19.6.1; `tests/usage-test.sh` covers the parser offline. `sh scripts/models-check.sh --probe` calls `MODELS_PROBE_CMD <model>` for every role and fails when a model does not answer. It is never part of `verify.sh` or `install.sh`, and it needs credentials, so run it by hand.
 
 Portability is a claim about the plain `SKILL.md` contract, not about a model. The skills are Markdown plus `docs/` state; role dispatch is the only host-specific part, and every skill names the fallback it uses when dispatch is unavailable.

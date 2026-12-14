@@ -57,7 +57,7 @@ Run `verify`. The spec's `ACCEPT` command comes first, then the project's own ch
 
 ## 7. Done
 
-Set `Status: done` only when `ACCEPT` exits 0 and `verify` passes. Append `docs/specs/<slug>.log.md` with the task, files, the `Exemplar:` line, each check and result, the unchanged `## Review panel` block from the review skills, the per-task `## Cost` blocks, and the next step. Write no log when there is no spec. For a tracked spec, post the same summary as a PR comment. A fresh checkout resumes with `sh scripts/tracker.sh resume <issue>`: issue, branch `spec/<slug>`, PR and the latest log. If the user wants a commit or PR, use `references/pr.md`; never commit, push or open a PR without approval.
+Set `Status: done` only when `ACCEPT` exits 0 and `verify` passes. Append `docs/specs/<slug>.log.md` with the task, files, the `Exemplar:` line, each check and result, the unchanged `## Review panel` block from the review skills, the per-task `## Cost` blocks, and the next step. When the host provides a usage log (omp: `--mode json`), run `sh scripts/usage.sh <log>` and append `## Cost` with `tokens`, `wall` and `panel` from its one line. With no usable log, write `tokens: not measured` and `wall: not measured`; never estimate either. Write no log when there is no spec. For a tracked spec, post the same summary as a PR comment. A fresh checkout resumes with `sh scripts/tracker.sh resume <issue>`: issue, branch `spec/<slug>`, PR and the latest log. If the user wants a commit or PR, use `references/pr.md`; never commit, push or open a PR without approval.
 
 ## 8. After the merge
 
