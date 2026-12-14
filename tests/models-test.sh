@@ -86,6 +86,20 @@ for id in t4-fallback t4-refusal; do
   fi
 done
 
+if grep '"id": *"t4-refusal"' "$CASES" 2>/dev/null | grep -q 'fixture-split-single'; then
+  ok "t4-refusal uses the one-family split fixture"
+else
+  bad "t4-refusal does not use fixture-split-single"
+fi
+
+SPLIT_FIXTURE="$BASE/eval/fixture-split-single/models.md"
+if grep -Eq '^\| *test-author .*\| *Anthropic *\|' "$SPLIT_FIXTURE" 2>/dev/null &&
+  grep -Eq '^\| *implementer .*\| *Anthropic *\|' "$SPLIT_FIXTURE" 2>/dev/null; then
+  ok "the split fixture puts both diversity roles in one family"
+else
+  bad "the split fixture does not put both diversity roles in one family"
+fi
+
 # Each mutation must turn the check red; a check that never fires is decoration.
 if [ -f "$CHECK" ]; then
   tmp=$(mktemp -d "${TMPDIR:-/tmp}/models-test.XXXXXX")
