@@ -92,5 +92,5 @@ Still open, in order:
 3. Host matrix: Claude Code per-subagent model choice and an unknown host; omp `--probe` is done.
 4. `npx skills add KoZsombat/ai-environment` once; keep the claim only if it works. Claude plugin/marketplace and Codex manifests are deliberately not shipped (install.sh only); revisit only if distribution requires them.
 5. Adherence in CI: it is on demand because it needs a model; decide whether a nightly or label-triggered run is worth the cost.
-6. Skill count stays 24/24; the old "24/26" line was stale. A new gap extends an existing skill or adds a script, never a skill.
+6. Skill count stays 24 (the test cap is 26). A new gap extends an existing skill or adds a script, never a skill.
 7. `models.md`: add measured cards per model actually used; per-run provider tokens still report 0 input, so the loop's cost line stays `not measured` unless the host fixes it.
