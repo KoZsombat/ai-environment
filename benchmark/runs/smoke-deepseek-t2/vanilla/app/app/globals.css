@@ -1,0 +1,111 @@
+:root {
+  color-scheme: light;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 2rem 1rem;
+  font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
+  background: #f4f5f7;
+  color: #1c1f23;
+}
+
+main {
+  max-width: 760px;
+  margin: 0 auto;
+  display: grid;
+  gap: 1rem;
+}
+
+h1 {
+  margin: 0;
+  font-size: 1.6rem;
+}
+
+section {
+  background: #fff;
+  border: 1px solid #dde1e6;
+  border-radius: 8px;
+  padding: 1rem;
+}
+
+section h2 {
+  margin: 0 0 0.75rem;
+  font-size: 1.05rem;
+}
+
+form {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  align-items: center;
+}
+
+input,
+select,
+button {
+  font: inherit;
+  padding: 0.4rem 0.55rem;
+  border: 1px solid #c6ccd4;
+  border-radius: 6px;
+  background: #fff;
+}
+
+button {
+  cursor: pointer;
+  background: #1f6feb;
+  border-color: #1f6feb;
+  color: #fff;
+}
+
+button:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+
+ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.4rem;
+}
+
+li.account {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.55rem 0.65rem;
+  border: 1px solid #e4e8ed;
+  border-radius: 6px;
+}
+
+li.account > div {
+  display: grid;
+  gap: 0.1rem;
+}
+
+.overdraft {
+  font-size: 0.8rem;
+  color: #5b6470;
+}
+
+.balance {
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+}
+
+#notice {
+  min-height: 1.4rem;
+  margin: 0;
+  font-size: 0.95rem;
+  color: #1f6feb;
+}
+
+#notice.error {
+  color: #b42318;
+}

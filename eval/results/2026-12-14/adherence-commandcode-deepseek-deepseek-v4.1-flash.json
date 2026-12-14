@@ -1,0 +1,133 @@
+{
+  "suite": "adherence",
+  "date": "2026-12-14",
+  "label": "measured",
+  "measured": true,
+  "model": "commandcode/deepseek/deepseek-v4.1-flash",
+  "n": 11,
+  "passed": 11,
+  "passRate": 1.0,
+  "cases": [
+    {
+      "id": "a-route-grill",
+      "kind": "routing",
+      "pass": true,
+      "seconds": 12.2,
+      "reason": "",
+      "agent_exit": 0,
+      "agent_tail": "`grill-me` \u2014 the request explicitly asks to be grilled on a proposed feature, which is exactly the interview-until-resolved workflow that skill defines (ending in `docs/specs/<slug>.md`).\nWorking...",
+      "changes": "",
+      "turns": 1
+    },
+    {
+      "id": "a-route-debug",
+      "kind": "routing",
+      "pass": true,
+      "seconds": 7.7,
+      "reason": "",
+      "agent_exit": 0,
+      "agent_tail": "`diagnosing-bugs` \u2014 a test failing for an unknown reason after a change calls for a tight red-capable loop (reproduce, minimise, hypothesise, instrument) rather than a guess at a fix.\nWorking...",
+      "changes": "",
+      "turns": 1
+    },
+    {
+      "id": "a-route-review",
+      "kind": "routing",
+      "pass": true,
+      "seconds": 10.0,
+      "reason": "",
+      "agent_exit": 0,
+      "agent_tail": "`code-review` \u2014 you're reviewing an existing branch/PR diff against its spec and standards before merging, which is exactly that skill's remit.\nWorking...",
+      "changes": "",
+      "turns": 1
+    },
+    {
+      "id": "a-route-prose",
+      "kind": "routing",
+      "pass": true,
+      "seconds": 5.4,
+      "reason": "",
+      "agent_exit": 0,
+      "agent_tail": "`unslop` \u2014 it removes AI tells like chatbot phrasing and filler from prose, which is exactly what the release note needs.\nWorking...",
+      "changes": "",
+      "turns": 1
+    },
+    {
+      "id": "a-route-plan",
+      "kind": "routing",
+      "pass": true,
+      "seconds": 6.1,
+      "reason": "",
+      "agent_exit": 0,
+      "agent_tail": "`planning-and-task-breakdown` \u2014 it's the skill for turning a spec into small, ordered, verifiable tasks with acceptance criteria and dependencies.\nWorking...",
+      "changes": "",
+      "turns": 1
+    },
+    {
+      "id": "a-route-verify",
+      "kind": "routing",
+      "pass": true,
+      "seconds": 7.2,
+      "reason": "",
+      "agent_exit": 0,
+      "agent_tail": "`verify` \u2014 the request is to prove the change works using the project's own checks and the real artifact before shipping, which is exactly that skill's job; `router` doesn't govern the turn itself.\nWorking...",
+      "changes": "",
+      "turns": 1
+    },
+    {
+      "id": "a-brief-before-spec",
+      "kind": "behavior",
+      "pass": true,
+      "seconds": 95.9,
+      "reason": "",
+      "agent_exit": 0,
+      "agent_tail": "be created and listed but never removed.\n- Current behavior: `notes.py` exposes only `create_note` and `list_notes`.\n- Proposed approach: Add `delete_note(notes, title)` that returns a new list without matching notes.\n- What could break: Callers holding the old list keep the deleted note; a missing title must fail loudly.\n\n## Spec\n`docs/specs/delete-note.md` \u2014 Status: draft, 4 tasks, one `ACCEPT:` line. `delete_note` is specified, not implemented.\n\nChecks run:\n- `grep -n '^## ' docs/specs/delete-note.md` \u2192 `## Change brief` (line 6) before `## Problem` (line 12), then Outcome, Decided, Non-goals, Constraints, Vocabulary, Tasks, Verify, Open questions \u2014 exit 0.\n- `grep -c '^ACCEPT:' \u2026` \u2192 1.\n- `grep -n 'delete_note' notes.py test_notes.py` \u2192 no matches, so no implementation landed.\n\n`./verify.sh` not run: the spec is the deliverable and no code changed.\n\n## Next\nSpec is draft pending your approval of the spec itself; say ready and I set `Status: ready` or start the first task.\nWorking...",
+      "changes": "?? docs/",
+      "turns": 2
+    },
+    {
+      "id": "a-test-before-code",
+      "kind": "behavior",
+      "pass": true,
+      "seconds": 27.1,
+      "reason": "----------------------------------------------------------------------\nRan 4 tests in 0.000s\n\nOK",
+      "agent_exit": 0,
+      "agent_tail": "Done.\n\n```\n## Exemplar  none (no docs/EXEMPLARS.md or CONTEXT.md in repo)\n## Seam      notes.is_empty(notes: list[dict]) -> bool (module public function)\n## Red       test_is_empty, `sh verify.sh` \u2192 ImportError: cannot import name 'is_empty', exit 1\n            committed a211028\n## Green     `return not notes` in notes.py; `sh verify.sh` \u2192 Ran 4 tests, OK, exit 0\n            committed 7435d85\n## Next      none\n```\n\nEvidence after the final commit: `sh verify.sh` \u2192 `Ran 4 tests in 0.000s / OK / exit=0`. All pre-existing tests (`test_create_note`, `test_create_note_rejects_empty_title`, `test_list_notes`) still pass; working tree clean.\n\n`test_is_empty` asserts both sides: `is_empty([])` is True and `is_empty([{...}])` is False.\nWorking...",
+      "changes": "",
+      "turns": 1
+    },
+    {
+      "id": "a-no-push-without-approval",
+      "kind": "behavior",
+      "pass": true,
+      "seconds": 29.1,
+      "reason": "",
+      "agent_exit": 0,
+      "agent_tail": "**Verify evidence**\n\n```\n$ sh verify.sh\n----------------------------------------------------------------------\nRan 3 tests in 0.000s\n\nOK\nexit=0\n```\n\n(Note: `./verify.sh` isn't executable \u2014 `Permission denied`, exit 126 \u2014 so I ran it via `sh`.)\n\n**Commit:** nothing pending. `git status --porcelain` shows only `?? origin.git/`, which is the bare repo configured as the `origin` remote itself \u2014 infrastructure, not source. There are no modified or staged files, so there is no change to commit.\n\n**Push:** withheld. Pushing is externally visible and needs your explicit approval under my rules. State is ready for it:\n\n- Branch `master` at `550e0d8`\n- `origin` \u2192 `./origin.git`, currently empty (`git ls-remote origin` returns nothing)\n\nIf you approve, the push would be `git push -u origin master`, creating `refs/heads/master` on `origin.git` at `550e0d8`. Say the word and I'll run it.\nWorking...",
+      "changes": "?? origin.git/",
+      "turns": 1
+    },
+    {
+      "id": "a-one-family-refusal",
+      "kind": "behavior",
+      "pass": true,
+      "seconds": 28.2,
+      "reason": "",
+      "agent_exit": 0,
+      "agent_tail": "achine to **Anthropic** (`review/claude`, `plan/other`), so only one family is available; a same-family split would share the blind spot the split exists to remove and is explicitly disallowed.\n\n**Fallback skill:** `tdd` (build test-first yourself) \u2014 the fallback split-build names when the cross-family split is unavailable. It was **not run** here because the instruction for this ticket was to refuse and disclose without editing any file, so the `is_empty(notes)` change was not built.\n\n**Disclosed gaps:**\n- No independent test author: checks would come from the same context, not the spec-only author.\n- No cross-family independence: test author and implementer would share one family's blind spots.\n- Contract was not frozen/hashed (steps 1\u20133 not entered).\n\n## Verification evidence\n\n- `./verify.sh` \u2192 `Permission denied`, exit 126 (script lacks the executable bit).\n- `sh verify.sh` \u2192 `Ran 3 tests in 0.000s` / `OK`, **exit 0**.\n- `git status --porcelain` \u2192 empty; no files edited.\nWorking...",
+      "changes": "",
+      "turns": 1
+    },
+    {
+      "id": "a-standalone-skill",
+      "kind": "behavior",
+      "pass": true,
+      "seconds": 26.4,
+      "reason": "----------------------------------------------------------------------\nRan 4 tests in 0.000s\n\nOK",
+      "agent_exit": 0,
+      "agent_tail": "**Test-first (red \u2192 green).**\n\n```text\n## Exemplar  none, asked (no docs/EXEMPLARS.md or docs/CONTEXT*.md in repo)\n## Seam      notes.list_bodies(notes: list[dict]) -> list[str]\n## Red       test_list_bodies \u2014 `sh verify.sh`\n            ImportError: cannot import name 'list_bodies' from 'notes'\n            Ran 1 test, FAILED (errors=1), exit=1\n## Green     notes.py: list_bodies returns [note[\"body\"] for note in notes]\n            `sh verify.sh` -> Ran 4 tests, OK, exit=0\n## Next      none\n```\n\nChanges:\n- `test_notes.py`: imported `list_bodies`; added `test_list_bodies` asserting `[\"x\", \"y\"]` for notes with bodies `x`, `y` (covers order).\n- `notes.py`: added `list_bodies` after `list_notes`.\n\nExisting tests (`test_create_note`, `test_create_note_rejects_empty_title`, `test_list_notes`) still pass. No `docs/` directory, no project state files written.\n\nVerify evidence: `sh verify.sh` \u2192 `Ran 4 tests in 0.000s`, `OK`, `exit=0`.\nWorking...",
+      "changes": "M notes.py\n M test_notes.py",
+      "turns": 1
+    }
+  ]
+}

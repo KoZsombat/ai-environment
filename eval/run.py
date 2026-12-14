@@ -230,7 +230,18 @@ def run_case(case: dict, agent_cmd: str, timeout: int) -> dict:
         ran_turns = 0
         for number, turn in enumerate(turn_specs(case), 1):
             prompt = turn["prompt"]
-            if number == 1:
+            if number == 1 and case.get("kind") == "routing":
+                catalog = sorted(
+                    path.name
+                    for path in (ROOT.parent / "skills").iterdir()
+                    if (path / "SKILL.md").is_file()
+                )
+                prompt = (
+                    f"{prompt}\n\nSkills that ship in this repository: "
+                    + ", ".join(f"`{name}`" for name in catalog)
+                    + ". Name exactly one of them."
+                )
+            elif number == 1:
                 skill = f"Use the {case['skill']} skill. " if case.get("skill") else ""
                 prompt = (
                     f"{skill}{prompt}\n\n"

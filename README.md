@@ -56,6 +56,8 @@ Small change? Skip the ceremony. Planning budget = probability the decision chan
 
 Seventeen adapted, seven original.
 
+Adapted copies with local edits: `code-review`, `create-verification-skill`, `diagnosing-bugs`, `domain-modeling`, `grill-me`, `interrogate`, `planning-and-task-breakdown`, `research`, `retro`, `tdd`, `teach`, `writing-for-agents`. The other five adapted copies are unmodified; `NOTICE.md` lists every source and the change policy.
+
 | Skill | Use it when | Source |
 | --- | --- | --- |
 | `loop` | A feature needs the full path from request to verified done | original |
@@ -123,7 +125,7 @@ One command:
 sh verify.sh
 ```
 
-It runs `tests/skills-test.sh` (budgets, frontmatter, source lines, README index, reference reachability, rules length), `tests/models-test.sh` (role-table schema, role references, fallback chains, diversity), `tests/install-test.sh`, `tests/change-safety-test.sh`, `tests/review-panel-test.sh`, `tests/retro-test.sh`, `tests/tracker-test.sh`, `tests/feature-map-test.sh` (a stale feature map warns and exits 0), `tests/t12-test.sh` (the starter instantiates, commits and passes its own gate), `eval/selftest.sh` (the eval harness green and red paths), `eval/coverage-test.sh` (one case per task T1–T12), the 12-cell benchmark plan, the agent-lab mock-model test and both guard suites.
+It runs `tests/skills-test.sh` (budgets, frontmatter, source lines, README index, reference reachability, rules length), `tests/models-test.sh` (role-table schema, role references, fallback chains, diversity), `tests/install-test.sh`, `tests/change-safety-test.sh`, `tests/review-panel-test.sh`, `tests/retro-test.sh`, `tests/tracker-test.sh`, `tests/feature-map-test.sh` (a stale feature map warns and exits 0), `tests/usage-test.sh` (sums an omp `--mode json` log into tokens, cost and wall), `tests/t12-test.sh` (the starter instantiates, commits and passes its own gate), `eval/selftest.sh` (the eval harness green and red paths), `eval/coverage-test.sh` (one case per task T1–T12), the 12-cell benchmark plan, the agent-lab mock-model test and both guard suites.
 
 - `hooks/pre-commit` runs `verify.sh`, or `VERIFY_CMD` when set. It is installed at `.git/hooks/pre-commit` on this machine; `.github/workflows/verify.yml` runs the same command in CI.
 - `eval/cases.jsonl` holds one machine-checked case per epic task T1–T12 plus e1–e5. `eval/coverage-test.sh` fails when a task has no case. `eval/run.sh` runs them in a temp repo; set `AGENT_CMD`, for example `AGENT_CMD='omp -p' sh eval/run.sh`. A case can script `turns`, overlay a per-case `fixture` and declare `forbid` commands that must fail; each run writes `eval/.artifacts/<id>.md`, and `eval/bin/gh` is an offline logging stub.
@@ -133,6 +135,7 @@ It runs `tests/skills-test.sh` (budgets, frontmatter, source lines, README index
 - `models.md` is the routing policy, a measured model card, the human role panels and the machine-readable role table.
 - `docs/dispatch.md` is how a skill requests and resolves a role, what it discloses, when it refuses, and which hosts are verified.
 - `scripts/models-check.sh` validates the role table; `--probe` is opt-in and never runs in `verify.sh` or `install.sh`.
+- `scripts/usage.sh [log]` reads an omp `--mode json` event log from a path or stdin and prints `tokens <n> cost <usd> wall <seconds>`; a missing or malformed log exits non-zero.
 - `extras/omp/hooks/pre/guard.js` is an optional omp guard: secret reads, destructive commands and writes outside the project.
 
 ## Benchmark: prompting vs environment
@@ -231,6 +234,23 @@ python benchmark/report.py benchmark/runs/<vanilla-label> benchmark/runs/<enviro
 
 `report.py` prints each arm's acceptance pass rate next to its median wall time and token count, with the shared model id and run count. [`benchmark/CHECKLIST.md`](benchmark/CHECKLIST.md) gates publication; a row without evidence means the number stays unpublished. No v2 run is recorded in this repository yet, so no v2 number is quoted here.
 
+### Measured runs (2026-12-14)
+
+Smoke benchmark, DeepSeek `commandcode/deepseek/deepseek-v4.1-flash`, one replicate per arm. Claude is unmeasured; the quota was not available.
+
+| Task | Arm | Acceptance | Tokens | Wall | Cost |
+| --- | --- | --- | --- | --- | --- |
+| 1 | environment | 14/14 | 1,953,219 | 327.5 s | $0.039542 |
+| 1 | vanilla | 14/14 | 537,135 | 151.7 s | $0.015201 |
+| 2 | environment | 19/19 | 1,659,242 | 223.0 s | $0.027266 |
+| 2 | vanilla | 19/19 | 2,451,732 | 278.0 s | $0.044636 |
+
+Sources: `benchmark/runs/smoke-deepseek-t1/`, `benchmark/runs/smoke-deepseek-t1-vanilla/`, `benchmark/runs/smoke-deepseek-t2/`. n=1; wall includes machine contention.
+
+Adherence, DeepSeek, n=11: **11/11** (1.0), re-run after routing prompts were scoped to this repo's skill catalog and the brief case stopped accepting a spec without the template order. Source: `eval/results/2026-12-14/adherence-commandcode-deepseek-deepseek-v4.1-flash.json`.
+
+Model probe: every role's model answered; source `eval/results/2026-12-14/models-probe.txt`.
+
 ## Maintenance
 
 - `sh scripts/prune-specs.sh --delete` removes done specs and their logs after the PR merges.
@@ -317,7 +337,7 @@ Three axes matter more than a feature count: breadth, on-ramp, and evidence.
 
 ## Attribution
 
-Each copied skill starts with a source line naming the upstream repo, commit, license and changes. `NOTICE.md` lists every source; `licenses/` holds the full MIT texts. The pinned commits are in `NOTICE.md`.
+The repo itself is released under the MIT license; see `LICENSE`. Each copied skill starts with a source line naming the upstream repo, commit, license and changes. `NOTICE.md` lists every source; `licenses/` holds the full MIT texts. The pinned commits are in `NOTICE.md`.
 
 ## Why these skills
 

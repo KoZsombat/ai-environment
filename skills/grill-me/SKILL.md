@@ -44,7 +44,7 @@ Record one line per pattern in the spec's `## Decided`: `Exemplar: <pattern> -> 
 
 ## Change brief
 
-Before writing any file, show the brief: at most 10 lines, four labeled lines, plain language, no jargon.
+Before writing any file, show the brief: at most 10 lines, four labeled lines, plain language, no jargon. Start the chat reply with `Change brief` on its own line.
 
 ```text
 Problem: <what is wrong today>
@@ -60,6 +60,7 @@ Wait for an explicit answer. "yes" accepts the brief and the recommendation. "ch
 ## Write the spec
 
 After the yes, write `docs/specs/<slug>.md`:
+Keep the template's section order even when the user supplies different labels: `## Change brief` first, then `## Problem`, then the rest. Every template heading is required: the brief is a four-line summary, never a replacement for `## Problem`. Before you finish, run `grep -n '^## ' docs/specs/<slug>.md` and confirm that order.
 
 ```markdown
 # <title>

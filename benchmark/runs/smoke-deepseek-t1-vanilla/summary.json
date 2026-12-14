@@ -1,0 +1,109 @@
+{
+  "task": "1",
+  "model": "commandcode/deepseek/deepseek-v4.1-flash",
+  "mode": "vanilla",
+  "replicates": 1,
+  "summary": {
+    "wallSeconds": {
+      "median": 151.7,
+      "min": 151.7,
+      "max": 151.7
+    },
+    "turns": {
+      "median": 21.0,
+      "min": 21.0,
+      "max": 21.0
+    },
+    "toolCalls": {
+      "median": 22.0,
+      "min": 22.0,
+      "max": 22.0
+    },
+    "assistantMessages": {
+      "median": 21.0,
+      "min": 21.0,
+      "max": 21.0
+    },
+    "usage.input": {
+      "median": 10788.0,
+      "min": 10788.0,
+      "max": 10788.0
+    },
+    "usage.output": {
+      "median": 20107.0,
+      "min": 20107.0,
+      "max": 20107.0
+    },
+    "usage.cacheRead": {
+      "median": 506240.0,
+      "min": 506240.0,
+      "max": 506240.0
+    },
+    "usage.cacheWrite": {
+      "median": 0.0,
+      "min": 0.0,
+      "max": 0.0
+    },
+    "usage.total": {
+      "median": 537135.0,
+      "min": 537135.0,
+      "max": 537135.0
+    },
+    "usage.cost": {
+      "median": 0.015,
+      "min": 0.015,
+      "max": 0.015
+    },
+    "build.seconds": {
+      "median": 4.5,
+      "min": 4.5,
+      "max": 4.5
+    },
+    "acceptance.seconds": {
+      "median": 4.4,
+      "min": 4.4,
+      "max": 4.4
+    },
+    "source.files": {
+      "median": 18.0,
+      "min": 18.0,
+      "max": 18.0
+    },
+    "source.lines": {
+      "median": 2001.0,
+      "min": 2001.0,
+      "max": 2001.0
+    },
+    "source.bytes": {
+      "median": 60436.0,
+      "min": 60436.0,
+      "max": 60436.0
+    }
+  },
+  "acceptance": {
+    "passes": 1,
+    "total": 1,
+    "exits": [
+      0
+    ]
+  },
+  "timedOut": 0,
+  "runs": [
+    {
+      "replicate": 1,
+      "dir": "/Users/zsombor/Documents/innovations/ai-environment/.worktrees/evidence/benchmark/runs/smoke-deepseek-t1-vanilla",
+      "wallSeconds": 151.7,
+      "usage": {
+        "input": 10788,
+        "output": 20107,
+        "cacheRead": 506240,
+        "cacheWrite": 0,
+        "total": 537135,
+        "cost": 0.015201
+      },
+      "acceptanceExit": 0,
+      "reportedModel": "deepseek/deepseek-v4.1-flash",
+      "timedOut": false
+    }
+  ]
+}

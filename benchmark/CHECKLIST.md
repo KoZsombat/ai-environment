@@ -16,7 +16,7 @@ each cell runs both arms on the same task text, fixture and harness.
 | 5 | Cost source | Tokens and cost are summed from the omp event stream in `metrics.json`; never estimated. A provider that reports no cost is written as unavailable, not `$0`. | `grep -q '"usage"' benchmark/runs/task2-both/replicate-1/metrics.json`; cost line in the run note |
 | 6 | Evidence seed | Screenshots and API state come from seeded or fake data; no real names, emails, customer data or secrets on screen. | `grep -rInE '[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}' benchmark/evidence` prints nothing |
 | 7 | Secrets | No key, token or environment value in committed artifacts or the README. | `grep -rInE 'sk-[A-Za-z0-9]{16,}\|API_KEY=\|token=' benchmark README.md docs` prints nothing |
-| 8 | Red → green | The task-2 regression test fails when the zero-limit insufficient-funds check is reverted, and passes on the submitted tree. | Command and output tail in `benchmark/evidence/task2/red-green.txt` |
+| 8 | Red → green | The task-2 acceptance suite fails on the untouched fixture and passes on a reference solution, and the zero-limit, replay-idempotency and legacy-migration checks each fail when their check is reverted. | Command and output tail in `benchmark/evidence/task2/red-green.txt` |
 | 9 | Publication | The number is labelled with its run count and "directional", this checklist is linked, and the workflow stayed manual (`workflow_dispatch` only, not a required check). | README table row with `Runs` column; `.github/workflows/benchmark.yml` |
 
 ## When a row fails

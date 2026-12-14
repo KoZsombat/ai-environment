@@ -1,0 +1,9 @@
+{"type":"session","version":3,"id":"fixture","timestamp":"2023-11-14T22:13:19.000Z","cwd":"/tmp"}
+{"type":"agent_start"}
+{"type":"turn_start"}
+{"type":"message_start","message":{"role":"user","content":[{"type":"text","text":"do it"}],"attribution":"user","timestamp":1700000000000}}
+{"type":"message_end","message":{"role":"user","content":[{"type":"text","text":"do it"}],"attribution":"user","timestamp":1700000000000}}
+{"type":"message_end","message":{"role":"assistant","content":[{"type":"text","text":"one"}],"model":"m","usage":{"input":100,"output":20,"cacheRead":30,"cacheWrite":5,"totalTokens":155,"cost":{"input":0.0005,"output":0.0005,"cacheRead":0,"cacheWrite":0,"total":0.001}},"stopReason":"stop","timestamp":1700000001000,"completedAt":1700000002000}}
+{"type":"message_end","message":{"role":"assistant","content":[{"type":"text","text":"two"}],"model":"m","usage":{"input":200,"output":40,"cacheRead":50,"cacheWrite":10,"totalTokens":300,"cost":{"input":0.001,"output":0.001,"cacheRead":0,"cacheWrite":0,"total":0.002}},"stopReason":"stop","timestamp":1700000003000,"completedAt":1700000005000}}
+{"type":"turn_end","message":{"role":"assistant","content":[{"type":"text","text":"two"}],"model":"m","usage":{"input":200,"output":40,"cacheRead":50,"cacheWrite":10,"totalTokens":300,"cost":{"input":0.001,"output":0.001,"cacheRead":0,"cacheWrite":0,"total":0.002}},"stopReason":"stop","timestamp":1700000003000,"completedAt":1700000005000},"toolResults":[]}
+{"type":"agent_end","messages":[{"role":"assistant","usage":{"input":200,"output":40,"cacheRead":50,"cacheWrite":10,"totalTokens":300,"cost":{"total":0.002}},"timestamp":1700000003000}],"isTerminal":true}
