@@ -272,7 +272,12 @@ pass "tracker: none stays local and never calls gh"
 
 echo "== no gh"
 mkdir -p "$TMP/nogh"
-if env PATH="$TMP/nogh:/usr/bin:/bin" sh scripts/tracker.sh gate "$demo" >"$TMP/out" 2>&1; then
+for cmd in sed awk head mktemp rm dirname; do
+  src=$(which "$cmd" 2>/dev/null || true)
+  [ -n "$src" ] || src=$(command -v "$cmd")
+  ln -sf "$src" "$TMP/nogh/$cmd"
+done
+if env PATH="$TMP/nogh" /bin/sh scripts/tracker.sh gate "$demo" >"$TMP/out" 2>&1; then
   fail "gate allowed a github config without gh"
 fi
 grep -q 'gh not found' "$TMP/out" || fail "missing gh refusal is unclear"
