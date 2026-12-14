@@ -6,6 +6,8 @@ PYTHON=${PYTHON:-$(command -v python3 || command -v python)}
 sh "$ROOT/tests/skills-test.sh"
 sh "$ROOT/tests/install-test.sh"
 sh "$ROOT/eval/selftest.sh"
+sh "$ROOT/eval/coverage-test.sh"
+"$PYTHON" "$ROOT/benchmark/run.py" --plan >/dev/null
 "$PYTHON" "$ROOT/skills/agent-lab/references/selftest.py"
 if command -v node >/dev/null 2>&1; then
   node --test "$ROOT/extras/omp/hooks/pre/guard.test.mjs"

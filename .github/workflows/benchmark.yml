@@ -1,0 +1,111 @@
+name: benchmark
+
+# Manual only: never a push, pull_request or required check. Without the model
+# secret the jobs skip with a notice instead of pretending to have a result.
+on:
+  workflow_dispatch:
+    inputs:
+      models:
+        description: Comma-separated model ids, one per family
+        required: true
+        default: commandcode/deepseek/deepseek-v4.1-flash,commandcode/claude-sonnet-5-5
+      tasks:
+        description: Comma-separated benchmark tasks
+        required: true
+        default: "1,2"
+      replicates:
+        description: Replicates per arm
+        required: true
+        default: "3"
+
+permissions:
+  contents: read
+
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      ok: ${{ steps.gate.outputs.ok }}
+      matrix: ${{ steps.matrix.outputs.matrix }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Gate on the model secret
+        id: gate
+        env:
+          COMMAND_CODE_API_KEY: ${{ secrets.COMMAND_CODE_API_KEY }}
+        run: |
+          if [ -z "$COMMAND_CODE_API_KEY" ]; then
+            echo "ok=false" >> "$GITHUB_OUTPUT"
+            echo "::notice title=Benchmark skipped::COMMAND_CODE_API_KEY is not set. This manual job ran no model and is not a benchmark result."
+          else
+            echo "ok=true" >> "$GITHUB_OUTPUT"
+          fi
+      - name: Validate the 12-cell plan
+        if: steps.gate.outputs.ok == 'true'
+        run: |
+          set -eu
+          python benchmark/run.py --plan > benchmark-plan.json
+          python -c 'import json; cells = json.load(open("benchmark-plan.json")); assert len(cells) == 12, len(cells); print("plan:", len(cells), "cells")'
+      - name: Build the run matrix
+        id: matrix
+        if: steps.gate.outputs.ok == 'true'
+        env:
+          MODELS: ${{ inputs.models }}
+          TASKS: ${{ inputs.tasks }}
+        run: |
+          python - <<'PY' >> "$GITHUB_OUTPUT"
+          import json
+          import os
+
+          models = [item.strip() for item in os.environ["MODELS"].split(",") if item.strip()]
+          tasks = [item.strip() for item in os.environ["TASKS"].split(",") if item.strip()]
+          assert models and tasks, "models and tasks must not be empty"
+          include = [{"model": model, "task": task} for model in models for task in tasks]
+          print("matrix=" + json.dumps({"include": include}))
+          PY
+
+  run:
+    needs: plan
+    if: needs.plan.outputs.ok == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    strategy:
+      fail-fast: false
+      matrix: ${{ fromJson(needs.plan.outputs.matrix) }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install benchmark harness dependencies
+        run: npm install --prefix benchmark
+      - name: Run both arms for this model and task
+        env:
+          COMMAND_CODE_API_KEY: ${{ secrets.COMMAND_CODE_API_KEY }}
+          MODEL: ${{ matrix.model }}
+          TASK: ${{ matrix.task }}
+          REPLICATES: ${{ inputs.replicates }}
+        run: |
+          set -eu
+          slug=$(printf '%s' "$MODEL" | tr '/:' '__')
+          for mode in vanilla both; do
+            python benchmark/run.py \
+              --task "$TASK" \
+              --model "$MODEL" \
+              --mode "$mode" \
+              --replicates "$REPLICATES" \
+              --label "task${TASK}-${slug}-${mode}"
+          done
+      - name: Upload run artifacts
+        if: always() && needs.plan.outputs.ok == 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: benchmark-task${{ matrix.task }}-${{ strategy.job-index }}
+          path: benchmark/runs/
+          retention-days: 14

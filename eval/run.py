@@ -76,7 +76,7 @@ def run_case(case: dict, agent_cmd: str, timeout: int) -> dict:
 
         skill = f"Use the {case['skill']} skill. " if case.get("skill") else ""
         prompt = (
-            f"{skill}{case['task']}\n\n"
+            f"{skill}{case.get('prompt') or case['task']}\n\n"
             "Work in this repository. Run the verify command and report evidence. "
             "Do not stop until the task is done or you are genuinely blocked."
         )
@@ -149,7 +149,7 @@ def main() -> int:
             raise SystemExit(f"no cases matched: {', '.join(sorted(wanted))}")
     if args.list:
         for case in cases:
-            print(f"{case['id']}\t{case.get('skill', '-')}\t{case['task']}")
+            print(f"{case['id']}\t{case.get('skill', '-')}\t{case.get('prompt') or case['task']}")
         return 0
 
     agent_cmd = os.environ.get("AGENT_CMD", "").strip()

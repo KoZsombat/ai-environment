@@ -116,10 +116,10 @@ One command:
 sh verify.sh
 ```
 
-It runs `tests/skills-test.sh` (budgets, frontmatter, source lines, README index, reference reachability, rules length), `eval/selftest.sh` (the eval harness green and red paths), the agent-lab mock-model test and the omp guard test.
+It runs `tests/skills-test.sh` (budgets, frontmatter, source lines, README index, reference reachability, rules length), `eval/selftest.sh` (the eval harness green and red paths), `eval/coverage-test.sh` (one case per task T1–T12), the 12-cell benchmark plan, the agent-lab mock-model test and the omp guard test.
 
 - `hooks/pre-commit` runs `verify.sh`, or `VERIFY_CMD` when set. It is installed at `.git/hooks/pre-commit` on this machine; `.github/workflows/verify.yml` runs the same command in CI.
-- `eval/cases.jsonl` holds five fresh-session tasks with machine checks. `eval/run.sh` runs them in a temp repo; set `AGENT_CMD`, for example `AGENT_CMD='omp -p' sh eval/run.sh`.
+- `eval/cases.jsonl` holds one machine-checked case per epic task T1–T12 plus e1–e5. `eval/coverage-test.sh` fails when a task has no case. `eval/run.sh` runs them in a temp repo; set `AGENT_CMD`, for example `AGENT_CMD='omp -p' sh eval/run.sh`.
 - `docs/CONSTRAINTS.md` is the quality floor `code-review` reads.
 - `rules/repo-AGENTS.md` is the per-repo rules template.
 - `models.md` is the routing policy, a measured model card and the configured roles.
@@ -129,41 +129,43 @@ It runs `tests/skills-test.sh` (budgets, frontmatter, source lines, README index
 
 Same task, same model, same prompt, fresh sessions. **Vanilla** disables skills, rules and context files. **Environment** is the then-installed 21 skills + rules. Both build and pass the same 14 acceptance checks, including `npm test` and a Playwright browser flow.
 
-| Metric | Vanilla | Environment | Change |
-| --- | --- | --- | --- |
-| Wall time | 625.0 s | 365.6 s | **-41.5%** |
-| Turns | 94 | 55 | -41.5% |
-| Tool calls | 120 | 69 | -42.5% |
-| Successful skill reads | 0 | 2 | `tdd`, `verify` |
-| Input tokens | 113,630 | 61,660 | -45.7% |
-| Output tokens | 48,637 | 35,788 | -26.4% |
-| Cache-read tokens | 7,078,144 | 2,070,144 | **-70.8%** |
-| Total tokens | 7,240,411 | 2,167,592 | **-70.1%** |
-| Cost | $0.0675 | $0.0369 | **-45.3%** |
-| Build | 21.7 s | 6.0 s | -72.4% |
-| Acceptance | 14/14 | 14/14 | equal |
-| Source | 20 files, 2,246 lines | 23 files, 2,647 lines | +17.9% lines |
+**These are one run per arm.** The `Runs` column reads 1 everywhere, model nondeterminism applies, and every delta is a direction, not a result. Do not quote a number without its run count. The planned matrix is 3 replicates × 2 models × 2 tasks (task 2 edits the checked-in app), and [`benchmark/CHECKLIST.md`](benchmark/CHECKLIST.md) is the publication gate: no row, no number.
+
+| Metric | Vanilla | Environment | Change | Runs |
+| --- | --- | --- | --- | --- |
+| Wall time | 625.0 s | 365.6 s | **-41.5%** | 1 |
+| Turns | 94 | 55 | -41.5% | 1 |
+| Tool calls | 120 | 69 | -42.5% | 1 |
+| Successful skill reads | 0 | 2 | `tdd`, `verify` | 1 |
+| Input tokens | 113,630 | 61,660 | -45.7% | 1 |
+| Output tokens | 48,637 | 35,788 | -26.4% | 1 |
+| Cache-read tokens | 7,078,144 | 2,070,144 | **-70.8%** | 1 |
+| Total tokens | 7,240,411 | 2,167,592 | **-70.1%** | 1 |
+| Cost | $0.0675 | $0.0369 | **-45.3%** | 1 |
+| Build | 21.7 s | 6.0 s | -72.4% | 1 |
+| Acceptance | 14/14 | 14/14 | equal | 1 |
+| Source | 20 files, 2,246 lines | 23 files, 2,647 lines | +17.9% lines | 1 |
 
 ### Code quality indicators
 
 Static pass over the app source, excluding `node_modules`, `.next`, `data` and compiled test output.
 
-| Indicator | Vanilla | Environment |
-| --- | --- | --- |
-| Source lines (excl. tests) | 807 | 754 |
-| Test lines | 178 | 138 |
-| Test cases | 6 | 7 |
-| Test / source line ratio | 0.22 | 0.18 |
-| `any` | 0 | 0 |
-| Suppressions | 0 | 0 |
-| TODO/FIXME | 0 | 0 |
-| `console.log` | 0 | 0 |
-| Static flags per 1k source lines | 0.0 | 0.0 |
-| Largest source file | 363 lines | 360 lines |
-| API routes | 6 | 6 |
-| Transaction sites | 5 | 5 |
-| Dependencies | 7 | 7 |
-| TypeScript strict | yes | yes |
+| Indicator | Vanilla | Environment | Runs |
+| --- | --- | --- | --- |
+| Source lines (excl. tests) | 807 | 754 | 1 |
+| Test lines | 178 | 138 | 1 |
+| Test cases | 6 | 7 | 1 |
+| Test / source line ratio | 0.22 | 0.18 | 1 |
+| `any` | 0 | 0 | 1 |
+| Suppressions | 0 | 0 | 1 |
+| TODO/FIXME | 0 | 0 | 1 |
+| `console.log` | 0 | 0 | 1 |
+| Static flags per 1k source lines | 0.0 | 0.0 | 1 |
+| Largest source file | 363 lines | 360 lines | 1 |
+| API routes | 6 | 6 | 1 |
+| Transaction sites | 5 | 5 | 1 |
+| Dependencies | 7 | 7 | 1 |
+| TypeScript strict | yes | yes | 1 |
 
 Both are clean on the static flags. The environment has 53 fewer source lines and one more test case; its lower test-to-source ratio comes from a shorter test file, not weaker coverage claims. Neither app uses `any`, suppressions, TODOs or `console.log`.
 
@@ -173,7 +175,7 @@ Both are clean on the static flags. The environment has 53 fewer source lines an
 - The environment spent 70% fewer tokens and 41% less wall time for the same 14/14 result. Output tokens fell 26%.
 - Both added unit tests and a working UI. The environment app is slightly larger because it keeps compiled test output under `dist-test/` alongside the TypeScript source.
 - Confound: the environment chose Next.js 16.5.1 with Turbopack; vanilla chose Next.js 15.5.29. Build time reflects that as well as the code.
-- One run per arm. Model nondeterminism applies; treat the numbers as a direction.
+- One run per arm, so every number here is directional and carries `Runs = 1`. A 3-replicate × 2-model × 2-task matrix is the next step; until it runs and passes [`benchmark/CHECKLIST.md`](benchmark/CHECKLIST.md), no delta is a result.
 
 ### Screenshots
 
@@ -186,7 +188,8 @@ Mobile evidence: [vanilla](benchmark/evidence/vanilla/03-mobile.png) · [environ
 
 ### Workflow and raw data
 
-- Prompt: [`benchmark/PROMPT.md`](benchmark/PROMPT.md); task: [`benchmark/TASK.md`](benchmark/TASK.md).
+- Prompt: [`benchmark/PROMPT.md`](benchmark/PROMPT.md); task: [`benchmark/TASK.md`](benchmark/TASK.md). Change task: [`benchmark/PROMPT2.md`](benchmark/PROMPT2.md) and [`benchmark/fixtures/task2/TASK2.md`](benchmark/fixtures/task2/TASK2.md), which starts from the checked-in app.
+- Publication gate: [`benchmark/CHECKLIST.md`](benchmark/CHECKLIST.md).
 - Vanilla workflow: [`benchmark/runs/vanilla/workflow.md`](benchmark/runs/vanilla/workflow.md); metrics: [`metrics.json`](benchmark/runs/vanilla/metrics.json); acceptance: [`acceptance.json`](benchmark/runs/vanilla/acceptance.json); app: [`app/`](benchmark/runs/vanilla/app/); event stream: [`omp.jsonl.gz`](benchmark/runs/vanilla/omp.jsonl.gz).
 - Environment workflow: [`benchmark/runs/environment/workflow.md`](benchmark/runs/environment/workflow.md); metrics: [`metrics.json`](benchmark/runs/environment/metrics.json); acceptance: [`acceptance.json`](benchmark/runs/environment/acceptance.json); app: [`app/`](benchmark/runs/environment/app/).
 - Static quality data: [`benchmark/quality.json`](benchmark/quality.json).
@@ -195,8 +198,10 @@ Reproduce:
 
 ```bash
 npm install --prefix benchmark
+python benchmark/run.py --plan
 python benchmark/run.py --label vanilla --mode vanilla
 python benchmark/run.py --label environment --mode both
+python benchmark/run.py --task 2 --mode both --replicates 3
 python benchmark/workflow.py vanilla environment
 node benchmark/screenshots.mjs --label vanilla
 node benchmark/screenshots.mjs --label environment
