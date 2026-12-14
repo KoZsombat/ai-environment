@@ -70,23 +70,27 @@ Compared with current `mattpocock/skills` main and `cursor/plugins` pstack.
 
 ## Still open from the operating kit
 
-- First measured result: environment 2.17M tokens, 365.6 s, $0.0369; vanilla 7.24M tokens, 625.0 s, $0.0675. Both 14/14. One run per arm.
+- First measured result: environment 2.17M tokens, 365.6 s, $0.0369; vanilla 7.24M tokens, 625.0 s, $0.0675. Both 14/14. One run per arm. The 2026-12-14 two-task smoke is recorded in the section below.
 - `models.md` has one measured card; add one per model you actually use.
 - `docs/specs/` retention and upstream refresh have scripts; run them after a PR or a pin change.
 - The optional omp guard is written, tested and installed on this machine.
 
-## After the three-gap pass (2026-12-14)
+## After v0.1.0 (2026-12-14)
 
-Closed: role table, dispatch contract, budget knob, host matrix and `models-check.sh` (A); tested `install.sh`, QUICKSTART, CI install smoke and CHANGELOG (B); adherence suite (dry-run), benchmark v2 report/checklist, n=1 labels and comparison axes (C).
+Closed:
 
-Still missing, in order:
+- Real adherence, DeepSeek, n=11: **11/11**. The first pass was 9/11: routing picked the ambient `humanizer` over `unslop`, and a spec missed the template order. Fixed by scoping routing prompts to this repo's skill catalog and requiring the template in the case and in `grill-me`. Source: `eval/results/2026-12-14/adherence-commandcode-deepseek-deepseek-v4.1-flash.json`.
+- Smoke benchmark, n=1 per arm, both tasks at full acceptance (14/14 and 19/19). Task 1 (greenfield) cost the environment 1.95M tokens / 327.5 s / $0.0395 vs vanilla 0.54M / 151.7 s / $0.0152; it wrote 23 files and ran a live check (32 turns, 54 tool calls vs 21/22) and overbuilt. Task 2 (existing app) saved: 1.66M / 223 s / $0.0273 vs 2.45M / 278 s / $0.0446.
+- Probe: every role's model answered; `eval/results/2026-12-14/models-probe.txt`.
+- CI: `verify` and `install-smoke` green on PR #16; PR merged, `v0.1.0` tagged and released; MIT `LICENSE` added; About description and topics set.
+- Docs: root `CHANGELOG.md` has the full 0.1.0 entry; README records the measured runs and the adapted-copy edits.
 
-1. Run the adherence suite with a real `AGENT_CMD` and `EVAL_MODEL`; record the result under `eval/results/<date>/` and replace the unmeasured row.
-2. Run the 3 x 2 x 2 benchmark v2, with task 2 editing an existing app; publish only from `benchmark/runs/` with n and model ids.
-3. Confirm `install-smoke` and the full `verify` on GitHub Actions; the local replay is not a CI run.
-4. Probe the host matrix: omp `--probe`, Claude Code per-subagent model choice, and an unknown host; update `docs/dispatch.md` and README only from the result.
-5. Run one real `split-build` with the two families (test-author Claude, implementer DeepSeek); record the first `Families` line and the frozen hashes.
-6. Execute `npx skills add KoZsombat/ai-environment` once; keep the claim only if it works. Claude plugin/marketplace and Codex manifests are deliberately not shipped (install.sh only); revisit only if distribution requires them.
-7. Release: move CHANGELOG from Unreleased, choose a version tag, and record the install time the CI job prints in QUICKSTART.
-8. Open the PR and merge `feat/close-gaps`; the branch is pushed but no PR exists.
-9. Keep the skill count at 24/26; a new gap extends an existing skill or adds a script, never a skill.
+Still open, in order:
+
+1. Benchmark v2: 3 replicates x 2 arms x 2 models on both tasks; Claude is unmeasured (quota). Add a greenfield guard: task 1 shows the environment can overbuild when the app already exists; measure the fix before claiming a win. Publish only from `benchmark/runs/` with n and model ids.
+2. Run one real `split-build` with two families (test-author Claude, implementer DeepSeek); record the first `Families` line and frozen hashes.
+3. Host matrix: Claude Code per-subagent model choice and an unknown host; omp `--probe` is done.
+4. `npx skills add KoZsombat/ai-environment` once; keep the claim only if it works. Claude plugin/marketplace and Codex manifests are deliberately not shipped (install.sh only); revisit only if distribution requires them.
+5. Adherence in CI: it is on demand because it needs a model; decide whether a nightly or label-triggered run is worth the cost.
+6. Skill count stays 24/24; the old "24/26" line was stale. A new gap extends an existing skill or adds a script, never a skill.
+7. `models.md`: add measured cards per model actually used; per-run provider tokens still report 0 input, so the loop's cost line stays `not measured` unless the host fixes it.
