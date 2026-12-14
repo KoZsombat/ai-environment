@@ -17,4 +17,5 @@ Append-only. One line per decision; never rewrite history.
 2026-12-13  added spec retention and upstream refresh scripts  because both were manual conventions  revisit if: the upstream pins move faster than the script is run
 2026-12-13  added split-build with blind check authorship  because an implementer that writes its own tests can define success around what it built  revisit if: two isolated contexts cost more than the defects they catch
 2026-12-13  split omp permissions into `normal` and `auto`  because destructive and external actions should ask by default, while auto runs them and keeps hard blocks on `.env`, secrets and env dumps; outside-project writes and destructive outside commands ask in both profiles  revisit if: the guard cannot hold those lines without prompting
+2026-12-14  folded pstack deslop into code-review as a code-slop checklist  because the pinned upstream has no deslop directory to copy and deleting code is review work, not prose editing  revisit if: upstream publishes deslop and adds a step the checklist lacks
 ```

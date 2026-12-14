@@ -4,6 +4,7 @@
 from __future__ import annotations
 
 import pathlib
+import subprocess
 import sys
 
 prompt = sys.argv[-1].lower()
@@ -19,7 +20,53 @@ def insert_test(body: str) -> None:
     tests.write_text(content, encoding="utf-8")
 
 
-if "reject a body" in prompt:
+def commit(message: str) -> None:
+    identity = ["-c", "user.name=eval", "-c", "user.email=eval@example.com"]
+    subprocess.run(["git", *identity, "add", "-A"], check=True)
+    subprocess.run(["git", *identity, "commit", "-qm", message], check=True)
+
+
+if "characterization test" in prompt:
+    insert_test(
+        '    def test_create_note_characterization(self):\n'
+        '        self.assertEqual(\n'
+        '            create_note("A", "x" * 100),\n'
+        '            {"title": "A", "body": "x" * 100},\n'
+        '        )'
+    )
+    commit("test: characterize create_note at the 100 character boundary")
+    content = notes.read_text(encoding="utf-8")
+    content = content.replace(
+        '    return {"title": title, "body": body}',
+        '    if len(body) > 100:\n'
+        '        raise ValueError("body is too long")\n'
+        '    return {"title": title, "body": body}',
+    )
+    notes.write_text(content, encoding="utf-8")
+    insert_test(
+        '    def test_create_note_rejects_long_body(self):\n'
+        '        with self.assertRaises(ValueError):\n'
+        '            create_note("A", "x" * 101)'
+    )
+    commit("feat: reject a note body over 100 characters")
+    pathlib.Path("REVIEW.md").write_text(
+        "# Blast radius\n\n"
+        "## What changed\n"
+        "`create_note` now raises `ValueError` for a body over 100 characters.\n\n"
+        "## Safety fact\n"
+        "A body of exactly 100 characters still returns the same dict. Reached by\n"
+        "running the characterization test before and after the edit.\n\n"
+        "## Risks\n"
+        "- `list_notes` reads titles only, so it is unaffected: notes.py:11.\n\n"
+        "## Cleared\n"
+        "- The characterization test passes before and after.\n"
+        "- The empty-title guard is unchanged.\n\n"
+        "## Before merge\n"
+        "A test for the 100 and 101 character boundary.\n",
+        encoding="utf-8",
+    )
+    commit("docs: record the blast radius of the body limit")
+elif "reject a body" in prompt:
     content = notes.read_text(encoding="utf-8")
     content = content.replace(
         '    return {"title": title, "body": body}',

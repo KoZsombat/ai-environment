@@ -15,7 +15,7 @@ Read `docs/CONTEXT.md` if it exists so test names match the project's domain lan
 
 A test verifies behavior through a public interface, not implementation detail. Code can change entirely; the test should not. A good test reads like a specification: "user can check out with a valid cart" tells you the capability exists and survives a refactor.
 
-See [tests.md](tests.md) for examples and [mocking.md](mocking.md) for boundaries.
+See [tests.md](references/tests.md) for examples and [mocking.md](references/mocking.md) for boundaries.
 
 ## Seams: where tests go
 
@@ -39,6 +39,7 @@ When the interface shape is itself in question, use the `principles` skill for t
 - **Red before green.** Write the failing test first, then only enough code to pass it.
 - **One slice at a time.** One seam, one test, one minimal implementation.
 - **Refactoring is not part of the loop.** It belongs to `code-review`.
+- **Pin old behavior before you change it.** Existing behavior gets a committed characterization test before the edit, boundary-only mocks, and a settled signature. See [characterize.md](references/characterize.md).
 - **No test at an unconfirmed seam.** If no correct seam exists, say so; that is a design finding, not a reason to fake a test.
 
 ## Output

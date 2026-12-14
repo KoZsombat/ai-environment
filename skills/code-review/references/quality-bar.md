@@ -56,6 +56,18 @@ Check these five moves, using `git diff` and the bar's state at the merge base:
 
 Tightening the bar should be silent. Loosening it should be loud.
 
+## Code slop
+
+Deleting code is review work. A diff can pass every check and still leave the tree heavier. Check for:
+
+- **Dead or unused code:** a function, branch, parameter or export nothing reaches. Delete it, or the caller it was meant for.
+- **Commented-out blocks:** code kept as a note. Version control already holds it; delete it. Keep a comment that explains why.
+- **Duplicated helpers:** a second copy of a shape that already exists. Call the existing one.
+- **Speculative abstraction:** hooks, options, interfaces and layers for needs the spec does not have. Cut back to the current requirement.
+- **Narrating comments:** lines that restate what the code says. Delete them; spend the comment on the reason.
+
+Ask whether the diff could be smaller without losing behavior the spec asks for. If yes, it is not finished.
+
 ## Rank the checks
 
 Ask of each: can the agent make it pass by writing code that does not work?
@@ -76,6 +88,7 @@ Add to `code-review`'s evidence findings:
 
 ```text
 ## Bar        unchanged | tightened | weakened (list the move and file:line)
+## Slop       deletions made, or the dead weight left and why
 ## Checks     floor, types, lint, tests: ran or missing
 ## Exceptions new rows, owners, expiry
 ```

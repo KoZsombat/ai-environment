@@ -50,13 +50,24 @@ Always carry this smell baseline (Fowler, *Refactoring*, ch. 3). Each is a judgm
 - **Middle Man:** a class or function that mostly delegates. Cut it and call the target.
 - **Refused Bequest:** a subclass ignores most of what it inherits. Use composition.
 
-## 4. Run the axes
+## 4. Blast radius
+
+Listing the callers is not the check. Ask **what could break outside the diff**, and name **the one fact that makes the change safe**. Walk the failure path, then prove that fact at the cheapest level: a `file:line`, a script or test that calls the real code, or a repro in the running app.
+
+The full procedure is [blast-radius.md](../interrogate/references/blast-radius.md). If that file is absent, work inline:
+
+1. Read the diff for the symbols added, changed and deleted, and for what now behaves differently, including the part the diff does not spell out.
+2. Name the safety fact and get it as far as cheaply possible: the line, a step-by-step walk past the failure, or a run that fails loud if you are wrong.
+3. Look where a symbol search stops: a wire format, a database column, a config flag, a second process reading the same bytes, code three hops downstream.
+4. Report each risk with how it breaks, the `file:line`, and how to check it. Write `unproven` when you could not prove the safety fact.
+
+## 5. Run the axes
 
 **Standards brief:** include both diff commands, the commit list, the standards files, and the smell baseline. Report per file or hunk: (a) every documented-standard violation, citing the standard; (b) every baseline smell, named, with the hunk quoted. Mark documented breaches as hard and baseline smells as judgment calls. Under 400 words.
 
 **Spec brief:** include both diff commands, the commit list, and the spec contents. Report: (a) requirements missing or partial; (b) behavior not asked for; (c) requirements that look implemented but look wrong; (d) a changed behavior with no check at the right layer. Quote the spec line for each finding. Under 400 words.
 
-## 5. Verification evidence
+## 6. Verification evidence
 
 A diff is not proof. Check the evidence the change carries:
 
@@ -70,11 +81,11 @@ A diff is not proof. Check the evidence the change carries:
 
 A missing check is a finding, not a reason to run the whole suite inside review. Send it back to `verify`.
 
-## 6. Aggregate
+## 7. Aggregate
 
 Present the two reports under `## Standards` and `## Spec`, then the evidence findings under `## Evidence`. Do not merge or rerank the two axes; the separation is the point. End with one line: total findings per axis and the worst issue within each axis.
 
-## 7. Human review
+## 8. Human review
 
 Agent review is useful, not sufficient. A human reviews a stake-dependent subset: the plan, the design, or the result. Say which part needs human eyes before merge.
 
@@ -85,5 +96,6 @@ Agent review is useful, not sufficient. A human reviews a stake-dependent subset
 ## Standards      N findings, worst: <one line>
 ## Spec           N findings, worst: <one line>
 ## Evidence       N findings, missing checks
+## Blast radius   the safety fact, its proof, risks left unproven
 ## Human review   <what the human must check>
 ```
