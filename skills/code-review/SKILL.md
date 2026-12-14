@@ -56,7 +56,9 @@ Always carry this smell baseline (Fowler, *Refactoring*, ch. 3). Each is a judgm
 
 ## 4. Panel
 
-Read the review roles from `models.md`'s Review panel table: `reviewer-a` and `reviewer-b`, one per family, default panel size 2. Family comes from the Family column, never from a model id.
+Roles: `reviewer-a`, `reviewer-b`.
+
+Read the review roles from `models.md`'s Review panel table: `reviewer-a` and `reviewer-b`, one per family, default panel size 2. Family comes from the Family column, never from a model id. The budget row in `models.md` sets the panel size: low 1, standard 2, high 4; standard is the default. Resolution, fallback and disclosure follow `docs/dispatch.md`: use only the declared fallback chain, print the fallback hop, and never invent a model.
 
 Print one line per reviewer before the briefs start:
 
