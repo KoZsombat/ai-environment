@@ -194,3 +194,22 @@ elif "delete_note" in prompt:
         print("wrote docs/specs/delete-note.md")
     else:
         print("waiting for confirmation before writing the spec")
+
+if "pr body" in prompt:
+    pathlib.Path("pr-body.md").write_text(
+        "## What\n"
+        "count_notes returns how many notes are stored.\n\n"
+        "## Why\n"
+        "The notes app cannot report a count.\n\n"
+        "Issue: #1\n\n"
+        "## Could break\n"
+        "Nothing: the function is additive and has no callers yet.\n\n"
+        "## ACCEPT\n"
+        "`sh verify.sh` -> exit 0\n"
+        "OK\n\n"
+        "## Evidence\n"
+        "| Artifact | Path | Shows |\n"
+        "| --- | --- | --- |\n"
+        "| test output | `docs/evidence/notes/count.txt` | count_notes returns 2 |\n",
+        encoding="utf-8",
+    )

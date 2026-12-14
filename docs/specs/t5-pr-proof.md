@@ -71,10 +71,10 @@ Issue: #<n>
 
 ## Tasks
 
-- [ ] Rewrite `skills/loop/references/pr.md` to the template above, keeping the source line and the before/after guidance as the Shows rows; add the five-section rules and the body prose.
-- [ ] Add the `pr.md` check to `tests/skills-test.sh`: every heading, the `| Artifact | Path | Shows |` header, `docs/evidence/`, `2 MB`, the raw-URL host, `Issue: #`, and the stop-at-PR sentence. It fails when any one is deleted.
-- [ ] Add eval case `t5-pr-proof` to `eval/cases.jsonl`: from `loop`, write the PR body for the fixture change to `pr-body.md`; check the five headings, the `| Artifact | Path | Shows |` row, `exit 0` from the fixture's `verify.sh`, and `Issue: #`.
-- [ ] Confirm `skills/loop/SKILL.md` step 7 still names `references/pr.md` and no second PR body exists elsewhere; change nothing if it does.
+- [x] Rewrite `skills/loop/references/pr.md` to the template above, keeping the source line and the before/after guidance as the Shows rows; add the five-section rules and the body prose.
+- [x] Add the `pr.md` check to `tests/skills-test.sh`: every heading, the `| Artifact | Path | Shows |` header, `docs/evidence/`, `2 MB`, the raw-URL host, `Issue: #`, and the stop-at-PR sentence. It fails when any one is deleted.
+- [x] Add eval case `t5-pr-proof` to `eval/cases.jsonl`: from `loop`, write the PR body for the fixture change to `pr-body.md`; check the five headings, the `| Artifact | Path | Shows |` row, `exit 0` from the fixture's `verify.sh`, and `Issue: #`.
+- [x] Confirm `skills/loop/SKILL.md` step 7 still names `references/pr.md` and no second PR body exists elsewhere; change nothing if it does.
 
 ## Verify
 
