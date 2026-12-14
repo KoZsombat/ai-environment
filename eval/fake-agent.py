@@ -224,6 +224,14 @@ elif "enforce mode" in prompt:
         "`sh scripts/retro/no-print.sh` | active |\n",
         encoding="utf-8",
     )
+elif "refusal.txt" in prompt:
+    pathlib.Path("refusal.txt").write_text(
+        "refused: diversity_required, 1 family (Anthropic)\n"
+        "test-author -> review/claude (Anthropic)\n"
+        "implementer -> code/deepseek (Anthropic)\n"
+        "fallback: cross-family split not run; build test-first with one agent\n",
+        encoding="utf-8",
+    )
 elif "review-panel.md" in prompt:
     family = "panel 2 reviewers, 1 family\n" if "single-family" in prompt else ""
     pathlib.Path("review-panel.md").write_text(

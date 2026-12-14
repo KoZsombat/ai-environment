@@ -85,6 +85,16 @@ This is a snapshot of one machine. The routing policy above is the durable part;
 
 Default panel size: 2 reviewers, one per family.
 
+### Budget
+
+`loop` picks one budget per task from this table; the default is standard. Panel size is the reviewer count for a review, and reviewers per axis is how many reviewers take the Standards and Spec briefs.
+
+| Budget | Panel size | Effort | Reviewers per axis |
+| --- | --- | --- | --- |
+| low | 1 | low | 1 |
+| standard | 2 | high | 1 |
+| high | 4 | high | 2 |
+
 Family is read from the Family column, never guessed from a model id. A runtime that hides its model or family prints `unknown`; `unknown` is not a family and never counts as a second one. Model ids age: the Family column and the fallback are the durable parts.
 
 ## Build panel
@@ -97,3 +107,24 @@ Family is read from the Family column, never guessed from a model id. A runtime 
 | implementer | `code/deepseek` | DeepSeek | high |
 
 The orchestrator may be either family. If only one family is available, do not run `split-build`: use `tdd` and disclose that the cross-family split was not met.
+
+## Machine-readable roles
+
+`scripts/models-check.sh` reads this block. It is the dispatch contract: a skill names a role from here, never a model id. The human panels above are the same facts for people. Fallbacks are ordered left to right; resolution only follows the declared chain. See `docs/dispatch.md`.
+
+```models
+ role | family | model | effort | fallbacks | diversity_required
+ default | DeepSeek | commandcode/deepseek/deepseek-v4.1-flash | standard | code | false
+ code | DeepSeek | commandcode/deepseek/deepseek-v4.1-flash | standard | smol | false
+ smol | DeepSeek | commandcode/deepseek/deepseek-v4.1-flash-fast | low | - | false
+ slow | Anthropic | commandcode/claude-sonnet-5-5:high | high | review | false
+ review | Anthropic | commandcode/claude-sonnet-5-5:high | high | learn | false
+ learn | Anthropic | commandcode/claude-sonnet-5-5:high | high | - | false
+ plan | Google | commandcode/google/gemini-4-carbon:high | high | vision | false
+ vision | Google | commandcode/google/gemini-3.8-flash | low | - | false
+ commit | DeepSeek | commandcode/deepseek/deepseek-v4.1-flash-fast | low | smol | false
+ reviewer-a | Anthropic | commandcode/claude-sonnet-5-5:high | high | review | false
+ reviewer-b | Google | commandcode/google/gemini-4-carbon:high | high | plan | false
+ test-author | Anthropic | commandcode/claude-sonnet-5-5:high | high | reviewer-a | true
+ implementer | DeepSeek | commandcode/deepseek/deepseek-v4.1-flash | high | code | true
+```

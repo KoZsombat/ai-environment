@@ -100,6 +100,7 @@ docs/
   decisions.md             append-only decision log
   mistakes.md              agent failures -> gates
   CONSTRAINTS.md           the quality floor `code-review` checks
+  dispatch.md              role resolution, fallbacks and the host capability matrix
   feature-map.md           synced-at <sha>; features -> paths -> user paths -> evidence
   research/<slug>.md       cited research notes
   security.md              allowlists, approvals, checkpoints, injection
@@ -122,13 +123,15 @@ One command:
 sh verify.sh
 ```
 
-It runs `tests/skills-test.sh` (budgets, frontmatter, source lines, README index, reference reachability, rules length), `tests/install-test.sh`, `tests/change-safety-test.sh`, `tests/review-panel-test.sh`, `tests/retro-test.sh`, `tests/tracker-test.sh`, `tests/feature-map-test.sh` (a stale feature map warns and exits 0), `tests/t12-test.sh` (the starter instantiates, commits and passes its own gate), `eval/selftest.sh` (the eval harness green and red paths), `eval/coverage-test.sh` (one case per task T1–T12), the 12-cell benchmark plan, the agent-lab mock-model test and both guard suites.
+It runs `tests/skills-test.sh` (budgets, frontmatter, source lines, README index, reference reachability, rules length), `tests/models-test.sh` (role-table schema, role references, fallback chains, diversity), `tests/install-test.sh`, `tests/change-safety-test.sh`, `tests/review-panel-test.sh`, `tests/retro-test.sh`, `tests/tracker-test.sh`, `tests/feature-map-test.sh` (a stale feature map warns and exits 0), `tests/t12-test.sh` (the starter instantiates, commits and passes its own gate), `eval/selftest.sh` (the eval harness green and red paths), `eval/coverage-test.sh` (one case per task T1–T12), the 12-cell benchmark plan, the agent-lab mock-model test and both guard suites.
 
 - `hooks/pre-commit` runs `verify.sh`, or `VERIFY_CMD` when set. It is installed at `.git/hooks/pre-commit` on this machine; `.github/workflows/verify.yml` runs the same command in CI.
 - `eval/cases.jsonl` holds one machine-checked case per epic task T1–T12 plus e1–e5. `eval/coverage-test.sh` fails when a task has no case. `eval/run.sh` runs them in a temp repo; set `AGENT_CMD`, for example `AGENT_CMD='omp -p' sh eval/run.sh`. A case can script `turns`, overlay a per-case `fixture` and declare `forbid` commands that must fail; each run writes `eval/.artifacts/<id>.md`, and `eval/bin/gh` is an offline logging stub.
 - `docs/CONSTRAINTS.md` is the quality floor `code-review` reads.
 - `rules/repo-AGENTS.md` is the per-repo rules template.
-- `models.md` is the routing policy, a measured model card and the configured roles.
+- `models.md` is the routing policy, a measured model card, the human role panels and the machine-readable role table.
+- `docs/dispatch.md` is how a skill requests and resolves a role, what it discloses, when it refuses, and which hosts are verified.
+- `scripts/models-check.sh` validates the role table; `--probe` is opt-in and never runs in `verify.sh` or `install.sh`.
 - `extras/omp/hooks/pre/guard.js` is an optional omp guard: secret reads, destructive commands and writes outside the project.
 
 ## Benchmark: prompting vs environment
@@ -224,6 +227,7 @@ The optional omp guard is not installed for the benchmark, so the vanilla arm st
 - Bulk work goes to subagents when available; the main thread keeps summaries, not raw output.
 - No always-loaded project rules beyond the optional `rules/global.md` (under 20 lines).
 - `tests/skills-test.sh` enforces the count, description words, body lines, README index, reference links and portability tokens.
+- `tests/models-test.sh` enforces the role-table schema, skill role references, fallback chains and two-family diversity roles.
 - Editing the set: `docs/authoring.md` has the frontmatter, budget and portability rules.
 
 ## Install
@@ -237,6 +241,8 @@ sh install.sh --list
 The script copies `skills/<name>/` folders and puts `NOTICE.md` plus `licenses/` in `<skills-dir>/_attribution/`. By default it also installs the omp extras: profiles into `~/.omp/profiles`, the guard into `~/.omp/agent/hooks/pre`, and `omp-normal`/`omp-auto` launchers into `~/.local/bin`. `--no-omp` skips them; `OMP_HOME` and `OMP_BIN` move those targets. `--rules` writes exactly the file you name. No symlinks, no runtime settings, no network. An existing skill folder is left alone unless you pass `--force`; extras are overwritten only when identical or with `--force`.
 
 `npx skills add <owner/repo>` also works, because it reads the same `skills/<name>/SKILL.md` layout. Or copy by hand: `cp -r skills/* <your-skills-dir>/`.
+
+Portability: omp - skills and extras verified, role routing flags verified; Claude Code - extras install verified, skills and role routing unverified; any other host - plain Markdown, role routing unverified.
 
 The kit files are used in place: `verify.sh`, `eval/`, `hooks/pre-commit`, `models.md`, `docs/`, `rules/repo-AGENTS.md` and `templates/` (the vendored starter `bootstrap` copies).
 
