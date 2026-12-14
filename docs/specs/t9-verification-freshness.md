@@ -50,11 +50,11 @@ After a mapped path changes, running the map check prints one `stale:` line per 
 
 ## Tasks
 
-- [ ] Add the format: `synced-at` and the `Paths` column in `skills/create-verification-skill/SKILL.md` section 3 and in `references/feature-map-example.md`; seeding writes the marker from `git rev-parse HEAD`. Check: both files contain `` `synced-at` `` and `| Paths |`, and the seed step names the marker command.
-- [ ] Add `skills/create-verification-skill/references/check-feature-map.sh`: read the map (default `docs/feature-map.md`, optional path argument), parse the marker and Paths column, warn on missing/unknown sha, print `stale:` lines, always exit 0. Check: `sh -n` passes and a manual fresh/stale run matches the contract.
-- [ ] Update `skills/verify/SKILL.md` to run the map check or the inline `git diff` fallback and to warn without failing, and replace section 5 of `create-verification-skill` with maintain mode: copy the script when seeding, re-drive each stale row, fix Paths/evidence, advance `synced-at`, rerun until silent. Check: `sh tests/skills-test.sh` passes and the two sections name the warning behavior.
-- [ ] Add `tests/feature-map-test.sh` and call it from `verify.sh`: in a temp git repo, prove fresh output is free of `stale`, a change to a mapped path prints `stale: <path>` and exits 0, an unmapped change stays silent, and a missing or unknown sha prints `warning:` and exits 0. Check: `sh tests/feature-map-test.sh` exits 0.
-- [ ] Update `README.md`: the state line shows the Paths/synced-at shape and the Gates paragraph lists the new test. Check: `grep -q 'synced-at' README.md` and the Gates paragraph names `tests/feature-map-test.sh`.
+- [x] Add the format: `synced-at` and the `Paths` column in `skills/create-verification-skill/SKILL.md` section 3 and in `references/feature-map-example.md`; seeding writes the marker from `git rev-parse HEAD`. Check: both files contain `` `synced-at` `` and `| Paths |`, and the seed step names the marker command.
+- [x] Add `skills/create-verification-skill/references/check-feature-map.sh`: read the map (default `docs/feature-map.md`, optional path argument), parse the marker and Paths column, warn on missing/unknown sha, print `stale:` lines, always exit 0. Check: `sh -n` passes and a manual fresh/stale run matches the contract.
+- [x] Update `skills/verify/SKILL.md` to run the map check or the inline `git diff` fallback and to warn without failing, and replace section 5 of `create-verification-skill` with maintain mode: copy the script when seeding, re-drive each stale row, fix Paths/evidence, advance `synced-at`, rerun until silent. Check: `sh tests/skills-test.sh` passes and the two sections name the warning behavior.
+- [x] Add `tests/feature-map-test.sh` and call it from `verify.sh`: in a temp git repo, prove fresh output is free of `stale`, a change to a mapped path prints `stale: <path>` and exits 0, an unmapped change stays silent, and a missing or unknown sha prints `warning:` and exits 0. Check: `sh tests/feature-map-test.sh` exits 0.
+- [x] Update `README.md`: the state line shows the Paths/synced-at shape and the Gates paragraph lists the new test. Check: `grep -q 'synced-at' README.md` and the Gates paragraph names `tests/feature-map-test.sh`.
 
 ## Verify
 

@@ -29,7 +29,9 @@ Not every change runs every rung. A typo gets lint and one focused test. A schem
 
 ## Feature map
 
-If `docs/feature-map.md` exists, use it. It maps each feature to the user path and the evidence that proves it. If a UI-heavy change has no feature map, propose one; do not invent a test that only proves a proxy.
+If `docs/feature-map.md` exists, use it. It maps each feature to the files it lives in, the user path and the evidence that proves it. If a UI-heavy change has no feature map, propose one; do not invent a test that only proves a proxy.
+
+Check the map before trusting a row. With `scripts/check-feature-map.sh` present, run `sh scripts/check-feature-map.sh`. Without it, read `synced-at: <sha>` from the map and run `git diff --name-only <sha> -- <mapped paths>` yourself. Each changed mapped file is a `stale:` warning: report it and re-drive the affected row. A stale map never fails a rung.
 
 ## Pick the check
 
