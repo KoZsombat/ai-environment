@@ -12,9 +12,11 @@ Two-axis review of the changes since a fixed point:
 
 Run the axes in parallel subagents when the runtime supports them, so one does not pollute the other. Otherwise run them one after the other and keep the reports separate. Start each with a fresh context window.
 
-Code review reads the diff and the evidence. It does not replace `verify`; it checks that the right proof exists. For the quality floor, the five moves that weaken it, and how to rank checks, see [references/quality-bar.md](references/quality-bar.md).
+Code review reads the diff and the evidence. It does not replace verification; it checks that the right proof exists. For the quality floor, the five moves that weaken it, and how to rank checks, see [references/quality-bar.md](references/quality-bar.md).
 
 > Adapted from [mattpocock/skills](https://github.com/mattpocock/skills/blob/7dd7987c1ed67ba8703b93955830fc755546ec21/skills/engineering/code-review/SKILL.md), MIT. Changes: local `docs/specs/` source, no issue tracker or setup skill, serial fallback, verification-evidence gate.
+
+Related: `verify` (fallback: run the project's checks and the real artifact yourself)
 
 ## 1. Pin the fixed point
 
@@ -68,7 +70,7 @@ A diff is not proof. Check the evidence the change carries:
 - A security-sensitive change names the threat and the check.
 - No check was skipped, weakened or deleted to get green.
 
-A missing check is a finding, not a reason to run the whole suite inside review. Send it back to `verify`.
+A missing check is a finding, not a reason to run the whole suite inside review. Send it back to the verification step.
 
 ## 6. Aggregate
 

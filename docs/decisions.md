@@ -17,4 +17,5 @@ Append-only. One line per decision; never rewrite history.
 2026-12-13  added spec retention and upstream refresh scripts  because both were manual conventions  revisit if: the upstream pins move faster than the script is run
 2026-12-13  added split-build with blind check authorship  because an implementer that writes its own tests can define success around what it built  revisit if: two isolated contexts cost more than the defects they catch
 2026-12-13  split omp permissions into `normal` and `auto`  because destructive and external actions should ask by default, while auto runs them and keeps hard blocks on `.env`, secrets and env dumps; outside-project writes and destructive outside commands ask in both profiles  revisit if: the guard cannot hold those lines without prompting
+2026-12-14  made every skill standalone with explicit invocation  because a skill that requires a sibling is a hard dependency when only one is installed, so a cross-skill pointer carries its own fallback and `router` maps only when asked  revisit if: the fallback text proves too vague to follow alone
 ```

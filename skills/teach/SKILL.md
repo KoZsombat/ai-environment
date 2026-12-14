@@ -9,6 +9,8 @@ Learning is an artifact, not a feeling. The next session must resume from files.
 
 > Adapted from [mattpocock/skills](https://github.com/mattpocock/skills/blob/7dd7987c1ed67ba8703b93955830fc755546ec21/skills/productivity/teach/SKILL.md), MIT. Changes: workspace at `learning/`, no runtime-specific invocation flags.
 
+Related: `socratic-tutor` (fallback: ask one question at a time and wait yourself)
+
 ## Workspace
 
 Create `learning/` at the repo root:
@@ -24,7 +26,7 @@ learning/
   NOTES.md              my preferences and your working notes
 ```
 
-If the repo teaches several unrelated topics, use `learning/<topic>/` and keep one `MISSION.md` per topic. For strict one-question drilling, use `socratic-tutor`; `teach` builds the curriculum.
+If the repo teaches several unrelated topics, use `learning/<topic>/` and keep one `MISSION.md` per topic. For strict one-question drilling, ask one question at a time and wait; this skill builds the curriculum.
 
 Write the mission first. If I cannot say why I want this, ask; do not teach an ungrounded topic. Use the formats in `MISSION-FORMAT.md`, `RESOURCES-FORMAT.md` and `LEARNING-RECORD-FORMAT.md`.
 

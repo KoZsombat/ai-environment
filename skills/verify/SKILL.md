@@ -9,11 +9,13 @@ Prove it or say you could not. Never report success from reading the code.
 
 > Original to this repo. The ladder draws on Cindy Sridharan's testing taxonomy and Lauren Tan's "All Code Is Slop (Except Mine)" talk; see `NOTICE.md`.
 
+Related: `code-review` (fallback: read the diff yourself in a separate pass)
+
 ## The ladder
 
 Run the rungs the change needs. Stop when the change is covered. The full menu is in [references/verification-ladder.md](references/verification-ladder.md).
 
-1. **The spec's check.** The `ACCEPT:` command and any `Also:` checks in `docs/specs/<slug>.md`.
+1. **The spec's check.** The `ACCEPT:` command and any `Also:` checks in `docs/specs/<slug>.md`. If there is no spec, use the task's own acceptance check.
 2. **Static checks.** Lint, format, typecheck, compile, build, dependency graph. Run what the repo has; they are fast and deterministic.
 3. **Tests by risk.** The lowest layer that can fail for the right reason:
    - pure logic: unit, property or fuzz
@@ -61,4 +63,4 @@ Mark anything you could not run as `not run`, with the reason. If a check fails,
 - Do not read `.env*`, `*.pem`, `*.key`, `id_rsa*`, `.npmrc`, `.netrc` or `credentials*`; redact secrets from anything you paste.
 - Scale to the task: a small change gets one or two rungs, not all of them.
 - When the same failure repeats, add a deterministic gate (test, lint, check) instead of another prose reminder.
-- Verification is not code review. `code-review` reads the diff; this skill runs the proof.
+- Verification is not code review. Review reads the diff; this skill runs the proof.

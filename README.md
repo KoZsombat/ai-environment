@@ -2,7 +2,7 @@
 
 **Grill a problem into a spec. Approve it. One interactive loop builds, tests, reviews and proves it.**
 
-Twenty-two plain `SKILL.md` folders, five original, seventeen adapted from four MIT-licensed packs. Rules, memory, eval, a pre-commit gate and model routing.
+Twenty-three plain `SKILL.md` folders, six original, seventeen adapted from four MIT-licensed packs. Rules, memory, eval, a pre-commit gate and model routing.
 
 ## What it is, and what it is not
 
@@ -54,12 +54,13 @@ Small change? Skip the ceremony. Planning budget = probability the decision chan
 
 ## Skills
 
-Seventeen adapted, five original.
+Seventeen adapted, six original.
 
 | Skill | Use it when | Source |
 | --- | --- | --- |
 | `loop` | A feature needs the full path from request to verified done | original |
 | `verify` | Before saying done, or when asked "does this work?" | original |
+| `router` | Ask which skill applies; it names one and starts nothing | original |
 | `grill-me` | A request is vague or non-trivial; absorbs `grilling` | mattpocock/skills |
 | `domain-modeling` | A term is fuzzy or a decision is hard to reverse | mattpocock/skills |
 | `writing-for-agents` | Editing a skill, `AGENTS.md`, or a pointer doc | mattpocock/skills |
@@ -81,7 +82,7 @@ Seventeen adapted, five original.
 | `create-verification-skill` | A repo has no scripted way to drive the real app | pstack |
 | `agent-lab` | A repo needs a hand-built agent loop with a trace | original |
 
-`loop/references/pr.md` is a reference for the PR body, not a skill. `grill-me` absorbs the upstream `grilling` body; `loop` absorbs the spec, build and PR orchestration. Every skill is reachable by its name; there are no generated command files to keep in sync.
+`loop/references/pr.md` is a reference for the PR body, not a skill. `grill-me` absorbs the upstream `grilling` body; `loop` absorbs the spec, build and PR orchestration. Every skill is reachable by its name; there are no generated command files to keep in sync. `router` answers only when you ask which skill applies, and it never starts the work.
 
 ## State
 
@@ -119,7 +120,7 @@ sh verify.sh
 It runs `tests/skills-test.sh` (budgets, frontmatter, source lines, README index, reference reachability, rules length), `eval/selftest.sh` (the eval harness green and red paths), the agent-lab mock-model test and the omp guard test.
 
 - `hooks/pre-commit` runs `verify.sh`, or `VERIFY_CMD` when set. It is installed at `.git/hooks/pre-commit` on this machine; `.github/workflows/verify.yml` runs the same command in CI.
-- `eval/cases.jsonl` holds five fresh-session tasks with machine checks. `eval/run.sh` runs them in a temp repo; set `AGENT_CMD`, for example `AGENT_CMD='omp -p' sh eval/run.sh`.
+- `eval/cases.jsonl` holds eight fresh-session tasks with machine checks. `eval/run.sh` runs them in a temp repo; set `AGENT_CMD`, for example `AGENT_CMD='omp -p' sh eval/run.sh`.
 - `docs/CONSTRAINTS.md` is the quality floor `code-review` reads.
 - `rules/repo-AGENTS.md` is the per-repo rules template.
 - `models.md` is the routing policy, a measured model card and the configured roles.
@@ -212,7 +213,7 @@ The optional omp guard is not installed for the benchmark, so the vanilla arm st
 
 ## Context budget
 
-- 22 skills, 17 adapted and 5 original. Fewer descriptions than a full pack.
+- 23 skills, 17 adapted and 6 original. Fewer descriptions than a full pack.
 - A description is 35 words or fewer; a body is 150 lines or fewer.
 - Reference material (examples, formats, the agent-lab loop) loads only when its skill points at it.
 - Bulk work goes to subagents when available; the main thread keeps summaries, not raw output.
@@ -250,7 +251,7 @@ Small change? Skip `loop`: name `tdd`, `code-review` or `verify` directly.
 
 Every skill runs when you name it; its description also lets the runtime auto-invoke it. The table above is the full set. The phrases that route most often:
 
-`grill me about X` -> `grill-me` · `plan this spec` -> `planning-and-task-breakdown` · `build task 2 test-first` -> `tdd` · `review this branch` -> `code-review` · `try to break this diff` -> `interrogate` · `debate redteam @diff` -> `debate` · `does this work?` -> `verify` · `why is this failing?` -> `diagnosing-bugs` · `clean this prose` -> `unslop` · `this keeps happening` -> `retro` · `make verify work in this repo` -> `create-verification-skill` · `build an agent lab` -> `agent-lab`.
+`grill me about X` -> `grill-me` · `plan this spec` -> `planning-and-task-breakdown` · `build task 2 test-first` -> `tdd` · `review this branch` -> `code-review` · `try to break this diff` -> `interrogate` · `debate redteam @diff` -> `debate` · `does this work?` -> `verify` · `why is this failing?` -> `diagnosing-bugs` · `clean this prose` -> `unslop` · `this keeps happening` -> `retro` · `make verify work in this repo` -> `create-verification-skill` · `build an agent lab` -> `agent-lab` · `which skill do I use?` -> `router`.
 
 For a docs question use `research`; to learn a topic use `teach`; to be drilled use `socratic-tutor`; to pin a term or a decision use `domain-modeling`; to pick a direction use `prototype`; when a fan-out is safe use `swarm`; when a design rule is unclear use `principles`; when editing a skill or `AGENTS.md` use `writing-for-agents`.
 

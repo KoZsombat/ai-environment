@@ -7,7 +7,9 @@ description: Diagnose a hard bug or regression with a tight red-capable loop, mi
 
 A discipline for hard bugs. Skip a phase only when you can justify it in one line.
 
-> Adapted from [mattpocock/skills](https://github.com/mattpocock/skills/blob/7dd7987c1ed67ba8703b93955830fc755546ec21/skills/engineering/diagnosing-bugs/SKILL.md), MIT. Changes: no bundled HITL script, local `docs/CONTEXT.md`, `tdd` for the regression test.
+> Adapted from [mattpocock/skills](https://github.com/mattpocock/skills/blob/7dd7987c1ed67ba8703b93955830fc755546ec21/skills/engineering/diagnosing-bugs/SKILL.md), MIT. Changes: no bundled HITL script, local `docs/CONTEXT.md`, regression test written first.
+
+Related: `tdd` (fallback: write the failing test first yourself)
 
 ## Redact
 
@@ -83,7 +85,7 @@ Tag every debug log with a unique prefix, e.g. `[DEBUG-a4f2]`, so cleanup is one
 
 ## Phase 5: Fix and regression test
 
-Write the regression test before the fix, but only at a **correct seam**: one that exercises the real bug pattern as it occurs at the call site. A too-shallow test gives false confidence. Use the `tdd` skill at that seam.
+Write the regression test before the fix, but only at a **correct seam**: one that exercises the real bug pattern as it occurs at the call site. A too-shallow test gives false confidence. Write the failing test first at that seam.
 
 If no correct seam exists, that is the finding: the architecture is preventing the bug from being locked down. Report it.
 

@@ -7,7 +7,9 @@ description: Adversarial review of a plan, decision or artifact across grill, re
 
 Argue against the decision, not the person. Sycophancy is the default failure of aligned models, and "be critical" wears off within one turn. Structural rules hold: objection first, claims tagged, falsifiers required.
 
-> Original to this repo. The mode contract follows the operating-model brief supplied with this repo. Use `interrogate` when an objection needs a run to prove it.
+> Original to this repo. The mode contract follows the operating-model brief supplied with this repo.
+
+Related: `grill-me` (fallback: interview the user yourself before writing the spec), `interrogate` (fallback: prove the objection with your own run), `socratic-tutor` (fallback: ask one question at a time yourself), `teach` (fallback: build the lessons and exercises yourself)
 
 ## Modes
 
@@ -50,7 +52,7 @@ debate judge      A: "use ts_rank"  B: "use SQLite FTS5"  --rubric correctness,c
 
 ## Boundaries
 
-- `grill-me` interviews before a spec; `debate grill` attacks a decision that is already on the table.
-- `interrogate` sends fresh adversaries at a diff and keeps only findings a run proves; `debate redteam` states the objection and its falsifier.
-- `socratic-tutor` tests understanding; `debate` tests a decision. Never use `debate` to learn.
-- `teach` builds a curriculum; `debate` does not.
+- Interviewing before a spec is a different job; grill mode attacks a decision already on the table.
+- Fresh adversaries on a diff keep only findings a run proves; redteam states the objection and its falsifier.
+- Testing understanding is a different job; a decision review never teaches.
+- A curriculum is a different job; a decision review does not build one.

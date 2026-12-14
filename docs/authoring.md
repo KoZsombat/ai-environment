@@ -30,7 +30,7 @@ An original skill says `> Original to this repo.` The line names the repo, the p
 - Description: 35 words or fewer.
 - Body: 150 lines or fewer, including the source line.
 - Reference material goes in a sibling file and is reached by a pointer. It loads only when needed.
-- 24 skills maximum. The current set has 22.
+- 26 skills maximum. The current set has 23.
 
 ## Shape
 
@@ -51,7 +51,9 @@ body          inputs, numbered steps, output contract, hard rules
 - No runtime names, model ids, hook names, MCP server names or installed paths.
 - No project-specific stack: no TypeScript, React, Next.js, Tailwind, framework or component-library rules.
 - No assumed non-interactive flags. If a command needs them, leave it to the user and say so.
-- Skills may name other skills (`loop` calls `tdd`); they must not depend on a tool that is not in the repo.
+- A skill body never names another skill. A cross-skill pointer is a backticked name on a `Related:` line, as `<skill> (fallback: <what to do when it is absent>)`, comma-separated with no commas inside the text.
+- A fallback is a concrete next action ("write the failing test yourself"), never "install it". `loop` alone composes steps and gives each delegation its fallback; `router` alone maps a request to a name. No other skill may treat a sibling as a prerequisite.
+- Skills must not depend on a tool that is not in the repo.
 - Subagents are optional. Every skill that fans out also has a serial fallback.
 
 ## State
@@ -83,4 +85,4 @@ Do not write to the repo root or the skill folder unless the user asks.
 sh tests/skills-test.sh
 ```
 
-The test checks the budget, frontmatter, source lines, forbidden runtime and stack tokens, the skill count, the README index, reference reachability and the rules line count. Then run the skill on a real task. A step that never changed an outcome is decoration; a description that never got matched means the wording is wrong.
+The test checks the budget, frontmatter, source lines, forbidden runtime and stack tokens, the skill count, the README index, reference reachability and the rules line count. It also fails on a skill named outside a `Related:` line (except in `loop` and `router`, and the source line) and on a `Related:` clause without a `fallback:`, with a self-test that proves both checks catch a violation. Then run the skill on a real task. A step that never changed an outcome is decoration; a description that never got matched means the wording is wrong.

@@ -11,11 +11,13 @@ One agent writes the code. A different agent writes every test, lint rule and st
 
 > Original to this repo. The split follows separation-of-duties practice: the party that produces work does not decide whether it is correct.
 
+Related: `grill-me` (fallback: run the interview yourself before writing the spec), `loop` (fallback: keep the spec and task state by hand), `code-review` (fallback: read the diff yourself after the build), `verify` (fallback: run the project's checks yourself from a clean state), `tdd` (fallback: build test-first yourself when the split is unavailable)
+
 ## Does not do
 
-- Not a spec: `grill-me` and the `loop` spec own the contract.
-- Not review: `code-review` reads the diff; this skill only builds.
-- Not final proof: `verify` runs the artifact from a clean state.
+- Not a spec: the interview and the spec own the contract.
+- Not review: review reads the diff; this skill only builds.
+- Not final proof: the verification step runs the artifact from a clean state.
 
 ## 1. Freeze the contract
 
@@ -23,7 +25,7 @@ Read `docs/specs/<slug>.md` (`Status: ready`, `ACCEPT:` present) and the agreed 
 
 - the public signatures the checks call: names, arguments, return shapes, error cases
 - the check files: test paths, lint/format/typecheck configs, fixtures, baselines
-- the exact commands and their pass condition: `ACCEPT:`, `verify`, one command per seam
+- the exact commands and their pass condition: `ACCEPT:`, the project's verify command, one command per seam
 
 Confirm the seam list with the user. No test at an unconfirmed seam. Add anything missing to the spec before either role starts. The contract is the only input both roles share.
 
@@ -73,11 +75,11 @@ Never settle a dispute by editing the check to match the code.
 
 ## 6. Hand off
 
-Run `verify` from a clean state. Prove ownership in the report: re-hash the frozen files and list any post-freeze change with its reason. Then `code-review` reads the diff; a check change inside the implementation window is a finding.
+Run the verification step from a clean state. Prove ownership in the report: re-hash the frozen files and list any post-freeze change with its reason. Then review reads the diff; a check change inside the implementation window is a finding.
 
 ## Serial fallback
 
-No subagents: use two separate fresh sessions with the same two briefs, test author first, and say "serial" in the report. If one context must write both, do not run this skill. Say the split is unavailable and build with `tdd`; a same-context pretend split is worse than no split because it looks independent.
+No subagents: use two separate fresh sessions with the same two briefs, test author first, and say "serial" in the report. If one context must write both, do not run this skill. Say the split is unavailable and build test-first; a same-context pretend split is worse than no split because it looks independent.
 
 ## Output
 
