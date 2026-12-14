@@ -69,7 +69,8 @@ def run_case(case: dict, agent_cmd: str, timeout: int) -> dict:
     work = pathlib.Path(tempfile.mkdtemp(prefix=f"eval-{case['id']}-"))
     repo = work / "repo"
     try:
-        shutil.copytree(FIXTURE, repo)
+        fixture = ROOT / case.get("fixture", "fixture")
+        shutil.copytree(fixture, repo)
         git(repo, "init", "-q")
         git(repo, "add", "-A")
         git(repo, "commit", "-qm", "baseline")

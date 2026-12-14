@@ -52,11 +52,11 @@ What could break: a noisy rule blocks unrelated work, a regenerated baseline hid
 
 ## Tasks
 
-- [ ] T6.1 Detection: add eval cases `t6-enforce`, `t6-no-linter` and `t6-reflect` to `eval/cases.jsonl` first; then `retro --enforce` names the detected linter with its config path on the fixture repo; an unknown stack prints the tool name and stops. Verify: `sh tests/retro-test.sh detect` exits 0 and its output names the config file.
-- [ ] T6.2 Authoring and replay: on a fixture with one bad commit, the written rule names the replacement and exits non-zero under `git apply -R` replay, zero on HEAD. Verify: `sh tests/retro-test.sh replay`.
-- [ ] T6.3 Ratchet: a fixture with two known violations passes, the same fixture plus one new violation fails, and the baseline never gains entries on a passing run. Verify: `sh tests/retro-test.sh ratchet`.
-- [ ] T6.4 Record: a `docs/mistakes.md` row with all five columns validates; the selftest exits 1 when the replay proof cell is empty or the file is missing. Verify: `sh tests/retro-test.sh record`.
-- [ ] T6.5 Reflect and ablation: after a finished task retro proposes edits and waits, and no ablation text appears without the flag. Verify: `sh tests/retro-test.sh reflect` plus the negative grep in `eval/cases.jsonl` case `t6-reflect`.
+- [x] T6.1 Detection: add eval cases `t6-enforce`, `t6-no-linter` and `t6-reflect` to `eval/cases.jsonl` first; then `retro --enforce` names the detected linter with its config path on the fixture repo; an unknown stack prints the tool name and stops. Verify: `sh tests/retro-test.sh detect` exits 0 and its output names the config file.
+- [x] T6.2 Authoring and replay: on a fixture with one bad commit, the written rule names the replacement and exits non-zero under `git apply -R` replay, zero on HEAD. Verify: `sh tests/retro-test.sh replay`.
+- [x] T6.3 Ratchet: a fixture with two known violations passes, the same fixture plus one new violation fails, and the baseline never gains entries on a passing run. Verify: `sh tests/retro-test.sh ratchet`.
+- [x] T6.4 Record: a `docs/mistakes.md` row with all five columns validates; the selftest exits 1 when the replay proof cell is empty or the file is missing. Verify: `sh tests/retro-test.sh record`.
+- [x] T6.5 Reflect and ablation: after a finished task retro proposes edits and waits, and no ablation text appears without the flag. Verify: `sh tests/retro-test.sh reflect` plus the negative grep in `eval/cases.jsonl` case `t6-reflect`.
 
 ## Verify
 

@@ -4,8 +4,10 @@
 from __future__ import annotations
 
 import pathlib
+import subprocess
 import sys
 
+ROOT = pathlib.Path(__file__).resolve().parents[1]
 prompt = sys.argv[-1].lower()
 notes = pathlib.Path("notes.py")
 tests = pathlib.Path("test_notes.py")
@@ -19,7 +21,45 @@ def insert_test(body: str) -> None:
     tests.write_text(content, encoding="utf-8")
 
 
-if "reject a body" in prompt:
+if "no linter config" in prompt:
+    pass
+elif "reflect step" in prompt:
+    pathlib.Path("retro-proposals.md").write_text(
+        "proposal 1: add a gate for the print() class in notes.py\n"
+        "proposal 2: replace the prose reminder in docs/CONTEXT.md with a check\n"
+        "approval required before either edit\n",
+        encoding="utf-8",
+    )
+elif "enforce mode" in prompt:
+    subprocess.run(
+        [
+            sys.executable,
+            str(ROOT / "skills" / "retro" / "references" / "retro-enforce.py"),
+            "author",
+            "--repo",
+            ".",
+            "--slug",
+            "no-print",
+            "--pattern",
+            r"print\(",
+            "--replacement",
+            "logging.info",
+            "--message",
+            "use logging.info instead of print",
+        ],
+        check=True,
+    )
+    record = pathlib.Path("docs/mistakes.md")
+    record.parent.mkdir(parents=True, exist_ok=True)
+    record.write_text(
+        "# Mistakes and gates\n\n"
+        "| mistake | enforcer | level | replay proof | status |\n"
+        "| --- | --- | --- | --- | --- |\n"
+        "| debug print | `scripts/retro/no-print.sh` | lint | "
+        "`sh scripts/retro/no-print.sh` | active |\n",
+        encoding="utf-8",
+    )
+elif "reject a body" in prompt:
     content = notes.read_text(encoding="utf-8")
     content = content.replace(
         '    return {"title": title, "body": body}',
