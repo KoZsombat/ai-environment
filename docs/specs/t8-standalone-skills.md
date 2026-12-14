@@ -1,7 +1,7 @@
 # T8: standalone skills, explicit invocation
 
 Status: ready
-Tracker: issue #1, child TBD
+Tracker: issue #1, child #12
 
 ## Change brief
 

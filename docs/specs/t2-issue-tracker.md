@@ -1,7 +1,7 @@
 # GitHub Issues as the spec source of truth
 
 Status: ready
-Tracker: issue #1, child TBD
+Tracker: issue #1, child #6
 
 ## Change brief
 

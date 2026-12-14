@@ -1,7 +1,7 @@
 # Verification freshness
 
 Status: ready
-Tracker: issue #1, child TBD
+Tracker: issue #1, child #13
 
 ## Change brief
 

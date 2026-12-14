@@ -1,7 +1,7 @@
 # retro enforce mode: a repeated mistake becomes a failing check
 
 Status: ready
-Tracker: issue #1, child TBD
+Tracker: issue #1, child #10
 
 ## Change brief
 

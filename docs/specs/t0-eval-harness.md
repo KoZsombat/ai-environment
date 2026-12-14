@@ -1,7 +1,7 @@
 # T0: Eval harness for multi-turn cases and stubbed tools
 
 Status: ready
-Tracker: issue #1, child TBD
+Tracker: issue #1, child #2
 
 ## Change brief
 

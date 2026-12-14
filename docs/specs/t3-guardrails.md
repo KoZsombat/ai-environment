@@ -1,6 +1,6 @@
 # T3 Guardrails: one policy, two runtimes, prod in the deny list
 Status: ready
-Tracker: issue #1, child TBD
+Tracker: issue #1, child #7
 
 ## Change brief
 

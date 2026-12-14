@@ -1,7 +1,7 @@
 # grill-me: decisions first, a plain-language brief, then the spec
 
 Status: ready
-Tracker: issue #1, child TBD
+Tracker: issue #1, child #3
 
 ## Change brief
 

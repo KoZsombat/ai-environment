@@ -1,6 +1,6 @@
 # Cross-model review and cost policy
 Status: ready
-Tracker: issue #1, child TBD
+Tracker: issue #1, child #8
 
 ## Change brief
 
