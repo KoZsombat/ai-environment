@@ -358,26 +358,65 @@ def main() -> int:
         raise SystemExit("--replicates must be at least 1")
 
     label = args.label or f"task{args.task}-{args.model.split('/')[-1]}-{args.mode}"
-    out_dir = RUNS / label
-    if out_dir.exists():
-        shutil.rmtree(out_dir)
+    out_root = RUNS / label
+    if out_root.exists():
+        shutil.rmtree(out_root)
 
+    modes = modes_for(args.mode)
+    cells = []
+    for mode in modes:
+        out_dir = out_root if len(modes) == 1 else out_root / mode
+        cell = run_cell(args.task, args.model, mode, replicates, args.timeout, out_dir)
+        cells.append(cell)
+
+    if len(cells) == 1:
+        result: dict[str, object] = cells[0]
+    else:
+        result = {
+            "task": args.task,
+            "model": args.model,
+            "mode": args.mode,
+            "replicates": replicates,
+            "cells": [
+                {
+                    "mode": cell["mode"],
+                    "summary": cell["summary"],
+                    "acceptance": cell["acceptance"],
+                    "timedOut": cell["timedOut"],
+                    "dir": str(out_root / cell["mode"]),
+                }
+                for cell in cells
+            ],
+            "timedOut": sum(int(cell["timedOut"]) for cell in cells),
+        }
+        (out_root / "summary.json").write_text(json.dumps(result, indent=2), encoding="utf-8")
+    print(json.dumps(result, indent=2))
+    return 0 if result["timedOut"] == 0 else 1
+
+
+def modes_for(mode: str) -> list[str]:
+    return ["vanilla", "environment"] if mode == "both" else [mode]
+
+
+def run_cell(
+    task: str, model: str, mode: str, replicates: int, timeout: int, out_dir: pathlib.Path
+) -> dict:
     runs = []
     for replicate in range(1, replicates + 1):
         target = out_dir if replicates == 1 else out_dir / f"replicate-{replicate}"
-        metrics = run_once(args.task, args.model, args.mode, args.timeout, target)
+        metrics = run_once(task, model, mode, timeout, target)
         runs.append(metrics)
         print(
-            f"run {replicate}/{replicates}  task {args.task}  {args.model}  {args.mode}  "
+            f"run {replicate}/{replicates}  task {task}  {model}  {mode}  "
             f"{metrics['wallSeconds']}s  acceptance {metrics['acceptance']['exit']}  "
             f"tokens {metrics['usage']['total']}",
             flush=True,
         )
 
     result: dict[str, object] = {
-        "task": args.task,
-        "model": args.model,
-        "mode": args.mode,
+        "task": task,
+        "model": model,
+        "mode": mode,
         "replicates": len(runs),
         "summary": summarize(runs),
         "acceptance": {
@@ -400,8 +439,7 @@ def main() -> int:
         ],
     }
     (out_dir / "summary.json").write_text(json.dumps(result, indent=2), encoding="utf-8")
-    print(json.dumps(result, indent=2))
-    return 0 if result["timedOut"] == 0 else 1
+    return result
 
 
 if __name__ == "__main__":

@@ -44,7 +44,7 @@ Record one line per pattern in the spec's `## Decided`: `Exemplar: <pattern> -> 
 
 ## Change brief
 
-Before writing any file, show the brief: at most 10 lines, four labeled lines, plain language, no jargon.
+Before writing any file, show the brief: at most 10 lines, four labeled lines, plain language, no jargon. Start the chat reply with `Change brief` on its own line.
 
 ```text
 Problem: <what is wrong today>
