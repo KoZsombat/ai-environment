@@ -1,6 +1,6 @@
 # T0: Eval harness for multi-turn cases and stubbed tools
 
-Status: ready
+Status: done
 Tracker: issue #1, child #2
 
 ## Change brief
@@ -55,11 +55,11 @@ An offline `sh eval/selftest.sh` exits 0 only when all of these hold:
 
 ## Tasks
 
-- [ ] Teach `run_case` to run `turns` sequentially in the same repo. The first prompt keeps the skill envelope; follow-ups are verbatim. Evidence: e5 runs two turns and its transcript has `## turn 1`.
-- [ ] Add `eval/bin/gh`, prepend it to `PATH`, set `EVAL_TOOL_LOG`, and copy the log into the transcript. Evidence: selftest finds `gh issue list` in the rendered log.
-- [ ] Add turn/case `forbid` commands and the `fixture` overlay; a forbidden success fails the case. Evidence: the early-writer e5 fails on the turn-1 forbid.
-- [ ] Rework e5 and the fake-agent for questions-first: ask, answer, confirm, then write a draft with `## Change brief` first and one `ACCEPT:` line. Evidence: the two turns and the final check pass.
-- [ ] Keep `eval/selftest.sh` as the proof: green e5, red e1, red early-writer e5, plus assertions on the transcript, tool log and fixture marker.
+- [x] Teach `run_case` to run `turns` sequentially in the same repo. The first prompt keeps the skill envelope; follow-ups are verbatim. Evidence: e5 runs two turns and its transcript has `## turn 1`.
+- [x] Add `eval/bin/gh`, prepend it to `PATH`, set `EVAL_TOOL_LOG`, and copy the log into the transcript. Evidence: selftest finds `gh issue list` in the rendered log.
+- [x] Add turn/case `forbid` commands and the `fixture` overlay; a forbidden success fails the case. Evidence: the early-writer e5 fails on the turn-1 forbid.
+- [x] Rework e5 and the fake-agent for questions-first: ask, answer, confirm, then write a draft with `## Change brief` first and one `ACCEPT:` line. Evidence: the two turns and the final check pass.
+- [x] Keep `eval/selftest.sh` as the proof: green e5, red e1, red early-writer e5, plus assertions on the transcript, tool log and fixture marker.
 
 ## Verify
 
