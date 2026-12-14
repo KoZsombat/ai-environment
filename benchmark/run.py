@@ -7,10 +7,12 @@ usage:
   python benchmark/run.py --task 2 --mode both --replicates 3 --label task2-both
 
 Task 1 builds a fresh app from TASK.md. Task 2 starts from the checked-in app in
-benchmark/fixtures/task2/ and adds overdraft limits, so the result covers change
-work as well as greenfield builds. Every arm starts from an empty temp copy; the
-vanilla arm disables skills, rules and context files. Both use --no-session so
-context does not carry between runs.
+benchmark/fixtures/task2/ and adds per-account overdraft limits, idempotent
+withdrawals keyed by a client request id, and an in-place migration of a
+pre-change database, so the result covers change work as well as greenfield
+builds. Every arm starts from an empty temp copy; the vanilla arm disables
+skills, rules and context files. Both use --no-session so context does not carry
+between runs.
 
 --plan prints the 12-cell matrix (2 models x 2 tasks x 3 replicates); it calls no
 model and needs no network.
