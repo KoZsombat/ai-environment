@@ -86,3 +86,14 @@ This is a snapshot of one machine. The routing policy above is the durable part;
 Default panel size: 2 reviewers, one per family.
 
 Family is read from the Family column, never guessed from a model id. A runtime that hides its model or family prints `unknown`; `unknown` is not a family and never counts as a second one. Model ids age: the Family column and the fallback are the durable parts.
+
+## Build panel
+
+`split-build` puts its two roles on different model families. Family is read from this table, never guessed.
+
+| Role | Model | Family | Effort |
+| --- | --- | --- | --- |
+| test-author | `review/claude` | Anthropic | high |
+| implementer | `code/deepseek` | DeepSeek | high |
+
+The orchestrator may be either family. If only one family is available, do not run `split-build`: use `tdd` and disclose that the cross-family split was not met.

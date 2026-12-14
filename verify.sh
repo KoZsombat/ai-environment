@@ -6,6 +6,7 @@ PYTHON=${PYTHON:-$(command -v python3 || command -v python)}
 sh "$ROOT/tests/skills-test.sh"
 sh "$ROOT/tests/change-safety-test.sh"
 sh "$ROOT/tests/review-panel-test.sh"
+sh "$ROOT/tests/split-build-test.sh"
 sh "$ROOT/tests/retro-test.sh"
 sh "$ROOT/tests/install-test.sh"
 sh "$ROOT/tests/tracker-test.sh"
