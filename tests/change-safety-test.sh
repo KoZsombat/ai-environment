@@ -94,7 +94,7 @@ with open(path, encoding="utf-8") as handle:
 case = next((item for item in cases if item.get("id") == "t7-characterize"), None)
 assert case is not None, "no t7-characterize case"
 assert case.get("skill") == "tdd", "skill must be tdd"
-task = case["task"].lower()
+task = (case.get("prompt") or case["task"]).lower()
 assert "characterization test" in task, "task must ask for a characterization test"
 assert "review.md" in task, "task must ask for REVIEW.md"
 assert "git log" in case["check"], "check must pin the commit order"

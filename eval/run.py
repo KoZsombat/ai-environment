@@ -86,7 +86,7 @@ def turn_specs(case: dict) -> list[dict]:
     """The full prompt sequence. `task` is the single turn when `turns` is absent."""
     turns = case.get("turns")
     if not turns:
-        return [{"prompt": case["task"], "forbid": []}]
+        return [{"prompt": case.get("prompt") or case["task"], "forbid": []}]
     specs = []
     for number, item in enumerate(turns, 1):
         if isinstance(item, str):
@@ -310,7 +310,7 @@ def main() -> int:
             raise SystemExit(f"no cases matched: {', '.join(sorted(wanted))}")
     if args.list:
         for case in cases:
-            print(f"{case['id']}\t{case.get('skill', '-')}\t{case['task']}")
+            print(f"{case['id']}\t{case.get('skill', '-')}\t{case.get('prompt') or case['task']}")
         return 0
 
     agent_cmd = os.environ.get("AGENT_CMD", "").strip()

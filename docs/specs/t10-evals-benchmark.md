@@ -1,6 +1,6 @@
 # Evals and a trustworthy benchmark
 
-Status: ready
+Status: done
 Tracker: issue #1, child #4
 
 ## Change brief
@@ -56,11 +56,11 @@ The published benchmark rests on one run per arm and one greenfield task, so a d
 
 ## Tasks
 
-- [ ] Add the missing per-task cases (e1–e5 stay; T0 owns turns, stubs, transcript and negative checks), write `eval/coverage-test.sh`, and wire it into `verify.sh`.
-- [ ] Write `benchmark/CHECKLIST.md` with one checkable row per publication rule (runs, model match, task/fixture identity, acceptance, cost source, evidence seed, secrets, red→green) and link it from the README.
-- [ ] Add `--task`, `--model`, `--replicates` and `--plan` to `benchmark/run.py`, emit median and min–max in `summary.json`, add the task-2 fixture and change task, and make `--plan` print 12 cells for 2 models × 2 tasks × 3 replicates.
-- [ ] Add `.github/workflows/benchmark.yml`: `workflow_dispatch` only, inputs for models, tasks and replicates, a secret gate that skips cleanly with a notice, and artifact upload; no push or pull-request trigger.
-- [ ] Add the README Runs column and the 1-run/directional labels, remove the benchmark-efficiency row from `docs/CONSTRAINTS.md`, and add `eval/coverage-test.sh` to `verify.sh`.
+- [x] Add the missing per-task cases (e1–e5 stay; T0 owns turns, stubs, transcript and negative checks), write `eval/coverage-test.sh`, and wire it into `verify.sh`.
+- [x] Write `benchmark/CHECKLIST.md` with one checkable row per publication rule (runs, model match, task/fixture identity, acceptance, cost source, evidence seed, secrets, red→green) and link it from the README.
+- [x] Add `--task`, `--model`, `--replicates` and `--plan` to `benchmark/run.py`, emit median and min–max in `summary.json`, add the task-2 fixture and change task, and make `--plan` print 12 cells for 2 models × 2 tasks × 3 replicates.
+- [x] Add `.github/workflows/benchmark.yml`: `workflow_dispatch` only, inputs for models, tasks and replicates, a secret gate that skips cleanly with a notice, and artifact upload; no push or pull-request trigger.
+- [x] Add the README Runs column and the 1-run/directional labels, remove the benchmark-efficiency row from `docs/CONSTRAINTS.md`, and add `eval/coverage-test.sh` to `verify.sh`.
 
 ## Verify
 

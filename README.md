@@ -117,10 +117,10 @@ One command:
 sh verify.sh
 ```
 
-It runs `tests/skills-test.sh` (budgets, frontmatter, source lines, README index, reference reachability, rules length), `tests/install-test.sh`, `tests/feature-map-test.sh` (a stale feature map warns and exits 0), `eval/selftest.sh` (the eval harness green and red paths), the agent-lab mock-model test and the omp guard test.
+It runs `tests/skills-test.sh` (budgets, frontmatter, source lines, README index, reference reachability, rules length), `tests/install-test.sh`, `tests/change-safety-test.sh`, `tests/review-panel-test.sh`, `tests/retro-test.sh`, `tests/tracker-test.sh`, `tests/feature-map-test.sh` (a stale feature map warns and exits 0), `eval/selftest.sh` (the eval harness green and red paths), `eval/coverage-test.sh` (one case per task T1–T12), the 12-cell benchmark plan, the agent-lab mock-model test and both guard suites.
 
 - `hooks/pre-commit` runs `verify.sh`, or `VERIFY_CMD` when set. It is installed at `.git/hooks/pre-commit` on this machine; `.github/workflows/verify.yml` runs the same command in CI.
-- `eval/cases.jsonl` holds the fresh-session tasks with machine checks. `eval/run.sh` runs them in a temp repo; set `AGENT_CMD`, for example `AGENT_CMD='omp -p' sh eval/run.sh`. A case can script `turns`, overlay a per-case `fixture` and declare `forbid` commands that must fail; each run writes `eval/.artifacts/<id>.md`, and `eval/bin/gh` is an offline logging stub.
+- `eval/cases.jsonl` holds one machine-checked case per epic task T1–T12 plus e1–e5. `eval/coverage-test.sh` fails when a task has no case. `eval/run.sh` runs them in a temp repo; set `AGENT_CMD`, for example `AGENT_CMD='omp -p' sh eval/run.sh`. A case can script `turns`, overlay a per-case `fixture` and declare `forbid` commands that must fail; each run writes `eval/.artifacts/<id>.md`, and `eval/bin/gh` is an offline logging stub.
 - `docs/CONSTRAINTS.md` is the quality floor `code-review` reads.
 - `rules/repo-AGENTS.md` is the per-repo rules template.
 - `models.md` is the routing policy, a measured model card and the configured roles.

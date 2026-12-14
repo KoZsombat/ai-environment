@@ -11,6 +11,8 @@ sh "$ROOT/tests/install-test.sh"
 sh "$ROOT/tests/tracker-test.sh"
 sh "$ROOT/tests/feature-map-test.sh"
 sh "$ROOT/eval/selftest.sh"
+sh "$ROOT/eval/coverage-test.sh"
+"$PYTHON" "$ROOT/benchmark/run.py" --plan >/dev/null
 "$PYTHON" "$ROOT/skills/agent-lab/references/selftest.py"
 if command -v node >/dev/null 2>&1; then
   node --test "$ROOT/extras/omp/hooks/pre/guard.test.mjs" \

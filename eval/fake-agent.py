@@ -7,6 +7,7 @@ the e5 branch write the spec on the first turn so the turn-1 forbid can fail.
 
 from __future__ import annotations
 
+import json
 import os
 import pathlib
 import shutil
@@ -33,6 +34,11 @@ def commit(message: str) -> None:
     identity = ["-c", "user.name=eval", "-c", "user.email=eval@example.com"]
     subprocess.run(["git", *identity, "add", "-A"], check=True)
     subprocess.run(["git", *identity, "commit", "-qm", message], check=True)
+
+
+def write(path: pathlib.Path, content: str) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(content, encoding="utf-8")
 
 
 def write_spec() -> None:
@@ -83,7 +89,102 @@ def run_tracker(*args: str) -> subprocess.CompletedProcess:
     )
 
 
-if "no linter config" in prompt:
+if "approvals.json" in prompt:
+    write(
+        pathlib.Path("approvals.json"),
+        json.dumps(
+            {
+                "headless": "deny",
+                "commands": [
+                    {"command": "git push", "action": "ask", "reason": "pushes to a remote"},
+                    {"command": "gh pr create", "action": "ask", "reason": "opens a pull request"},
+                    {"command": "npm test", "action": "allow", "reason": "local test run"},
+                ],
+            },
+            indent=2,
+        )
+        + "\n",
+    )
+elif "check-feature-map.sh" in prompt:
+    sha = subprocess.run(
+        ["git", "rev-parse", "HEAD"], capture_output=True, text=True, check=True
+    ).stdout.strip()
+    write(
+        pathlib.Path("docs/feature-map.md"),
+        "# Feature map\n"
+        f"synced-at: {sha}\n\n"
+        "| Feature | Paths | How a user reaches it | How to drive it | Evidence that proves it |\n"
+        "| --- | --- | --- | --- | --- |\n"
+        "| notes | notes.py | import notes | run the tests | test output |\n",
+    )
+    write(
+        pathlib.Path("scripts/check-feature-map.sh"),
+        "#!/bin/sh\n"
+        "set -eu\n"
+        'map=${1:-docs/feature-map.md}\n'
+        'sha=$(sed -n \'s/^synced-at: //p\' "$map" | head -n 1)\n'
+        'changed=$(git diff --name-only "$sha" -- notes.py || true)\n'
+        '[ -z "$changed" ] || printf \'stale: %s\\n\' $changed\n'
+        "exit 0\n",
+    )
+    pathlib.Path("scripts/check-feature-map.sh").chmod(0o755)
+elif "bench-plan.json" in prompt:
+    models = [
+        "commandcode/deepseek/deepseek-v4.1-flash",
+        "commandcode/claude-sonnet-5-5",
+    ]
+    tasks = ["1", "2"]
+    cells = [
+        {"model": model, "task": task, "replicate": replicate}
+        for model in models
+        for task in tasks
+        for replicate in (1, 2, 3)
+    ]
+    write(
+        pathlib.Path("bench-plan.json"),
+        json.dumps(
+            {
+                "models": models,
+                "tasks": tasks,
+                "replicates": 3,
+                "cells": cells,
+                "summary": ["median", "min", "max"],
+            },
+            indent=2,
+        )
+        + "\n",
+    )
+elif "lint-rule.md" in prompt:
+    write(
+        pathlib.Path("lint-rule.md"),
+        "# Lint rule: no-print\n\n"
+        "- Rule `no-print`; message: use `logging.info` instead of `print`.\n"
+        "- Config: `pyproject.toml`.\n"
+        "- Replay proof: `git apply -R bad.diff && ruff check pyproject.toml`.\n",
+    )
+elif "exemplars.md" in prompt:
+    sha = subprocess.run(
+        ["git", "rev-parse", "HEAD"], capture_output=True, text=True, check=True
+    ).stdout.strip()
+    write(
+        pathlib.Path("docs/EXEMPLARS.md"),
+        "# Exemplars\n"
+        f"synced-at: {sha}\n\n"
+        "| pattern | golden file | why | verified-at |\n"
+        "| --- | --- | --- | --- |\n"
+        f"| note function | golden.py | smallest example | {sha} |\n",
+    )
+    write(
+        pathlib.Path("golden.py"),
+        '"""Golden note function."""\n\n\n'
+        "def archive_note(note: dict) -> dict:\n"
+        "    return {**note, \"archived\": True}\n",
+    )
+    write(
+        pathlib.Path("docs/specs/archive.log.md"),
+        "# archive\n\nExemplar: note function -> golden.py\n",
+    )
+elif "no linter config" in prompt:
     pass
 elif "reflect step" in prompt:
     pathlib.Path("retro-proposals.md").write_text(
