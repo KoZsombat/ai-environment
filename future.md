@@ -94,3 +94,17 @@ Still open, in order:
 5. Adherence in CI: it is on demand because it needs a model; decide whether a nightly or label-triggered run is worth the cost.
 6. Skill count stays 24 (the test cap is 26). A new gap extends an existing skill or adds a script, never a skill.
 7. `models.md`: add measured cards per model actually used; per-run provider tokens still report 0 input, so the loop's cost line stays `not measured` unless the host fixes it.
+
+### Task 1 cost and skill coverage (2026-12-14)
+
+Recorded cause: the benchmark prompt named `tdd` and `verify`; the environment agent read both on task 1 and added `diagnosing-bugs` on task 2. Task 1 used 32 turns, 54 tool calls and 1.95M tokens / 327.5 s; vanilla used 21 / 22 / 0.54M / 151.7 s; both 14/14. The extra cost was the test-first plus live-artifact verification, not the app.
+
+Fix ideas:
+
+1. Right-size `verify`: start with the ticket's `ACCEPT:` command; add a live/artifact check only when the acceptance does not exercise the runtime; do not re-run a passing suite.
+2. Benchmark prompt: stop naming the skills (or make it conditional) and let the agent route from descriptions; otherwise the run measures prompted skills, not the environment. Re-run after the change.
+3. Budget guard: record turns and tool calls in the result; fail or flag a cell that spends 30%+ more without an acceptance gain.
+4. Skill coverage: the prompt names 2-3 skills, so the run uses 2-3. Add a task that exercises `code-review`, `retro` or `split-build` (a diff/PR or repeated-mistake workflow), or let the agent route; record the `skill://` reads per run.
+5. Keep both task types; no aggregate. Task 1 is the loss, task 2 the win.
+
+The repo has 24 skills, not 27; the test cap is 26 (`tests/skills-test.sh`).
