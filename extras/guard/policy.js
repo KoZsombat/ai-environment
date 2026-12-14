@@ -16,6 +16,10 @@ const ABS_PATH = /(?:[A-Za-z]:[\\/][^\s"'|;&)]+|~[\\/][^\s"'|;&)]+|\/[^\s"'|;&)]
 const APPROVALS = [
   { id: "git-push", test: /\bgit\s+(?:-[Cc]\s+\S+\s+)*push\b/i },
   { id: "gh-pr-create", test: /\bgh\s+pr\s+create\b/i },
+  { id: "gh-pr-merge", test: /\bgh\s+pr\s+merge\b/i },
+  { id: "gh-repo-edit", test: /\bgh\s+repo\s+edit\b/i },
+  { id: "gh-repo-delete", test: /\bgh\s+repo\s+delete\b/i },
+  { id: "gh-api-write", test: /\bgh\s+api\b[^\n]*(?:(?:\s|^)(?:-X|--method)[\s=]+(?:POST|PUT|PATCH|DELETE)\b|\s(?:-f|--field)\s)/i },
   { id: "npm-publish", test: /\bnpm\s+publish\b/i },
   { id: "docker-push", test: /\bdocker\s+push\b/i },
   { id: "gh-release", test: /\bgh\s+release\b/i },
@@ -32,6 +36,10 @@ const APPROVALS = [
 const LABELS = {
   "git-push": "git push",
   "gh-pr-create": "gh pr create",
+  "gh-pr-merge": "gh pr merge",
+  "gh-repo-edit": "gh repo edit",
+  "gh-repo-delete": "gh repo delete",
+  "gh-api-write": "gh api write",
   "npm-publish": "npm publish",
   "docker-push": "docker push",
   "gh-release": "gh release",
