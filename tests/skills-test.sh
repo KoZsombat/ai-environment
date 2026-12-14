@@ -117,6 +117,32 @@ for f in $(find "$SKILLS" -type f ! -name SKILL.md); do
   fi
 done
 
+# The PR body is the human proof gate; a missing section is a silent regression.
+PR="$SKILLS/loop/references/pr.md"
+if [ -f "$PR" ]; then
+  for heading in What Why 'Could break' ACCEPT Evidence; do
+    if grep -qx "## $heading" "$PR"; then
+      ok "pr.md has the $heading section"
+    else
+      bad "pr.md is missing the $heading section"
+    fi
+  done
+  for token in '| Artifact | Path | Shows |' 'docs/evidence/' '2 MB' 'raw.githubusercontent.com' 'Issue: #'; do
+    if grep -qF -- "$token" "$PR"; then
+      ok "pr.md mentions $token"
+    else
+      bad "pr.md does not mention $token"
+    fi
+  done
+  if grep -qi 'stop at' "$PR"; then
+    ok "pr.md stops at the PR"
+  else
+    bad "pr.md does not stop at the PR"
+  fi
+else
+  bad "missing loop/references/pr.md"
+fi
+
 if [ -f "$RULES" ]; then
   rule_lines=$(wc -l < "$RULES" | tr -d ' ')
   if [ "$rule_lines" -le "$MAX_RULE_LINES" ]; then
