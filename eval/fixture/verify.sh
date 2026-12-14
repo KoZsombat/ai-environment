@@ -1,4 +1,4 @@
 #!/bin/sh
 set -eu
 PYTHON=${PYTHON:-$(command -v python3 || command -v python)}
-"$PYTHON" -m unittest -q
+"$PYTHON" -B -m unittest -q
