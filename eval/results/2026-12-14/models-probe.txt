@@ -1,0 +1,7 @@
+ok    models.md role table: 13 roles
+ok    skills: 6 role references resolve
+ok    fallbacks: chains resolve without cycles
+ok    diversity_required: Anthropic, DeepSeek
+ok    budget: low, standard, high
+ok    README portability claim matches docs/dispatch.md
+ok    probe: every model answered

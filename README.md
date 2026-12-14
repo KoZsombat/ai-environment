@@ -249,6 +249,8 @@ Sources: `benchmark/runs/smoke-deepseek-t1/`, `benchmark/runs/smoke-deepseek-t1-
 
 Adherence, DeepSeek, n=11: **11/11** (1.0), re-run after routing prompts were scoped to this repo's skill catalog and the brief case stopped accepting a spec without the template order. Source: `eval/results/2026-12-14/adherence-commandcode-deepseek-deepseek-v4.1-flash.json`.
 
+Model probe: every role's model answered; source `eval/results/2026-12-14/models-probe.txt`.
+
 ## Maintenance
 
 - `sh scripts/prune-specs.sh --delete` removes done specs and their logs after the PR merges.
