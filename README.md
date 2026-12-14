@@ -2,7 +2,7 @@
 
 **Grill a problem into a spec. Approve it. One interactive loop builds, tests, reviews and proves it.**
 
-Twenty-four plain `SKILL.md` folders, seven original, seventeen adapted from four MIT-licensed packs. Rules, memory, a vendored starter, eval, a pre-commit gate and model routing.
+Twenty-four plain `SKILL.md` folders, seven original, seventeen adapted from four MIT-licensed packs (`tests/skills-test.sh` enforces the count; `NOTICE.md` lists the sources). Rules, memory, a vendored starter, eval, a pre-commit gate and model routing.
 
 ## What it is, and what it is not
 
