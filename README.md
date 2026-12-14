@@ -56,6 +56,8 @@ Small change? Skip the ceremony. Planning budget = probability the decision chan
 
 Seventeen adapted, seven original.
 
+Adapted copies with local edits: `code-review`, `create-verification-skill`, `diagnosing-bugs`, `domain-modeling`, `grill-me`, `interrogate`, `planning-and-task-breakdown`, `research`, `retro`, `tdd`, `teach`, `writing-for-agents`. The other five adapted copies are unmodified; `NOTICE.md` lists every source and the change policy.
+
 | Skill | Use it when | Source |
 | --- | --- | --- |
 | `loop` | A feature needs the full path from request to verified done | original |
@@ -232,6 +234,21 @@ python benchmark/report.py benchmark/runs/<vanilla-label> benchmark/runs/<enviro
 
 `report.py` prints each arm's acceptance pass rate next to its median wall time and token count, with the shared model id and run count. [`benchmark/CHECKLIST.md`](benchmark/CHECKLIST.md) gates publication; a row without evidence means the number stays unpublished. No v2 run is recorded in this repository yet, so no v2 number is quoted here.
 
+### Measured runs (2026-12-14)
+
+Smoke benchmark, DeepSeek `commandcode/deepseek/deepseek-v4.1-flash`, one replicate per arm. Claude is unmeasured; the quota was not available.
+
+| Task | Arm | Acceptance | Tokens | Wall | Cost |
+| --- | --- | --- | --- | --- | --- |
+| 1 | environment | 14/14 | 1,953,219 | 327.5 s | $0.039542 |
+| 1 | vanilla | 14/14 | 537,135 | 151.7 s | $0.015201 |
+| 2 | environment | 19/19 | 1,659,242 | 223.0 s | $0.027266 |
+| 2 | vanilla | 19/19 | 2,451,732 | 278.0 s | $0.044636 |
+
+Sources: `benchmark/runs/smoke-deepseek-t1/`, `benchmark/runs/smoke-deepseek-t1-vanilla/`, `benchmark/runs/smoke-deepseek-t2/`. n=1; wall includes machine contention.
+
+Adherence, DeepSeek, n=11: **9/11** (0.818). The two failures: a routing prompt chose the ambient `humanizer` over this repo's `unslop`, and a generated spec missed the `## Change brief` / `## Problem` order check. Source: `eval/results/2026-12-14/adherence-commandcode-deepseek-deepseek-v4.1-flash.json`.
+
 ## Maintenance
 
 - `sh scripts/prune-specs.sh --delete` removes done specs and their logs after the PR merges.
@@ -318,7 +335,7 @@ Three axes matter more than a feature count: breadth, on-ramp, and evidence.
 
 ## Attribution
 
-Each copied skill starts with a source line naming the upstream repo, commit, license and changes. `NOTICE.md` lists every source; `licenses/` holds the full MIT texts. The pinned commits are in `NOTICE.md`.
+The repo itself is released under the MIT license; see `LICENSE`. Each copied skill starts with a source line naming the upstream repo, commit, license and changes. `NOTICE.md` lists every source; `licenses/` holds the full MIT texts. The pinned commits are in `NOTICE.md`.
 
 ## Why these skills
 

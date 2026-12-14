@@ -1,31 +1,87 @@
 # Changelog
 
-User-visible changes to this repo. Format follows Keep a Changelog; entries
-land under Unreleased until a release is cut.
+User-visible changes to this repo. Format follows Keep a Changelog; versions
+follow Semantic Versioning.
 
-## [Unreleased]
+## [0.1.0] - 2026-12-14
+
+First release: a portable skill set and operating kit for AI coding agents.
+Plain `SKILL.md` files, deterministic gates, local state, no runtime lock-in.
 
 ### Added
 
-- `docs/QUICKSTART.md`: a five-minute path through install, one skill alone on
-  a toy repo (`tdd`) and the full loop on a toy task.
-- CI job `install-smoke`: installs with `install.sh` into a throwaway `HOME`,
-  prints time to first success, and fails when the installed skill count does
-  not match `--list`.
-- `CHANGELOG.md`.
+- **24 skills**: 17 adapted from four MIT-licensed packs (mattpocock/skills,
+  addyosmani/agent-skills, cursor/plugins pstack, janestreet/agent_skills) and
+  7 original. Every copy keeps a source line; `NOTICE.md` pins the commits and
+  `licenses/` carries the texts.
+- **The loop**: `grill-me` (rounds, a plain-language change brief, a draft spec,
+  confirmation), optional GitHub-issue approval, `planning-and-task-breakdown`,
+  `tdd`, `split-build` across two model families, `code-review`/`interrogate`/
+  `debate`, `verify`, a PR body with evidence, and `retro` that turns a repeated
+  mistake into a lint or test with a replay proof.
+- **State**: `docs/specs/` (spec + log), `docs/CONTEXT.md`, `docs/decisions.md`,
+  `docs/mistakes.md`, `docs/CONSTRAINTS.md`, `docs/feature-map.md` with
+  `synced-at`, `docs/EXEMPLARS.md`, and an optional `docs/tracker.md` plus
+  `scripts/tracker.sh` for GitHub Issues (label + body-hash gate, local fallback).
+- **Verification**: `verify.sh` runs the skill budgets, install, model policy,
+  change safety, review panel, retro, tracker, feature-map freshness, exemplars,
+  eval self-test and coverage, the benchmark plan and both guard suites; a git
+  pre-commit hook and CI run the same gate.
+- **Eval harness**: 28 deterministic cases, a fake agent, `gh` stub, scripted
+  turns, per-case fixtures, forbid checks and transcripts; an adherence suite
+  (routing + behavior) runs on demand against a real model.
+- **Benchmark**: vanilla and environment arms, 14/19 acceptance checks per task,
+  two tasks (one edits an existing app), recorded usage and cost, a 12-cell plan,
+  a report script and a publication checklist.
+- **Guard**: one policy behind omp and Claude Code adapters; secret paths and
+  `.env`, destructive commands, a prod deny list, `git push`/`gh pr create`
+  approval, and a headless deny that prints the command. Not a sandbox.
+- **Model policy**: human panels plus a machine-readable role table (family,
+  model, effort, fallback chain, diversity), a dispatch contract, a budget knob,
+  a host capability matrix, `scripts/models-check.sh`, and an opt-in probe.
+- **Install**: `install.sh` for omp and plain copy, `--no-omp`, `--no-claude`,
+  `--no-skills`, `--list` (count + hooks), a clean uninstall, `docs/QUICKSTART.md`,
+  and a CI `install-smoke` job with time to first success.
+- **Original tools**: `agent-lab` (allowlisted tool loop with budgets),
+  `research`, `teach`, `unslop`, `writing-for-agents`, `domain-modeling`,
+  `principles`, `create-verification-skill`, `bootstrap` with a vendored starter,
+  and a name-invoked `router`.
+- **Attribution**: `NOTICE.md`, per-skill source lines, and `licenses/` for every
+  upstream pack. Released under the MIT license.
+- **Docs**: README comparison axes (breadth, on-ramp, evidence), an honest
+  "when to prefer pstack or Matt's pack" section, architecture decisions and the
+  open items list in `future.md`.
 
 ### Changed
 
-- `install.sh --list` prints the skill count first, then every skill name, then
-  every registered hook (omp pre-tool, Claude Code `PreToolUse`, git
-  pre-commit).
-- README install section leads with the shortest supported path, one command
-  without flags. The `npx skills add` note now cites the CLI's documented
-  discovery of `skills/<name>/SKILL.md`.
-- `tests/install-test.sh` checks that every source skill lands, that `--list`
-  reports the same count, and that a fresh `HOME` is empty after uninstall.
+- Adapted copies are tightened to this repo's budgets (35-word description,
+  150-line body), runtime-neutral, and carry a serial fallback wherever the
+  upstream assumed subagents.
+- The loop logs `## Cost` (tokens, wall, panel size) from a host usage log when
+  one exists, and says `not measured` otherwise.
+- README benchmark claims now state model, date and n; the original one-run
+  result stays labelled n=1.
 
 ### Fixed
 
-- `install.sh --uninstall` removes the directories it created once they are
-  empty, stopping at `HOME`, so a clean install leaves nothing behind.
+- `benchmark/run.py --mode both` now runs both arms and writes a combined
+  summary; a test guards the mode selection.
+- The tracker test hides a runner-installed `gh` with absolute shims, so it
+  passes on Linux CI as well as macOS.
+- The eval fixture runs Python with `-B`, so a clean-tree check stays clean.
+- Eval case ids are namespaced; the fake agent's handlers no longer shadow each
+  other after merges.
+- A broken model table, a missing role, or a same-family diversity chain now
+  fails `verify.sh`.
+
+### Security
+
+- The guard blocks secret paths and `.env`, asks for push and PR creation, denies
+  the prod deny list, and denies instead of prompting when the host has no UI.
+- Tracker text is treated as data; only maintainers can approve; a body-hash
+  comment detects a spec changed after approval.
+- Install has no network and no dependencies; the guard is not a sandbox.
+
+## [Unreleased]
+
+Nothing yet.

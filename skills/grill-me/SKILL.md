@@ -60,6 +60,7 @@ Wait for an explicit answer. "yes" accepts the brief and the recommendation. "ch
 ## Write the spec
 
 After the yes, write `docs/specs/<slug>.md`:
+Keep the template's section order even when the user supplies different labels: `## Change brief` first, then `## Problem`, then the rest. Before you finish, run `grep -n '^## ' docs/specs/<slug>.md` and confirm that order.
 
 ```markdown
 # <title>
