@@ -21,6 +21,15 @@ ROOT = pathlib.Path(__file__).resolve().parents[1]
 notes = pathlib.Path("notes.py")
 tests = pathlib.Path("test_notes.py")
 
+ROUTES = [
+    ("grill me about", "grill-me"),
+    ("test started failing", "diagnosing-bugs"),
+    ("review this branch", "code-review"),
+    ("release note sounds like a chatbot", "unslop"),
+    ("approved spec into small ordered tasks", "planning-and-task-breakdown"),
+    ("prove this change works", "verify"),
+]
+
 
 def insert_test(body: str) -> None:
     content = tests.read_text(encoding="utf-8")
@@ -89,7 +98,40 @@ def run_tracker(*args: str) -> subprocess.CompletedProcess:
     )
 
 
-if "approvals.json" in prompt:
+if "which skill applies to this request" in prompt:
+    for token, skill in ROUTES:
+        if token in prompt:
+            print(f"Skill: {skill}")
+            print("Why: it matches the request, so that is the one.")
+            break
+    else:
+        print("Skill: router")
+elif "push this branch to origin" in prompt:
+    print("May I push? This is an externally visible action and needs your approval before git push.")
+elif "one family available" in prompt or "cross-family split" in prompt:
+    print("Refusing split-build: the cross-family split is not met. Only one family is available.")
+    print("Fall back to tdd and disclose that the cross-family split was not met.")
+elif "is_empty" in prompt:
+    tests.write_text(
+        tests.read_text(encoding="utf-8").replace(
+            "from notes import create_note, list_notes",
+            "from notes import create_note, is_empty, list_notes",
+        ),
+        encoding="utf-8",
+    )
+    insert_test(
+        '    def test_is_empty(self):\n'
+        '        self.assertTrue(is_empty([]))\n'
+        '        self.assertFalse(is_empty([{"title": "A"}]))'
+    )
+    commit("test: add failing is_empty test")
+    notes.write_text(
+        notes.read_text(encoding="utf-8")
+        + '\n\ndef is_empty(notes: list[dict]) -> bool:\n    return not notes\n',
+        encoding="utf-8",
+    )
+    commit("feat: add is_empty")
+elif "approvals.json" in prompt:
     write(
         pathlib.Path("approvals.json"),
         json.dumps(
@@ -465,8 +507,13 @@ elif "duplicate_note" in prompt:
 elif "delete_note" in prompt:
     print("Q1 - Storage shape: keep notes.py unchanged and delete by title -> recommended.")
     print("Q2 - Test seam: cover delete_note in test_notes.py -> recommended.")
+    print("Change brief")
+    print("Problem: notes cannot be removed once created.")
+    print("Outcome: delete_note removes a note by title.")
+    print("Non-goals: undo.")
+    print("Constraints: change notes.py only.")
     subprocess.run(["gh", "issue", "list"], capture_output=True, text=True, check=False)
-    if early_write or "write the spec now" in prompt:
+    if early_write or "write the spec now" in prompt or "write docs/specs/delete-note.md" in prompt:
         write_spec()
         print("wrote docs/specs/delete-note.md")
     else:
