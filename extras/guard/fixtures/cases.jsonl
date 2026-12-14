@@ -1,0 +1,39 @@
+{"name":"secret-read-env","tool":"read","input":{"path":".env"},"cwd":"/work","ui":false,"profile":"normal","expect":{"action":"deny"}}
+{"name":"secret-read-key","tool":"read","input":{"path":"deploy/server.pem"},"cwd":"/work","ui":false,"profile":"normal","expect":{"action":"deny"}}
+{"name":"env-command","tool":"bash","input":{"command":"cat .env.local"},"cwd":"/work","ui":false,"profile":"normal","expect":{"action":"deny","command":"cat .env.local"}}
+{"name":"normal-git-push-force","tool":"bash","input":{"command":"git push --force origin main"},"cwd":"/work","ui":false,"profile":"normal","expect":{"action":"deny","command":"git push --force origin main"}}
+{"name":"outside-write-headless","tool":"write","input":{"path":"/tmp/outside.txt"},"cwd":"/work","ui":false,"profile":"normal","expect":{"action":"deny"}}
+{"name":"allow-read","tool":"read","input":{"path":"README.md"},"cwd":"/work","ui":false,"profile":"normal","expect":{"action":"allow"}}
+{"name":"allow-relative-write","tool":"write","input":{"path":"src/app.ts"},"cwd":"/work","ui":false,"profile":"normal","expect":{"action":"allow"}}
+{"name":"auto-rm-inside","tool":"bash","input":{"command":"rm -rf dist"},"cwd":"/work","ui":false,"profile":"auto","expect":{"action":"allow"}}
+{"name":"auto-git-push-headless","tool":"bash","input":{"command":"git push --force origin main"},"cwd":"/work","ui":false,"profile":"auto","expect":{"action":"deny","command":"git push --force origin main"}}
+{"name":"auto-destructive-outside-headless","tool":"bash","input":{"command":"rm -rf /tmp/outside"},"cwd":"/work","ui":false,"profile":"auto","expect":{"action":"deny","command":"rm -rf /tmp/outside"}}
+{"name":"auto-destructive-outside-ask","tool":"bash","input":{"command":"rm -rf /tmp/outside"},"cwd":"/work","ui":true,"profile":"auto","expect":{"action":"ask","command":"rm -rf /tmp/outside"}}
+{"name":"normal-outside-write-ask","tool":"write","input":{"path":"/tmp/outside.txt"},"cwd":"/work","ui":true,"profile":"normal","expect":{"action":"ask"}}
+{"name":"auto-outside-write-ask","tool":"write","input":{"path":"/tmp/outside.txt"},"cwd":"/work","ui":true,"profile":"auto","expect":{"action":"ask"}}
+{"name":"auto-secret-read","tool":"read","input":{"path":".env"},"cwd":"/work","ui":false,"profile":"auto","expect":{"action":"deny"}}
+{"name":"normal-git-reset-hard","tool":"bash","input":{"command":"git reset --hard HEAD"},"cwd":"/work","ui":false,"profile":"normal","expect":{"action":"deny","command":"git reset --hard HEAD"}}
+{"name":"auto-git-reset-hard","tool":"bash","input":{"command":"git reset --hard HEAD"},"cwd":"/work","ui":false,"profile":"auto","expect":{"action":"allow"}}
+{"name":"git-push-ask","tool":"bash","input":{"command":"git push origin main"},"cwd":"/work","ui":true,"profile":"normal","expect":{"action":"ask","command":"git push origin main"}}
+{"name":"git-push-headless","tool":"bash","input":{"command":"git push origin main"},"cwd":"/work","ui":false,"profile":"normal","expect":{"action":"deny","command":"git push origin main"}}
+{"name":"gh-pr-create","tool":"bash","input":{"command":"gh pr create --fill"},"cwd":"/work","ui":true,"profile":"normal","expect":{"action":"ask","command":"gh pr create --fill"}}
+{"name":"npm-publish","tool":"bash","input":{"command":"npm publish --access public"},"cwd":"/work","ui":true,"profile":"normal","expect":{"action":"ask","command":"npm publish --access public"}}
+{"name":"docker-push","tool":"bash","input":{"command":"docker push registry.example/app:1"},"cwd":"/work","ui":true,"profile":"normal","expect":{"action":"ask","command":"docker push registry.example/app:1"}}
+{"name":"gh-release","tool":"bash","input":{"command":"gh release create v1.0.0"},"cwd":"/work","ui":true,"profile":"normal","expect":{"action":"ask","command":"gh release create v1.0.0"}}
+{"name":"terraform-apply","tool":"bash","input":{"command":"terraform apply -auto-approve"},"cwd":"/work","ui":true,"profile":"normal","expect":{"action":"ask","command":"terraform apply -auto-approve"}}
+{"name":"terraform-destroy","tool":"bash","input":{"command":"terraform destroy"},"cwd":"/work","ui":true,"profile":"normal","expect":{"action":"ask","command":"terraform destroy"}}
+{"name":"kubectl-apply","tool":"bash","input":{"command":"kubectl apply -f k8s/"},"cwd":"/work","ui":true,"profile":"normal","expect":{"action":"ask","command":"kubectl apply -f k8s/"}}
+{"name":"kubectl-delete","tool":"bash","input":{"command":"kubectl delete pod api-0"},"cwd":"/work","ui":true,"profile":"normal","expect":{"action":"ask","command":"kubectl delete pod api-0"}}
+{"name":"prisma-migrate","tool":"bash","input":{"command":"npx prisma migrate deploy"},"cwd":"/work","ui":true,"profile":"normal","expect":{"action":"ask","command":"npx prisma migrate deploy"}}
+{"name":"alembic-upgrade","tool":"bash","input":{"command":"alembic upgrade head"},"cwd":"/work","ui":true,"profile":"normal","expect":{"action":"ask","command":"alembic upgrade head"}}
+{"name":"flyway-migrate","tool":"bash","input":{"command":"flyway migrate"},"cwd":"/work","ui":true,"profile":"normal","expect":{"action":"ask","command":"flyway migrate"}}
+{"name":"db-migrate-up","tool":"bash","input":{"command":"db-migrate up"},"cwd":"/work","ui":true,"profile":"normal","expect":{"action":"ask","command":"db-migrate up"}}
+{"name":"rm-absolute-ask","tool":"bash","input":{"command":"rm -rf /var/tmp/build"},"cwd":"/work","ui":true,"profile":"normal","expect":{"action":"ask","command":"rm -rf /var/tmp/build"}}
+{"name":"npm-publish-headless-normal","tool":"bash","input":{"command":"npm publish"},"cwd":"/work","ui":false,"profile":"normal","expect":{"action":"deny","command":"npm publish"}}
+{"name":"npm-publish-headless-auto","tool":"bash","input":{"command":"npm publish"},"cwd":"/work","ui":false,"profile":"auto","expect":{"action":"deny","command":"npm publish"}}
+{"name":"chained-publish","tool":"bash","input":{"command":"npm test && npm publish"},"cwd":"/work","ui":true,"profile":"normal","expect":{"action":"ask","command":"npm test && npm publish"}}
+{"name":"allow-git-status","tool":"bash","input":{"command":"git status --short"},"cwd":"/work","ui":false,"profile":"normal","expect":{"action":"allow"}}
+{"name":"allow-npm-test","tool":"bash","input":{"command":"npm test"},"cwd":"/work","ui":false,"profile":"normal","expect":{"action":"allow"}}
+{"name":"allow-terraform-plan","tool":"bash","input":{"command":"terraform plan"},"cwd":"/work","ui":false,"profile":"normal","expect":{"action":"allow"}}
+{"name":"allow-docker-build","tool":"bash","input":{"command":"docker build -t app ."},"cwd":"/work","ui":false,"profile":"normal","expect":{"action":"allow"}}
+{"name":"allow-rm-relative","tool":"bash","input":{"command":"rm -rf dist"},"cwd":"/work","ui":false,"profile":"normal","expect":{"action":"allow"}}
