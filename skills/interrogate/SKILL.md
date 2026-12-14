@@ -7,9 +7,11 @@ description: Attack a change with fresh-context adversaries and keep only findin
 
 Adversaries try to break a change or a design. A finding survives only when a run proves it. Report the findings; do not apply fixes.
 
-`code-review` checks that the change follows the standards and the spec. This skill assumes both hold and attacks the result. Run it after `code-review` and before `verify`.
+Review checks that the change follows the standards and the spec. This skill assumes both hold and attacks the result. If review or verification has not run, do that first or say what is missing.
 
 > Adapted from [pstack](https://github.com/cursor/plugins/blob/67f6abcbeaa4b549c30f7fd7074424b3f747dcab/pstack/skills/interrogate/SKILL.md), MIT, (c) Lauren Tan. Changes: no arena or model-routing dependency, serial fallback, local state.
+
+Related: `code-review` (fallback: check the standards and the spec yourself), `verify` (fallback: run the project's checks and the artifact yourself)
 
 ## Frame
 

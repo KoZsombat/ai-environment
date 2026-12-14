@@ -7,7 +7,7 @@ set -u
 ROOT=$(CDPATH= cd -- "$(dirname -- "$0")/.." && pwd)
 SKILLS="$ROOT/skills"
 RULES="$ROOT/rules/global.md"
-MAX_SKILLS=24
+MAX_SKILLS=26
 MAX_DESC_WORDS=35
 MAX_BODY_LINES=150
 MAX_RULE_LINES=20
@@ -18,6 +18,67 @@ fail=0
 
 ok()   { pass=$((pass + 1)); printf 'ok    %s\n' "$1"; }
 bad()  { fail=$((fail + 1)); printf 'FAIL  %s\n' "$1"; }
+
+skill_list=""
+for dir in "$SKILLS"/*/; do
+  [ -f "$dir/SKILL.md" ] || continue
+  skill_list="$skill_list $(basename "$dir")"
+done
+
+# A backticked other-skill name in the body is a hidden prerequisite. The only
+# sanctioned places are a Related: line (with a fallback), loop's composition
+# steps and router's table, which are the contract. The source line is exempt.
+check_mentions() {
+  awk -v self="$2" -v names="$skill_list" '
+    BEGIN {
+      n = split(names, a, " ")
+      for (i = 1; i <= n; i++) if (a[i] != "") known[a[i]] = 1
+    }
+    /^Related:/ { next }
+    /^>/ { next }
+    {
+      s = $0
+      while (match(s, /`[A-Za-z0-9_.-]+`/)) {
+        token = substr(s, RSTART + 1, RLENGTH - 2)
+        if (token in known && token != self) {
+          print NR ": names " token " outside a Related line"
+          exit
+        }
+        s = substr(s, RSTART + RLENGTH)
+      }
+    }
+  ' "$1"
+}
+
+# A Related: clause is <skill> (fallback: <text>), comma-separated. The fallback
+# states what to do when that skill is not installed.
+check_related() {
+  awk -v names="$skill_list" '
+    BEGIN {
+      n = split(names, a, " ")
+      for (i = 1; i <= n; i++) if (a[i] != "") known[a[i]] = 1
+    }
+    /^Related:/ {
+      line = $0
+      sub(/^Related:[ \t]*/, "", line)
+      if (line == "") { print NR ": empty Related line"; next }
+      m = split(line, clauses, ",")
+      for (i = 1; i <= m; i++) {
+        clause = clauses[i]
+        sub(/^[ \t]+/, "", clause)
+        sub(/[ \t]+$/, "", clause)
+        if (clause !~ /^`[A-Za-z0-9_.-]+` \(fallback: [^)]+\)$/) {
+          print NR ": clause is not <skill> (fallback: <text>): " clause
+          continue
+        }
+        token = clause
+        sub(/^`/, "", token)
+        sub(/`.*$/, "", token)
+        if (!(token in known)) print NR ": Related names an unknown skill: " token
+      }
+    }
+  ' "$1"
+}
 
 count=0
 for dir in "$SKILLS"/*/; do
@@ -74,6 +135,24 @@ for dir in "$SKILLS"/*/; do
     ok "$name: no runtime or stack token"
   else
     bad "$name: forbidden token at $hit"
+  fi
+
+  if [ "$name" = "loop" ] || [ "$name" = "router" ]; then
+    ok "$name: composes other skills by design"
+  else
+    mentions=$(check_mentions "$file" "$name")
+    if [ -z "$mentions" ]; then
+      ok "$name: no skill named outside Related lines"
+    else
+      bad "$name: $(printf '%s' "$mentions" | head -n 1)"
+    fi
+  fi
+
+  related=$(check_related "$file")
+  if [ -z "$related" ]; then
+    ok "$name: every Related clause carries a fallback"
+  else
+    bad "$name: $(printf '%s' "$related" | head -n 1)"
   fi
 done
 
@@ -149,6 +228,29 @@ for f in verify.sh eval/run.sh hooks/pre-commit rules/repo-AGENTS.md models.md d
     bad "missing $f"
   fi
 done
+
+# Self-test: the reference checks must catch a real violation in a copied skill,
+# so a green run means the checks work rather than that they never fired.
+tmp=$(mktemp -d)
+trap 'rm -rf "$tmp"' EXIT INT TERM
+
+mkdir -p "$tmp/mention/verify"
+cp "$SKILLS/verify/SKILL.md" "$tmp/mention/verify/SKILL.md"
+printf '\nRun `tdd` first.\n' >> "$tmp/mention/verify/SKILL.md"
+if [ -n "$(check_mentions "$tmp/mention/verify/SKILL.md" verify)" ]; then
+  ok "self-test: a bare skill mention is caught"
+else
+  bad "self-test: a bare skill mention was not caught"
+fi
+
+mkdir -p "$tmp/fallback"
+cp "$SKILLS/verify/SKILL.md" "$tmp/fallback/SKILL.md"
+printf '\nRelated: `tdd`\n' >> "$tmp/fallback/SKILL.md"
+if [ -n "$(check_related "$tmp/fallback/SKILL.md")" ]; then
+  ok "self-test: a Related clause without a fallback is caught"
+else
+  bad "self-test: a Related clause without a fallback was not caught"
+fi
 
 printf '\n%s passed, %s failed\n' "$pass" "$fail"
 [ "$fail" -eq 0 ]

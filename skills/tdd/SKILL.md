@@ -9,6 +9,8 @@ TDD is the red -> green loop. This skill makes that loop produce tests worth kee
 
 > Adapted from [mattpocock/skills](https://github.com/mattpocock/skills/blob/7dd7987c1ed67ba8703b93955830fc755546ec21/skills/engineering/tdd/SKILL.md), MIT. Changes: no `codebase-design` dependency, local `docs/CONTEXT.md`, language-neutral examples.
 
+Related: `principles` (fallback: reason in deep-module terms yourself), `code-review` (fallback: do the refactor in a separate review pass)
+
 Read `docs/CONTEXT.md` if it exists so test names match the project's domain language.
 
 ## What a good test is
@@ -25,7 +27,7 @@ A **seam** is the public boundary where you observe behavior without reaching in
 
 Ask: "What is the public interface, and which seams should we test?" Give each seam one line on what it catches and what it misses.
 
-When the interface shape is itself in question, use the `principles` skill for the deep-module vocabulary, then bring the seam choice back to the user.
+When the interface shape is itself in question, reason in deep-module terms (a module hides a design decision behind a small interface), then bring the seam choice back to the user.
 
 ## Anti-patterns
 
@@ -38,7 +40,7 @@ When the interface shape is itself in question, use the `principles` skill for t
 
 - **Red before green.** Write the failing test first, then only enough code to pass it.
 - **One slice at a time.** One seam, one test, one minimal implementation.
-- **Refactoring is not part of the loop.** It belongs to `code-review`.
+- **Refactoring is not part of the loop.** It belongs to review.
 - **No test at an unconfirmed seam.** If no correct seam exists, say so; that is a design finding, not a reason to fake a test.
 
 ## Output

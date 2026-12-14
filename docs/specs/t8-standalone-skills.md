@@ -46,11 +46,11 @@ A skill file names another skill only on `Related:` lines whose clauses carry `f
 
 ## Tasks
 
-- [ ] Raise `MAX_SKILLS` to 26 in `tests/skills-test.sh` and add two checks: a backticked other-skill name outside `Related:` lines is a failure (skip `loop`, `router`, source lines), and every `Related:` clause names a skill with a `fallback:`. Add a self-test that copies a skill to a temp dir, injects "run `tdd` first", and fails the run unless the check catches it.
-- [ ] Audit all 22 skill bodies: move each other-skill mention onto a `Related:` line with a concrete fallback, reword the sequence sentences in `interrogate`, `split-build`, `tdd`, `debate` and `domain-modeling`, and give each `loop` delegation its fallback. The check from task 1 now passes; `sh tests/skills-test.sh` is green.
-- [ ] Add `skills/router/SKILL.md` (original, 29-word description, table mapping a request to one skill with "no fit" as a valid answer), plus a README index row and a NOTICE `## Original skills` entry. The skills-test finds it at 23 skills and in both files.
-- [ ] Append eval cases `t8-alone-tdd`, `t8-alone-verify` and `t8-alone-review` to `eval/cases.jsonl` for `tdd`, `verify` and `code-review` alone: no `docs/` may be created, code the skill must not touch is checked with `git diff --quiet`, and the required artifact (`VERIFICATION.md`, `REVIEW.md`) is asserted by content. `python3 eval/run.py --list` shows them and `sh eval/selftest.sh` stays green.
-- [ ] Update `docs/authoring.md` (cap 26, current 23; cross-skill rule and `Related:` form under Portability) and add one line to `docs/decisions.md` recording explicit invocation plus the fallback rule.
+- [x] Raise `MAX_SKILLS` to 26 in `tests/skills-test.sh` and add two checks: a backticked other-skill name outside `Related:` lines is a failure (skip `loop`, `router`, source lines), and every `Related:` clause names a skill with a `fallback:`. Add a self-test that copies a skill to a temp dir, injects "run `tdd` first", and fails the run unless the check catches it.
+- [x] Audit all 22 skill bodies: move each other-skill mention onto a `Related:` line with a concrete fallback, reword the sequence sentences in `interrogate`, `split-build`, `tdd`, `debate` and `domain-modeling`, and give each `loop` delegation its fallback. The check from task 1 now passes; `sh tests/skills-test.sh` is green.
+- [x] Add `skills/router/SKILL.md` (original, 29-word description, table mapping a request to one skill with "no fit" as a valid answer), plus a README index row and a NOTICE `## Original skills` entry. The skills-test finds it at 23 skills and in both files.
+- [x] Append eval cases `t8-alone-tdd`, `t8-alone-verify` and `t8-alone-review` to `eval/cases.jsonl` for `tdd`, `verify` and `code-review` alone: no `docs/` may be created, code the skill must not touch is checked with `git diff --quiet`, and the required artifact (`VERIFICATION.md`, `REVIEW.md`) is asserted by content. `python3 eval/run.py --list` shows them and `sh eval/selftest.sh` stays green.
+- [x] Update `docs/authoring.md` (cap 26, current 23; cross-skill rule and `Related:` form under Portability) and add one line to `docs/decisions.md` recording explicit invocation plus the fallback rule.
 
 ## Verify
 
