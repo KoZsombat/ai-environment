@@ -55,6 +55,10 @@ Run `verify`. The spec's `ACCEPT` command comes first, then the project's own ch
 
 Set `Status: done` only when `ACCEPT` exits 0 and `verify` passes. Append `docs/specs/<slug>.log.md` with the task, files, the `Exemplar:` line, each check and result, the unchanged `## Review panel` block from the review skills, and the next step. Write no log when there is no spec. For a tracked spec, post the same summary as a PR comment. A fresh checkout resumes with `sh scripts/tracker.sh resume <issue>`: issue, branch `spec/<slug>`, PR and the latest log. If the user wants a commit or PR, use `references/pr.md`; never commit, push or open a PR without approval.
 
+## 8. After the merge
+
+When the human says the PR is merged, ask one question before deleting anything: "Clean up now?" Offer to remove the worktrees and merged branches you created, to delete done specs with `sh scripts/prune-specs.sh --delete`, or to keep everything for inspection. Do not remove a worktree, branch, spec or log without a yes. Cleanup is destructive; a kept worktree is not a failure.
+
 ## Blocked
 
 Ask the exact question a human must answer. Do not guess. If the user is away, record the question in the spec's `## Open questions` and stop at a reversible point.
@@ -68,6 +72,7 @@ Ask the exact question a human must answer. Do not guess. If the user is away, r
 ## Checks    command -> result
 ## Review    findings fixed, open
 ## Done      yes/no, or the one question blocking
+## Cleanup   removed, kept, or not asked
 ```
 
 Related: `bootstrap` (fallback: copy `templates/starter/` by hand and run its `verify.sh` before the first task)

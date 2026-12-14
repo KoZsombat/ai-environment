@@ -22,4 +22,5 @@ Append-only. One line per decision; never rewrite history.
 2026-12-14  folded pstack deslop into code-review as a code-slop checklist  because the pinned upstream has no deslop directory to copy and deleting code is review work, not prose editing  revisit if: upstream publishes deslop and adds a step the checklist lacks
 2026-12-14  added exemplars, a vendored starter and `bootstrap`  because agents invented patterns instead of copying the best file, and a new repo started without glossary, gates or proof  revisit if: the exemplar table rots faster than it is pruned
 2026-12-14  split-build puts the test author on the review family and the implementer on the code family  because one model family shares the blind spot its own tests are meant to catch  revisit if: only one family is available or the split costs more than the defects it catches
+2026-12-14  loop asks before post-merge cleanup of worktrees, merged branches and done specs  because the debris is useful for inspection and deletion is destructive  revisit if: the cleanup cost exceeds the inspection value
 ```
