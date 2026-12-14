@@ -2,7 +2,7 @@
 
 **Grill a problem into a spec. Approve it. One interactive loop builds, tests, reviews and proves it.**
 
-Twenty-four plain `SKILL.md` folders, seven original, seventeen adapted from four MIT-licensed packs. Rules, memory, a vendored starter, eval, a pre-commit gate and model routing.
+Twenty-four plain `SKILL.md` folders, seven original, seventeen adapted from four MIT-licensed packs (`tests/skills-test.sh` enforces the count; `NOTICE.md` lists the sources). Rules, memory, a vendored starter, eval, a pre-commit gate and model routing.
 
 ## What it is, and what it is not
 
@@ -100,6 +100,7 @@ docs/
   decisions.md             append-only decision log
   mistakes.md              agent failures -> gates
   CONSTRAINTS.md           the quality floor `code-review` checks
+  dispatch.md              role resolution, fallbacks and the host capability matrix
   feature-map.md           synced-at <sha>; features -> paths -> user paths -> evidence
   research/<slug>.md       cited research notes
   security.md              allowlists, approvals, checkpoints, injection
@@ -122,21 +123,27 @@ One command:
 sh verify.sh
 ```
 
-It runs `tests/skills-test.sh` (budgets, frontmatter, source lines, README index, reference reachability, rules length), `tests/install-test.sh`, `tests/change-safety-test.sh`, `tests/review-panel-test.sh`, `tests/retro-test.sh`, `tests/tracker-test.sh`, `tests/feature-map-test.sh` (a stale feature map warns and exits 0), `tests/t12-test.sh` (the starter instantiates, commits and passes its own gate), `eval/selftest.sh` (the eval harness green and red paths), `eval/coverage-test.sh` (one case per task T1–T12), the 12-cell benchmark plan, the agent-lab mock-model test and both guard suites.
+It runs `tests/skills-test.sh` (budgets, frontmatter, source lines, README index, reference reachability, rules length), `tests/models-test.sh` (role-table schema, role references, fallback chains, diversity), `tests/install-test.sh`, `tests/change-safety-test.sh`, `tests/review-panel-test.sh`, `tests/retro-test.sh`, `tests/tracker-test.sh`, `tests/feature-map-test.sh` (a stale feature map warns and exits 0), `tests/t12-test.sh` (the starter instantiates, commits and passes its own gate), `eval/selftest.sh` (the eval harness green and red paths), `eval/coverage-test.sh` (one case per task T1–T12), the 12-cell benchmark plan, the agent-lab mock-model test and both guard suites.
 
 - `hooks/pre-commit` runs `verify.sh`, or `VERIFY_CMD` when set. It is installed at `.git/hooks/pre-commit` on this machine; `.github/workflows/verify.yml` runs the same command in CI.
 - `eval/cases.jsonl` holds one machine-checked case per epic task T1–T12 plus e1–e5. `eval/coverage-test.sh` fails when a task has no case. `eval/run.sh` runs them in a temp repo; set `AGENT_CMD`, for example `AGENT_CMD='omp -p' sh eval/run.sh`. A case can script `turns`, overlay a per-case `fixture` and declare `forbid` commands that must fail; each run writes `eval/.artifacts/<id>.md`, and `eval/bin/gh` is an offline logging stub.
+- `eval/adherence.jsonl` is the routing and process-adherence suite: natural prompts to the expected skill, then brief-before-spec, failing test before code, no push without approval, a one-family refusal and a skill that needs no `docs/` state. It runs on demand only, never from `verify.sh`. `AGENT_CMD='omp -p' EVAL_MODEL=<id> sh eval/adherence.sh` records `eval/results/<date>/` with the model id, n and pass rate. `sh eval/adherence.sh --dry-run` uses the fake agent and writes a record labelled `unmeasured`; the current record is [`eval/results/2026-12-14/adherence-unmeasured.json`](eval/results/2026-12-14/adherence-unmeasured.json) (n=11, dry-run only, no model was called).
 - `docs/CONSTRAINTS.md` is the quality floor `code-review` reads.
 - `rules/repo-AGENTS.md` is the per-repo rules template.
-- `models.md` is the routing policy, a measured model card and the configured roles.
+- `models.md` is the routing policy, a measured model card, the human role panels and the machine-readable role table.
+- `docs/dispatch.md` is how a skill requests and resolves a role, what it discloses, when it refuses, and which hosts are verified.
+- `scripts/models-check.sh` validates the role table; `--probe` is opt-in and never runs in `verify.sh` or `install.sh`.
 - `extras/omp/hooks/pre/guard.js` is an optional omp guard: secret reads, destructive commands and writes outside the project.
 
 ## Benchmark: prompting vs environment
 
-Same task, same model, same prompt, fresh sessions. **Vanilla** disables skills, rules and context files. **Environment** is the then-installed 21 skills + rules. Both build and pass the same 14 acceptance checks, including `npm test` and a Playwright browser flow.
+Same task, same model, same prompt, fresh sessions. **Vanilla** disables skills, rules and context files. **Environment** is the skills and rules installed at the time. Both build and pass the same 14 acceptance checks, including `npm test` and a Playwright browser flow.
+
+This table is **one run per arm (n=1)**, model `deepseek/deepseek-v4.1-flash`, task 1, recorded 2026-12-13. The [run record](benchmark/runs/README.md) names the sources; raw metrics are [`vanilla/metrics.json`](benchmark/runs/vanilla/metrics.json) and [`environment/metrics.json`](benchmark/runs/environment/metrics.json). Treat every delta as a direction, not a result. The v2 matrix—3 replicates × 2 models × 2 tasks, with task 2 changing an existing app—has a plan and a checklist but no recorded run yet; see [Benchmark v2](#benchmark-v2).
 
 | Metric | Vanilla | Environment | Change |
 | --- | --- | --- | --- |
+| Runs (n) | 1 | 1 | n=1 |
 | Wall time | 625.0 s | 365.6 s | **-41.5%** |
 | Turns | 94 | 55 | -41.5% |
 | Tool calls | 120 | 69 | -42.5% |
@@ -176,10 +183,10 @@ Both are clean on the static flags. The environment has 53 fewer source lines an
 **What the trace shows**
 
 - The environment agent read `skill://tdd` and `skill://verify` before implementing. The vanilla agent searched for the skills, then got `Unknown skill: tdd` and `Unknown skill: verify` because they were disabled.
-- The environment spent 70% fewer tokens and 41% less wall time for the same 14/14 result. Output tokens fell 26%.
+- In this one run the environment spent 70.1% fewer tokens and 41.5% less wall time for the same 14/14 result. Output tokens fell 26.4%.
 - Both added unit tests and a working UI. The environment app is slightly larger because it keeps compiled test output under `dist-test/` alongside the TypeScript source.
 - Confound: the environment chose Next.js 16.5.1 with Turbopack; vanilla chose Next.js 15.5.29. Build time reflects that as well as the code.
-- One run per arm. Model nondeterminism applies; treat the numbers as a direction.
+- One run per arm. Model nondeterminism applies; treat the numbers as a direction, not a repeated result.
 
 ### Screenshots
 
@@ -197,12 +204,12 @@ Mobile evidence: [vanilla](benchmark/evidence/vanilla/03-mobile.png) · [environ
 - Environment workflow: [`benchmark/runs/environment/workflow.md`](benchmark/runs/environment/workflow.md); metrics: [`metrics.json`](benchmark/runs/environment/metrics.json); acceptance: [`acceptance.json`](benchmark/runs/environment/acceptance.json); app: [`app/`](benchmark/runs/environment/app/).
 - Static quality data: [`benchmark/quality.json`](benchmark/quality.json).
 
-Reproduce:
+Reproduce the one-run table:
 
 ```bash
 npm install --prefix benchmark
-python benchmark/run.py --label vanilla --mode vanilla
-python benchmark/run.py --label environment --mode both
+python benchmark/run.py --task 1 --model deepseek/deepseek-v4.1-flash --label vanilla --mode vanilla
+python benchmark/run.py --task 1 --model deepseek/deepseek-v4.1-flash --label environment --mode both
 python benchmark/workflow.py vanilla environment
 node benchmark/screenshots.mjs --label vanilla
 node benchmark/screenshots.mjs --label environment
@@ -210,6 +217,19 @@ python benchmark/quality.py
 ```
 
 The optional omp guard is not installed for the benchmark, so the vanilla arm stays vanilla.
+
+### Benchmark v2
+
+The v2 matrix is 3 replicates × 2 models × 2 tasks = 12 cells. Task 2 starts from the checked-in task-1 app and adds overdraft limits, so it measures change work as well as a greenfield build. Both arms get the same task text, fixture and harness.
+
+```bash
+python benchmark/run.py --plan          # prints the 12 cells; calls no model
+python benchmark/run.py --task 2 --model <id> --mode vanilla --replicates 3 --label <label>
+python benchmark/run.py --task 2 --model <id> --mode both --replicates 3 --label <label>
+python benchmark/report.py benchmark/runs/<vanilla-label> benchmark/runs/<environment-label>
+```
+
+`report.py` prints each arm's acceptance pass rate next to its median wall time and token count, with the shared model id and run count. [`benchmark/CHECKLIST.md`](benchmark/CHECKLIST.md) gates publication; a row without evidence means the number stays unpublished. No v2 run is recorded in this repository yet, so no v2 number is quoted here.
 
 ## Maintenance
 
@@ -224,9 +244,18 @@ The optional omp guard is not installed for the benchmark, so the vanilla arm st
 - Bulk work goes to subagents when available; the main thread keeps summaries, not raw output.
 - No always-loaded project rules beyond the optional `rules/global.md` (under 20 lines).
 - `tests/skills-test.sh` enforces the count, description words, body lines, README index, reference links and portability tokens.
+- `tests/models-test.sh` enforces the role-table schema, skill role references, fallback chains and two-family diversity roles.
 - Editing the set: `docs/authoring.md` has the frontmatter, budget and portability rules.
 
 ## Install
+
+The supported path is `install.sh`. Shortest first, one command and no flags:
+
+```bash
+sh install.sh ~/.omp/agent/skills
+```
+
+That copies all skills, `NOTICE.md` and `licenses/` into `<skills-dir>/_attribution/`, plus the runtime extras. Then, only if you want them:
 
 ```bash
 sh install.sh ~/.omp/agent/skills --rules ~/.omp/agent/RULES.md
@@ -234,9 +263,13 @@ sh install.sh --uninstall ~/.omp/agent/skills
 sh install.sh --list
 ```
 
-The script copies `skills/<name>/` folders and puts `NOTICE.md` plus `licenses/` in `<skills-dir>/_attribution/`. By default it also installs the omp extras: profiles into `~/.omp/profiles`, the guard into `~/.omp/agent/hooks/pre`, and `omp-normal`/`omp-auto` launchers into `~/.local/bin`. `--no-omp` skips them; `OMP_HOME` and `OMP_BIN` move those targets. `--rules` writes exactly the file you name. No symlinks, no runtime settings, no network. An existing skill folder is left alone unless you pass `--force`; extras are overwritten only when identical or with `--force`.
+Five minutes from here to a first skill: `docs/QUICKSTART.md`.
 
-`npx skills add <owner/repo>` also works, because it reads the same `skills/<name>/SKILL.md` layout. Or copy by hand: `cp -r skills/* <your-skills-dir>/`.
+By default the script also installs the omp extras: profiles into `~/.omp/profiles`, the guard into `~/.omp/agent/hooks/pre`, and `omp-normal`/`omp-auto` launchers into `~/.local/bin`. `--no-omp` skips them; `OMP_HOME` and `OMP_BIN` move those targets. `--rules` writes exactly the file you name. No symlinks, no runtime settings, no network. An existing skill folder is left alone unless you pass `--force`; extras are overwritten only when identical or with `--force`. `--list` prints the skill count, every skill name and every registered hook: the omp pre-tool guard, the Claude Code `PreToolUse` guard and the git pre-commit gate. `--uninstall` removes files it wrote and the directories it created once they are empty.
+
+`npx skills add <owner/repo>` also works: the skills CLI discovers the flat `skills/<name>/SKILL.md` layout ([discovery rules](https://github.com/vercel-labs/skills/blob/main/docs/creating-skills.md#skill-discovery), checked 2026-12-14). Or copy by hand: `cp -r skills/* <your-skills-dir>/`.
+
+Portability: omp - skills and extras verified, role routing flags verified; Claude Code - extras install verified, skills and role routing unverified; any other host - plain Markdown, role routing unverified.
 
 The kit files are used in place: `verify.sh`, `eval/`, `hooks/pre-commit`, `models.md`, `docs/`, `rules/repo-AGENTS.md` and `templates/` (the vendored starter `bootstrap` copies).
 
@@ -260,6 +293,22 @@ Every skill runs when you name it; its description also lets the runtime auto-in
 
 For a docs question use `research`; to learn a topic use `teach`; to be drilled use `socratic-tutor`; to pin a term or a decision use `domain-modeling`; to pick a direction use `prototype`; when a fan-out is safe use `swarm`; when a design rule is unclear use `principles`; when editing a skill or `AGENTS.md` use `writing-for-agents`.
 
+## Compared with pstack and Matt's pack
+
+Three axes matter more than a feature count: breadth, on-ramp, and evidence.
+
+| Axis | This set | pstack (`cursor/plugins`) | `mattpocock/skills` |
+| --- | --- | --- | --- |
+| Breadth | 24 skills: 7 original and 17 adapted from four MIT packs (`tests/skills-test.sh`, `NOTICE.md`). Deliberately no stack, framework or runtime-specific skills. | A larger catalogue with features this set does not ship: architecture scans, triage, formal verification, a technical-writing standard and candidate arenas (`future.md`). Many skills assume the Cursor plugin runtime. | General engineering and productivity skills with a spec/ticket pipeline this set lacks (`to-spec`, `to-tickets`, `wayfinder`), and no operating kit. |
+| On-ramp | `sh install.sh <skills-dir>` copies plain folders; no network, symlinks or runtime settings. `tests/install-test.sh` runs in `sh verify.sh` and in `.github/workflows/verify.yml`. Install time: not measured. | Setup is runtime-specific and pulls a pack; compare its install instructions before adopting. | Installed by the pack's own mechanism; no local install test is part of this repo's gate. |
+| Evidence | `eval/cases.jsonl` covers T1–T12; `eval/adherence.jsonl` covers routing and process behavior. Recorded evidence today: a 1-run-per-arm benchmark (`n=1`, `deepseek/deepseek-v4.1-flash`, 14/14 acceptance in both arms) and an unmeasured dry run of the adherence suite (`n=11`, 11/11 with the fake agent). A measured real-agent adherence pass rate and a v2 benchmark are not recorded yet. | The upstream repos publish their own docs and examples; this repo did not run or record a comparison against them. | Same: no comparative run is recorded here. |
+
+**When to prefer them.**
+
+- Prefer `pstack` when you want its broader catalogue, especially architecture scanning, triage, formal verification or technical-writing guidance, and you are already on its runtime. This set does not try to match that breadth.
+- Prefer `mattpocock/skills` when you want the upstream spec-to-ticket workflow and you do not need `docs/` state, gates, eval and a benchmark harness.
+- Prefer this set when you want the whole operating loop from a vague request to verified done in one installable kit: gates, `docs/` memory, eval cases, a benchmark checklist and no runtime-specific fields. Breadth is smaller by design; evidence is thinner than the size of the claim, and the records above say so.
+
 ## ShipLARP, and working without it
 
 **What I want from ShipLARP:** a repo that starts with a non-interactive build, lint, format and test command named in `AGENTS.md`; a CI gate that runs the same commands; a secrets and destructive-command guard; one deterministic `verify` entry point, so `verify` calls it instead of rediscovering the repo; a feature map or generated verification skill per app; and, later, the issue-tracker bridge for `docs/specs/`. It should not install project-specific stack skills into this set.
@@ -282,8 +331,8 @@ Each copied skill starts with a source line naming the upstream repo, commit, li
 ## Open questions
 
 - Do `debate redteam` and `interrogate` stay separate, or does one absorb the other?
-- Should the eval suite grow past five cases before the first prompt change?
-- Should the benchmark repeat on a second model and a second task?
+- Should the adherence suite get a measured real-agent baseline before the next prompt change?
+- Which v2 benchmark cell gets run first, and does the current checklist survive the first failure?
 - Should `loop` hand off to an issue tracker, or stay local until ShipLARP owns that seam?
 
 What is still missing: [`future.md`](future.md).

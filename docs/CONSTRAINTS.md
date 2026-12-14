@@ -25,7 +25,8 @@ Last reviewed: 2026-12-13
 
 | Metric | Today | Direction |
 | --- | --- | --- |
-| eval pass rate | 5/5 real omp eval cases | must not fall |
+| eval pass rate | 27/27 task cases with the fake agent; real-model pass rate not recorded | must not fall |
+| adherence suite | 11/11 dry run, labelled unmeasured; real-model pass rate not recorded | must not fall |
 | v2 acceptance fixture | 14/14 checks | must not fall |
 | benchmark acceptance | vanilla 14/14; environment 14/14 | must not fall |
 | first-pass verify rate | not measured separately | must not fall |

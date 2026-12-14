@@ -13,6 +13,8 @@ You own one feature from a vague request to verified done. State lives in `docs/
 
 Planning budget = probability the decision changes x cost to change it. A typo or a one-file change gets a test and a commit. A schema, public API, migration or cross-module feature gets a spec. Do not run a six-hour ceremony for a two-prompt change; do not guess at a schema.
 
+Pick one execution budget from `models.md`: low, standard or high. It sets the review panel size, the effort and the reviewers per axis. Record `budget: <name>` in the spec log with the first task.
+
 ## 1. Clarify
 
 If the request is vague, non-trivial or the user says "grill me", run the `grill-me` skill. It interviews in rounds, one recommended answer per question, until the design tree is empty. If it is not installed, run the same interview yourself: rounds of questions, one recommended answer each, until every branch is resolved.
@@ -41,6 +43,8 @@ When the task is non-trivial, run `split-build` around it: a different agent aut
 
 If tasks are independent and the runtime supports subagents, run `swarm` with one worker per ready task. Each brief is standalone: spec path, task, acceptance, seam, how to report. Workers report `PASS`, `ISSUES` or `BLOCKED` with evidence. Keep raw output in the worker; bring summaries and `file:line` into the main thread.
 
+After each task, append a `## Cost <task>` block to `docs/specs/<slug>.log.md`: `budget`, `panel` (reviewer count), `tokens` and `wall`. Write `tokens: not measured` or `wall: not measured` when the runtime exposes no numbers. Never estimate either. No spec, no log.
+
 If there are no subagents or no `swarm`, work serially in dependency order with the same standalone briefs. Do not fake parallelism.
 
 ## 5. Review
@@ -53,7 +57,7 @@ Run `verify`. The spec's `ACCEPT` command comes first, then the project's own ch
 
 ## 7. Done
 
-Set `Status: done` only when `ACCEPT` exits 0 and `verify` passes. Append `docs/specs/<slug>.log.md` with the task, files, the `Exemplar:` line, each check and result, the unchanged `## Review panel` block from the review skills, and the next step. Write no log when there is no spec. For a tracked spec, post the same summary as a PR comment. A fresh checkout resumes with `sh scripts/tracker.sh resume <issue>`: issue, branch `spec/<slug>`, PR and the latest log. If the user wants a commit or PR, use `references/pr.md`; never commit, push or open a PR without approval.
+Set `Status: done` only when `ACCEPT` exits 0 and `verify` passes. Append `docs/specs/<slug>.log.md` with the task, files, the `Exemplar:` line, each check and result, the unchanged `## Review panel` block from the review skills, the per-task `## Cost` blocks, and the next step. Write no log when there is no spec. For a tracked spec, post the same summary as a PR comment. A fresh checkout resumes with `sh scripts/tracker.sh resume <issue>`: issue, branch `spec/<slug>`, PR and the latest log. If the user wants a commit or PR, use `references/pr.md`; never commit, push or open a PR without approval.
 
 ## 8. After the merge
 

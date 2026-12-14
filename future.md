@@ -74,3 +74,19 @@ Compared with current `mattpocock/skills` main and `cursor/plugins` pstack.
 - `models.md` has one measured card; add one per model you actually use.
 - `docs/specs/` retention and upstream refresh have scripts; run them after a PR or a pin change.
 - The optional omp guard is written, tested and installed on this machine.
+
+## After the three-gap pass (2026-12-14)
+
+Closed: role table, dispatch contract, budget knob, host matrix and `models-check.sh` (A); tested `install.sh`, QUICKSTART, CI install smoke and CHANGELOG (B); adherence suite (dry-run), benchmark v2 report/checklist, n=1 labels and comparison axes (C).
+
+Still missing, in order:
+
+1. Run the adherence suite with a real `AGENT_CMD` and `EVAL_MODEL`; record the result under `eval/results/<date>/` and replace the unmeasured row.
+2. Run the 3 x 2 x 2 benchmark v2, with task 2 editing an existing app; publish only from `benchmark/runs/` with n and model ids.
+3. Confirm `install-smoke` and the full `verify` on GitHub Actions; the local replay is not a CI run.
+4. Probe the host matrix: omp `--probe`, Claude Code per-subagent model choice, and an unknown host; update `docs/dispatch.md` and README only from the result.
+5. Run one real `split-build` with the two families (test-author Claude, implementer DeepSeek); record the first `Families` line and the frozen hashes.
+6. Execute `npx skills add KoZsombat/ai-environment` once; keep the claim only if it works. Claude plugin/marketplace and Codex manifests are deliberately not shipped (install.sh only); revisit only if distribution requires them.
+7. Release: move CHANGELOG from Unreleased, choose a version tag, and record the install time the CI job prints in QUICKSTART.
+8. Open the PR and merge `feat/close-gaps`; the branch is pushed but no PR exists.
+9. Keep the skill count at 24/26; a new gap extends an existing skill or adds a script, never a skill.

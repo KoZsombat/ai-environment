@@ -18,8 +18,13 @@ Each case writes eval/.artifacts/<id>.md with the prompts, outputs, tool calls,
 forbids, check and verdict. eval/bin is first on PATH, so the logging `gh` stub
 enforces offline runs; it appends each call to EVAL_TOOL_LOG.
 
+--cases runs a different case file. --results-dir writes one JSON record per run
+under <dir>/<date>/ with the model id, n, pass rate and per-case verdicts; an
+unmeasured dry run must pass --unmeasured and is labelled as such.
+
 Environment:
   AGENT_CMD   command that accepts a prompt as its last argument (required)
+  EVAL_MODEL  model id recorded in --results-dir (required with it)
   PYTHON      interpreter for the fixture (default: python)
 """
 
@@ -29,12 +34,14 @@ import argparse
 import json
 import os
 import pathlib
+import re
 import shlex
 import shutil
 import subprocess
 import sys
 import tempfile
 import time
+from datetime import date
 
 ROOT = pathlib.Path(__file__).resolve().parent
 FIXTURE = ROOT / "fixture"
@@ -43,9 +50,9 @@ BIN = ROOT / "bin"
 ARTIFACTS = ROOT / ".artifacts"
 
 
-def load_cases() -> list[dict]:
+def load_cases(path: pathlib.Path = CASES) -> list[dict]:
     cases = []
-    for number, line in enumerate(CASES.read_text(encoding="utf-8").splitlines(), 1):
+    for number, line in enumerate(path.read_text(encoding="utf-8").splitlines(), 1):
         line = line.strip()
         if not line:
             continue
@@ -138,10 +145,34 @@ def write_artifact(case: dict, lines: list[str]) -> pathlib.Path:
 def result(case: dict, started: float, passed: bool, **fields) -> dict:
     return {
         "id": case["id"],
+        "kind": case.get("kind", "task"),
         "pass": passed,
         "seconds": round(time.time() - started, 1),
         **fields,
     }
+
+
+def save_results(directory: pathlib.Path, cases_path: pathlib.Path, results: list[dict],
+                 model: str, measured: bool) -> pathlib.Path:
+    """Record one run with its model, n and pass rate, so README claims have a source."""
+    folder = directory / date.today().isoformat()
+    folder.mkdir(parents=True, exist_ok=True)
+    slug = re.sub(r"[^A-Za-z0-9._-]+", "-", model).strip("-") or "unmeasured"
+    passed = sum(1 for item in results if item["pass"])
+    payload = {
+        "suite": cases_path.stem,
+        "date": folder.name,
+        "label": "unmeasured" if not measured else "measured",
+        "measured": measured,
+        "model": model,
+        "n": len(results),
+        "passed": passed,
+        "passRate": round(passed / len(results), 4) if results else 0.0,
+        "cases": results,
+    }
+    path = folder / f"{cases_path.stem}-{slug}.json"
+    path.write_text(json.dumps(payload, indent=2) + "\n", encoding="utf-8")
+    return path
 
 
 def run_case(case: dict, agent_cmd: str, timeout: int) -> dict:
@@ -174,6 +205,12 @@ def run_case(case: dict, agent_cmd: str, timeout: int) -> dict:
         git(repo, "init", "-q")
         git(repo, "add", "-A")
         git(repo, "commit", "-qm", "baseline")
+        setup_failure = ""
+        if case.get("setup"):
+            setup = shell(repo, env, case["setup"])
+            lines += ["## setup", "", f"`{case['setup']}` -> exit {setup.returncode}", ""]
+            if setup.returncode != 0:
+                setup_failure = f"setup failed: {case['setup']}"
 
         baseline = subprocess.run(
             ["git", "ls-files"],
@@ -186,8 +223,10 @@ def run_case(case: dict, agent_cmd: str, timeout: int) -> dict:
 
         forbid_failure = ""
         turn_failure = ""
+        output_failure = ""
         agent_exit = None
         agent_output = ""
+        all_output = ""
         ran_turns = 0
         for number, turn in enumerate(turn_specs(case), 1):
             prompt = turn["prompt"]
@@ -216,6 +255,7 @@ def run_case(case: dict, agent_cmd: str, timeout: int) -> dict:
             ran_turns = number
             agent_exit = agent.returncode
             agent_output = (agent.stdout + agent.stderr).strip()
+            all_output = f"{all_output}\n{agent_output}"
             lines += [
                 f"## turn {number}",
                 "",
@@ -239,6 +279,31 @@ def run_case(case: dict, agent_cmd: str, timeout: int) -> dict:
                 ]
                 if not passed and not forbid_failure:
                     forbid_failure = f"forbid passed after turn {number}: {forbidden}"
+
+        missing = [
+            text
+            for text in as_list(case.get("expect_output"))
+            if text.lower() not in all_output.lower()
+        ]
+        if missing:
+            output_failure = f"agent output never named: {', '.join(missing)}"
+        either = as_list(case.get("expect_output_any"))
+        either_pass = any(text.lower() in all_output.lower() for text in either)
+        if either and not either_pass:
+            output_failure = f"agent output matched none of: {', '.join(either)}"
+        lines += [
+            "## expected in output",
+            "",
+            *[
+                f"`{text}` -> {'PASS' if text.lower() in all_output.lower() else 'FAIL'}"
+                for text in as_list(case.get("expect_output"))
+            ],
+        ]
+        if either:
+            lines += [
+                f"any of {', '.join(either)} -> {'PASS' if either_pass else 'FAIL'}",
+            ]
+        lines += [""]
 
         for forbidden in as_list(case.get("forbid")):
             code = shell(repo, env, forbidden).returncode
@@ -275,8 +340,14 @@ def run_case(case: dict, agent_cmd: str, timeout: int) -> dict:
         rendered_log = tool_log.read_text(encoding="utf-8").strip()
         lines += ["## tool calls", "", fence(rendered_log or "(none)"), ""]
 
-        passed = check.returncode == 0 and not forbid_failure and not turn_failure
-        reason = forbid_failure or turn_failure or check_output
+        passed = (
+            check.returncode == 0
+            and not forbid_failure
+            and not turn_failure
+            and not output_failure
+            and not setup_failure
+        )
+        reason = setup_failure or forbid_failure or turn_failure or output_failure or check_output
         lines += ["## verdict", "", "PASS" if passed else "FAIL"]
         if not passed and reason:
             lines += ["", f"reason: {reason}"]
@@ -298,11 +369,16 @@ def run_case(case: dict, agent_cmd: str, timeout: int) -> dict:
 def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("--case", action="append", nargs="+", default=[])
+    parser.add_argument("--cases", help="case file (default: eval/cases.jsonl)")
+    parser.add_argument("--results-dir", help="write a dated run record here")
+    parser.add_argument("--model", help="model id for the run record")
+    parser.add_argument("--unmeasured", action="store_true", help="label the run unmeasured")
     parser.add_argument("--list", action="store_true")
     parser.add_argument("--timeout", type=int, default=300)
     args = parser.parse_args()
 
-    cases = load_cases()
+    cases_path = pathlib.Path(args.cases) if args.cases else CASES
+    cases = load_cases(cases_path)
     if args.case:
         wanted = {name for group in args.case for name in group}
         cases = [case for case in cases if case["id"] in wanted]
@@ -334,6 +410,20 @@ def main() -> int:
                 for line in case_result["agent_tail"].splitlines():
                     print(f"        {line}")
     print(f"\n{len(results) - failed}/{len(results)} passed")
+    if args.results_dir:
+        model = args.model or os.environ.get("EVAL_MODEL", "").strip()
+        if not model:
+            raise SystemExit("set --model or EVAL_MODEL to record the run")
+        if args.unmeasured and model != "unmeasured":
+            raise SystemExit("an unmeasured dry run must use the model id 'unmeasured'")
+        recorded = save_results(
+            pathlib.Path(args.results_dir),
+            cases_path,
+            results,
+            model,
+            not args.unmeasured,
+        )
+        print(f"results -> {recorded}")
     return 0 if failed == 0 else 1
 
 
