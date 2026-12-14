@@ -1,6 +1,6 @@
 ---
 name: loop
-description: Run one feature from vague request to verified done: grill, spec, user approval, plan, build test-first, review, verify. Use for non-trivial features or an unfinished spec.
+description: Run one feature from a vague request to verified done: restate, grill, spec, approval, plan, build test-first, review, verify, PR, cleanup. Use for non-trivial features or an unfinished spec.
 ---
 
 # loop
@@ -15,7 +15,9 @@ Planning budget = probability the decision changes x cost to change it. A typo o
 
 Pick one execution budget from `models.md`: low, standard or high. It sets the review panel size, the effort and the reviewers per axis. Record `budget: <name>` in the spec log with the first task.
 
-## 1. Clarify
+## 1. Restate and clarify
+
+Before any spec file, run `in-your-own-words`: one short paragraph naming who it is for, what changes, what stays the same, and what done looks like. Show it and wait for a yes. No spec file, no code and no file edits before that yes. If the skill is not installed, show the same paragraph yourself.
 
 If the request is vague, non-trivial or the user says "grill me", run the `grill-me` skill. It interviews in rounds, one recommended answer per question, until the design tree is empty. If it is not installed, run the same interview yourself: rounds of questions, one recommended answer each, until every branch is resolved.
 
@@ -23,15 +25,19 @@ Facts are your job: read the code, run the command, search the docs. Decisions a
 
 ## 2. Spec
 
-If `docs/specs/<slug>.md` already exists with `Status: ready`, skip to step 3. Otherwise write it. If `grill-me` ran, use the template it wrote; otherwise write the same sections. Required: one-sentence problem, observable outcome, non-goals, constraints, tasks, and one `ACCEPT:` command that exits 0 when the outcome is true. No acceptance check, no build.
+If `docs/specs/<slug>.md` already exists with `Status: ready`, skip to step 3. Otherwise write it. The `## Problem` starts with the restatement you confirmed. If `grill-me` ran, use the template it wrote; otherwise write the same sections. Required: one-sentence problem, observable outcome, non-goals, constraints, tasks, and one `ACCEPT:` command that exits 0 when the outcome is true. No acceptance check, no build.
 
 Show the spec. Wait for explicit approval. Set `Status: ready` only then. Open questions must be empty.
 
 ## 3. Gate and plan
 
-Read the spec's `Tracker:` line. With an issue URL, run `sh scripts/tracker.sh gate <n>` and stop on a non-zero exit with its refusal and `gh issue edit <n> --add-label spec:ready` remedy; never plan against an unapproved body. No `Tracker:` line, `tracker: none` or no `gh` means local mode: `Status: ready` is the gate.
+Read the spec's `Tracker:` line. Local mode (`tracker: none`, no URL or no `gh`): `Status: ready` is the gate. Tracked mode: the issue body is the spec. A maintainer adds `spec:ready`; `sh scripts/tracker.sh seal <n>` posts exactly one `spec-hash` comment; `sh scripts/tracker.sh gate <n>` passes only when the label was applied by a maintainer, the hash comment is present and singular, and the body hash still matches. Stop on a non-zero gate with its refusal and remedy; never plan against an unapproved body.
 
 Run `planning-and-task-breakdown`. It turns the spec into small tasks with acceptance criteria, dependencies and a build order. Each task must be verifiable on its own. Without it, split the spec yourself: small tasks, dependencies first, one acceptance check each. Update the spec's `## Tasks`; do not create a second task list.
+
+## 3.5 Branch and commits
+
+Before code, create the `spec/<slug>` branch or worktree; the tracker resume assumes that name and the base stays clean. Commit one task at a time with the task's acceptance. Keep the diff inside the task; never edit a test to make it pass; no new dependency without asking; ask before an irreversible or externally visible action.
 
 ## 4. Build
 
@@ -39,7 +45,7 @@ Work one task at a time. For each task, run `tdd` at the seam agreed in the spec
 
 Before the first line of code, name the exemplar. Read the context for the files you touch: the longest row in `docs/CONTEXT-MAP.md` when it exists, otherwise `docs/CONTEXT.md`. Then read `docs/EXEMPLARS.md` for the pattern the task changes and follow the golden file's structure, naming and seams. Log `Exemplar: <pattern> -> <file>` in `docs/specs/<slug>.log.md` first. With no row, ask one question before inventing a shape, then log `Exemplar: none, asked`.
 
-When the task is non-trivial, run `split-build` around it: a different agent authors the tests and static checks from the spec before the implementation and freezes them. One agent never writes both the code and the checks it is judged by. If it is unavailable, write the checks from the spec yourself first, freeze them in the spec log, then write the code.
+When the task is non-trivial, run `split-build`: the test author and the implementer come from different model families in `models.md`'s Build panel. The test author writes and freezes every test and static check with `git hash-object`; the implementer makes them pass without editing, skipping or weakening them. Fewer than two families refuses the split; fall back to `tdd`. A disputed check goes to the spec clause, not an edit. If `split-build` is unavailable, write the checks from the spec yourself first, freeze them in the spec log, then write the code.
 
 If tasks are independent and the runtime supports subagents, run `swarm` with one worker per ready task. Each brief is standalone: spec path, task, acceptance, seam, how to report. Workers report `PASS`, `ISSUES` or `BLOCKED` with evidence. Keep raw output in the worker; bring summaries and `file:line` into the main thread.
 
@@ -49,19 +55,21 @@ If there are no subagents or no `swarm`, work serially in dependency order with 
 
 ## 5. Review
 
-When every task is ticked, run `code-review` on the diff since the spec started. Fix the findings in one small pass. Do not rerank the two axes. If it is absent, read the diff yourself on both axes and report the findings. A human still reviews a stake-dependent subset; agent review is not sufficient.
+When every task is ticked, run `code-review` on the diff since the spec started. Fix the findings in one small pass. Do not rerank the two axes. The panel comes from `models.md`: `reviewer-a` and `reviewer-b`, one per family; low 1, standard 2, high 4 reviewers; at size 2 reviewer-a takes Standards and reviewer-b takes Spec. Print each reviewer's model and family, tokens and wall; a one-family panel says so and never claims a cross-family pass. A human reviews auth, data, API, UI, cost or consumer changes. Run `interrogate` or `debate` when the change warrants; they are not automatic loop steps.
 
 ## 6. Verify
 
-Run `verify`. The spec's `ACCEPT` command comes first, then the project's own checks, then run the artifact and look. If it is absent, run the same ladder yourself. A green build is not evidence. For UI, capture 1440px and 390px. For a CLI or API, run it with a real input.
+Run `verify`. The spec's `ACCEPT` command comes first, then the project's own checks, then run the artifact and look. If it is absent, run the same ladder yourself. A green build is not evidence. For UI, capture 1440px and 390px. For a CLI or API, run it with a real input. If `ACCEPT` fails, return to step 4 with the failure. Review findings get one fix pass; a frozen-check dispute goes to the spec. If the fix needs a human decision, stop at Blocked.
 
-## 7. Done
+## 7. Done and PR
 
-Set `Status: done` only when `ACCEPT` exits 0 and `verify` passes. Append `docs/specs/<slug>.log.md` with the task, files, the `Exemplar:` line, each check and result, the unchanged `## Review panel` block from the review skills, the per-task `## Cost` blocks, and the next step. When the host provides a usage log (omp: `--mode json`), run `sh scripts/usage.sh <log>` and append `## Cost` with `tokens`, `wall` and `panel` from its one line. With no usable log, write `tokens: not measured` and `wall: not measured`; never estimate either. Write no log when there is no spec. For a tracked spec, post the same summary as a PR comment. A fresh checkout resumes with `sh scripts/tracker.sh resume <issue>`: issue, branch `spec/<slug>`, PR and the latest log. If the user wants a commit or PR, use `references/pr.md`; never commit, push or open a PR without approval.
+Set `Status: done` only when `ACCEPT` exits 0 and `verify` passes. Append `docs/specs/<slug>.log.md` with the task, files, the `Exemplar:` line, each check and result, the unchanged `## Review panel` block from the review skills, the per-task `## Cost` blocks, and the next step. When the host provides a usage log (omp: `--mode json`), run `sh scripts/usage.sh <log>` and append `## Cost` with `tokens`, `wall` and `panel` from its one line. With no usable log, write `tokens: not measured` and `wall: not measured`; never estimate either. Write no log when there is no spec.
+
+Then compose the PR body from `references/pr.md`: What, Why with `Issue: #<n>`, Could break, the exact `ACCEPT` and its exit code, and an Evidence table under `docs/evidence/<slug>/` (2 MB per file, raw URL). Push the branch and open the PR with `gh pr create --body-file <temp>` only with approval. Stop at opening the PR: no CI fixing, no review-comment handling, no merge. For a tracked spec, post the same summary as a PR comment. Without a tracker, resume from the spec and log.
 
 ## 8. After the merge
 
-When the human says the PR is merged, ask one question before deleting anything: "Clean up now?" Offer to remove the worktrees and merged branches you created, to delete done specs with `sh scripts/prune-specs.sh --delete`, or to keep everything for inspection. Do not remove a worktree, branch, spec or log without a yes. Cleanup is destructive; a kept worktree is not a failure.
+When the human says the PR is merged, ask one question before deleting anything: "Clean up now?" Offer to remove the worktrees and merged branches you created, to delete done specs with `sh scripts/prune-specs.sh --delete`, or to keep everything for inspection. Do not remove a worktree, branch, spec or log without a yes. Cleanup is destructive; a kept worktree is not a failure. The human merges; a green `main` runs the release workflow. The loop does not merge, tag or release.
 
 ## Blocked
 
@@ -79,4 +87,4 @@ Ask the exact question a human must answer. Do not guess. If the user is away, r
 ## Cleanup   removed, kept, or not asked
 ```
 
-Related: `bootstrap` (fallback: copy `templates/starter/` by hand and run its `verify.sh` before the first task)
+Related: `in-your-own-words` (fallback: write the restatement yourself), `bootstrap` (fallback: copy `templates/starter/` by hand and run its `verify.sh` before the first task)

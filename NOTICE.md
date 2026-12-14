@@ -45,6 +45,7 @@ If you redistribute this skill set or a substantial part of it, keep this notice
   - `interrogate` from `pstack/skills/interrogate`, including `references/blast-radius.md`
   - `create-verification-skill` from `pstack/skills/create-verification-skill`, including `references/feature-map-example.md`
   - `retro` from `pstack/skills/correct` and `pstack/skills/no-prose`, merged with `mattpocock/skills` `skills/engineering/retro`
+  - `in-your-own-words` from `pstack/skills/in-your-own-words`
   - `verify/references/benchmark-checklist.md` from `pstack/skills/benchmark-checklist`
   - `principles` aggregates the 24 principles from `pstack/skills/principle-*` and the README table
 

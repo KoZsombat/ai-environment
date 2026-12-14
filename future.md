@@ -43,11 +43,11 @@ Compared with current `mattpocock/skills` main and `cursor/plugins` pstack.
 | `how` / `why` (pstack) | Codebase tour and cited design rationale | `research`, `teach` codebase mode | No dedicated tour or rationale skill |
 | `wayfinder` (Matt) | Multi-session decision map for work too big for one session | `loop` is one feature per spec | No multi-session decision map |
 | `automate-me` (pstack) | Turn working preferences into a personal mode skill | `writing-for-agents`, `retro` | No generator for a personal mode |
-| `in-your-own-words` / `wait-what` (pstack/Matt) | Restate goals; repair a missed explanation in simplified English | `socratic-tutor`, `teach` | No short repair or restatement skill |
+| `wait-what` (pstack) | Repair a missed explanation in simplified English | `in-your-own-words` restates the goal before a spec | No short repair skill |
 
 ## Already covered
 
-`grill-me`, `grilling`, `code-review`, `tdd`, `diagnosing-bugs`, `prototype`, `research`, `teach`, `unslop`, `swarm`, `interrogate`, `create-verification-skill`, `principles`, `retro`, `domain-modeling`, `writing-for-agents`, `planning-and-task-breakdown`, `loop`, `verify`, `debate`, `socratic-tutor`, `agent-lab`, `bootstrap`.
+`in-your-own-words`, `grill-me`, `grilling`, `code-review`, `tdd`, `diagnosing-bugs`, `prototype`, `research`, `teach`, `unslop`, `swarm`, `interrogate`, `create-verification-skill`, `principles`, `retro`, `domain-modeling`, `writing-for-agents`, `planning-and-task-breakdown`, `loop`, `verify`, `debate`, `socratic-tutor`, `agent-lab`, `bootstrap`.
 
 `implement` and `implement-spec` are absorbed by `loop` + `tdd`. `sharpen` is absorbed by `grill-me`. `figure-it-out` is absorbed by `diagnosing-bugs`. `correct` and `no-prose` are absorbed by `retro` and `unslop`.
 
