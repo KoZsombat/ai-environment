@@ -2,7 +2,7 @@
 # One command that proves the repo: skill budgets and the eval harness.
 set -eu
 ROOT=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
-PYTHON=${PYTHON:-python}
+PYTHON=${PYTHON:-$(command -v python3 || command -v python)}
 sh "$ROOT/tests/skills-test.sh"
 sh "$ROOT/tests/install-test.sh"
 sh "$ROOT/eval/selftest.sh"

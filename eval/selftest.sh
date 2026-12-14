@@ -2,7 +2,7 @@
 # Prove the harness green and red paths without a model.
 set -eu
 ROOT=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
-PYTHON=${PYTHON:-python}
+PYTHON=${PYTHON:-$(command -v python3 || command -v python)}
 
 echo "== list"
 sh "$ROOT/run.sh" --list
