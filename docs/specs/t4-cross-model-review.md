@@ -52,11 +52,11 @@ One model family shares its blind spots across a review, and review cost is invi
 
 ## Tasks
 
-- [ ] Add the failing T4 cases to `eval/cases.jsonl`: `t4-panel` (two reviewers, `->` list) and `t4-fallback` (one family disclosed), with `models.md` and `models-single-family.md` fixtures. Add `tests/review-panel-test.sh` with the checks in Verify and wire it into `verify.sh`; it fails before the rest.
-- [ ] `models.md`: add a Review panel table with Role, Model, Family, Effort, Slots; reviewer-a = `review/claude` (Anthropic, high, 1), reviewer-b = `plan/gemini` (Google, high, 1); state default panel size 2.
-- [ ] `code-review`: add the panel step; reviewer-a runs Standards and reviewer-b runs Spec in separate fresh contexts at the default size; print `reviewer -> model (family)` and the panel line; disclose `panel 2 reviewers, 1 family` when only one family resolves; keep working with no spec.
-- [ ] `interrogate`: assign the two adversaries to the two families, one per reviewer; print the same reviewer and fallback lines; derive intent from the request, commits and diff with no spec.
-- [ ] Metrics: each reviewer reports input/output tokens (or `unavailable`) and wall time; the skill prints the panel total; `loop` appends the `## Review panel` block to the spec log and writes nothing without a spec.
+- [x] Add the failing T4 cases to `eval/cases.jsonl`: `t4-panel` (two reviewers, `->` list) and `t4-fallback` (one family disclosed), with `models.md` and `models-single-family.md` fixtures. Add `tests/review-panel-test.sh` with the checks in Verify and wire it into `verify.sh`; it fails before the rest.
+- [x] `models.md`: add a Review panel table with Role, Model, Family, Effort, Slots; reviewer-a = `review/claude` (Anthropic, high, 1), reviewer-b = `plan/gemini` (Google, high, 1); state default panel size 2.
+- [x] `code-review`: add the panel step; reviewer-a runs Standards and reviewer-b runs Spec in separate fresh contexts at the default size; print `reviewer -> model (family)` and the panel line; disclose `panel 2 reviewers, 1 family` when only one family resolves; keep working with no spec.
+- [x] `interrogate`: assign the two adversaries to the two families, one per reviewer; print the same reviewer and fallback lines; derive intent from the request, commits and diff with no spec.
+- [x] Metrics: each reviewer reports input/output tokens (or `unavailable`) and wall time; the skill prints the panel total; `loop` appends the `## Review panel` block to the spec log and writes nothing without a spec.
 
 ## Verify
 

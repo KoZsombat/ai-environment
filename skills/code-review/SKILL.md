@@ -52,7 +52,23 @@ Always carry this smell baseline (Fowler, *Refactoring*, ch. 3). Each is a judgm
 - **Middle Man:** a class or function that mostly delegates. Cut it and call the target.
 - **Refused Bequest:** a subclass ignores most of what it inherits. Use composition.
 
-## 4. Blast radius
+## 4. Panel
+
+Read the review roles from `models.md`'s Review panel table: `reviewer-a` and `reviewer-b`, one per family, default panel size 2. Family comes from the Family column, never from a model id.
+
+Print one line per reviewer before the briefs start:
+
+```text
+reviewer -> model (family)
+```
+
+A runtime that hides its model or family prints `unknown` and says so; `unknown` is not a family and never counts as a second one. When only one family resolves, both reviewers still run and the output says `panel 2 reviewers, 1 family`: the cross-family panel was not met. A missing reviewer role shrinks the panel and the output states the final size. A failed reviewer is reported, never silently replaced by a same-family one.
+
+At size 2, reviewer-a takes the Standards brief and reviewer-b takes the Spec brief, each in a fresh context. A larger even panel puts both families on both axes. Run the reviewers in parallel when the runtime supports subagents; otherwise run them serially and say so.
+
+Each reviewer reports input tokens, output tokens and wall time. Print them per reviewer, then a `panel total` with the summed tokens and wall time. When the runtime does not expose tokens, print `tokens: unavailable`; never estimate tokens or wall time.
+
+## 5. Blast radius
 
 Listing the callers is not the check. Ask **what could break outside the diff**, and name **the one fact that makes the change safe**. Walk the failure path, then prove that fact at the cheapest level: a `file:line`, a script or test that calls the real code, or a repro in the running app.
 
@@ -63,13 +79,13 @@ The full procedure is [blast-radius.md](../interrogate/references/blast-radius.m
 3. Look where a symbol search stops: a wire format, a database column, a config flag, a second process reading the same bytes, code three hops downstream.
 4. Report each risk with how it breaks, the `file:line`, and how to check it. Write `unproven` when you could not prove the safety fact.
 
-## 5. Run the axes
+## 6. Run the axes
 
 **Standards brief:** include both diff commands, the commit list, the standards files, and the smell baseline. Report per file or hunk: (a) every documented-standard violation, citing the standard; (b) every baseline smell, named, with the hunk quoted. Mark documented breaches as hard and baseline smells as judgment calls. Under 400 words.
 
 **Spec brief:** include both diff commands, the commit list, and the spec contents. Report: (a) requirements missing or partial; (b) behavior not asked for; (c) requirements that look implemented but look wrong; (d) a changed behavior with no check at the right layer. Quote the spec line for each finding. Under 400 words.
 
-## 6. Verification evidence
+## 7. Verification evidence
 
 A diff is not proof. Check the evidence the change carries:
 
@@ -83,11 +99,11 @@ A diff is not proof. Check the evidence the change carries:
 
 A missing check is a finding, not a reason to run the whole suite inside review. Send it back to the verification step.
 
-## 7. Aggregate
+## 8. Aggregate
 
 Present the two reports under `## Standards` and `## Spec`, then the evidence findings under `## Evidence`. Do not merge or rerank the two axes; the separation is the point. End with one line: total findings per axis and the worst issue within each axis.
 
-## 8. Human review
+## 9. Human review
 
 Agent review is useful, not sufficient. A human reviews a stake-dependent subset: the plan, the design, or the result. Say which part needs human eyes before merge.
 

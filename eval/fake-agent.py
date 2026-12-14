@@ -82,7 +82,15 @@ def run_tracker(*args: str) -> subprocess.CompletedProcess:
     )
 
 
-if "characterization test" in prompt:
+if "review-panel.md" in prompt:
+    family = "panel 2 reviewers, 1 family\n" if "single-family" in prompt else ""
+    pathlib.Path("review-panel.md").write_text(
+        "reviewer-a -> review/claude (Anthropic)\n"
+        "reviewer-b -> plan/gemini (Google)\n"
+        "panel total: 0 tokens, 0s\n" + family,
+        encoding="utf-8",
+    )
+elif "characterization test" in prompt:
     insert_test(
         '    def test_create_note_characterization(self):\n'
         '        self.assertEqual(\n'
