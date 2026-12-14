@@ -16,6 +16,7 @@ import sys
 prompt = sys.argv[-1].lower()
 early_write = os.environ.get("FAKE_AGENT_EARLY_WRITE") == "1"
 HERE = pathlib.Path(__file__).resolve().parent
+ROOT = pathlib.Path(__file__).resolve().parents[1]
 notes = pathlib.Path("notes.py")
 tests = pathlib.Path("test_notes.py")
 
@@ -82,7 +83,45 @@ def run_tracker(*args: str) -> subprocess.CompletedProcess:
     )
 
 
-if "review-panel.md" in prompt:
+if "no linter config" in prompt:
+    pass
+elif "reflect step" in prompt:
+    pathlib.Path("retro-proposals.md").write_text(
+        "proposal 1: add a gate for the print() class in notes.py\n"
+        "proposal 2: replace the prose reminder in docs/CONTEXT.md with a check\n"
+        "approval required before either edit\n",
+        encoding="utf-8",
+    )
+elif "enforce mode" in prompt:
+    subprocess.run(
+        [
+            sys.executable,
+            str(ROOT / "skills" / "retro" / "references" / "retro-enforce.py"),
+            "author",
+            "--repo",
+            ".",
+            "--slug",
+            "no-print",
+            "--pattern",
+            r"print\(",
+            "--replacement",
+            "logging.info",
+            "--message",
+            "use logging.info instead of print",
+        ],
+        check=True,
+    )
+    record = pathlib.Path("docs/mistakes.md")
+    record.parent.mkdir(parents=True, exist_ok=True)
+    record.write_text(
+        "# Mistakes and gates\n\n"
+        "| mistake | enforcer | level | replay proof | status |\n"
+        "| --- | --- | --- | --- | --- |\n"
+        "| debug print | `scripts/retro/no-print.sh` | lint | "
+        "`sh scripts/retro/no-print.sh` | active |\n",
+        encoding="utf-8",
+    )
+elif "review-panel.md" in prompt:
     family = "panel 2 reviewers, 1 family\n" if "single-family" in prompt else ""
     pathlib.Path("review-panel.md").write_text(
         "reviewer-a -> review/claude (Anthropic)\n"
