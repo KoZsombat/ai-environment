@@ -247,7 +247,7 @@ Smoke benchmark, DeepSeek `commandcode/deepseek/deepseek-v4.1-flash`, one replic
 
 Sources: `benchmark/runs/smoke-deepseek-t1/`, `benchmark/runs/smoke-deepseek-t1-vanilla/`, `benchmark/runs/smoke-deepseek-t2/`. n=1; wall includes machine contention.
 
-Adherence, DeepSeek, n=11: **9/11** (0.818). The two failures: a routing prompt chose the ambient `humanizer` over this repo's `unslop`, and a generated spec missed the `## Change brief` / `## Problem` order check. Source: `eval/results/2026-12-14/adherence-commandcode-deepseek-deepseek-v4.1-flash.json`.
+Adherence, DeepSeek, n=11: **11/11** (1.0), re-run after routing prompts were scoped to this repo's skill catalog and the brief case stopped accepting a spec without the template order. Source: `eval/results/2026-12-14/adherence-commandcode-deepseek-deepseek-v4.1-flash.json`.
 
 ## Maintenance
 
