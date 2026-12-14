@@ -63,12 +63,14 @@ If you redistribute this skill set or a substantial part of it, keep this notice
 - Lauren Tan, "All Code Is Slop (Except Mine)", AI Engineer CODE 2026. https://www.youtube.com/watch?v=O_zcc6Xl12g. The runtime-verification ladder, the feature map and the Chrome DevTools Protocol evidence path in `verify` and `code-review` are adapted from the talk.
 - The loop/review/verify framing also draws on the four repos above.
 
-## Original to this repo
+## Original skills
 
 - `loop`
 - `verify`, including `references/verification-ladder.md`
 - `debate`
 - `agent-lab`, including `references/loop.py`
+- `router`
+- `bootstrap`, including the vendored `templates/starter/` and `templates/init.sh`
 
 ## What changed in the copies
 

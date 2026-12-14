@@ -5,11 +5,13 @@ description: Generate a project-local verification skill and a feature map that 
 
 # create-verification-skill
 
-Every project needs a scripted way to drive the real app and prove behavior: launch it, exercise a feature the way a user would, capture evidence. This skill generates that as a project-local skill tailored to the repo, plus the feature map `verify` already looks for.
+Every project needs a scripted way to drive the real app and prove behavior: launch it, exercise a feature the way a user would, capture evidence. This skill generates that as a project-local skill tailored to the repo, plus the feature map the verification step looks for.
 
 Write the output for the next agent, not for a human: it will be read cold, mid-task, by an agent that has never seen the app.
 
 > Adapted from [pstack](https://github.com/cursor/plugins/blob/67f6abcbeaa4b549c30f7fd7074424b3f747dcab/pstack/skills/create-verification-skill/SKILL.md), MIT, (c) Lauren Tan. Changes: runtime-neutral paths, `docs/feature-map.md`, portable driver choices.
+
+Related: `verify` (fallback: work `docs/feature-map.md` as the evidence checklist)
 
 ## 1. Interview the repo, not the user
 
@@ -41,9 +43,15 @@ Do not leave placeholders. A reader should be able to run the skill without reve
 Write `docs/feature-map.md`: one row per user-facing feature, starting with the top 3 to 5 from routes, commands, menus or docs.
 
 ```markdown
-| Feature | How a user reaches it | How to drive it | Evidence that proves it |
-| --- | --- | --- | --- |
+# Feature map: <app>
+
+synced-at: <sha>
+
+| Feature | Paths | How a user reaches it | How to drive it | Evidence that proves it |
+| --- | --- | --- | --- | --- |
 ```
+
+Set `synced-at` to the output of `git rev-parse HEAD` when you write the map, before committing it. `Paths` holds comma-separated repo-relative files or directories the feature lives in; `-` means no mapped path. Then copy [references/check-feature-map.sh](references/check-feature-map.sh) to the project's `scripts/check-feature-map.sh`; it reads both and reports drift.
 
 Add a `## Gotchas` note per feature when seed data lacks a precondition. Never weaken a journey to make it pass. The map is the repo's maintained verification source; one convenient entry point is not the whole feature.
 
@@ -53,9 +61,15 @@ Run its own instructions once end to end: launch, doctor, drive one mapped featu
 
 A generated skill that was never executed is a draft. If you proved it in a stand-in for the real target, list every setup step the stand-in did that the target will not.
 
-## 5. Maintenance
+## 5. Maintain the map
 
-When the app changes, the map drifts. Re-run this skill against the changed surface, or correct the row a failing journey names. Suggest a cadence only if asked.
+When the app changes, the map drifts. Run `scripts/check-feature-map.sh`; each `stale:` line names a changed mapped path.
+
+1. Re-drive each stale row through its listed path and evidence. Fix its `Paths` cell and evidence to match the code.
+2. Re-run the check until it prints nothing.
+3. Set `synced-at` to the current `git rev-parse HEAD`, before committing.
+
+Never delete a row or a path just to silence the warning. A feature removed on purpose is confirmed with the user and recorded in the map's Gotchas. Staleness is a warning, not a failed rung: the verification step reports it and still completes.
 
 ## Output
 

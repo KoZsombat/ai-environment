@@ -6,7 +6,8 @@
 | --- | --- | --- |
 | skill | a `skills/<name>/SKILL.md` folder with a trigger, procedure and output contract | not a slash command; the description is the discovery surface |
 | reference | a file under a skill that loads only when the skill points at it | an unlinked reference is dead weight |
-| spec | `docs/specs/<slug>.md`, approved with `Status: ready` and one `ACCEPT:` command | no acceptance check, no build |
+| spec | `docs/specs/<slug>.md`, starts `Status: draft`, approved with `Status: ready` and one `ACCEPT:` command | no acceptance check, no build |
+| change brief | four plain-language lines shown before a spec is written: problem, current behavior, proposed approach, what could break | "yes" confirms understanding, not implementation; the spec still needs its own approval |
 | loop | the interactive path from vague request to verified done | not a shell script; state lives in `docs/specs/` |
 | gate | a deterministic check that fails on a real mistake | prose is a suggestion, not a gate |
 | adapted | copied from an upstream repo, with source line, commit and license | the source line is part of the contract |
@@ -14,6 +15,9 @@
 | debate | adversarial review of a decision in five modes | not a tutor; it will happily explain and feel like learning |
 | socratic-tutor | one-question-at-a-time drilling with a level 0-5 map | not for one-off "explain X" questions |
 | eval | a fresh-session task with a machine-checkable pass condition | a green run without a baseline proves nothing |
+| exemplar | the golden file a pattern follows, named in `docs/EXEMPLARS.md` | a stale row teaches old code; promote only after verify and review |
+| context map | `docs/CONTEXT-MAP.md` rows of path -> context file | the longest match wins and it supersedes `docs/CONTEXT.md` |
+| bootstrap | the skill that copies `templates/starter/` into an empty directory | a scaffold with day-zero gates, not a codebase generator |
 
 ## Boundaries
 

@@ -17,7 +17,7 @@ Ask before anything irreversible or externally visible:
 - force-push, rewrite history, change a remote
 - new dependency, schema change, CI or permission change
 
-An optional omp guard in `extras/omp/hooks/pre/guard.js` blocks secret reads, destructive shell commands and writes outside the project when no UI is available. It is a guard, not a sandbox.
+An optional guard shares one policy, `extras/guard/policy.js`, between omp (`extras/omp/hooks/pre/guard.js`) and Claude Code (`extras/claude-code/hooks/pre/guard.js`). It blocks secret reads and `.env` access, asks before `git push`, `gh pr create`/`gh release`, `npm publish`, `docker push`, `terraform apply|destroy`, `kubectl apply|delete`, database migrations and `rm -rf` on an absolute path, and denies those when no UI can prompt. Writes outside the project ask or block the same way. No profile or environment variable downgrades that list. It is a guard, not a sandbox. The shared cases in `extras/guard/fixtures/cases.jsonl` are the review surface for what it catches.
 
 ## Checkpoints
 

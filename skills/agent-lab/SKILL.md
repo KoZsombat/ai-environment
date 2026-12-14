@@ -9,6 +9,8 @@ Build the loop by hand, not with a framework. The lab proves you can read any fr
 
 > Original to this repo. The shape follows the agent-lab brief supplied with this repo.
 
+Related: `create-verification-skill` (fallback: write the verify command by hand from the test runner)
+
 ## Inputs
 
 - Target repo and its non-interactive verify command.
@@ -18,7 +20,7 @@ Build the loop by hand, not with a framework. The lab proves you can read any fr
 
 ## Procedure
 
-1. Inspect the repo: verify command, notes directory, language and existing tests. If there is no verify command, run `create-verification-skill` first.
+1. Inspect the repo: verify command, notes directory, language and existing tests. If there is no verify command, write one by hand that runs the project's tests and exits non-zero on failure.
 2. Write `agent-lab/run.py` from [references/loop.py](references/loop.py). Keep it standard-library only and under 300 lines.
 3. Set the allowlist to one resolved root. Reject any path outside it before a tool runs.
 4. Define three tools: `read(path)`, `search(query)`, `write_note(text, source)`. The citation is a required argument, so an uncited note is not representable.

@@ -12,9 +12,11 @@ Two-axis review of the changes since a fixed point:
 
 Run the axes in parallel subagents when the runtime supports them, so one does not pollute the other. Otherwise run them one after the other and keep the reports separate. Start each with a fresh context window.
 
-Code review reads the diff and the evidence. It does not replace `verify`; it checks that the right proof exists. For the quality floor, the five moves that weaken it, and how to rank checks, see [references/quality-bar.md](references/quality-bar.md).
+Code review reads the diff and the evidence. It does not replace verification; it checks that the right proof exists. For the quality floor, the five moves that weaken it, and how to rank checks, see [references/quality-bar.md](references/quality-bar.md).
 
 > Adapted from [mattpocock/skills](https://github.com/mattpocock/skills/blob/7dd7987c1ed67ba8703b93955830fc755546ec21/skills/engineering/code-review/SKILL.md), MIT. Changes: local `docs/specs/` source, no issue tracker or setup skill, serial fallback, verification-evidence gate.
+
+Related: `verify` (fallback: run the project's checks and the real artifact yourself)
 
 ## 1. Pin the fixed point
 
@@ -35,6 +37,8 @@ Look in this order:
 
 Search the repo for files that document how code should be written: `AGENTS.md`, `CLAUDE.md`, `CONTRIBUTING.md`, `CODING_STANDARDS.md`, lint configs. The repo standard always wins over the baseline below. Skip anything tooling already enforces.
 
+Also read `docs/EXEMPLARS.md` when it exists, plus the `Exemplar:` lines in the spec or log. For a pattern with a cited golden file, that file is the standard for it.
+
 Always carry this smell baseline (Fowler, *Refactoring*, ch. 3). Each is a judgment call, never a hard violation:
 
 - **Mysterious Name:** the name does not reveal what it does or holds. Rename; if no honest name comes, the design is murky.
@@ -50,13 +54,40 @@ Always carry this smell baseline (Fowler, *Refactoring*, ch. 3). Each is a judgm
 - **Middle Man:** a class or function that mostly delegates. Cut it and call the target.
 - **Refused Bequest:** a subclass ignores most of what it inherits. Use composition.
 
-## 4. Run the axes
+## 4. Panel
 
-**Standards brief:** include both diff commands, the commit list, the standards files, and the smell baseline. Report per file or hunk: (a) every documented-standard violation, citing the standard; (b) every baseline smell, named, with the hunk quoted. Mark documented breaches as hard and baseline smells as judgment calls. Under 400 words.
+Read the review roles from `models.md`'s Review panel table: `reviewer-a` and `reviewer-b`, one per family, default panel size 2. Family comes from the Family column, never from a model id.
+
+Print one line per reviewer before the briefs start:
+
+```text
+reviewer -> model (family)
+```
+
+A runtime that hides its model or family prints `unknown` and says so; `unknown` is not a family and never counts as a second one. When only one family resolves, both reviewers still run and the output says `panel 2 reviewers, 1 family`: the cross-family panel was not met. A missing reviewer role shrinks the panel and the output states the final size. A failed reviewer is reported, never silently replaced by a same-family one.
+
+At size 2, reviewer-a takes the Standards brief and reviewer-b takes the Spec brief, each in a fresh context. A larger even panel puts both families on both axes. Run the reviewers in parallel when the runtime supports subagents; otherwise run them serially and say so.
+
+Each reviewer reports input tokens, output tokens and wall time. Print them per reviewer, then a `panel total` with the summed tokens and wall time. When the runtime does not expose tokens, print `tokens: unavailable`; never estimate tokens or wall time.
+
+## 5. Blast radius
+
+Listing the callers is not the check. Ask **what could break outside the diff**, and name **the one fact that makes the change safe**. Walk the failure path, then prove that fact at the cheapest level: a `file:line`, a script or test that calls the real code, or a repro in the running app.
+
+The full procedure is [blast-radius.md](../interrogate/references/blast-radius.md). If that file is absent, work inline:
+
+1. Read the diff for the symbols added, changed and deleted, and for what now behaves differently, including the part the diff does not spell out.
+2. Name the safety fact and get it as far as cheaply possible: the line, a step-by-step walk past the failure, or a run that fails loud if you are wrong.
+3. Look where a symbol search stops: a wire format, a database column, a config flag, a second process reading the same bytes, code three hops downstream.
+4. Report each risk with how it breaks, the `file:line`, and how to check it. Write `unproven` when you could not prove the safety fact.
+
+## 6. Run the axes
+
+**Standards brief:** include both diff commands, the commit list, the standards files, the exemplar table, and the smell baseline. Report per file or hunk: (a) every documented-standard violation, citing the standard; (b) every baseline smell, named, with the hunk quoted; (c) every deviation from the golden file the change cites: name the pattern, the file and what differs. Mark documented breaches as hard; baseline smells and exemplar deviations are judgment calls, never hard failures. A change that cites no exemplar is not a finding. Under 400 words.
 
 **Spec brief:** include both diff commands, the commit list, and the spec contents. Report: (a) requirements missing or partial; (b) behavior not asked for; (c) requirements that look implemented but look wrong; (d) a changed behavior with no check at the right layer. Quote the spec line for each finding. Under 400 words.
 
-## 5. Verification evidence
+## 7. Verification evidence
 
 A diff is not proof. Check the evidence the change carries:
 
@@ -68,13 +99,13 @@ A diff is not proof. Check the evidence the change carries:
 - A security-sensitive change names the threat and the check.
 - No check was skipped, weakened or deleted to get green.
 
-A missing check is a finding, not a reason to run the whole suite inside review. Send it back to `verify`.
+A missing check is a finding, not a reason to run the whole suite inside review. Send it back to the verification step.
 
-## 6. Aggregate
+## 8. Aggregate
 
 Present the two reports under `## Standards` and `## Spec`, then the evidence findings under `## Evidence`. Do not merge or rerank the two axes; the separation is the point. End with one line: total findings per axis and the worst issue within each axis.
 
-## 7. Human review
+## 9. Human review
 
 Agent review is useful, not sufficient. A human reviews a stake-dependent subset: the plan, the design, or the result. Say which part needs human eyes before merge.
 
@@ -82,8 +113,9 @@ Agent review is useful, not sufficient. A human reviews a stake-dependent subset
 
 ```text
 ## Fixed point    <ref>, N commits, N files
-## Standards      N findings, worst: <one line>
+## Standards      N findings (M exemplar deviations), worst: <one line>
 ## Spec           N findings, worst: <one line>
 ## Evidence       N findings, missing checks
+## Blast radius   the safety fact, its proof, risks left unproven
 ## Human review   <what the human must check>
 ```

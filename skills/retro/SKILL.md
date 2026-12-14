@@ -16,7 +16,7 @@ Read the session, recent commits, reverts, review comments, and comments that ex
 ## 2. Fix each class at the highest level that works
 
 1. **Architecture.** Give each piece of state one owner and each task one supported way. Hide internals so the wrong import fails. Delete the old way and the dead code an agent would copy.
-2. **Types or a check.** Make the bad state unrepresentable. Otherwise add a lint or CI check whose error names the replacement. If the pattern is already common, fail only when a change adds more.
+2. **Types or a check.** Make the bad state unrepresentable. Otherwise add a lint or CI check whose error names the replacement, in [enforce.md](references/enforce.md): detection, the rule template, the replay proof and the ratchet. If the pattern is already common, fail only when a change adds more.
 3. **A test.** Fix or delete any test that passes while the behavior it checks breaks, or fails when only internals change.
 4. **Docs or agent rules, last, and only for judgment calls.** Nothing fails when an agent skips them.
 
@@ -24,7 +24,7 @@ Prefer a deterministic gate over another prose line every time. A checker the ag
 
 ## 3. Prove it
 
-Fix the most frequent classes now, one commit each. Prove each new check fails on a real past mistake, then passes on the fixed code. Run the same command locally and in CI.
+Fix the most frequent classes now, one commit each. Prove each new check fails on a real past mistake, then passes on the fixed code: reverse-apply the bad diff in a scratch copy and require a non-zero exit, then require zero on the fixed tree. Run the same command locally and in CI. Record the class in `docs/mistakes.md` with its replay-proof command; a row without one is rejected.
 
 Exceptions go on the offending line with a reason, an expiry date, and an owner.
 
@@ -39,7 +39,13 @@ For agent-facing text in scope:
 
 Do not run a blinded ablation experiment by default; that needs replicates and a grader. Use one only when the user asks whether a doc earns its tokens. Otherwise prune by the rules above and report the byte change.
 
-## 5. Keep the rule table
+## 5. Reflect after a finished task
+
+After each finished task, spend one step on what the task taught. Propose at most three skill or rule edits: a gate for an unrecorded class, a rule replacing a prose reminder, or a deletion of a rule its class made obsolete. Name the file and line, apply nothing, and wait for approval. Proposals are advisory; only an approved edit is committed.
+
+Do not run an ablation to justify a proposal unless the user asks whether the doc earns its tokens. Ablation needs replicates and a grader, and a single run proves nothing.
+
+## 6. Keep the rule table
 
 Keep one table in `AGENTS.md` pairing each rule with what enforces it. Add a rule only with its gate. Drop a rule once its mistake cannot happen.
 
@@ -47,7 +53,9 @@ Keep one table in `AGENTS.md` pairing each rule with what enforces it. Add a rul
 
 ```text
 ## Classes   each with evidence, the level chosen, why a higher level failed
-## Gates     file, command, fails-before / proves-after
+## Gates     file, command, replay proof, baseline, fails-before / proves-after
+## Record    docs/mistakes.md rows added or dropped
+## Reflect   proposals, approved or waiting
 ## Prose     deleted, converted, kept
 ## Table     rules added or dropped
 ```

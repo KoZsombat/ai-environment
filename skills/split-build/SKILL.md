@@ -9,13 +9,17 @@ One agent writes the code. A different agent writes every test, lint rule and st
 
 "Passes" then means code written without the tests satisfies tests written without the code. An implementer that writes its own checks can define success around what it happened to build.
 
+The roles run on **different model families** (`models.md` Build panel): the test author on the review family (Claude/Anthropic), the implementer on the code family (DeepSeek). One family for both roles shares the blind spot the split exists to remove.
+
 > Original to this repo. The split follows separation-of-duties practice: the party that produces work does not decide whether it is correct.
+
+Related: `grill-me` (fallback: run the interview yourself before writing the spec), `loop` (fallback: keep the spec and task state by hand), `code-review` (fallback: read the diff yourself after the build), `verify` (fallback: run the project's checks yourself from a clean state), `tdd` (fallback: build test-first yourself when the split is unavailable)
 
 ## Does not do
 
-- Not a spec: `grill-me` and the `loop` spec own the contract.
-- Not review: `code-review` reads the diff; this skill only builds.
-- Not final proof: `verify` runs the artifact from a clean state.
+- Not a spec: the interview and the spec own the contract.
+- Not review: review reads the diff; this skill only builds.
+- Not final proof: the verification step runs the artifact from a clean state.
 
 ## 1. Freeze the contract
 
@@ -23,13 +27,13 @@ Read `docs/specs/<slug>.md` (`Status: ready`, `ACCEPT:` present) and the agreed 
 
 - the public signatures the checks call: names, arguments, return shapes, error cases
 - the check files: test paths, lint/format/typecheck configs, fixtures, baselines
-- the exact commands and their pass condition: `ACCEPT:`, `verify`, one command per seam
+- the exact commands and their pass condition: `ACCEPT:`, the project's verify command, one command per seam
 
 Confirm the seam list with the user. No test at an unconfirmed seam. Add anything missing to the spec before either role starts. The contract is the only input both roles share.
 
 ## 2. Brief the test author
 
-Spawn a fresh agent. Give it the spec path, the contract, the domain terms in `docs/CONTEXT.md`, and the repo's existing check commands.
+Spawn a fresh agent from the test-author family. Give it the spec path, the contract, the domain terms in `docs/CONTEXT.md`, and the repo's existing check commands.
 
 Withhold the implementation: no diff, no implementer source, no summary from the implementer. If code already exists, author from the spec anyway; isolating the worktree is the runtime's job.
 
@@ -50,7 +54,7 @@ Frozen means the implementer does not edit these files for the rest of the ticke
 
 ## 4. Brief the implementer
 
-Spawn a different fresh agent. Give it the same spec and contract, the frozen check list with hashes, and the commands. Withhold nothing about the checks: it must read and run them.
+Spawn a different fresh agent from the implementer family. Give it the same spec and contract, the frozen check list with hashes, and the commands. Withhold nothing about the checks: it must read and run them.
 
 Tell it:
 
@@ -73,17 +77,18 @@ Never settle a dispute by editing the check to match the code.
 
 ## 6. Hand off
 
-Run `verify` from a clean state. Prove ownership in the report: re-hash the frozen files and list any post-freeze change with its reason. Then `code-review` reads the diff; a check change inside the implementation window is a finding.
+Run the verification step from a clean state. Prove ownership in the report: re-hash the frozen files and list any post-freeze change with its reason. Then review reads the diff; a check change inside the implementation window is a finding.
 
 ## Serial fallback
 
-No subagents: use two separate fresh sessions with the same two briefs, test author first, and say "serial" in the report. If one context must write both, do not run this skill. Say the split is unavailable and build with `tdd`; a same-context pretend split is worse than no split because it looks independent.
+No subagents: use two separate fresh sessions with the same two briefs, test author first, and say "serial" in the report. If only one model family is available, do not run this skill: build test-first and say the cross-family split was unavailable. A same-family split does not remove the shared blind spot. If one context must write both, do not run this skill. Say the split is unavailable and build test-first; a same-context pretend split is worse than no split because it looks independent.
 
 ## Output
 
 ```text
 ## Contract   spec path, seams, commands
 ## Frozen     files and hashes
+## Families   test-author -> model (family); implementer -> model (family), or "one family, split not run"
 ## Author     agent, checks, red command and why it is the right red
 ## Build      agent, checks PASS/FAIL, counts
 ## Disputes   clause, resolution, refreeze
@@ -92,7 +97,7 @@ No subagents: use two separate fresh sessions with the same two briefs, test aut
 
 ## Hard rules
 
-- Two roles, two agents, two contexts. Never one agent in both roles.
+- Two roles, two agents, two contexts, two families. Never one agent or one family in both roles.
 - The implementer writes no test or check, not even a throwaway; a missing check is a request to the test author.
 - The test author never sees the implementation. The implementer never edits the checks.
 - Expected values come from the spec, not from the code under test.

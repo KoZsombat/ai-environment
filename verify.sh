@@ -4,9 +4,19 @@ set -eu
 ROOT=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
 PYTHON=${PYTHON:-$(command -v python3 || command -v python)}
 sh "$ROOT/tests/skills-test.sh"
+sh "$ROOT/tests/change-safety-test.sh"
+sh "$ROOT/tests/review-panel-test.sh"
+sh "$ROOT/tests/split-build-test.sh"
+sh "$ROOT/tests/retro-test.sh"
 sh "$ROOT/tests/install-test.sh"
+sh "$ROOT/tests/tracker-test.sh"
+sh "$ROOT/tests/feature-map-test.sh"
+sh "$ROOT/tests/t12-test.sh"
 sh "$ROOT/eval/selftest.sh"
+sh "$ROOT/eval/coverage-test.sh"
+"$PYTHON" "$ROOT/benchmark/run.py" --plan >/dev/null
 "$PYTHON" "$ROOT/skills/agent-lab/references/selftest.py"
 if command -v node >/dev/null 2>&1; then
-  node --test "$ROOT/extras/omp/hooks/pre/guard.test.mjs"
+  node --test "$ROOT/extras/omp/hooks/pre/guard.test.mjs" \
+    "$ROOT/extras/claude-code/hooks/pre/guard.test.mjs"
 fi

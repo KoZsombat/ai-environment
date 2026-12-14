@@ -9,6 +9,8 @@ Build and sharpen the project's domain model while you design. Challenge terms, 
 
 > Adapted from [mattpocock/skills](https://github.com/mattpocock/skills/blob/7dd7987c1ed67ba8703b93955830fc755546ec21/skills/engineering/domain-modeling/SKILL.md), MIT. Changes: `docs/CONTEXT.md` and append-only `docs/decisions.md`, local formats.
 
+Related: `grill-me` (fallback: read the context yourself before asking), `tdd` (fallback: name tests from the context yourself), `code-review` (fallback: check the diff against the context yourself), `loop` (fallback: read the context yourself before planning), `retro` (fallback: append the decision yourself)
+
 ## Files
 
 ```text
@@ -40,9 +42,9 @@ Otherwise skip. Append one line per decision: date, decision, why, and the condi
 
 Never rewrite an old decision. Append the change and point at the entry it replaces. Git keeps the history.
 
-## Use from other skills
+## Keep it current
 
-`grill-me` reads the context before asking and writes new terms. `tdd` uses its words in test names. `code-review` checks the diff against it. `loop` reads it before planning. `retro` appends a decision when a gate changes policy.
+Any step that names things reads the context first: the interview, test names, review, planning and a gate change. When a term resolves in one of them, write it here in the same pass.
 
 ## Output
 

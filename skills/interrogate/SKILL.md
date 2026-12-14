@@ -7,13 +7,23 @@ description: Attack a change with fresh-context adversaries and keep only findin
 
 Adversaries try to break a change or a design. A finding survives only when a run proves it. Report the findings; do not apply fixes.
 
-`code-review` checks that the change follows the standards and the spec. This skill assumes both hold and attacks the result. Run it after `code-review` and before `verify`.
+Review checks that the change follows the standards and the spec. This skill assumes both hold and attacks the result. If review or verification has not run, do that first or say what is missing.
 
 > Adapted from [pstack](https://github.com/cursor/plugins/blob/67f6abcbeaa4b549c30f7fd7074424b3f747dcab/pstack/skills/interrogate/SKILL.md), MIT, (c) Lauren Tan. Changes: no arena or model-routing dependency, serial fallback, local state.
 
+Related: `code-review` (fallback: check the standards and the spec yourself), `verify` (fallback: run the project's checks and the artifact yourself)
+
 ## Frame
 
-The scope is what the user names. Otherwise it is the diff from its merge base plus the working tree. State the intent in one paragraph, from the user's message, the commits and the spec. If the intent is unclear, ask; an adversary pointed at the wrong intent proves the wrong thing.
+The scope is what the user names. Otherwise it is the diff from its merge base plus the working tree. State the intent in one paragraph, from the user's message, the commits, the diff and the spec. With no spec (`no spec available`), the request and the commits are the intent; never stop for a spec. If the intent is still unclear, ask; an adversary pointed at the wrong intent proves the wrong thing.
+
+## Panel
+
+Read the reviewer roles from `models.md`'s Review panel table: `reviewer-a` and `reviewer-b`, one per family, default panel size 2. Family comes from the Family column, never from a model id. Print one line per reviewer: `reviewer -> model (family)`.
+
+A hidden model or family prints `unknown` and says so; `unknown` is not a family and never counts as a second one. At the default size each adversary gets a different family; with one family both still run and the output says `panel 2 reviewers, 1 family`. A missing role shrinks the panel; print the final size. A failed reviewer is reported, never replaced by a same-family one.
+
+Each adversary reports input tokens, output tokens and wall time; print them per reviewer and a `panel total`. No tokens exposed: `tokens: unavailable`; never estimate tokens or wall time.
 
 ## Fan out
 
@@ -36,6 +46,7 @@ When the change is small and risky, also run [references/blast-radius.md](refere
 ## Output
 
 ```text
+## Panel      reviewer -> model (family) per reviewer, panel total
 ## Intent     one paragraph
 ## Findings   1..N: command, output, how it breaks the intent, which adversary
 ## Dropped    per adversary: count and why

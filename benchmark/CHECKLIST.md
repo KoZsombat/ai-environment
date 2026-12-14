@@ -1,0 +1,26 @@
+# Benchmark publication checklist
+
+Every row is a gate. A row without evidence means **no number is published**. Quote a number
+only with its run count, and only as a direction, never as a single delta.
+
+Run the benchmark from a manual job or locally; never from `sh verify.sh`, which stays
+offline and deterministic. The matrix is 3 replicates × 2 models × 2 tasks = 12 cells, and
+each cell runs both arms on the same task text, fixture and harness.
+
+| # | Rule | Check | Evidence to attach |
+| --- | --- | --- | --- |
+| 1 | Runs | At least 3 replicates per arm; `summary.json` reports median and min–max for every metric. | `python3 -c 'import json;d=json.load(open("benchmark/runs/task2-both/summary.json"));assert d["replicates"]>=3;assert all({"median","min","max"}<=set(v) for v in d["summary"].values())'` |
+| 2 | Model match | Every run in an arm reports one non-empty model; the two arms in a comparison are different families from `models.md`. | `python3 -c 'import json;d=json.load(open("benchmark/runs/task2-both/summary.json"));m={r["reportedModel"] for r in d["runs"]};assert len(m)==1 and d["model"] in m'` |
+| 3 | Task and fixture identity | Both arms ran the same task text and the same fixture. Task 1 is `benchmark/TASK.md`; task 2 is `benchmark/fixtures/task2/` with `TASK2.md`. | `git hash-object benchmark/TASK.md benchmark/fixtures/task2/TASK2.md` recorded in the run note; `python benchmark/run.py --plan` prints 12 cells |
+| 4 | Acceptance | Every replicate's `acceptance.json` has `ok: true`, and the arm summary counts all of them as passes. | `python3 -c 'import json;d=json.load(open("benchmark/runs/task2-both/summary.json"));assert d["acceptance"]["passes"]==d["acceptance"]["total"]==d["replicates"]'` and `grep -q '"ok": true' benchmark/runs/task2-both/replicate-1/acceptance.json` |
+| 5 | Cost source | Tokens and cost are summed from the omp event stream in `metrics.json`; never estimated. A provider that reports no cost is written as unavailable, not `$0`. | `grep -q '"usage"' benchmark/runs/task2-both/replicate-1/metrics.json`; cost line in the run note |
+| 6 | Evidence seed | Screenshots and API state come from seeded or fake data; no real names, emails, customer data or secrets on screen. | `grep -rInE '[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}' benchmark/evidence` prints nothing |
+| 7 | Secrets | No key, token or environment value in committed artifacts or the README. | `grep -rInE 'sk-[A-Za-z0-9]{16,}\|API_KEY=\|token=' benchmark README.md docs` prints nothing |
+| 8 | Red → green | The task-2 regression test fails when the zero-limit insufficient-funds check is reverted, and passes on the submitted tree. | Command and output tail in `benchmark/evidence/task2/red-green.txt` |
+| 9 | Publication | The number is labelled with its run count and "directional", this checklist is linked, and the workflow stayed manual (`workflow_dispatch` only, not a required check). | README table row with `Runs` column; `.github/workflows/benchmark.yml` |
+
+## When a row fails
+
+Fix the run, not the checklist. Never delete a row, weaken a check or lower the replicate
+count to publish sooner. A failed row means the number stays unpublished and the run note
+says which row failed.
