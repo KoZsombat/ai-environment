@@ -9,12 +9,16 @@ One file or one table, from the user's point of view. Keep the map short enough 
 ```md
 # Feature map: <app>
 
-| Feature | How a user reaches it | How to drive it | Evidence that proves it |
-| --- | --- | --- | --- |
-| Settings | sidebar > Settings | click `Settings`, change theme, reload | screenshot, theme persists |
-| Export CSV | report page > Export | open a report, click Export, read the file | file rows match the table |
-| Create todo | home > input | type a title, submit | row appears, API returns 201 |
+synced-at: <sha>
+
+| Feature | Paths | How a user reaches it | How to drive it | Evidence that proves it |
+| --- | --- | --- | --- | --- |
+| Settings | src/settings/ | sidebar > Settings | click `Settings`, change theme, reload | screenshot, theme persists |
+| Export CSV | src/reports/export.ts, src/routes/reports.ts | report page > Export | open a report, click Export, read the file | file rows match the table |
+| Create todo | - | home > input | type a title, submit | row appears, API returns 201 |
 ```
+
+`synced-at` is `git rev-parse HEAD` at write time, before the map commit. `Paths` is comma-separated repo-relative files or directories; `-` means none. Run `scripts/check-feature-map.sh` after either changes.
 
 ## Per-feature file
 
