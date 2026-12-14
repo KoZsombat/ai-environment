@@ -43,10 +43,21 @@ def load_cases() -> list[dict]:
     return cases
 
 
+def clean_env() -> dict[str, str]:
+    """Every child runs on the temp repo, so inherited GIT_* pointers must go.
+
+    A parent git process (a pre-commit hook, an agent) exports GIT_DIR and
+    GIT_INDEX_FILE; leaking them makes the fixture repo operate on the wrong
+    index and the baseline commit fails.
+    """
+    return {key: value for key, value in os.environ.items() if not key.startswith("GIT_")}
+
+
 def git(cwd: pathlib.Path, *args: str) -> None:
     subprocess.run(
         ["git", "-c", "user.name=eval", "-c", "user.email=eval@example.com", *args],
         cwd=cwd,
+        env=clean_env(),
         check=True,
         stdout=subprocess.DEVNULL,
         stderr=subprocess.DEVNULL,
@@ -82,6 +93,7 @@ def run_case(case: dict, agent_cmd: str, timeout: int) -> dict:
             agent = subprocess.run(
                 command,
                 cwd=repo,
+                env=clean_env(),
                 capture_output=True,
                 text=True,
                 timeout=timeout,
@@ -97,6 +109,7 @@ def run_case(case: dict, agent_cmd: str, timeout: int) -> dict:
         check = subprocess.run(
             ["sh", "-c", case["check"]],
             cwd=repo,
+            env=clean_env(),
             capture_output=True,
             text=True,
             timeout=120,
@@ -104,6 +117,7 @@ def run_case(case: dict, agent_cmd: str, timeout: int) -> dict:
         diff = subprocess.run(
             ["git", "status", "--porcelain"],
             cwd=repo,
+            env=clean_env(),
             capture_output=True,
             text=True,
         ).stdout.strip()
