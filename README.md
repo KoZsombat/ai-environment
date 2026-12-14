@@ -123,7 +123,7 @@ One command:
 sh verify.sh
 ```
 
-It runs `tests/skills-test.sh` (budgets, frontmatter, source lines, README index, reference reachability, rules length), `tests/models-test.sh` (role-table schema, role references, fallback chains, diversity), `tests/install-test.sh`, `tests/change-safety-test.sh`, `tests/review-panel-test.sh`, `tests/retro-test.sh`, `tests/tracker-test.sh`, `tests/feature-map-test.sh` (a stale feature map warns and exits 0), `tests/t12-test.sh` (the starter instantiates, commits and passes its own gate), `eval/selftest.sh` (the eval harness green and red paths), `eval/coverage-test.sh` (one case per task T1–T12), the 12-cell benchmark plan, the agent-lab mock-model test and both guard suites.
+It runs `tests/skills-test.sh` (budgets, frontmatter, source lines, README index, reference reachability, rules length), `tests/models-test.sh` (role-table schema, role references, fallback chains, diversity), `tests/install-test.sh`, `tests/change-safety-test.sh`, `tests/review-panel-test.sh`, `tests/retro-test.sh`, `tests/tracker-test.sh`, `tests/feature-map-test.sh` (a stale feature map warns and exits 0), `tests/usage-test.sh` (sums an omp `--mode json` log into tokens, cost and wall), `tests/t12-test.sh` (the starter instantiates, commits and passes its own gate), `eval/selftest.sh` (the eval harness green and red paths), `eval/coverage-test.sh` (one case per task T1–T12), the 12-cell benchmark plan, the agent-lab mock-model test and both guard suites.
 
 - `hooks/pre-commit` runs `verify.sh`, or `VERIFY_CMD` when set. It is installed at `.git/hooks/pre-commit` on this machine; `.github/workflows/verify.yml` runs the same command in CI.
 - `eval/cases.jsonl` holds one machine-checked case per epic task T1–T12 plus e1–e5. `eval/coverage-test.sh` fails when a task has no case. `eval/run.sh` runs them in a temp repo; set `AGENT_CMD`, for example `AGENT_CMD='omp -p' sh eval/run.sh`. A case can script `turns`, overlay a per-case `fixture` and declare `forbid` commands that must fail; each run writes `eval/.artifacts/<id>.md`, and `eval/bin/gh` is an offline logging stub.
@@ -133,6 +133,7 @@ It runs `tests/skills-test.sh` (budgets, frontmatter, source lines, README index
 - `models.md` is the routing policy, a measured model card, the human role panels and the machine-readable role table.
 - `docs/dispatch.md` is how a skill requests and resolves a role, what it discloses, when it refuses, and which hosts are verified.
 - `scripts/models-check.sh` validates the role table; `--probe` is opt-in and never runs in `verify.sh` or `install.sh`.
+- `scripts/usage.sh [log]` reads an omp `--mode json` event log from a path or stdin and prints `tokens <n> cost <usd> wall <seconds>`; a missing or malformed log exits non-zero.
 - `extras/omp/hooks/pre/guard.js` is an optional omp guard: secret reads, destructive commands and writes outside the project.
 
 ## Benchmark: prompting vs environment
