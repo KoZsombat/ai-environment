@@ -136,7 +136,7 @@ It runs `tests/skills-test.sh` (budgets, frontmatter, source lines, README index
 
 Same task, same model, same prompt, fresh sessions. **Vanilla** disables skills, rules and context files. **Environment** is the skills and rules installed at the time. Both build and pass the same 14 acceptance checks, including `npm test` and a Playwright browser flow.
 
-This table is **one run per arm (n=1)**, model `deepseek/deepseek-v4.1-flash`, recorded 2026-12-13 in [`benchmark/runs/vanilla/metrics.json`](benchmark/runs/vanilla/metrics.json) and [`benchmark/runs/environment/metrics.json`](benchmark/runs/environment/metrics.json). Treat every delta as a direction, not a result. The v2 matrix—3 replicates × 2 models × 2 tasks, with task 2 changing an existing app—has a plan and a checklist but no recorded run yet; see [Benchmark v2](#benchmark-v2).
+This table is **one run per arm (n=1)**, model `deepseek/deepseek-v4.1-flash`, task 1, recorded 2026-12-13. The [run record](benchmark/runs/README.md) names the sources; raw metrics are [`vanilla/metrics.json`](benchmark/runs/vanilla/metrics.json) and [`environment/metrics.json`](benchmark/runs/environment/metrics.json). Treat every delta as a direction, not a result. The v2 matrix—3 replicates × 2 models × 2 tasks, with task 2 changing an existing app—has a plan and a checklist but no recorded run yet; see [Benchmark v2](#benchmark-v2).
 
 | Metric | Vanilla | Environment | Change |
 | --- | --- | --- | --- |
