@@ -3,6 +3,20 @@
 User-visible changes to this repo. Format follows Keep a Changelog; versions
 follow Semantic Versioning.
 
+## [0.1.1] - 2026-12-14
+
+### Changes
+
+- fix(release): merge the changelog through a PR (#17)
+- feat(loop): restate before the spec, PR and release boundaries; add in-your-own-words
+- feat(release): automatic patch release, generated changelog, minor/major labels
+- docs: explain the loop's gates and handoff
+- fix(guard): require approval for gh merge, repo edits and api writes
+- docs: add task-1 cost and skill-coverage fixes to future
+- docs: shorten README for users
+- docs: update future after v0.1.0
+
+
 ## [0.1.0] - 2026-12-14
 
 First release: a portable skill set and operating kit for AI coding agents.
