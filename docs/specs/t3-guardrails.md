@@ -86,16 +86,16 @@ adapters, and `sh verify.sh` fails if either suite regresses.
 
 ## Tasks
 
-- [ ] Split the existing rules into `decide(event)` in `extras/guard/policy.js`; the omp
+- [x] Split the existing rules into `decide(event)` in `extras/guard/policy.js`; the omp
       suite still passes the current cases through it.
-- [ ] Add the shared fixtures for the current cases, push, PR, `.env`, reset, every prod
+- [x] Add the shared fixtures for the current cases, push, PR, `.env`, reset, every prod
       pattern and the allow cases (`git status`, `npm test`, `terraform plan`, `docker build`,
       `rm -rf dist`).
-- [ ] Rewire `extras/omp/hooks/pre/guard.js` to call `decide`, map `ask` to
+- [x] Rewire `extras/omp/hooks/pre/guard.js` to call `decide`, map `ask` to
       `ctx.ui.confirm`, and drive `guard.test.mjs` from the fixtures.
-- [ ] Add `extras/claude-code/hooks/pre/guard.js` with its fixture-driven test: deny prints
+- [x] Add `extras/claude-code/hooks/pre/guard.js` with its fixture-driven test: deny prints
       the command, `ask` is emitted when a prompt is possible.
-- [ ] Add `install.sh --no-skills`, the install test case, the Claude settings snippet print,
+- [x] Add `install.sh --no-skills`, the install test case, the Claude settings snippet print,
       and both suites in `verify.sh`.
 
 ## Verify

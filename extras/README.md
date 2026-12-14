@@ -2,18 +2,60 @@
 
 Optional runtime-specific files. The portable skills do not depend on them.
 
-## omp guard
+## Guard
 
-`omp/hooks/pre/guard.js` blocks secret reads, destructive shell commands, and writes outside the project when there is no UI to ask.
+One policy, `guard/policy.js`, drives two thin adapters:
 
-Install it into the omp agent directory:
+- `omp/hooks/pre/guard.js` for omp.
+- `claude-code/hooks/pre/guard.js` for Claude Code `PreToolUse`.
+
+`decide(event)` returns `allow`, `ask` or `deny`. Both adapters translate that
+result into their runtime's hook protocol; neither owns a rule. When the runtime
+cannot prompt, an `ask` degrades to a `deny` that prints the exact command.
+
+Always denied, in every profile:
+
+- secret paths: `.env*`, `*.pem`, `*.key`, `id_rsa*`, `.npmrc`, `.netrc`, `credentials*`
+- shell access to `.env`
+
+Ask first (deny when headless):
+
+- `git push`, `gh pr create`, `gh release`
+- `npm publish`, `docker push`
+- `terraform apply|destroy`, `kubectl apply|delete`
+- migrations: `prisma migrate`, `alembic upgrade`, `flyway migrate`, `db-migrate up`
+- `rm -rf` with an absolute path
+- writes outside the project
+
+`git reset --hard` and other local destructive commands are denied in the
+`normal` profile and allowed in `auto`. No profile or environment variable
+downgrades the approval list.
+
+The tests for both adapters are driven by `guard/fixtures/cases.jsonl`; add a
+JSON line there to lock in a new pattern, then run
+`node --test extras/omp/hooks/pre/guard.test.mjs extras/claude-code/hooks/pre/guard.test.mjs`.
+It is a guard, not a sandbox: an approved program still runs with your shell's access.
+
+Install both guards, their policy and the launchers with the main installer:
 
 ```bash
-mkdir -p ~/.omp/agent/hooks/pre
-cp extras/omp/hooks/pre/guard.js ~/.omp/agent/hooks/pre/guard.js
+sh install.sh ~/.omp/agent/skills
 ```
 
-Restart omp. Remove the file to disable it. It is a guard, not a sandbox: an approved program still runs with your shell's access.
+The omp guard lands at `~/.omp/agent/hooks/pre/guard.js` with the policy at
+`~/.omp/guard/policy.js`. The Claude Code guard lands at
+`~/.claude/agent/hooks/pre/guard.js` with the policy at `~/.claude/guard/policy.js`;
+the installer prints the `PreToolUse` snippet for `~/.claude/settings.json` and
+never edits settings. Install only the extras, with no skills target, for either
+runtime:
+
+```bash
+sh install.sh --no-skills             # both guards and launchers
+sh install.sh --no-skills --no-claude # omp only
+sh install.sh --no-skills --no-omp    # Claude Code only
+```
+
+Remove the installed files to disable a guard.
 
 ## omp approval profiles
 
@@ -42,4 +84,4 @@ sh install.sh ~/.omp/agent/skills --no-omp
 
 Launch `omp-normal` for ask-first and `omp-auto` for no prompts. A plain `omp` is normal. The launchers pass `--config` only where a profile differs, so they keep the installed skills and config instead of isolating a named profile.
 
-`omp-auto` exports `OMP_GUARD_PROFILE=auto`. The profile denies env dumps with four `bash.patterns`; the guard blocks `.env` reads and key material. Writes outside the project root and destructive commands outside it ask when a UI exists; without one they are blocked.
+`omp-auto` exports `OMP_GUARD_PROFILE=auto`. The profile denies env dumps with four `bash.patterns`; the guard still blocks `.env` reads, key material and the approval list above. In auto, writes outside the project root and local destructive commands outside it ask when a UI exists; without one they are blocked.

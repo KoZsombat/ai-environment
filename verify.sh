@@ -8,5 +8,6 @@ sh "$ROOT/tests/install-test.sh"
 sh "$ROOT/eval/selftest.sh"
 "$PYTHON" "$ROOT/skills/agent-lab/references/selftest.py"
 if command -v node >/dev/null 2>&1; then
-  node --test "$ROOT/extras/omp/hooks/pre/guard.test.mjs"
+  node --test "$ROOT/extras/omp/hooks/pre/guard.test.mjs" \
+    "$ROOT/extras/claude-code/hooks/pre/guard.test.mjs"
 fi
