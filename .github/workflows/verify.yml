@@ -22,3 +22,24 @@ jobs:
           node --check benchmark/acceptance.mjs
           node --check benchmark/acceptance2.mjs
           python -m py_compile benchmark/run.py benchmark/quality.py benchmark/workflow.py
+
+  install-smoke:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install into a throwaway HOME and reach first success
+        run: |
+          set -eu
+          HOME=$(mktemp -d)
+          export HOME
+          start=$(date +%s)
+          sh install.sh "$HOME/.omp/agent/skills"
+          echo "time to first success: $(( $(date +%s) - start ))s"
+          count=$(sh install.sh --list | head -1 | awk '{print $2}')
+          installed=$(find "$HOME/.omp/agent/skills" -name SKILL.md | wc -l | tr -d ' ')
+          test "$installed" -eq "$count"
+          test -f "$HOME/.omp/agent/skills/tdd/SKILL.md"
+          test -f "$HOME/.omp/agent/hooks/pre/guard.js"
+          sh install.sh --uninstall "$HOME/.omp/agent/skills"
+          test -z "$(find "$HOME" -mindepth 1 -print -quit)"
+          echo "install smoke: $count skills"

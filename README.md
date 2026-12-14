@@ -232,15 +232,25 @@ The optional omp guard is not installed for the benchmark, so the vanilla arm st
 
 ## Install
 
+The supported path is `install.sh`. Shortest first, one command and no flags:
+
+```bash
+sh install.sh ~/.omp/agent/skills
+```
+
+That copies all skills, `NOTICE.md` and `licenses/` into `<skills-dir>/_attribution/`, plus the runtime extras. Then, only if you want them:
+
 ```bash
 sh install.sh ~/.omp/agent/skills --rules ~/.omp/agent/RULES.md
 sh install.sh --uninstall ~/.omp/agent/skills
 sh install.sh --list
 ```
 
-The script copies `skills/<name>/` folders and puts `NOTICE.md` plus `licenses/` in `<skills-dir>/_attribution/`. By default it also installs the omp extras: profiles into `~/.omp/profiles`, the guard into `~/.omp/agent/hooks/pre`, and `omp-normal`/`omp-auto` launchers into `~/.local/bin`. `--no-omp` skips them; `OMP_HOME` and `OMP_BIN` move those targets. `--rules` writes exactly the file you name. No symlinks, no runtime settings, no network. An existing skill folder is left alone unless you pass `--force`; extras are overwritten only when identical or with `--force`.
+Five minutes from here to a first skill: `docs/QUICKSTART.md`.
 
-`npx skills add <owner/repo>` also works, because it reads the same `skills/<name>/SKILL.md` layout. Or copy by hand: `cp -r skills/* <your-skills-dir>/`.
+By default the script also installs the omp extras: profiles into `~/.omp/profiles`, the guard into `~/.omp/agent/hooks/pre`, and `omp-normal`/`omp-auto` launchers into `~/.local/bin`. `--no-omp` skips them; `OMP_HOME` and `OMP_BIN` move those targets. `--rules` writes exactly the file you name. No symlinks, no runtime settings, no network. An existing skill folder is left alone unless you pass `--force`; extras are overwritten only when identical or with `--force`. `--list` prints the skill count, every skill name and every registered hook: the omp pre-tool guard, the Claude Code `PreToolUse` guard and the git pre-commit gate. `--uninstall` removes files it wrote and the directories it created once they are empty.
+
+`npx skills add <owner/repo>` also works: the skills CLI discovers the flat `skills/<name>/SKILL.md` layout ([discovery rules](https://github.com/vercel-labs/skills/blob/main/docs/creating-skills.md#skill-discovery), checked 2026-12-14). Or copy by hand: `cp -r skills/* <your-skills-dir>/`.
 
 Portability: omp - skills and extras verified, role routing flags verified; Claude Code - extras install verified, skills and role routing unverified; any other host - plain Markdown, role routing unverified.
 

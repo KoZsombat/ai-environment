@@ -6,7 +6,8 @@
 #        sh install.sh --uninstall <skills-dir> [--rules <file>] [--no-omp] [--no-claude]
 #        sh install.sh --list
 #
-# Copies skills/<name>/ folders and, on request, rules/global.md to the file you
+# --list prints the number of skills and their names, then every hook the kit
+# registers. Copies skills/<name>/ folders and, on request, rules/global.md to the file you
 # name. Also copies NOTICE.md and licenses/ into <skills-dir>/_attribution/.
 # By default it also installs the omp extras: profiles into $OMP_HOME/profiles,
 # the guard and policy into $OMP_HOME/agent, and the launchers into $OMP_BIN;
@@ -43,13 +44,28 @@ usage() {
   echo "usage: sh install.sh <skills-dir> [--force] [--rules <file>] [--no-omp] [--no-claude]"
   echo "       sh install.sh --no-skills [--force] [--no-omp] [--no-claude]"
   echo "       sh install.sh --uninstall <skills-dir> [--rules <file>] [--no-omp] [--no-claude]"
-  echo "       sh install.sh --list"
+  echo "       sh install.sh --list   (skill count, names and registered hooks)"
 }
 
 names() {
   for d in "$SKILLS"/*/; do
     [ -f "$d/SKILL.md" ] && basename "$d"
   done
+}
+
+list_all() {
+  count=0
+  for d in "$SKILLS"/*/; do
+    [ -f "$d/SKILL.md" ] && count=$((count + 1))
+  done
+  echo "skills $count"
+  for name in $(names); do
+    echo "  $name"
+  done
+  echo "hooks 3"
+  echo "  omp          PreToolUse  \$OMP_HOME/agent/hooks/pre/guard.js"
+  echo "  claude-code  PreToolUse  \$CLAUDE_HOME/agent/hooks/pre/guard.js"
+  echo "  git          pre-commit  hooks/pre-commit (copy to .git/hooks by hand)"
 }
 
 attribution() {
@@ -88,6 +104,25 @@ remove_if_same() {
   fi
 }
 
+# Remove the directories install created once they are empty. Stop at HOME so
+# uninstall never deletes the user's home or a directory outside it.
+prune_empty() {
+  d=$1
+  stop=${HOME:-}
+  case "$stop" in
+    "") stop=$(dirname "$d") ;;
+    *)
+      case "$d/" in
+        "$stop"/*) ;;
+        *) stop=$(dirname "$d") ;;
+      esac ;;
+  esac
+  while [ "$d" != "$stop" ] && [ "$d" != "/" ] && [ "$d" != "." ]; do
+    rmdir "$d" 2>/dev/null || return 0
+    d=$(dirname "$d")
+  done
+}
+
 install_omp() {
   [ "$OMP" -eq 1 ] || return 0
   mkdir -p "$OMP_HOME/profiles" "$OMP_HOME/agent/hooks/pre" "$OMP_HOME/guard" "$OMP_BIN" || exit 1
@@ -116,6 +151,10 @@ uninstall_omp() {
   for name in omp-normal omp-normal.cmd omp-auto omp-auto.cmd; do
     remove_if_same "$OMP_SRC/bin/$name" "$OMP_BIN/$name"
   done
+  prune_empty "$OMP_HOME/agent/hooks/pre"
+  prune_empty "$OMP_HOME/profiles"
+  prune_empty "$OMP_HOME/guard"
+  prune_empty "$OMP_BIN"
 }
 
 install_claude() {
@@ -144,6 +183,8 @@ uninstall_claude() {
   [ "$CLAUDE" -eq 1 ] || return 0
   remove_if_same "$CLAUDE_SRC/hooks/pre/guard.js" "$CLAUDE_HOME/agent/hooks/pre/guard.js"
   remove_if_same "$GUARD_SRC/policy.js" "$CLAUDE_HOME/guard/policy.js"
+  prune_empty "$CLAUDE_HOME/agent/hooks/pre"
+  prune_empty "$CLAUDE_HOME/guard"
 }
 
 ACTION=install
@@ -173,7 +214,7 @@ done
 
 case "$ACTION" in
   help) usage; exit 0 ;;
-  list) names; exit 0 ;;
+  list) list_all; exit 0 ;;
 esac
 
 if [ "$SKILLS_INSTALL" -eq 1 ] && [ -z "$TARGET" ]; then usage >&2; exit 64; fi
@@ -204,12 +245,14 @@ if [ "$ACTION" = uninstall ]; then
     if [ -d "$TARGET/_attribution" ]; then
       rm -rf "$TARGET/_attribution" && echo "removed   _attribution"
     fi
+    prune_empty "$TARGET"
   fi
   uninstall_omp
   uninstall_claude
   if [ -n "$RULES" ] && [ -f "$RULES" ]; then
     if cmp -s "$RULES" "$RULES_SRC"; then
       rm -f "$RULES" && echo "removed   $RULES"
+      prune_empty "$(dirname "$RULES")"
     else
       echo "kept      $RULES (edited since install)"
     fi
