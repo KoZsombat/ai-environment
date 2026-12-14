@@ -35,7 +35,7 @@ jobs:
           start=$(date +%s)
           sh install.sh "$HOME/.omp/agent/skills"
           echo "time to first success: $(( $(date +%s) - start ))s"
-          count=$(sh install.sh --list | head -1 | awk '{print $1}')
+          count=$(sh install.sh --list | head -1 | awk '{print $2}')
           installed=$(find "$HOME/.omp/agent/skills" -name SKILL.md | wc -l | tr -d ' ')
           test "$installed" -eq "$count"
           test -f "$HOME/.omp/agent/skills/tdd/SKILL.md"
