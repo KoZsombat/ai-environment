@@ -69,6 +69,7 @@ If you redistribute this skill set or a substantial part of it, keep this notice
 - `verify`, including `references/verification-ladder.md`
 - `debate`
 - `agent-lab`, including `references/loop.py`
+- `bootstrap`, including the vendored `templates/starter/` and `templates/init.sh`
 
 ## What changed in the copies
 

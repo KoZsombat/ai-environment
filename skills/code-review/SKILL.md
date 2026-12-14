@@ -35,6 +35,8 @@ Look in this order:
 
 Search the repo for files that document how code should be written: `AGENTS.md`, `CLAUDE.md`, `CONTRIBUTING.md`, `CODING_STANDARDS.md`, lint configs. The repo standard always wins over the baseline below. Skip anything tooling already enforces.
 
+Also read `docs/EXEMPLARS.md` when it exists, plus the `Exemplar:` lines in the spec or log. For a pattern with a cited golden file, that file is the standard for it.
+
 Always carry this smell baseline (Fowler, *Refactoring*, ch. 3). Each is a judgment call, never a hard violation:
 
 - **Mysterious Name:** the name does not reveal what it does or holds. Rename; if no honest name comes, the design is murky.
@@ -52,7 +54,7 @@ Always carry this smell baseline (Fowler, *Refactoring*, ch. 3). Each is a judgm
 
 ## 4. Run the axes
 
-**Standards brief:** include both diff commands, the commit list, the standards files, and the smell baseline. Report per file or hunk: (a) every documented-standard violation, citing the standard; (b) every baseline smell, named, with the hunk quoted. Mark documented breaches as hard and baseline smells as judgment calls. Under 400 words.
+**Standards brief:** include both diff commands, the commit list, the standards files, the exemplar table, and the smell baseline. Report per file or hunk: (a) every documented-standard violation, citing the standard; (b) every baseline smell, named, with the hunk quoted; (c) every deviation from the golden file the change cites: name the pattern, the file and what differs. Mark documented breaches as hard; baseline smells and exemplar deviations are judgment calls, never hard failures. A change that cites no exemplar is not a finding. Under 400 words.
 
 **Spec brief:** include both diff commands, the commit list, and the spec contents. Report: (a) requirements missing or partial; (b) behavior not asked for; (c) requirements that look implemented but look wrong; (d) a changed behavior with no check at the right layer. Quote the spec line for each finding. Under 400 words.
 
@@ -82,7 +84,7 @@ Agent review is useful, not sufficient. A human reviews a stake-dependent subset
 
 ```text
 ## Fixed point    <ref>, N commits, N files
-## Standards      N findings, worst: <one line>
+## Standards      N findings (M exemplar deviations), worst: <one line>
 ## Spec           N findings, worst: <one line>
 ## Evidence       N findings, missing checks
 ## Human review   <what the human must check>

@@ -7,7 +7,7 @@ set -u
 ROOT=$(CDPATH= cd -- "$(dirname -- "$0")/.." && pwd)
 SKILLS="$ROOT/skills"
 RULES="$ROOT/rules/global.md"
-MAX_SKILLS=24
+MAX_SKILLS=26
 MAX_DESC_WORDS=35
 MAX_BODY_LINES=150
 MAX_RULE_LINES=20

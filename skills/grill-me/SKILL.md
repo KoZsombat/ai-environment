@@ -32,6 +32,13 @@ Word each question so "yes" accepts your recommendation. A question whose answer
 - If two terms mean different things, stop and pin one meaning.
 - Stop when the frontier is empty. Do not act until I confirm we have a shared understanding.
 
+## Read the project first
+
+- **Context:** if `docs/CONTEXT-MAP.md` exists, take the longest row whose path is a prefix of the files the change touches; otherwise read `docs/CONTEXT.md`. Use its words in the spec.
+- **Exemplars:** read `docs/EXEMPLARS.md` only when the change adds or alters a pattern, and only the rows for those patterns. The named golden file is the shape that pattern takes from now on.
+
+Record one line per pattern in the spec's `## Decided`: `Exemplar: <pattern> -> <file>`. With no row, ask one question before inventing anything: "which existing file should this follow?" Record the answer, or `Exemplar: none, asked`, before code is written. A tiny edit that adds no pattern needs no read and no question.
+
 ## Size it
 
 - Small (typo, one function, a todo app): 2 to 5 questions, 1 to 3 tasks, one `ACCEPT` command.
@@ -55,6 +62,7 @@ Tracker: none | <url or issue key>
 
 ## Decided
 - <each decision, one line>
+- Exemplar: <pattern> -> <file>, or `Exemplar: none, asked`
 
 ## Non-goals
 - <...>

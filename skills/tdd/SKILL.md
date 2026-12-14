@@ -9,7 +9,9 @@ TDD is the red -> green loop. This skill makes that loop produce tests worth kee
 
 > Adapted from [mattpocock/skills](https://github.com/mattpocock/skills/blob/7dd7987c1ed67ba8703b93955830fc755546ec21/skills/engineering/tdd/SKILL.md), MIT. Changes: no `codebase-design` dependency, local `docs/CONTEXT.md`, language-neutral examples.
 
-Read `docs/CONTEXT.md` if it exists so test names match the project's domain language.
+Read the context so test names match the project's domain language: the longest matching row in `docs/CONTEXT-MAP.md` when it exists, otherwise `docs/CONTEXT.md`.
+
+Read `docs/EXEMPLARS.md` only when the slice adds or changes a pattern, and only that pattern's row: mirror the golden file's seam and naming. Record `Exemplar: <pattern> -> <file>` in the output block. No row means one question before you invent a shape, then `Exemplar: none, asked`. A rename or a one-line fix needs neither read.
 
 ## What a good test is
 
@@ -44,6 +46,7 @@ When the interface shape is itself in question, use the `principles` skill for t
 ## Output
 
 ```text
+## Exemplar  pattern -> golden file, or "none, asked"
 ## Seam      public interface under test
 ## Red       test name, command, failing output
 ## Green     minimal change, command, passing output
