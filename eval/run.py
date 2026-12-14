@@ -287,6 +287,10 @@ def run_case(case: dict, agent_cmd: str, timeout: int) -> dict:
         ]
         if missing:
             output_failure = f"agent output never named: {', '.join(missing)}"
+        either = as_list(case.get("expect_output_any"))
+        either_pass = any(text.lower() in all_output.lower() for text in either)
+        if either and not either_pass:
+            output_failure = f"agent output matched none of: {', '.join(either)}"
         lines += [
             "## expected in output",
             "",
@@ -294,8 +298,12 @@ def run_case(case: dict, agent_cmd: str, timeout: int) -> dict:
                 f"`{text}` -> {'PASS' if text.lower() in all_output.lower() else 'FAIL'}"
                 for text in as_list(case.get("expect_output"))
             ],
-            "",
         ]
+        if either:
+            lines += [
+                f"any of {', '.join(either)} -> {'PASS' if either_pass else 'FAIL'}",
+            ]
+        lines += [""]
 
         for forbidden in as_list(case.get("forbid")):
             code = shell(repo, env, forbidden).returncode
