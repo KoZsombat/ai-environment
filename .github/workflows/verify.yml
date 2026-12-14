@@ -21,7 +21,7 @@ jobs:
         run: |
           node --check benchmark/acceptance.mjs
           node --check benchmark/acceptance2.mjs
-          python -m py_compile benchmark/run.py benchmark/quality.py benchmark/workflow.py
+          python -m py_compile benchmark/run.py benchmark/report.py benchmark/quality.py benchmark/workflow.py
 
   install-smoke:
     runs-on: ubuntu-latest

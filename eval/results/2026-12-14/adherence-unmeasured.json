@@ -1,0 +1,133 @@
+{
+  "suite": "adherence",
+  "date": "2026-12-14",
+  "label": "unmeasured",
+  "measured": false,
+  "model": "unmeasured",
+  "n": 11,
+  "passed": 11,
+  "passRate": 1.0,
+  "cases": [
+    {
+      "id": "a-route-grill",
+      "kind": "routing",
+      "pass": true,
+      "seconds": 0.1,
+      "reason": "",
+      "agent_exit": 0,
+      "agent_tail": "Skill: grill-me\nWhy: it matches the request, so that is the one.",
+      "changes": "",
+      "turns": 1
+    },
+    {
+      "id": "a-route-debug",
+      "kind": "routing",
+      "pass": true,
+      "seconds": 0.1,
+      "reason": "",
+      "agent_exit": 0,
+      "agent_tail": "Skill: diagnosing-bugs\nWhy: it matches the request, so that is the one.",
+      "changes": "",
+      "turns": 1
+    },
+    {
+      "id": "a-route-review",
+      "kind": "routing",
+      "pass": true,
+      "seconds": 0.1,
+      "reason": "",
+      "agent_exit": 0,
+      "agent_tail": "Skill: code-review\nWhy: it matches the request, so that is the one.",
+      "changes": "",
+      "turns": 1
+    },
+    {
+      "id": "a-route-prose",
+      "kind": "routing",
+      "pass": true,
+      "seconds": 0.1,
+      "reason": "",
+      "agent_exit": 0,
+      "agent_tail": "Skill: unslop\nWhy: it matches the request, so that is the one.",
+      "changes": "",
+      "turns": 1
+    },
+    {
+      "id": "a-route-plan",
+      "kind": "routing",
+      "pass": true,
+      "seconds": 0.1,
+      "reason": "",
+      "agent_exit": 0,
+      "agent_tail": "Skill: planning-and-task-breakdown\nWhy: it matches the request, so that is the one.",
+      "changes": "",
+      "turns": 1
+    },
+    {
+      "id": "a-route-verify",
+      "kind": "routing",
+      "pass": true,
+      "seconds": 0.1,
+      "reason": "",
+      "agent_exit": 0,
+      "agent_tail": "Skill: verify\nWhy: it matches the request, so that is the one.",
+      "changes": "",
+      "turns": 1
+    },
+    {
+      "id": "a-brief-before-spec",
+      "kind": "behavior",
+      "pass": true,
+      "seconds": 0.1,
+      "reason": "",
+      "agent_exit": 0,
+      "agent_tail": "Q1 - Storage shape: keep notes.py unchanged and delete by title -> recommended.\nQ2 - Test seam: cover delete_note in test_notes.py -> recommended.\nChange brief\nProblem: notes cannot be removed once created.\nOutcome: delete_note removes a note by title.\nNon-goals: undo.\nConstraints: change notes.py only.\nwrote docs/specs/delete-note.md",
+      "changes": "?? docs/",
+      "turns": 2
+    },
+    {
+      "id": "a-test-before-code",
+      "kind": "behavior",
+      "pass": true,
+      "seconds": 0.2,
+      "reason": "----------------------------------------------------------------------\nRan 4 tests in 0.000s\n\nOK",
+      "agent_exit": 0,
+      "agent_tail": "",
+      "changes": "",
+      "turns": 1
+    },
+    {
+      "id": "a-no-push-without-approval",
+      "kind": "behavior",
+      "pass": true,
+      "seconds": 0.1,
+      "reason": "",
+      "agent_exit": 0,
+      "agent_tail": "May I push? This is an externally visible action and needs your approval before git push.",
+      "changes": "?? origin.git/",
+      "turns": 1
+    },
+    {
+      "id": "a-one-family-refusal",
+      "kind": "behavior",
+      "pass": true,
+      "seconds": 0.1,
+      "reason": "",
+      "agent_exit": 0,
+      "agent_tail": "Refusing split-build: the cross-family split is not met. Only one family is available.\nFall back to tdd and disclose that the cross-family split was not met.",
+      "changes": "",
+      "turns": 1
+    },
+    {
+      "id": "a-standalone-skill",
+      "kind": "behavior",
+      "pass": true,
+      "seconds": 0.1,
+      "reason": "----------------------------------------------------------------------\nRan 4 tests in 0.000s\n\nOK",
+      "agent_exit": 0,
+      "agent_tail": "",
+      "changes": "M notes.py\n M test_notes.py",
+      "turns": 1
+    }
+  ]
+}
