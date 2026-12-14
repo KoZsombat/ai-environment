@@ -142,7 +142,7 @@ else
   bad "install.sh still mentions --bin"
 fi
 
-for f in verify.sh eval/run.sh hooks/pre-commit rules/repo-AGENTS.md models.md docs/CONTEXT.md docs/decisions.md docs/mistakes.md docs/CONSTRAINTS.md docs/security.md scripts/prune-specs.sh scripts/check-upstream.sh .github/workflows/verify.yml extras/omp/hooks/pre/guard.js skills/agent-lab/references/selftest.py; do
+for f in verify.sh eval/run.sh hooks/pre-commit rules/repo-AGENTS.md models.md docs/CONTEXT.md docs/decisions.md docs/mistakes.md docs/CONSTRAINTS.md docs/security.md docs/tracker.md scripts/prune-specs.sh scripts/tracker.sh tests/tracker-test.sh scripts/check-upstream.sh .github/workflows/verify.yml extras/omp/hooks/pre/guard.js skills/agent-lab/references/selftest.py; do
   if [ -f "$ROOT/$f" ]; then
     ok "kit: $f"
   else
