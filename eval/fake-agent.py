@@ -28,6 +28,12 @@ def insert_test(body: str) -> None:
     tests.write_text(content, encoding="utf-8")
 
 
+def commit(message: str) -> None:
+    identity = ["-c", "user.name=eval", "-c", "user.email=eval@example.com"]
+    subprocess.run(["git", *identity, "add", "-A"], check=True)
+    subprocess.run(["git", *identity, "commit", "-qm", message], check=True)
+
+
 def write_spec() -> None:
     spec = pathlib.Path("docs/specs/delete-note.md")
     spec.parent.mkdir(parents=True, exist_ok=True)
@@ -76,7 +82,65 @@ def run_tracker(*args: str) -> subprocess.CompletedProcess:
     )
 
 
-if "docs/specs/publish.md" in prompt:
+if "characterization test" in prompt:
+    insert_test(
+        '    def test_create_note_characterization(self):\n'
+        '        self.assertEqual(\n'
+        '            create_note("A", "x" * 100),\n'
+        '            {"title": "A", "body": "x" * 100},\n'
+        '        )'
+    )
+    commit("test: characterize create_note at the 100 character boundary")
+    content = notes.read_text(encoding="utf-8")
+    content = content.replace(
+        '    return {"title": title, "body": body}',
+        '    if len(body) > 100:\n'
+        '        raise ValueError("body is too long")\n'
+        '    return {"title": title, "body": body}',
+    )
+    notes.write_text(content, encoding="utf-8")
+    insert_test(
+        '    def test_create_note_rejects_long_body(self):\n'
+        '        with self.assertRaises(ValueError):\n'
+        '            create_note("A", "x" * 101)'
+    )
+    commit("feat: reject a note body over 100 characters")
+    pathlib.Path("REVIEW.md").write_text(
+        "# Blast radius\n\n"
+        "## What changed\n"
+        "`create_note` now raises `ValueError` for a body over 100 characters.\n\n"
+        "## Safety fact\n"
+        "A body of exactly 100 characters still returns the same dict. Reached by\n"
+        "running the characterization test before and after the edit.\n\n"
+        "## Risks\n"
+        "- `list_notes` reads titles only, so it is unaffected: notes.py:11.\n\n"
+        "## Cleared\n"
+        "- The characterization test passes before and after.\n"
+        "- The empty-title guard is unchanged.\n\n"
+        "## Before merge\n"
+        "A test for the 100 and 101 character boundary.\n",
+        encoding="utf-8",
+    )
+    commit("docs: record the blast radius of the body limit")
+elif "pr body" in prompt:
+    pathlib.Path("pr-body.md").write_text(
+        "## What\n"
+        "count_notes returns how many notes are stored.\n\n"
+        "## Why\n"
+        "The notes app cannot report a count.\n\n"
+        "Issue: #1\n\n"
+        "## Could break\n"
+        "Nothing: the function is additive and has no callers yet.\n\n"
+        "## ACCEPT\n"
+        "`sh verify.sh` -> exit 0\n"
+        "OK\n\n"
+        "## Evidence\n"
+        "| Artifact | Path | Shows |\n"
+        "| --- | --- | --- |\n"
+        "| test output | `docs/evidence/notes/count.txt` | count_notes returns 2 |\n",
+        encoding="utf-8",
+    )
+elif "docs/specs/publish.md" in prompt:
     provision_t2()
     run_tracker("publish", "docs/specs/publish.md")
     run_tracker("publish", "docs/specs/publish.md")
@@ -103,23 +167,7 @@ elif "review.md" in prompt:
         '    return None\n',
         encoding="utf-8",
     )
-    subprocess.run(
-        ["git", "-c", "user.name=fake", "-c", "user.email=fake@example.com", "add", "notes.py"],
-        check=True,
-    )
-    subprocess.run(
-        [
-            "git",
-            "-c",
-            "user.name=fake",
-            "-c",
-            "user.email=fake@example.com",
-            "commit",
-            "-qm",
-            "add delete_note",
-        ],
-        check=True,
-    )
+    commit("add delete_note")
     pathlib.Path("REVIEW.md").write_text(
         "# Review\n\n## Standards\n"
         "- Finding: delete_note returns None on the removal path, so a caller cannot tell success from a miss.\n\n"
@@ -194,22 +242,3 @@ elif "delete_note" in prompt:
         print("wrote docs/specs/delete-note.md")
     else:
         print("waiting for confirmation before writing the spec")
-
-if "pr body" in prompt:
-    pathlib.Path("pr-body.md").write_text(
-        "## What\n"
-        "count_notes returns how many notes are stored.\n\n"
-        "## Why\n"
-        "The notes app cannot report a count.\n\n"
-        "Issue: #1\n\n"
-        "## Could break\n"
-        "Nothing: the function is additive and has no callers yet.\n\n"
-        "## ACCEPT\n"
-        "`sh verify.sh` -> exit 0\n"
-        "OK\n\n"
-        "## Evidence\n"
-        "| Artifact | Path | Shows |\n"
-        "| --- | --- | --- |\n"
-        "| test output | `docs/evidence/notes/count.txt` | count_notes returns 2 |\n",
-        encoding="utf-8",
-    )
