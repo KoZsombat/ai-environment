@@ -49,6 +49,15 @@ Do not run an ablation to justify a proposal unless the user asks whether the do
 
 Keep one table in `AGENTS.md` pairing each rule with what enforces it. Add a rule only with its gate. Drop a rule once its mistake cannot happen.
 
+## 7. Route the lesson after choosing the gate
+
+Classify the lesson before you edit, then follow its path:
+
+- **Agent behavior** (a rule an agent skipped, a doc it misread, a skill step it invented): fix the instruction where the agent reads it. Add or reword the step in the owning `SKILL.md`, or add or update a reference file it links. Then add or update the test that would catch the regression: a check in `tests/`, a line in the reference check, or a case in the skill test suite. A skill edit without a check is a proposal, not a gate.
+- **Code behavior** (a bug, a broken test, a wrong default): stay on the gate ladder in step 2. Architecture, then types or lint, then a test, then docs.
+
+Route to exactly one owner file. Do not restate the same rule in both a skill and `AGENTS.md`; the skill holds agent behavior, `AGENTS.md` holds the repo rule it points to. Name the file, the line and the check in the `## Route` output line so the next agent can verify the edit landed.
+
 ## Output
 
 ```text
@@ -58,4 +67,5 @@ Keep one table in `AGENTS.md` pairing each rule with what enforces it. Add a rul
 ## Reflect   proposals, approved or waiting
 ## Prose     deleted, converted, kept
 ## Table     rules added or dropped
+## Route     lesson class, owning file and line, check added or updated
 ```

@@ -40,6 +40,8 @@ Rule numbers are stable ids that other skills cite. A removed rule leaves a gap.
 32. No metaphor, aphorism, personified code, or figurative verb where a literal phrase exists.
 33. Write whole sentences with their articles and verbs. Spell out arrows and abbreviations.
 
+For documentation, READMEs, runbooks and error messages, continue with [technical-writing.md](references/technical-writing.md): one Diátaxis mode per page, Google style, and short single-instruction sentences.
+
 ## Output
 
 ```text

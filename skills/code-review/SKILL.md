@@ -39,6 +39,8 @@ Search the repo for files that document how code should be written: `AGENTS.md`,
 
 Also read `docs/EXEMPLARS.md` when it exists, plus the `Exemplar:` lines in the spec or log. For a pattern with a cited golden file, that file is the standard for it.
 
+For comments, apply [references/comments.md](references/comments.md): why not what, no commented-out code, no unowned TODO, doc comments on public contracts.
+
 Always carry this smell baseline (Fowler, *Refactoring*, ch. 3). Each is a judgment call, never a hard violation:
 
 - **Mysterious Name:** the name does not reveal what it does or holds. Rename; if no honest name comes, the design is murky.

@@ -1,0 +1,199 @@
+{
+  "task": "2",
+  "model": "commandcode/deepseek/deepseek-v4.1-flash",
+  "mode": "both",
+  "replicates": 3,
+  "cells": [
+    {
+      "mode": "vanilla",
+      "summary": {
+        "wallSeconds": {
+          "median": 366.9,
+          "min": 349.3,
+          "max": 473.2
+        },
+        "turns": {
+          "median": 35.0,
+          "min": 27.0,
+          "max": 49.0
+        },
+        "toolCalls": {
+          "median": 43.0,
+          "min": 40.0,
+          "max": 57.0
+        },
+        "assistantMessages": {
+          "median": 35.0,
+          "min": 27.0,
+          "max": 49.0
+        },
+        "usage.input": {
+          "median": 110994.0,
+          "min": 99725.0,
+          "max": 117887.0
+        },
+        "usage.output": {
+          "median": 38399.0,
+          "min": 32591.0,
+          "max": 43350.0
+        },
+        "usage.cacheRead": {
+          "median": 1766144.0,
+          "min": 1041024.0,
+          "max": 2395008.0
+        },
+        "usage.cacheWrite": {
+          "median": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "usage.total": {
+          "median": 1922430.0,
+          "min": 1173340.0,
+          "max": 2549352.0
+        },
+        "usage.cost": {
+          "median": 0.046,
+          "min": 0.038,
+          "max": 0.05
+        },
+        "build.seconds": {
+          "median": 1.4,
+          "min": 1.3,
+          "max": 1.8
+        },
+        "acceptance.seconds": {
+          "median": 3.4,
+          "min": 3.4,
+          "max": 3.4
+        },
+        "source.files": {
+          "median": 24.0,
+          "min": 24.0,
+          "max": 24.0
+        },
+        "source.lines": {
+          "median": 3363.0,
+          "min": 3315.0,
+          "max": 3399.0
+        },
+        "source.bytes": {
+          "median": 117819.0,
+          "min": 115987.0,
+          "max": 118632.0
+        }
+      },
+      "acceptance": {
+        "passes": 3,
+        "total": 3,
+        "exits": [
+          0,
+          0,
+          0
+        ]
+      },
+      "timedOut": 0,
+      "dir": "/Users/zsombor/Documents/innovations/ai-environment/benchmark/runs/v2-task2-deepseek-both/vanilla"
+    },
+    {
+      "mode": "environment",
+      "summary": {
+        "wallSeconds": {
+          "median": 352.4,
+          "min": 226.1,
+          "max": 7253.0
+        },
+        "turns": {
+          "median": 32.0,
+          "min": 29.0,
+          "max": 32.0
+        },
+        "toolCalls": {
+          "median": 37.0,
+          "min": 31.0,
+          "max": 39.0
+        },
+        "assistantMessages": {
+          "median": 32.0,
+          "min": 29.0,
+          "max": 32.0
+        },
+        "usage.input": {
+          "median": 88229.0,
+          "min": 27213.0,
+          "max": 107396.0
+        },
+        "usage.output": {
+          "median": 27738.0,
+          "min": 23143.0,
+          "max": 38454.0
+        },
+        "usage.cacheRead": {
+          "median": 1184640.0,
+          "min": 1041152.0,
+          "max": 1475584.0
+        },
+        "usage.cacheWrite": {
+          "median": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "usage.total": {
+          "median": 1250307.0,
+          "min": 1152524.0,
+          "max": 1610718.0
+        },
+        "usage.cost": {
+          "median": 0.031,
+          "min": 0.03,
+          "max": 0.037
+        },
+        "build.seconds": {
+          "median": 1.5,
+          "min": 1.4,
+          "max": 2.2
+        },
+        "acceptance.seconds": {
+          "median": 3.4,
+          "min": 3.4,
+          "max": 3.4
+        },
+        "source.files": {
+          "median": 24.0,
+          "min": 24.0,
+          "max": 24.0
+        },
+        "source.lines": {
+          "median": 3374.0,
+          "min": 3330.0,
+          "max": 3490.0
+        },
+        "source.bytes": {
+          "median": 119686.0,
+          "min": 118128.0,
+          "max": 124021.0
+        }
+      },
+      "acceptance": {
+        "passes": 3,
+        "total": 3,
+        "exits": [
+          0,
+          0,
+          0
+        ]
+      },
+      "timedOut": 0,
+      "dir": "/Users/zsombor/Documents/innovations/ai-environment/benchmark/runs/v2-task2-deepseek-both/environment"
+    }
+  ],
+  "timedOut": 0,
+  "guards": {
+    "overbuild": false,
+    "vanillaTokens": 1922430.0,
+    "environmentTokens": 1250307.0,
+    "ratio": 0.65,
+    "sameAcceptance": true,
+    "threshold": 1.3
+  }
+}

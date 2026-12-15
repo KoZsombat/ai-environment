@@ -33,7 +33,7 @@ Not every change runs every rung. A typo gets lint and one focused test. A schem
 
 If `docs/feature-map.md` exists, use it. It maps each feature to the files it lives in, the user path and the evidence that proves it. If a UI-heavy change has no feature map, propose one; do not invent a test that only proves a proxy.
 
-Check the map before trusting a row. With `scripts/check-feature-map.sh` present, run `sh scripts/check-feature-map.sh`. Without it, read `synced-at: <sha>` from the map and run `git diff --name-only <sha> -- <mapped paths>` yourself. Each changed mapped file is a `stale:` warning: report it and re-drive the affected row. A stale map never fails a rung.
+Check the map before trusting a row. With `scripts/check-feature-map.sh` present, run `sh scripts/check-feature-map.sh`. Without it, read `synced-at: <sha>` from the map and run `git diff --name-only <sha> -- <mapped paths>` yourself. Each changed mapped file is a `stale:` warning: report it and re-drive the affected row. A stale map never fails a rung. When the check cannot run at all (`not run`), say why rather than assuming fresh.
 
 ## Pick the check
 
@@ -55,9 +55,10 @@ contract mcp tool list        PASS   3 tools, 1 real call
 runtime  GET /report.csv      PASS   200, 3 rows
 ui       screenshot.png       PASS   table renders, button works
 perf     benchmark            PASS   120ms -> 35ms
+map      check-feature-map    PASS   synced-at current
 ```
 
-Mark anything you could not run as `not run`, with the reason. If a check fails, show the failure first.
+Mark anything you could not run as `not run`, with the reason. If a check fails, show the failure first. When `docs/feature-map.md` exists, the report carries a `map  docs/feature-map.md  PASS/STALE` row; `STALE` names the changed mapped files and the affected row is re-driven before you report.
 
 ## Rules
 
@@ -66,3 +67,4 @@ Mark anything you could not run as `not run`, with the reason. If a check fails,
 - Scale to the task: a small change gets one or two rungs, not all of them.
 - When the same failure repeats, add a deterministic gate (test, lint, check) instead of another prose reminder.
 - Verification is not code review. Review reads the diff; this skill runs the proof.
+- A stale feature map is a `STALE` row in the report, never a silent pass and never a failed rung; the row it touches is re-driven.

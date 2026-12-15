@@ -11,8 +11,12 @@ __pycache__/
 
 eval/.artifacts/
 
-benchmark/runs/**/app/node_modules/
-benchmark/runs/**/app/.next/
-benchmark/runs/**/app/data/
-benchmark/runs/**/app/*.db
-benchmark/runs/**/app/*.db-*
+# Benchmark: track result JSON only, never app copies or raw event logs.
+benchmark/runs/*
+!benchmark/runs/*/
+benchmark/runs/**/*
+!benchmark/runs/**/*/
+!benchmark/runs/README.md
+!benchmark/runs/**/summary.json
+!benchmark/runs/**/metrics.json
+!benchmark/runs/**/acceptance.json

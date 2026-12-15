@@ -189,6 +189,7 @@ Status: ready
 ## Tasks
 - [ ] First task
 - [ ] Second task
+  Depends on: task:1
 - [ ] Third task
 
 ## Verify
@@ -203,6 +204,9 @@ first=$(state find 'task:1 -->' | head -n 1)
 [ -n "$first" ] || fail "tickets did not mark task 1"
 state body "$first" | grep -q 'First task' || fail "child body lost the task text"
 state body "$first" | grep -q 'Part of #'"$tasks" || fail "child does not name its parent"
+second=$(state find 'task:2 -->' | head -n 1)
+[ -n "$second" ] || fail "tickets did not mark task 2"
+state body "$second" | grep -q 'Depends on: #'"$first" || fail "task 2 did not resolve its dependency to issue #$first"
 creates=$(count_log 'issue create')
 sh scripts/tracker.sh tickets "$tasks" >/dev/null
 [ "$(count_log 'issue create')" -eq "$creates" ] || fail "tickets created duplicates on rerun"

@@ -2,6 +2,19 @@
 
 The agent is a process with your shell's access. Gates, not trust.
 
+## Autonomy
+
+The project declares its level in `AGENTS.md` as `autonomy: Ln`. The level is a ceiling, not a grant.
+
+- L0 read-only: no writes, no state-changing commands.
+- L1 reversible edits and tests inside the allowed root.
+- L2 commits and branches.
+- L3 push and pull request; ask first.
+- L4 merge, release and deploy; human only by default.
+
+Default L1. Raise it only after a clean checkpoint and a green verify. The `auto` profile raises
+what the runtime permits; it never lowers this list, and the approval list below still asks.
+
 ## Allowlist
 
 - Grant the narrowest root that lets the task run. Resolve the path and reject anything outside it before the tool executes.

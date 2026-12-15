@@ -31,6 +31,7 @@ case_template() {
   truth "init.sh copies the starter into an empty directory" sh "$INIT" "$target"
   for f in AGENTS.md README.md .gitignore .editorconfig verify.sh \
     docs/CONTEXT.md docs/decisions.md docs/EXEMPLARS.md docs/specs/README.md \
+    docs/security.md docs/CONSTRAINTS.md \
     scripts/check-exemplars.sh scripts/context-for.sh scripts/manual-steps.sh \
     tests/exemplars-test.sh .github/workflows/verify.yml; do
     truth "starter has $f" test -f "$target/$f"
@@ -38,6 +39,8 @@ case_template() {
 
   truth "the directory name becomes the project name" grep -q '^# probe' "$target/AGENTS.md"
   falsy "no placeholder survives the copy" grep -rq '__PROJECT__' "$target"
+  truth "the starter declares an autonomy level" grep -Eq '^autonomy: L[0-4]$' "$target/AGENTS.md"
+  truth "the security policy states the ladder" grep -q 'L4 merge' "$target/docs/security.md"
 
   ( cd "$target" && gitq init -q && gitq add -A && gitq commit -qm "chore: bootstrap probe" ) >/dev/null 2>&1
   if ( cd "$target" && sh verify.sh ) >/dev/null 2>&1; then
@@ -45,6 +48,17 @@ case_template() {
   else
     bad "the first commit passes its own gate"
   fi
+
+  # The autonomy line is read, not prose.
+  sed 's/^autonomy: L1$/autonomy: L9/' "$target/AGENTS.md" > "$target/AGENTS.md.tmp"
+  mv "$target/AGENTS.md.tmp" "$target/AGENTS.md"
+  if ( cd "$target" && sh verify.sh ) >/dev/null 2>&1; then
+    bad "the gate rejects an unknown autonomy level"
+  else
+    ok "the gate rejects an unknown autonomy level"
+  fi
+  sed 's/^autonomy: L9$/autonomy: L1/' "$target/AGENTS.md" > "$target/AGENTS.md.tmp"
+  mv "$target/AGENTS.md.tmp" "$target/AGENTS.md"
 
   # A gate that cannot fail is decoration.
   rm -f "$target/docs/EXEMPLARS.md"
@@ -78,6 +92,7 @@ case_bootstrap() {
   truth "NOTICE lists bootstrap as original" grep -q '^- `bootstrap`' "$NOTICE"
   truth "the skill has a Related line with a fallback" grep -Eq '^Related:.*\(fallback: ' "$SKILL"
   truth "the skill says the manual steps are never run" grep -qi 'never run' "$SKILL"
+  truth "the skill names the autonomy declaration" grep -q 'autonomy' "$SKILL"
 
   tmp=$(mktemp -d)
   target="$tmp/app"

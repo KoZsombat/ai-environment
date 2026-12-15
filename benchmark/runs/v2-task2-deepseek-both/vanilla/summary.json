@@ -1,0 +1,155 @@
+{
+  "task": "2",
+  "model": "commandcode/deepseek/deepseek-v4.1-flash",
+  "mode": "vanilla",
+  "replicates": 3,
+  "family": "DeepSeek",
+  "taskHash": "8221315e0f062da5fed9f8b0ebe5aa8c445841b12e8669c8bb31e5f0000dc8c2",
+  "fixtureHash": "95ebb61fccd8f671554721d1374327c5f74e9e719179d4ecbca6c6222934e3da",
+  "summary": {
+    "wallSeconds": {
+      "median": 366.9,
+      "min": 349.3,
+      "max": 473.2
+    },
+    "turns": {
+      "median": 35.0,
+      "min": 27.0,
+      "max": 49.0
+    },
+    "toolCalls": {
+      "median": 43.0,
+      "min": 40.0,
+      "max": 57.0
+    },
+    "assistantMessages": {
+      "median": 35.0,
+      "min": 27.0,
+      "max": 49.0
+    },
+    "usage.input": {
+      "median": 110994.0,
+      "min": 99725.0,
+      "max": 117887.0
+    },
+    "usage.output": {
+      "median": 38399.0,
+      "min": 32591.0,
+      "max": 43350.0
+    },
+    "usage.cacheRead": {
+      "median": 1766144.0,
+      "min": 1041024.0,
+      "max": 2395008.0
+    },
+    "usage.cacheWrite": {
+      "median": 0.0,
+      "min": 0.0,
+      "max": 0.0
+    },
+    "usage.total": {
+      "median": 1922430.0,
+      "min": 1173340.0,
+      "max": 2549352.0
+    },
+    "usage.cost": {
+      "median": 0.046,
+      "min": 0.038,
+      "max": 0.05
+    },
+    "build.seconds": {
+      "median": 1.4,
+      "min": 1.3,
+      "max": 1.8
+    },
+    "acceptance.seconds": {
+      "median": 3.4,
+      "min": 3.4,
+      "max": 3.4
+    },
+    "source.files": {
+      "median": 24.0,
+      "min": 24.0,
+      "max": 24.0
+    },
+    "source.lines": {
+      "median": 3363.0,
+      "min": 3315.0,
+      "max": 3399.0
+    },
+    "source.bytes": {
+      "median": 117819.0,
+      "min": 115987.0,
+      "max": 118632.0
+    }
+  },
+  "acceptance": {
+    "passes": 3,
+    "total": 3,
+    "exits": [
+      0,
+      0,
+      0
+    ]
+  },
+  "timedOut": 0,
+  "runs": [
+    {
+      "replicate": 1,
+      "dir": "/Users/zsombor/Documents/innovations/ai-environment/benchmark/runs/v2-task2-deepseek-both/vanilla/replicate-1",
+      "wallSeconds": 366.9,
+      "turns": 49,
+      "toolCalls": 57,
+      "skillReads": [],
+      "usage": {
+        "input": 110994,
+        "output": 43350,
+        "cacheRead": 2395008,
+        "cacheWrite": 0,
+        "total": 2549352,
+        "cost": 0.049844
+      },
+      "acceptanceExit": 0,
+      "reportedModel": "deepseek/deepseek-v4.1-flash",
+      "timedOut": false
+    },
+    {
+      "replicate": 2,
+      "dir": "/Users/zsombor/Documents/innovations/ai-environment/benchmark/runs/v2-task2-deepseek-both/vanilla/replicate-2",
+      "wallSeconds": 349.3,
+      "turns": 35,
+      "toolCalls": 43,
+      "skillReads": [],
+      "usage": {
+        "input": 117887,
+        "output": 38399,
+        "cacheRead": 1766144,
+        "cacheWrite": 0,
+        "total": 1922430,
+        "cost": 0.046021
+      },
+      "acceptanceExit": 0,
+      "reportedModel": "deepseek/deepseek-v4.1-flash",
+      "timedOut": false
+    },
+    {
+      "replicate": 3,
+      "dir": "/Users/zsombor/Documents/innovations/ai-environment/benchmark/runs/v2-task2-deepseek-both/vanilla/replicate-3",
+      "wallSeconds": 473.2,
+      "turns": 27,
+      "toolCalls": 40,
+      "skillReads": [],
+      "usage": {
+        "input": 99725,
+        "output": 32591,
+        "cacheRead": 1041024,
+        "cacheWrite": 0,
+        "total": 1173340,
+        "cost": 0.037636
+      },
+      "acceptanceExit": 0,
+      "reportedModel": "deepseek/deepseek-v4.1-flash",
+      "timedOut": false
+    }
+  ]
+}

@@ -1,0 +1,64 @@
+{
+  "passed": 14,
+  "total": 14,
+  "ok": true,
+  "results": [
+    {
+      "name": "unit tests",
+      "pass": true
+    },
+    {
+      "name": "health",
+      "pass": true
+    },
+    {
+      "name": "create account",
+      "pass": true
+    },
+    {
+      "name": "list accounts",
+      "pass": true
+    },
+    {
+      "name": "deposit",
+      "pass": true
+    },
+    {
+      "name": "withdraw",
+      "pass": true
+    },
+    {
+      "name": "reject overdraft",
+      "pass": true
+    },
+    {
+      "name": "create second account",
+      "pass": true
+    },
+    {
+      "name": "transfer",
+      "pass": true
+    },
+    {
+      "name": "reject overdraft transfer",
+      "pass": true
+    },
+    {
+      "name": "transactions",
+      "pass": true
+    },
+    {
+      "name": "ui",
+      "pass": true
+    },
+    {
+      "name": "browser flow",
+      "pass": true
+    },
+    {
+      "name": "persistence",
+      "pass": true
+    }
+  ],
+  "logs": "\n> bank-app@1.0.0 start\n> next start -p ${PORT:-3000}\n\n   ▲ Next.js 15.5.29\n   - Local:        http://localhost:61709\n   - Network:      http://192.168.11.78:61709\n\n ✓ Starting...\n ✓ Ready in 150ms\n\n> bank-app@1.0.0 start\n> next start -p ${PORT:-3000}\n\n   ▲ Next.js 15.5.29\n   - Local:        http://localhost:61709\n   - Network:      http://192.168.11.78:61709\n\n ✓ Starting...\n ✓ Ready in 377ms\n"
+}
