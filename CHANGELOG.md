@@ -3,6 +3,13 @@
 User-visible changes to this repo. Format follows Keep a Changelog; versions
 follow Semantic Versioning.
 
+## [0.1.2] - 2026-12-15
+
+### Changes
+
+- feat: benchmark v2, split-build and folded workflow gaps (#19)
+
+
 ## [0.1.1] - 2026-12-14
 
 ### Changes
