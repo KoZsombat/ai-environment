@@ -23,4 +23,10 @@ Append-only. One line per decision; never rewrite history.
 2026-12-14  added exemplars, a vendored starter and `bootstrap`  because agents invented patterns instead of copying the best file, and a new repo started without glossary, gates or proof  revisit if: the exemplar table rots faster than it is pruned
 2026-12-14  split-build puts the test author on the review family and the implementer on the code family  because one model family shares the blind spot its own tests are meant to catch  revisit if: only one family is available or the split costs more than the defects it catches
 2026-12-14  loop asks before post-merge cleanup of worktrees, merged branches and done specs  because the debris is useful for inspection and deletion is destructive  revisit if: the cleanup cost exceeds the inspection value
+2026-12-15  starter declares autonomy L0-L4 and ships security and constraints, checked by its verify  because a skill cannot grant permissions and trust needs a declared ceiling  revisit if: a host guard can enforce the same declaration directly
+2026-12-15  benchmark uses a cheap DeepSeek/Recursive pair and the environment arm loads only the installed kit skills  because the full matrix must be affordable and external skill packs changed routing  revisit if: a paid pair is required for a publishable claim
+2026-12-15  split-build ran on usage.sh --json with flint as test author and DeepSeek as implementer  because a real cross-family split needed two cheap families  revisit if: the free author model misses a seam the tests should catch
+2026-12-15  switched benchmark-b from flint to gemini-3.8-flash  because flint spent ten minutes on the first banking run and the matrix has an hour budget  revisit if: flint gets faster or a free-only pair is required
+2026-12-15  stopped the Gemini Flash arm after eight minutes  because the user judged it too expensive for this run  revisit if: the second family is funded
+2026-12-15  benchmark-b is commandcode/reflection/beam-contributor:free  because the second family must be free or DeepSeek-priced, not Gemini Flash  revisit if: the free model fails the banking app
 ```

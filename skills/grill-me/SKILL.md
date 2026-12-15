@@ -124,7 +124,7 @@ Record each resolved term and decision in the same turn, opportunistically:
 
 - Small (typo, one function, a todo app): 2 to 5 questions, 1 to 3 tasks, one `ACCEPT` command.
 - Larger: more questions, but still one verifiable check per task.
-- If the work depends on tests, structure or guardrails the repo does not have, say so. ShipLARP handles codebase initialization for a high-trust environment; do not pretend this skill creates one.
+- If the work depends on tests, structure or guardrails the repo does not have, say so and name the missing pieces: one verify command, one failing test, a declared autonomy level with its approval list, and a clean checkpoint. Do not pretend this interview creates them.
 
 ## Publish once approved
 

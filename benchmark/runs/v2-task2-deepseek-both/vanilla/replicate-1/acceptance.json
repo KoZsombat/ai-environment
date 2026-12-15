@@ -1,0 +1,84 @@
+{
+  "passed": 19,
+  "total": 19,
+  "ok": true,
+  "results": [
+    {
+      "name": "unit tests",
+      "pass": true
+    },
+    {
+      "name": "health",
+      "pass": true
+    },
+    {
+      "name": "legacy database migrates in place",
+      "pass": true
+    },
+    {
+      "name": "legacy account gains overdraft and idempotent withdrawals",
+      "pass": true
+    },
+    {
+      "name": "legacy account still enforces the limit",
+      "pass": true
+    },
+    {
+      "name": "new account has zero overdraft limit",
+      "pass": true
+    },
+    {
+      "name": "zero-limit regression: withdraw beyond balance is 400",
+      "pass": true
+    },
+    {
+      "name": "reject missing or malformed request ids",
+      "pass": true
+    },
+    {
+      "name": "set overdraft limit",
+      "pass": true
+    },
+    {
+      "name": "reject invalid limits",
+      "pass": true
+    },
+    {
+      "name": "withdraw inside the overdraft limit",
+      "pass": true
+    },
+    {
+      "name": "repeat request id returns the same result without debiting again",
+      "pass": true
+    },
+    {
+      "name": "same request id with a different amount is a conflict",
+      "pass": true
+    },
+    {
+      "name": "reject a withdrawal past the overdraft limit",
+      "pass": true
+    },
+    {
+      "name": "create second account",
+      "pass": true
+    },
+    {
+      "name": "transfer inside the overdraft limit",
+      "pass": true
+    },
+    {
+      "name": "reject a transfer past the overdraft limit",
+      "pass": true
+    },
+    {
+      "name": "transactions",
+      "pass": true
+    },
+    {
+      "name": "persistence, including the idempotency record",
+      "pass": true
+    }
+  ],
+  "logs": "\n> bank@1.0.0 start\n> next start\n\n▲ Next.js 16.5.1\n- Local:         http://localhost:61876\n- Network:       http://192.168.11.78:61876\n✓ Ready in 65ms\n✓ Running next.config took 6ms\n\n> bank@1.0.0 start\n> next start\n\n▲ Next.js 16.5.1\n- Local:         http://localhost:61876\n- Network:       http://192.168.11.78:61876\n✓ Ready in 62ms\n✓ Running next.config took 6ms\n"
+}

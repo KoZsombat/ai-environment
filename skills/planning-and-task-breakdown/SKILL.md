@@ -27,9 +27,21 @@ Before writing code:
 - Map dependencies between components.
 - Note risks and unknowns.
 
-Do not write code during planning. The output is an updated task list in the spec, or a short `docs/specs/<slug>.plan.md` when the spec is already long.
+Do not write code during planning. The output is planning notes and the design sketch from Step 2.
 
-## Step 2: Dependency graph
+## Step 2: Design sketch
+
+Before slicing tasks, write `docs/specs/<slug>.plan.md`:
+
+- Public types and signatures: the names and shapes other modules will use.
+- Module edges: who imports whom, and the direction of each dependency.
+- Data flow: what enters, what is stored, what leaves.
+- Failure modes: the realistic failures and the intended response.
+- Rollback: how to undo or disable the change without a data migration.
+
+No task list without a sketch; update it in place when the design changes.
+
+## Step 3: Dependency graph
 
 Map what depends on what. Build foundations first.
 
@@ -42,7 +54,7 @@ schema
   `-- seed / migration
 ```
 
-## Step 3: Slice vertically
+## Step 4: Slice vertically
 
 Build one complete path at a time, not all of one layer.
 
@@ -50,7 +62,7 @@ Bad: all schema, then all API, then all UI, then connect.
 
 Good: "user can create an account" (schema + endpoint + form), then "user can log in", then the next slice. Each slice is working and testable.
 
-## Step 4: Write each task
+## Step 5: Write each task
 
 ```markdown
 ## Task N: <short title>
@@ -65,7 +77,7 @@ Good: "user can create an account" (schema + endpoint + form), then "user can lo
 - [ ] <the build/typecheck command>
 - [ ] <manual or runtime check>
 
-**Dependencies:** <task numbers, or none>
+**Dependencies:** none, or one `Depends on: task:N` line per edge.
 
 **Files likely touched:**
 - `path`
@@ -73,9 +85,11 @@ Good: "user can create an account" (schema + endpoint + form), then "user can lo
 **Scope:** XS | S | M | L
 ```
 
+`Depends on: task:N` names another task by its 1-based index in the same spec, and edges point backwards only. The tracker resolves each to `Depends on: #<n>` on the child issue.
+
 Every task needs acceptance criteria and a verification step. A task that says "implement the feature" is not a task.
 
-## Step 5: Order and checkpoints
+## Step 6: Order and checkpoints
 
 1. Dependencies first.
 2. Each task leaves the system working.

@@ -2,6 +2,10 @@
 # Tests the version bump and the generated changelog entry.
 set -eu
 
+# A pre-commit hook exports GIT_DIR and GIT_INDEX_FILE; the fixture below makes
+# its own repo and must not inherit the caller's index.
+unset GIT_DIR GIT_INDEX_FILE GIT_WORK_TREE GIT_OBJECT_DIRECTORY GIT_COMMON_DIR GIT_NAMESPACE GIT_PREFIX
+
 ROOT=$(CDPATH= cd -- "$(dirname -- "$0")/.." && pwd)
 
 pass=0

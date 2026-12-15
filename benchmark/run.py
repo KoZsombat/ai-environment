@@ -22,6 +22,7 @@ from __future__ import annotations
 
 import argparse
 import gzip
+import hashlib
 import json
 import os
 import pathlib
@@ -40,14 +41,21 @@ NPM = shutil.which("npm.cmd") or shutil.which("npm") or "npm"
 NODE = shutil.which("node") or "node"
 NPM_CLI = pathlib.Path(NPM).parent / "node_modules" / "npm" / "bin" / "npm-cli.js"
 RUNS = ROOT / "runs"
+SKILLS_DIR = pathlib.Path(
+    os.environ.get("OMP_SKILLS_DIR", pathlib.Path.home() / ".omp" / "agent" / "skills")
+)
 IGNORE = shutil.ignore_patterns(
     "node_modules", ".next", ".git", "data", "*.db", "*.db-*", ".turbo", "dist-test"
 )
 
 MODELS = [
     "commandcode/deepseek/deepseek-v4.1-flash",
-    "commandcode/claude-sonnet-5-5",
+    "commandcode/reflection/beam-contributor:free",
 ]
+MODEL_FAMILIES = {
+    "commandcode/deepseek/deepseek-v4.1-flash": "DeepSeek",
+    "commandcode/reflection/beam-contributor:free": "Reflection",
+}
 TASKS = ["1", "2"]
 PLAN_REPLICATES = 3
 FIXTURE2 = ROOT / "fixtures" / "task2"
@@ -77,6 +85,11 @@ SUMMARY_FIELDS = [
 
 
 def plan(models: list[str], tasks: list[str], replicates: int) -> list[dict]:
+    families = {MODEL_FAMILIES.get(model, "unknown") for model in models}
+    if len(families) < 2:
+        raise SystemExit(
+            "plan needs two model families; got: " + ", ".join(sorted(families))
+        )
     cells = []
     for model in models:
         for task in tasks:
@@ -85,6 +98,7 @@ def plan(models: list[str], tasks: list[str], replicates: int) -> list[dict]:
                     {
                         "cell": len(cells) + 1,
                         "model": model,
+                        "family": MODEL_FAMILIES.get(model, "unknown"),
                         "task": task,
                         "replicate": replicate,
                         "arms": ["vanilla", "environment"],
@@ -99,11 +113,42 @@ def free_port() -> int:
         return int(sock.getsockname()[1])
 
 
+def guard_start(task: str, work: pathlib.Path) -> None:
+    if task == "1":
+        entries = sorted(item.name for item in work.iterdir())
+        if entries != ["TASK.md"]:
+            raise SystemExit(
+                f"greenfield guard: task 1 starts with {entries}, expected only TASK.md"
+            )
+    else:
+        for name in ("TASK2.md", "package.json"):
+            if not (work / name).is_file():
+                raise SystemExit(f"task 2 guard: fixture is missing {name}")
+
+
+def sha256_file(path: pathlib.Path) -> str:
+    return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def sha256_tree(path: pathlib.Path) -> str:
+    digest = hashlib.sha256()
+    for item in sorted(path.rglob("*")):
+        if not item.is_file():
+            continue
+        if any(part in {"node_modules", ".git", ".next", "data"} for part in item.parts):
+            continue
+        digest.update(item.relative_to(path).as_posix().encode("utf-8"))
+        digest.update(b"\0")
+        digest.update(item.read_bytes())
+    return digest.hexdigest()
+
+
 def parse_omp(path: pathlib.Path) -> dict:
     usage = {"input": 0, "output": 0, "cacheRead": 0, "cacheWrite": 0, "total": 0, "cost": 0.0}
     turns = 0
     tool_calls = 0
     assistant_messages = 0
+    skill_reads: list[str] = []
     model = ""
     for line in path.read_text(encoding="utf-8", errors="replace").splitlines():
         try:
@@ -115,6 +160,12 @@ def parse_omp(path: pathlib.Path) -> dict:
             turns += 1
         if kind == "tool_execution_start":
             tool_calls += 1
+            call_args = event.get("args") or {}
+            skill_path = ""
+            if isinstance(call_args, dict):
+                skill_path = call_args.get("path") or call_args.get("file_path") or ""
+            if isinstance(skill_path, str) and skill_path.startswith("skill://"):
+                skill_reads.append(skill_path)
         if kind != "message_end":
             continue
         message = event.get("message") or {}
@@ -136,6 +187,7 @@ def parse_omp(path: pathlib.Path) -> dict:
         "turns": turns,
         "toolCalls": tool_calls,
         "assistantMessages": assistant_messages,
+        "skillReads": sorted(set(skill_reads)),
         "usage": usage,
     }
 
@@ -172,6 +224,7 @@ def run_once(task: str, model: str, mode: str, timeout: int, out_dir: pathlib.Pa
         else:
             (work / "TASK.md").write_text(TASK_FILES[task].read_text(encoding="utf-8"), encoding="utf-8")
 
+        guard_start(task, work)
         command = [
             shutil.which("omp") or "omp",
             "-p",
@@ -186,8 +239,17 @@ def run_once(task: str, model: str, mode: str, timeout: int, out_dir: pathlib.Pa
             command += ["--no-skills", "--no-rules", "--no-context-files"]
         elif mode == "rules":
             command += ["--no-skills"]
-        elif mode == "skills":
-            command += ["--no-rules"]
+        else:
+            if mode == "skills":
+                command += ["--no-rules"]
+            command += ["--no-skills"]
+            installed = sorted(
+                skill for skill in SKILLS_DIR.iterdir() if (skill / "SKILL.md").is_file()
+            ) if SKILLS_DIR.is_dir() else []
+            if not installed:
+                raise SystemExit(f"environment arm: no installed skills in {SKILLS_DIR}")
+            for skill in installed:
+                command += ["--skill", str(skill)]
         command.append(PROMPTS[task])
 
         started = time.time()
@@ -282,6 +344,7 @@ def run_once(task: str, model: str, mode: str, timeout: int, out_dir: pathlib.Pa
             "turns": parsed["turns"],
             "toolCalls": parsed["toolCalls"],
             "assistantMessages": parsed["assistantMessages"],
+            "skillReads": parsed["skillReads"],
             "usage": parsed["usage"],
             "build": {
                 "exit": build_exit,
@@ -334,19 +397,44 @@ def summarize(runs: list[dict]) -> dict[str, dict[str, float]]:
     return summary
 
 
+def overbuild_guard(cells: list[dict]) -> dict:
+    by_mode = {cell["mode"]: cell for cell in cells}
+    vanilla = by_mode.get("vanilla")
+    environment = by_mode.get("environment")
+    if not vanilla or not environment:
+        return {"overbuild": False, "reason": "both arms not present"}
+    van_tokens = vanilla["summary"]["usage.total"]["median"]
+    env_tokens = environment["summary"]["usage.total"]["median"]
+    van_accept = vanilla.get("acceptance", {})
+    env_accept = environment.get("acceptance", {})
+    same = van_accept.get("passes") == env_accept.get("passes")
+    full = env_accept.get("passes") == env_accept.get("total")
+    overbuild = bool(van_tokens and env_tokens > 1.3 * van_tokens and same and full)
+    return {
+        "overbuild": overbuild,
+        "vanillaTokens": van_tokens,
+        "environmentTokens": env_tokens,
+        "ratio": round(env_tokens / van_tokens, 3) if van_tokens else None,
+        "sameAcceptance": same,
+        "threshold": 1.3,
+    }
+
+
 def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("--label")
     parser.add_argument("--mode", choices=["vanilla", "rules", "skills", "both"], default="both")
     parser.add_argument("--task", default="1")
     parser.add_argument("--model", default=MODELS[0])
+    parser.add_argument("--models", help="comma-separated model ids for --plan")
     parser.add_argument("--replicates", type=int)
     parser.add_argument("--plan", action="store_true")
     parser.add_argument("--timeout", type=int, default=1800)
     args = parser.parse_args()
 
     if args.plan:
-        print(json.dumps(plan(MODELS, TASKS, args.replicates or PLAN_REPLICATES), indent=2))
+        models = [item.strip() for item in args.models.split(",") if item.strip()] if args.models else MODELS
+        print(json.dumps(plan(models, TASKS, args.replicates or PLAN_REPLICATES), indent=2))
         return 0
 
     if args.task not in TASKS:
@@ -371,6 +459,7 @@ def main() -> int:
 
     if len(cells) == 1:
         result: dict[str, object] = cells[0]
+        result["guards"] = overbuild_guard(cells)
     else:
         result = {
             "task": args.task,
@@ -388,8 +477,11 @@ def main() -> int:
                 for cell in cells
             ],
             "timedOut": sum(int(cell["timedOut"]) for cell in cells),
+            "guards": overbuild_guard(cells),
         }
         (out_root / "summary.json").write_text(json.dumps(result, indent=2), encoding="utf-8")
+    if result.get("guards", {}).get("overbuild"):
+        print("guard: environment spent >30% more tokens with the same acceptance; overbuild flagged", file=sys.stderr)
     print(json.dumps(result, indent=2))
     return 0 if result["timedOut"] == 0 else 1
 
@@ -418,6 +510,9 @@ def run_cell(
         "model": model,
         "mode": mode,
         "replicates": len(runs),
+        "family": MODEL_FAMILIES.get(model, "unknown"),
+        "taskHash": sha256_file(TASK_FILES[task]),
+        "fixtureHash": sha256_tree(FIXTURE2) if task == "2" else "",
         "summary": summarize(runs),
         "acceptance": {
             "passes": sum(1 for run in runs if run["acceptance"]["exit"] == 0),
@@ -430,6 +525,9 @@ def run_cell(
                 "replicate": index,
                 "dir": str((out_dir / f"replicate-{index}") if replicates > 1 else out_dir),
                 "wallSeconds": run["wallSeconds"],
+                "turns": run["turns"],
+                "toolCalls": run["toolCalls"],
+                "skillReads": run["skillReads"],
                 "usage": run["usage"],
                 "acceptanceExit": run["acceptance"]["exit"],
                 "reportedModel": run["reportedModel"],

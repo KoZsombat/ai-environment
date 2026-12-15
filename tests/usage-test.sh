@@ -82,5 +82,53 @@ else
   ok "more than one path is rejected"
 fi
 
+printf '\n== --json\n'
+printf '{"tokens":455,"cost":0.003000,"wall":6.000}\n' > "$TMP/expected.json"
+if sh "$SCRIPT" --json "$FIXTURE" > "$TMP/out" 2> "$TMP/err"; then
+  if cmp -s "$TMP/expected.json" "$TMP/out"; then
+    ok "--json with the fixture prints the exact JSON line"
+  else
+    bad "--json printed: $(cat "$TMP/out")"
+  fi
+else
+  bad "--json with the fixture failed: $(cat "$TMP/err")"
+fi
+if sh "$SCRIPT" --json - < "$FIXTURE" > "$TMP/out" 2> "$TMP/err"; then
+  if cmp -s "$TMP/expected.json" "$TMP/out"; then
+    ok "--json with stdin prints the same JSON line"
+  else
+    bad "--json stdin printed: $(cat "$TMP/out")"
+  fi
+else
+  bad "--json stdin failed: $(cat "$TMP/err")"
+fi
+if sh "$SCRIPT" --json "$FIXTURE" "$FIXTURE" > "$TMP/out" 2> "$TMP/err"; then
+  bad "--json with two paths was accepted"
+else
+  if [ -s "$TMP/err" ] && grep -q 'usage' "$TMP/err"; then
+    ok "--json with two paths exits 2 with a usage message"
+  else
+    bad "--json two paths stderr: $(cat "$TMP/err")"
+  fi
+fi
+if sh "$SCRIPT" --json "$TMP/bad.log" > "$TMP/out" 2> "$TMP/err"; then
+  bad "--json on a malformed log was accepted"
+else
+  if [ -s "$TMP/err" ] && grep -qi 'malformed' "$TMP/err"; then
+    ok "--json on a malformed log exits 1 with a malformed message"
+  else
+    bad "--json malformed stderr: $(cat "$TMP/err")"
+  fi
+fi
+if sh "$SCRIPT" --json "$TMP/missing.log" > "$TMP/out" 2> "$TMP/err"; then
+  bad "--json on a missing file was accepted"
+else
+  if grep -q 'missing.log' "$TMP/err"; then
+    ok "--json on a missing file exits 2 and names the file"
+  else
+    bad "--json missing file stderr: $(cat "$TMP/err")"
+  fi
+fi
+
 printf '\n%s passed, %s failed\n' "$pass" "$fail"
 [ "$fail" -eq 0 ]

@@ -23,4 +23,4 @@ verify:   sh verify.sh
 
 ## State
 
-`docs/CONTEXT.md` holds terms, `docs/decisions.md` the append-only decisions, `docs/specs/` the specs and logs.
+`docs/CONTEXT.md` holds terms, `docs/decisions.md` the append-only decisions, `docs/specs/` the specs and logs, `docs/security.md` the autonomy level and approval list, `docs/CONSTRAINTS.md` the floor and the numbers.

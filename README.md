@@ -30,18 +30,18 @@ flowchart LR
 
 Small change? Skip the loop and name `tdd`, `code-review` or `verify` directly.
 
-## Results (2026-12-14)
+## Results (2026-12-15)
 
 Real-model adherence, DeepSeek `deepseek-v4.1-flash`, n=11: **11/11**. The probe answered for every role.
 
-Smoke benchmark, one run per arm (n=1). Both arms pass every acceptance check:
+Benchmark, DeepSeek `deepseek-v4.1-flash`, 3 replicates per arm, both tasks, both arms pass every acceptance check. The environment arm loads only the installed kit skills; vanilla loads no skills, rules or context files. The prompt names no skill, so routing is measured. Directional, one model.
 
-| Task | Acceptance | Environment | Vanilla | Reading |
-| --- | --- | --- | --- | --- |
-| 1, greenfield app | 14/14 | 1.95M tokens, 327.5 s, $0.0395 | 0.54M, 151.7 s, $0.0152 | the environment paid for its verification process |
-| 2, existing app | 19/19 | 1.66M, 223.0 s, $0.0273 | 2.45M, 278.0 s, $0.0446 | the environment saved |
+| Task | Runs | Acceptance | Environment | Vanilla | Tokens, env/vanilla |
+| --- | --- | --- | --- | --- | --- |
+| 1, greenfield app | 3 | 3/3 both | 1.11M tokens, 284.9 s, $0.030 | 1.39M, 293.0 s, $0.034 | 0.80 |
+| 2, existing app | 3 | 3/3 both | 1.25M, 352.4 s, $0.031 | 1.92M, 366.9 s, $0.046 | 0.65 |
 
-Task 1 is the honest loss: the environment agent read `skill://tdd` and `skill://verify`, wrote 23 files, ran a live check and used 32 turns and 54 tool calls; vanilla used 21 turns and 22 calls. Task 2 is the win: an existing app rewards reading before writing. n=1, wall includes machine contention; Claude is unmeasured (quota). Sources: `eval/results/2026-12-14/`, `benchmark/runs/`.
+Both tasks saved tokens at equal acceptance; no cell hit the overbuild guard (>30% more tokens with the same acceptance). The earlier n=1 smoke (2026-12-14) is history: task 1 lost 1.95M to 0.54M, task 2 saved 1.66M to 2.45M; the prompt changed since then, so do not compare across runs. The second family is unmeasured: free Reflection failed acceptance in 3 s and Gemini Flash was stopped on cost. Wall is one machine, contention included. Sources: `benchmark/runs/v2-task1-deepseek-both/`, `benchmark/runs/v2-task2-deepseek-both/`; rules in `benchmark/CHECKLIST.md`.
 
 ## Install
 

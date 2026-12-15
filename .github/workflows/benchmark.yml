@@ -8,7 +8,7 @@ on:
       models:
         description: Comma-separated model ids, one per family
         required: true
-        default: commandcode/deepseek/deepseek-v4.1-flash,commandcode/claude-sonnet-5-5
+        default: commandcode/deepseek/deepseek-v4.1-flash,commandcode/reflection/beam-contributor:free
       tasks:
         description: Comma-separated benchmark tasks
         required: true

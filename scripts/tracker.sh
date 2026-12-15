@@ -385,7 +385,22 @@ cmd_tickets() {
   check_slug "$slug"
 
   tasks="$(workdir)/tasks"
+  deps="$(workdir)/ticket-deps"
+  numbers="$(workdir)/ticket-numbers"
   grep '^- \[[ x]\] ' "$body" >"$tasks" || true
+  awk '
+    function edges(s,   d) {
+      while (match(s, /Depends on: task:[0-9]+/)) {
+        d = substr(s, RSTART, RLENGTH)
+        sub(/.*task:/, "", d)
+        print n ":" d
+        s = substr(s, RSTART + RLENGTH)
+      }
+    }
+    /^- \[[ x]\] / { n++; edges($0); next }
+    n > 0 { edges($0) }
+  ' "$body" >"$deps"
+  : >"$numbers"
   index=0
   while IFS= read -r line; do
     [ -n "$line" ] || continue
@@ -398,6 +413,14 @@ cmd_tickets() {
       printf 'Part of #%s\n\n' "$issue"
       printf '%s\n' "$text"
     } >"$child"
+    for dep in $(sed -n "s/^$index://p" "$deps"); do
+      [ "$dep" -lt "$index" ] ||
+        die "task $index depends on task $dep, which is not an earlier task"
+      dep_number=$(sed -n "s/^$dep://p" "$numbers" | head -n 1)
+      [ -n "$dep_number" ] ||
+        die "task $index depends on task $dep, which has no child issue"
+      printf '\nDepends on: #%s\n' "$dep_number" >>"$child"
+    done
     title="[${slug}] task ${index}: ${text}"
     found=$(issues_with "$marker")
     count=$(printf '%s\n' "$found" | grep -c . || true)
@@ -409,12 +432,14 @@ cmd_tickets() {
       url=$(printf '%s\n' "$out" |
         sed -n 's#.*\(https://[^[:space:]]*/issues/[0-9][0-9]*\).*#\1#p' | tail -n 1)
       [ -n "$url" ] || die "gh issue create returned no issue URL"
-      printf 'created #%s task %s\n' "${url##*/}" "$index"
+      number=${url##*/}
+      printf 'created #%s task %s\n' "$number" "$index"
     else
       number=$(printf '%s\n' "$found" | head -n 1)
       gh issue edit "$number" --repo "$repo" --title "$title" --body-file "$child" >/dev/null
       printf 'updated #%s task %s\n' "$number" "$index"
     fi
+    printf '%s:%s\n' "$index" "$number" >>"$numbers"
   done <"$tasks"
 }
 

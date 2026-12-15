@@ -49,7 +49,7 @@ When the task is non-trivial, run `split-build`: the test author and the impleme
 
 If tasks are independent and the runtime supports subagents, run `swarm` with one worker per ready task. Each brief is standalone: spec path, task, acceptance, seam, how to report. Workers report `PASS`, `ISSUES` or `BLOCKED` with evidence. Keep raw output in the worker; bring summaries and `file:line` into the main thread.
 
-After each task, append a `## Cost <task>` block to `docs/specs/<slug>.log.md`: `budget`, `panel` (reviewer count), `tokens` and `wall`. Write `tokens: not measured` or `wall: not measured` when the runtime exposes no numbers. Never estimate either. No spec, no log.
+After each task, append to `docs/specs/<slug>.log.md`: a `## Cost <task>` block with `budget`, `panel` (reviewer count), `tokens` and `wall`; one `## Decisions` row per decision as `decision | evidence | reversible?`, where evidence is the file, command or `ACCEPT` output that settles it and reversible means the next session can undo it alone; and a refreshed `## Resume` block holding the branch, the last green check with its exact command, the next task and any open question. A fresh session resumes from `## Resume` alone and reruns its check first. Write `tokens: not measured` or `wall: not measured` when the runtime exposes no numbers. Never estimate either. No spec, no log.
 
 If there are no subagents or no `swarm`, work serially in dependency order with the same standalone briefs. Do not fake parallelism.
 
@@ -63,7 +63,7 @@ Run `verify`. The spec's `ACCEPT` command comes first, then the project's own ch
 
 ## 7. Done and PR
 
-Set `Status: done` only when `ACCEPT` exits 0 and `verify` passes. Append `docs/specs/<slug>.log.md` with the task, files, the `Exemplar:` line, each check and result, the unchanged `## Review panel` block from the review skills, the per-task `## Cost` blocks, and the next step. When the host provides a usage log (omp: `--mode json`), run `sh scripts/usage.sh <log>` and append `## Cost` with `tokens`, `wall` and `panel` from its one line. With no usable log, write `tokens: not measured` and `wall: not measured`; never estimate either. Write no log when there is no spec.
+Set `Status: done` only when `ACCEPT` exits 0 and `verify` passes. Append `docs/specs/<slug>.log.md` with the task, files, the `Exemplar:` line, each check and result, the unchanged `## Review panel` block from the review skills, the per-task `## Cost` blocks, the `## Decisions` trail, the final `## Resume` block (branch, last green check with its command, next task, open question), and the next step. A fresh session resumes from that `## Resume` block. When the host provides a usage log (omp: `--mode json`), run `sh scripts/usage.sh <log>` and append `## Cost` with `tokens`, `wall` and `panel` from its one line. With no usable log, write `tokens: not measured` and `wall: not measured`; never estimate either. Write no log when there is no spec.
 
 Then compose the PR body from `references/pr.md`: What, Why with `Issue: #<n>`, Could break, the exact `ACCEPT` and its exit code, and an Evidence table under `docs/evidence/<slug>/` (2 MB per file, raw URL). Push the branch and open the PR with `gh pr create --body-file <temp>` only with approval. Stop at opening the PR: no CI fixing, no review-comment handling, no merge. For a tracked spec, post the same summary as a PR comment. Without a tracker, resume from the spec and log.
 

@@ -6,8 +6,14 @@
 # Wall is the span from the first to the last timestamp in the log.
 set -eu
 
+json=0
+if [ "$#" -gt 0 ] && [ "$1" = "--json" ]; then
+  json=1
+  shift
+fi
+
 if [ "$#" -gt 1 ]; then
-  printf 'usage: %s [event-log]\n' "$0" >&2
+  printf 'usage: %s [--json] [event-log]\n' "$0" >&2
   exit 2
 fi
 
@@ -23,7 +29,7 @@ if [ "$#" -eq 1 ] && [ "$1" != "-" ] && [ "$1" != "" ]; then
 fi
 
 scan() {
-  awk '
+  awk -v json="$json" '
     function has(s, key) {
       return match(s, "\"" key "\"[ \t]*:") > 0
     }
@@ -119,7 +125,10 @@ scan() {
       if (objects == 0 || typed == 0) exit 3
       if (messages == 0) exit 4
       wall = (seen && last > first) ? (last - first) / 1000 : 0
-      printf "tokens %.0f cost %.6f wall %.3f\n", total, cost, wall
+      if (json)
+        printf "{\"tokens\":%.0f,\"cost\":%.6f,\"wall\":%.3f}\n", total, cost, wall
+      else
+        printf "tokens %.0f cost %.6f wall %.3f\n", total, cost, wall
     }
   ' "$@"
 }

@@ -28,7 +28,8 @@ Last reviewed: 2026-12-13
 | eval pass rate | 27/27 task cases with the fake agent; real-model pass rate not recorded | must not fall |
 | adherence suite | 11/11 dry run, labelled unmeasured; real-model pass rate not recorded | must not fall |
 | v2 acceptance fixture | 14/14 checks | must not fall |
-| benchmark acceptance | vanilla 14/14; environment 14/14 | must not fall |
+| benchmark acceptance (v2) | DeepSeek: vanilla 6/6, environment 6/6 across tasks 1 and 2 | must not fall |
+| benchmark token ratio (v2) | environment/vanilla 0.80 task 1, 0.65 task 2 | must not rise |
 | first-pass verify rate | not measured separately | must not fall |
 
 ## Exceptions

@@ -52,6 +52,7 @@ Measured 2026-12-13 on this machine, from the banking benchmark traces.
 | p50 decode | 80-87 tok/s |
 | p50 output | 162-171 tokens per assistant message |
 | banking run | 2.04-2.83M total tokens; $0.033-0.037; 320-335 s wall |
+| banking v2 (2026-12-15) | 1.11-1.92M tokens; $0.030-0.046; 285-367 s wall; both arms 3/3 |
 | structured-output reliability | not measured |
 | tool-call argument reliability | not audited |
 | verbosity/refusal habits | not measured |
@@ -108,6 +109,18 @@ Family is read from the Family column, never guessed from a model id. A runtime 
 
 The orchestrator may be either family. If only one family is available, do not run `split-build`: use `tdd` and disclose that the cross-family split was not met.
 
+### Benchmark pair
+
+The benchmark uses two low-cost models, one family each. They are for benchmark and eval
+runs, not the default review or build panel. On 2026-12-15 the free candidate answered in
+3 s and failed acceptance; the published matrix is DeepSeek-only until a free model builds
+the app.
+
+| Role | Model | Family | Effort |
+| --- | --- | --- | --- |
+| benchmark-a | `commandcode/deepseek/deepseek-v4.1-flash` | DeepSeek | standard |
+| benchmark-b | `commandcode/reflection/beam-contributor:free` | Reflection | low |
+
 ## Machine-readable roles
 
 `scripts/models-check.sh` reads this block. It is the dispatch contract: a skill names a role from here, never a model id. The human panels above are the same facts for people. Fallbacks are ordered left to right; resolution only follows the declared chain. See `docs/dispatch.md`.
@@ -127,4 +140,6 @@ The orchestrator may be either family. If only one family is available, do not r
  reviewer-b | Google | commandcode/google/gemini-4-carbon:high | high | plan | false
  test-author | Anthropic | commandcode/claude-sonnet-5-5:high | high | reviewer-a | true
  implementer | DeepSeek | commandcode/deepseek/deepseek-v4.1-flash | high | code | true
+ benchmark-a | DeepSeek | commandcode/deepseek/deepseek-v4.1-flash | standard | code | false
+ benchmark-b | Reflection | commandcode/reflection/beam-contributor:free | low | - | false
 ```

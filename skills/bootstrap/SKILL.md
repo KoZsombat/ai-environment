@@ -5,7 +5,7 @@ description: Start a new repo from the vendored golden starter: copy it, name th
 
 # bootstrap
 
-Turn an empty directory into a repo that carries the operating layer on day zero: a glossary, an empty exemplar table, a decision log, a spec folder, one test, one CI workflow and one verify command. The starter is vendored; this skill copies it and nothing else.
+Turn an empty directory into a repo that carries the operating layer on day zero: a glossary, an empty exemplar table, a decision log, a security policy, a constraints file, a spec folder, one test, one CI workflow and one verify command. The starter is vendored; this skill copies it and nothing else.
 
 > Original to this repo. The starter's shape follows `rules/repo-AGENTS.md`, `loop`, `verify` and `code-review`; see `NOTICE.md`.
 
@@ -21,7 +21,7 @@ sh templates/init.sh <target-dir> "<Project name>"
 
 It refuses a non-empty target, copies the starter, replaces `__PROJECT__` in `AGENTS.md`, `README.md` and `scripts/manual-steps.sh`, and marks the scripts executable. If `templates/init.sh` is missing, say so and stop: do not reconstruct the starter from memory, and never fetch one.
 
-Then ask for one sentence about what the project does, and write it into `README.md` and `AGENTS.md` in place of the placeholder line. Fill the stack line only when the stack is already decided; leave it as the angle-bracket text otherwise.
+Then ask for one sentence about what the project does, and write it into `README.md` and `AGENTS.md` in place of the placeholder line. Fill the stack line only when the stack is already decided; leave it as the angle-bracket text otherwise. Keep `autonomy: L1` unless the user asks for more; L4 stays human.
 
 ## 3. First commit
 
@@ -39,7 +39,7 @@ One commit, no amend chain, no hook install. If the machine has no git identity,
 sh <target>/verify.sh
 ```
 
-It checks that the memory files exist, every shell script parses, the exemplar table is well formed, and the starter's own tests pass. Paste the output. If it fails, fix the copy; do not weaken the check.
+It checks that the memory files exist, every shell script parses, the exemplar table is well formed, the starter's own tests pass, and `AGENTS.md` declares an `autonomy:` level. Paste the output. If it fails, fix the copy; do not weaken the check.
 
 ## 5. Hand over the manual steps
 
@@ -55,6 +55,7 @@ The exemplar table starts empty on purpose. The first row is promoted only after
 
 - The target was empty, and one commit exists.
 - `sh <target>/verify.sh` exits 0 with the output pasted.
+- `AGENTS.md` declares the autonomy level and the policy files are present.
 - The placeholder line is replaced with the project's one sentence.
 - `scripts/manual-steps.sh` was printed, not executed.
 
