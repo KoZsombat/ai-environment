@@ -3,6 +3,13 @@
 User-visible changes to this repo. Format follows Keep a Changelog; versions
 follow Semantic Versioning.
 
+## [0.1.3] - 2026-12-16
+
+### Changes
+
+- feat: integrate workplace setup and multi-feature orchestrator (#21)
+
+
 ## [0.1.2] - 2026-12-15
 
 ### Changes
