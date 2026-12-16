@@ -10,7 +10,27 @@ Twenty-six skills: eighteen adapted from four MIT-licensed packs and eight origi
 
 The benchmark currently compares vanilla prompting with the installed rules + skills on a Next.js + SQLite banking app; the v2 task requires `npm test` and a Playwright browser flow.
 
-The set is strong on one feature from request to verified done. The main missing layer is operating many tickets, large work, and long-running evidence trails. The measured greenfield loss is the open risk: the environment overbuilds when no app exists.
+The basic request-to-verified feature-addition loop was already nearly complete before PR #21 (v0.1.3): spec, plan, test-first build, review, verify, starter and benchmark v2. PR #21 started the next feature: `workplace`, multi-feature orchestration and the option of a production-grade create/scaffold track from zero. Feature addition stays the default path; the scaffold is opt-in. The measured greenfield loss is the open risk for that optional path: the environment overbuilds when no app exists.
+
+## Goals and gaps (2026-12-16)
+
+**Basic goal (nearly done before PR #21):** feature addition from request to verified done, with decisions signed by a human. The remaining hardening makes merged history review-free at most a small sample.
+
+**Primary goal:** feature addition stays the default path, with no human line-by-line diff review (at most a small sample). Reference point: Lauren Tan's thousands of agent PRs a month at roughly 0.5% reverted, after heavy environment work.
+
+**Next feature started by PR #21:** an integrated workplace with an opt-in production-grade scaffold/create track from empty repo to working site under the same low-review trust. It is not the default path and must not displace feature addition or re-introduce greenfield overbuild by default.
+
+What is still missing:
+
+1. **Production-grade create track (new feature, opt-in).** `workplace` says to start from the starter plus exemplar files, but the starter has no app, stack, auth/DB/UI, deploy config or runtime driver; `docs/EXEMPLARS.md` is empty and no `doctor` or audit script exists.
+2. **Guardrails are prose, not shipped (shared hardening for both paths).** Starter `verify.sh` checks shell syntax, docs and tiny shell tests only. There are no strict-type, boundary-import lint, comment/Markdown allow-list, tautological-test, mutation/coverage or stack lint packs. Feature-map drift only warns; `check-mistakes.sh` checks table format, not that a `fix-agent-mistake` PR adds a guardrail.
+3. **Runtime verification is not shipped (shared).** There is no browser/CDP driver, screenshot/video evidence pipeline, accessibility/Core Web Vitals/performance/load/security-header/secret gate, feature-map evidence enforcement, mutation harness or automatic risk-to-tier mapping. Tier 3 safety nets are prose only.
+4. **No landing loop (shared).** `tracker.sh` has no `start` (branch and worktree), claim, wave/status/`one-way` labels, PR owned-path check, auto-merge on green gates plus evidence, one-way human hold, sampling report, CI-fix/rebase loop or merge queue.
+5. **Orchestration is a table plus validator (new feature/shared).** `docs/program.md` and `scripts/program-check.sh` exist, but no script starts worktrees, enforces the build/test lease, integrates conflicts, schedules waves or falls back when the host has no subagents or worktrees.
+6. **No proof for the goals.** No 0-to-prod-quality benchmark for the optional scaffold and no many-PR feature-add ledger measuring human review minutes, revert/disapproval rate, throughput, cost, or a second model family and Claude Code.
+7. **Refactor track is a checklist (optional/adoption).** No audit/`doctor` tool, architecture scan, codemod/migration runner, frozen-oracle ownership check or baseline cleanup verification exists; `improve-codebase-architecture` is still later.
+
+The human still signs product decisions and `one-way` changes and samples merged history. "No review" means no line-by-line diff review, not autonomy without spot checks.
 
 ## The day-zero workplace (2026-12-15, shipped 2026-12-16)
 
@@ -46,7 +66,7 @@ Compared with `mattpocock/skills` main and `cursor/plugins` pstack. Each row car
 | --- | --- | --- | --- |
 | `to-spec` + `to-tickets` (Matt) | Non-interactive spec synthesis, then tickets with blocking edges | `grill-me` writes specs; `scripts/tracker.sh tickets` creates one child issue per task | Fold: add `Depends on:` edges to the task format. No non-interactive skill. |
 | `architect` (pstack) | Types, signatures and module structure before code | `planning-and-task-breakdown`, `principles` | Fold: require a short design sketch in `<slug>.plan.md` before tasks. |
-| `improve-codebase-architecture` (Matt) | Scan for deepening opportunities, report, then grill one | `principles/references/codebase-design.md` | Later: a script or scan, only after benchmark v2. |
+| `improve-codebase-architecture` (Matt) | Scan for deepening opportunities, report, then grill one | `principles/references/codebase-design.md` | Do: implementation order item 6. |
 | `triage` (Matt) | Issue and external-PR triage state machine, agent-ready briefs | none | Skip: GitHub state machine, low portability, high upkeep. |
 | `maintain-verification-skill` (pstack) | Periodic audit of the verification skill and feature map | `create-verification-skill` maintenance paragraph; `verify` stale check | Fold: a drift check in `verify`. |
 | `create-formal-verification-skill` (pstack) | TLA+/Lean generator for concurrency, retries, parsers, state machines | `verify` lists formal checks | Skip: narrow, heavy, stack-specific. |
@@ -59,7 +79,7 @@ Compared with `mattpocock/skills` main and `cursor/plugins` pstack. Each row car
 | `reflect` (pstack) | Mine the transcript for durable learnings and route each to a skill edit | `retro` turns mistakes into gates | Fold: `retro`'s final step routes the lesson to a skill or reference edit with a test. |
 | `reframe` (pstack) | Teach expert vocabulary and rewrite the description | `domain-modeling`, `unslop` | Skip: `domain-modeling` covers terms. |
 | `how` / `why` (pstack) | Codebase tour and cited design rationale | `research`, `teach` | Skip: `research` and `teach` cover it. |
-| `wayfinder` (Matt) | Multi-session decision map for work too big for one session | `loop` is one feature per spec | Later: `<slug>.map.md`, only when multi-session pain is real. |
+| `wayfinder` (Matt) | Multi-session decision map for work too big for one session | `docs/program.md` is a single-session table; no cross-session map | Later: `<slug>.map.md`, only when multi-session pain is real. |
 | `automate-me` (pstack) | Turn working preferences into a personal mode skill | `writing-for-agents`, `retro` | Skip: no demand yet. |
 | `wait-what` (pstack) | Repair a missed explanation in simplified English | `in-your-own-words` restates the goal before a spec | Skip: the restatement already covers the repair. |
 
@@ -75,28 +95,35 @@ Compared with `mattpocock/skills` main and `cursor/plugins` pstack. Each row car
 - `setup-pstack`, `setup-matt-pocock-skills`, `poteto-mode`, `bro`, `ketchup`: pack, runtime or UX.
 - `git-guardrails-claude-code`: covered by the portable pre-commit gate and the optional omp guard.
 - `setup-pre-commit`: covered by `hooks/pre-commit` and CI.
-- A "does everything at day zero" skill: rejected above. Autonomy is a profile and a guard, not prose.
+- A single skill claiming "does everything at day zero": rejected. The pipeline is a stack of templates, scripts and focused skills; autonomy is a profile and a guard, not prose.
 
-## Recommended order
+## Implementation order (2026-12-16)
 
-1. **Truth and trust, done 2026-12-15.** Counts fixed in this file; the ShipLARP name replaced with the concrete capability list; the starter ships `docs/security.md`, `docs/CONSTRAINTS.md` and `autonomy: L1`; `templates/starter/verify.sh` checks the files and the L0-L4 line; the ladder is recorded in `docs/security.md`.
-2. **Benchmark v2, done 2026-12-15 for one model.** DeepSeek n=3 on both tasks, 3/3 acceptance on both arms, environment/vanilla token ratio 0.80 and 0.65, no overbuild. The second family is still open.
-3. **One real `split-build`, done 2026-12-15.** `usage.sh --json` with flint as test author (Recursive) and DeepSeek as implementer; frozen test hash `d27f3377…` unchanged; 8/4 red then 12/0 green; $0.0024 and 232 s total. Evidence: `docs/specs/usage-json.log.md`.
-4. **Fold the cheap gaps, done 2026-12-15:** the architect sketch, ticket `Depends on:` edges, the loop decision trail, the `verify` drift check, the comment checklist, the docs reference, `retro`'s routing step, and the `## Resume` block. `tests/folds-test.sh` pins all eight.
-5. **Host matrix and distribution.** Test Claude per-subagent model choice and one unknown host; downscope the README claim if it fails. Run `npx skills add` once. Do not add Claude or Codex manifests.
-6. **Later:** `improve-codebase-architecture`, `wayfinder`, and measured cards in `models.md` as models are used.
-7. **Never:** the day-zero "does everything" skill, a formal-verification generator, `arena`, `triage`, adherence on every PR, or a new state convention.
+The basic feature-add loop is already nearly done; this order finishes hardening it while opening the new optional scaffold feature. The scaffold stays opt-in and must not displace feature addition. Each step lands with tests and `sh verify.sh` green.
+
+1. **Reference production template and opt-in create track (new feature).** Pick one stack; ship a complete opt-in starter site with auth, DB and migrations, UI, strict types, lint, tests, runtime browser driver, accessibility/perf/security smoke, preview deploy, health and structured logs, and real exemplar files. Make `workplace` create copy it, run `doctor`, and stop on a fresh clone green. Keep the default feature-add path unchanged and add a token/file overbuild guard. Acceptance: empty directory -> running site; a normal feature change still passes on the starter path.
+2. **Goal benchmarks and baseline.** Add the 0-to-prod-quality-site task for the optional scaffold and a many-PR feature-add ledger measuring acceptance, human review minutes, revert/disapproval rate, throughput and cost; run at least two model families and Claude Code. Acceptance: published directional baseline with run counts and no unpublished rows.
+3. **Deterministic guardrail pack (shared).** Ship strict compiler/lint configs, boundary-import lint, comment/Markdown allow-list, tautological-test detection, secret scan, mutation/coverage floor on changed code, and replay fixtures. CI fails on a feature map missing evidence, a `fix-agent-mistake` PR without a guardrail, and an owned-path escape. Acceptance: every rule fails on a bad fixture and passes on the exemplar.
+4. **Runtime verification and evidence (shared).** Ship the reusable browser driver, screenshot/video/trace artifacts, accessibility/Core Web Vitals/performance/load/security checks, mutation on changed code, and the spec-risk-to-tier mapping. CI retains and requires evidence for the mapped layers. Acceptance: a UI feature cannot pass without runtime evidence.
+5. **Landing loop (shared).** Add `tracker.sh start <issue>` branch and worktree creation, claim, labels, required checks, auto-merge on green gates plus evidence, a human hold for `one-way` issues, a merged-PR sampling report, and the CI-fix/rebase loop. Acceptance: a green agent PR lands without a human opening the diff; a bad or `one-way` PR cannot.
+6. **Orchestrator execution (new feature/shared).** Turn `docs/program.md` into an executable queue: start worktrees, enforce one heavy build/test lease, schedule waves, integrate and merge in order, and recover completed sessions. Acceptance: several ready specs run in one session with no path collisions or lost updates.
+7. **Existing-repo refactor tooling (adoption, optional).** Add `doctor`/audit and the in-place wave runner, frozen-oracle ownership checks, and baseline cleanup verification. Acceptance: a deliberately messy fixture repo is brought green before issues open, with oracle tests unchanged.
+8. **Older open items.** Close the benchmark second model family, host matrix (Claude Code per-subagent model choice and one unknown host), `npx skills add` once, scheduled adherence, measured cards in `models.md`, the architecture audit scan, and a multi-session map (`<slug>.map.md`) only when the step 6 queue shows session-boundary pain.
+9. **Update this file.** Record each measured result and remove the stale line it replaces; add the order item number to any decision that needs a gate.
 
 ## Do not
 
-- Add a skill that claims "does everything". It cannot change host permissions, and it contradicts the guard's approval list.
+- Make the optional production-grade scaffold the default path; feature addition stays primary and the scaffold stays opt-in.
+- Add a single skill that claims to do everything. It cannot grant host permissions; the pipeline is composed of templates, scripts and focused skills.
 - Run `bootstrap`'s manual steps from any skill: remote, branch protection, 2FA and CI secrets stay with the human.
 - Weaken `verify.sh` to fit a new skill.
 - Add a second place for state. `docs/` is the state; policy belongs in `docs/security.md` and `AGENTS.md`.
 
 ## Still open from the operating kit
 
-- First measured result: environment 2.17M tokens, 365.6 s, $0.0369; vanilla 7.24M tokens, 625.0 s, $0.0675. Both 14/14. One run per arm. The 2026-12-14 two-task smoke is recorded in the section below.
+- Benchmark v2: DeepSeek `deepseek-v4.1-flash`, n=3 both tasks, 3/3 acceptance both arms, environment/vanilla token ratio 0.80 and 0.65, no overbuild. Second family open; the 2026-12-14 n=1 smoke is history below.
+- Goal benchmarks (0-to-prod scaffold and many-PR feature-add ledger) are not built yet; see implementation order step 2.
+- The production-grade create track is not shipped; `workplace` create is currently prose only. See implementation order step 1.
 - `models.md` has one measured card; add one per model you actually use.
 - `docs/specs/` retention and upstream refresh have scripts; run them after a PR or a pin change.
 - The optional omp guard is written, tested and installed on this machine.
