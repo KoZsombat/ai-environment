@@ -62,6 +62,8 @@ If you redistribute this skill set or a substantial part of it, keep this notice
 - Dex Horthy, "12 Rules for a Software Factory That Doesn't Ship Slop", AI Engineer CODE 2026. https://www.youtube.com/watch?v=-NFMsM2y0Vk. The anti-slop section of `principles`, the expected-pain planning rule in `loop`, and the run-the-artifact rule in `verify` are adapted from the talk.
 - Cindy Sridharan's testing taxonomy, as shown in the slide supplied with this repo. `skills/verify/references/verification-ladder.md` uses it as the menu of check types.
 - Lauren Tan, "All Code Is Slop (Except Mine)", AI Engineer CODE 2026. https://www.youtube.com/watch?v=O_zcc6Xl12g. The runtime-verification ladder, the feature map and the Chrome DevTools Protocol evidence path in `verify` and `code-review` are adapted from the talk.
+- Lauren Tan's mistake-to-check approach (pstack `correct` and `no-prose`, covered in Paul Kuo's article on turning agent mistakes into checks): the inverse pyramid and deterministic-gate ladder live in `retro`, `principles`, and the `workplace` references.
+- Stephen Toub, "Migrating the GitHub Copilot runtime to Rust, using Copilot", GitHub Blog, 2026-09-16. https://github.blog/ai-and-ml/generative-ai/migrating-the-github-copilot-runtime-to-rust-using-copilot/. The in-place refactor, oracle-protection and orchestration lessons in `workplace` are drawn from this account.
 - The loop/review/verify framing also draws on the four repos above.
 
 ## Original skills
@@ -73,6 +75,7 @@ If you redistribute this skill set or a substantial part of it, keep this notice
 - `agent-lab`, including `references/loop.py`
 - `router`
 - `bootstrap`, including the vendored `templates/starter/` and `templates/init.sh`
+- `workplace`, including `references/` and the starter gates it uses
 
 ## What changed in the copies
 

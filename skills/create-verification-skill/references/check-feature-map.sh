@@ -1,11 +1,7 @@
 #!/bin/sh
 # Report drift between docs/feature-map.md and the code it maps.
 # usage: sh check-feature-map.sh [map]
-#
-# Reads `synced-at: <sha>` and the `Paths` column, then runs
-# `git diff --name-only <sha> -- <paths>` for each changed mapped file.
 # Always exits 0: staleness is a warning, never a failed rung.
-
 set -u
 set -f
 
@@ -17,6 +13,9 @@ if [ -z "$sha" ]; then
   printf 'warning: %s has no synced-at marker\n' "$MAP"
   exit 0
 fi
+if [ "$sha" = "-" ]; then
+  exit 0
+fi
 if ! git rev-parse --verify --quiet "$sha^{commit}" >/dev/null 2>&1; then
   printf 'warning: unknown synced-at sha %s in %s\n' "$sha" "$MAP"
   exit 0
@@ -24,12 +23,12 @@ fi
 
 paths=$(awk -F'|' '
   function trim(s) {
-    gsub(/^[ \t\r]+/, "", s)
-    gsub(/[ \t\r]+$/, "", s)
+    gsub(/^[[:space:]]+/, "", s)
+    gsub(/[[:space:]]+$/, "", s)
     return s
   }
   {
-    if ($0 !~ /^[ \t]*\|/) {
+    if ($0 !~ /^[[:space:]]*\|/) {
       if (in_table) { in_table = 0; header = 0 }
       next
     }

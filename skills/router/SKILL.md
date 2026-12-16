@@ -36,6 +36,7 @@ Name the user's goal, not the tool. Pick the one row whose trigger matches. If t
 | A mistake repeats | `retro` |
 | Editing a skill, `AGENTS.md` or a pointer doc | `writing-for-agents` |
 | A repo needs a hand-built agent loop | `agent-lab` |
+| A repo needs a trusted workplace, create or refactor, with owned-path issues | `workplace` |
 | A feature needs the full path from request to done | `loop` |
 | Anything else | no skill fits; say so and stop |
 
