@@ -31,9 +31,10 @@ case_template() {
   truth "init.sh copies the starter into an empty directory" sh "$INIT" "$target"
   for f in AGENTS.md README.md .gitignore .editorconfig verify.sh \
     docs/CONTEXT.md docs/decisions.md docs/EXEMPLARS.md docs/specs/README.md \
-    docs/security.md docs/CONSTRAINTS.md \
-    scripts/check-exemplars.sh scripts/context-for.sh scripts/manual-steps.sh \
-    tests/exemplars-test.sh .github/workflows/verify.yml; do
+    docs/security.md docs/CONSTRAINTS.md docs/feature-map.md docs/mistakes.md docs/program.md \
+    scripts/check-exemplars.sh scripts/check-feature-map.sh scripts/check-mistakes.sh \
+    scripts/context-for.sh scripts/manual-steps.sh scripts/program-check.sh \
+    tests/exemplars-test.sh tests/workplace-test.sh .github/workflows/verify.yml; do
     truth "starter has $f" test -f "$target/$f"
   done
 

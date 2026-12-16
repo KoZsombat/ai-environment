@@ -1,11 +1,11 @@
 ---
 name: loop
-description: Run one feature from a vague request to verified done: restate, grill, spec, approval, plan, build test-first, review, verify, PR, cleanup. Use for non-trivial features or an unfinished spec.
+description: Run one or more ready features from a vague request to verified done through one orchestrator: restate, grill, spec, plan, build, review, verify, PR. Use for non-trivial features or an unfinished spec.
 ---
 
 # loop
 
-You own one feature from a vague request to verified done. State lives in `docs/`, not in this chat. A fresh session must resume from the spec and log.
+You own one or more features from a vague request to verified done. State lives in `docs/`, not in this chat. A fresh session must resume from the spec and log. The main thread is the orchestrator whether one spec or a program of ready specs runs in this session.
 
 > Original to this repo. Built on ideas from mattpocock/skills, addyosmani/agent-skills, pstack, and Dex Horthy's anti-slop talk. See `NOTICE.md`.
 
@@ -14,6 +14,8 @@ You own one feature from a vague request to verified done. State lives in `docs/
 Planning budget = probability the decision changes x cost to change it. A typo or a one-file change gets a test and a commit. A schema, public API, migration or cross-module feature gets a spec. Do not run a six-hour ceremony for a two-prompt change; do not guess at a schema.
 
 Pick one execution budget from `models.md`: low, standard or high. It sets the review panel size, the effort and the reviewers per axis. Record `budget: <name>` in the spec log with the first task.
+
+Several ready specs in one session: record them in `docs/program.md` and run `sh scripts/program-check.sh` before dispatch; a single feature is a one-row program and uses the same path. Read [references/program.md](references/program.md).
 
 ## 1. Restate and clarify
 
@@ -50,6 +52,8 @@ When the task is non-trivial, run `split-build`: the test author and the impleme
 If tasks are independent and the runtime supports subagents, run `swarm` with one worker per ready task. Each brief is standalone: spec path, task, acceptance, seam, how to report. Workers report `PASS`, `ISSUES` or `BLOCKED` with evidence. Keep raw output in the worker; bring summaries and `file:line` into the main thread.
 
 After each task, append to `docs/specs/<slug>.log.md`: a `## Cost <task>` block with `budget`, `panel` (reviewer count), `tokens` and `wall`; one `## Decisions` row per decision as `decision | evidence | reversible?`, where evidence is the file, command or `ACCEPT` output that settles it and reversible means the next session can undo it alone; and a refreshed `## Resume` block holding the branch, the last green check with its exact command, the next task and any open question. A fresh session resumes from `## Resume` alone and reruns its check first. Write `tokens: not measured` or `wall: not measured` when the runtime exposes no numbers. Never estimate either. No spec, no log.
+
+The main thread is the orchestrator even for one feature. It validates owned paths and interfaces before dispatch, composes standalone briefs with explicit out-of-scope, dispatches read-only subagents for exploration and review, runs blind test/code authorship, and gives each mutating slice its own branch and worktree when the host supports worktrees. Grant one heavy build/test lease at a time; workers defer full builds and suites. The parent integrates, resolves conflicts and re-runs the checks; a worker never edits another worktree, widens scope or merges. Update `docs/program.md` and each feature log as waves close, and review the combined diff.
 
 If there are no subagents or no `swarm`, work serially in dependency order with the same standalone briefs. Do not fake parallelism.
 

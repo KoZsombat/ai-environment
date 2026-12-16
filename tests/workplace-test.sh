@@ -1,0 +1,151 @@
+#!/bin/sh
+# Workplace skill, orchestration contract and starter template checks.
+# usage: sh tests/workplace-test.sh
+
+set -u
+
+ROOT=$(CDPATH= cd -- "$(dirname -- "$0")/.." && pwd)
+SKILLS="$ROOT/skills"
+SKILL="$SKILLS/workplace/SKILL.md"
+LOOP="$SKILLS/loop/SKILL.md"
+SWARM="$SKILLS/swarm/SKILL.md"
+PROGRAM_CHECK="$SKILLS/loop/references/program-check.sh"
+STARTER="$ROOT/templates/starter"
+
+unset GIT_DIR GIT_WORK_TREE GIT_INDEX_FILE GIT_OBJECT_DIRECTORY \
+  GIT_ALTERNATE_OBJECT_DIRECTORIES GIT_COMMON_DIR GIT_NAMESPACE \
+  GIT_PREFIX GIT_CEILING_DIRECTORIES GIT_CONFIG GIT_CONFIG_PARAMETERS
+
+pass=0
+fail=0
+
+ok()  { pass=$((pass + 1)); printf 'ok    %s\n' "$1"; }
+bad() { fail=$((fail + 1)); printf 'FAIL  %s\n' "$1"; }
+
+truth() { label=$1; shift; if "$@" >/dev/null 2>&1; then ok "$label"; else bad "$label"; fi; }
+falsy() { label=$1; shift; if "$@" >/dev/null 2>&1; then bad "$label"; else ok "$label"; fi; }
+
+TMP=$(mktemp -d)
+trap 'rm -rf "$TMP"' EXIT
+
+truth "workplace skill exists" test -f "$SKILL"
+
+if [ -f "$SKILL" ]; then
+  truth "workplace skill starts with a source line" grep -q '^> Original to this repo' "$SKILL"
+
+  desc_words=$(awk '/^description:/ { sub(/^description:[ \t]*/, ""); print; exit }' "$SKILL" | wc -w | tr -d ' ')
+  if [ -n "$desc_words" ] && [ "$desc_words" -le 35 ]; then
+    ok "workplace description is $desc_words words (<=35)"
+  else
+    bad "workplace description is ${desc_words:-missing} words"
+  fi
+
+  body_lines=$(awk '/^---$/ { n++; next } n >= 2 { count++ } END { print count + 0 }' "$SKILL")
+  if [ "$body_lines" -le 150 ]; then
+    ok "workplace body is $body_lines lines (<=150)"
+  else
+    bad "workplace body is $body_lines lines (>150)"
+  fi
+
+  truth "workplace Related line has a fallback" grep -q '^Related:.*fallback:' "$SKILL"
+
+  for ref in pipeline.md environment.md refactor.md orchestration.md; do
+    truth "workplace skill mentions $ref" grep -q "$ref" "$SKILL"
+  done
+fi
+
+truth "README lists workplace" grep -q '`workplace`' "$ROOT/README.md"
+truth "NOTICE has a workplace bullet" grep -q '^- `workplace`' "$ROOT/NOTICE.md"
+truth "workplace spec exists" test -f "$ROOT/docs/specs/workplace.md"
+if [ -f "$ROOT/docs/specs/workplace.md" ]; then
+  truth "workplace spec is ready" grep -q '^Status: ready$' "$ROOT/docs/specs/workplace.md"
+  truth "workplace spec has ACCEPT" grep -q '^ACCEPT:' "$ROOT/docs/specs/workplace.md"
+fi
+
+falsy "no ShipLARP remains under skills" grep -Rq 'ShipLARP' "$SKILLS"
+falsy "skills-test has no MAX_SKILLS" grep -q 'MAX_SKILLS' "$ROOT/tests/skills-test.sh"
+falsy "CONSTRAINTS has no Skill count row" grep -qi 'Skill count' "$ROOT/docs/CONSTRAINTS.md"
+truth "README says no skill count cap" grep -q 'No skill count cap' "$ROOT/README.md"
+
+if [ -f "$LOOP" ]; then
+  for needle in 'docs/program.md' 'references/program.md' 'main thread is the orchestrator' 'heavy build/test lease'; do
+    truth "loop skill mentions $needle" grep -q "$needle" "$LOOP"
+  done
+fi
+truth "loop program reference exists" test -f "$SKILLS/loop/references/program.md"
+truth "loop program check exists" test -f "$PROGRAM_CHECK"
+
+if [ -f "$SWARM" ]; then
+  for needle in 'orchestrator' 'explicit out-of-scope' 'build/test lease'; do
+    truth "swarm skill mentions $needle" grep -q "$needle" "$SWARM"
+  done
+fi
+
+# Exercise the program check on overlapping, separate-wave and draft fixtures.
+if [ -f "$PROGRAM_CHECK" ]; then
+  mkdir -p "$TMP/prog/docs/specs"
+  printf '# A\n\nStatus: ready\n\nACCEPT: sh verify.sh\n' > "$TMP/prog/docs/specs/a.md"
+  printf '# B\n\nStatus: ready\n\nACCEPT: sh verify.sh\n' > "$TMP/prog/docs/specs/b.md"
+  printf '# Draft\n\nStatus: draft\n\nACCEPT: sh verify.sh\n' > "$TMP/prog/docs/specs/draft.md"
+
+  cat > "$TMP/prog/overlap.md" <<'EOF'
+| feature | spec | wave | owned paths | status |
+| --- | --- | --- | --- | --- |
+| a | docs/specs/a.md | 1 | src/a.py | queued |
+| b | docs/specs/b.md | 1 | src/a.py/x.py | queued |
+EOF
+  if (cd "$TMP/prog" && sh "$PROGRAM_CHECK" overlap.md) > "$TMP/out" 2> "$TMP/err"; then
+    bad "program check accepted same-wave overlapping paths"
+  elif grep -q 'overlap wave 1' "$TMP/err"; then
+    ok "program check rejects same-wave overlapping paths"
+  else
+    bad "program check failed without overlap wave 1: $(cat "$TMP/err")"
+  fi
+
+  cat > "$TMP/prog/waves.md" <<'EOF'
+| feature | spec | wave | owned paths | status |
+| --- | --- | --- | --- | --- |
+| a | docs/specs/a.md | 1 | src/a.py | queued |
+| b | docs/specs/b.md | 2 | src/a.py/x.py | queued |
+EOF
+  if (cd "$TMP/prog" && sh "$PROGRAM_CHECK" waves.md) > "$TMP/out" 2> "$TMP/err"; then
+    ok "program check accepts overlapping paths in different waves"
+  else
+    bad "program check rejected different-wave paths: $(cat "$TMP/err")"
+  fi
+
+  cat > "$TMP/prog/draft.md" <<'EOF'
+| feature | spec | wave | owned paths | status |
+| --- | --- | --- | --- | --- |
+| draft | docs/specs/draft.md | 1 | src/draft.py | queued |
+EOF
+  if (cd "$TMP/prog" && sh "$PROGRAM_CHECK" draft.md) > "$TMP/out" 2> "$TMP/err"; then
+    bad "program check accepted a draft spec"
+  else
+    ok "program check rejects a draft spec"
+  fi
+fi
+
+for f in docs/feature-map.md docs/mistakes.md docs/program.md \
+  scripts/check-feature-map.sh scripts/check-mistakes.sh \
+  scripts/program-check.sh tests/workplace-test.sh; do
+  truth "starter template has $f" test -f "$STARTER/$f"
+done
+if [ -f "$STARTER/verify.sh" ]; then
+  truth "starter verify runs check-mistakes.sh" grep -q 'check-mistakes.sh' "$STARTER/verify.sh"
+  truth "starter verify runs program-check.sh" grep -q 'program-check.sh' "$STARTER/verify.sh"
+fi
+if [ -f "$STARTER/tests/workplace-test.sh" ]; then
+  if out=$(sh "$STARTER/tests/workplace-test.sh" 2>&1); then
+    ok "starter workplace test passes"
+  else
+    bad "starter workplace test failed: $out"
+  fi
+fi
+
+truth "README has plain-chat heading" grep -q '^### Use it without installing$' "$ROOT/README.md"
+truth "README says no download or loader needed" grep -qi 'No download or skill loader' "$ROOT/README.md"
+truth "README says working psychology" grep -qi 'working psychology' "$ROOT/README.md"
+
+printf '\n%s passed, %s failed\n' "$pass" "$fail"
+[ "$fail" -eq 0 ]

@@ -7,7 +7,6 @@ set -u
 ROOT=$(CDPATH= cd -- "$(dirname -- "$0")/.." && pwd)
 SKILLS="$ROOT/skills"
 RULES="$ROOT/rules/global.md"
-MAX_SKILLS=26
 MAX_DESC_WORDS=35
 MAX_BODY_LINES=150
 MAX_RULE_LINES=20
@@ -80,10 +79,8 @@ check_related() {
   ' "$1"
 }
 
-count=0
 for dir in "$SKILLS"/*/; do
   [ -f "$dir/SKILL.md" ] || continue
-  count=$((count + 1))
   name=$(basename "$dir")
   file="$dir/SKILL.md"
 
@@ -155,12 +152,6 @@ for dir in "$SKILLS"/*/; do
     bad "$name: $(printf '%s' "$related" | head -n 1)"
   fi
 done
-
-if [ "$count" -le "$MAX_SKILLS" ]; then
-  ok "skill count is $count (max $MAX_SKILLS)"
-else
-  bad "skill count is $count (max $MAX_SKILLS)"
-fi
 
 # The README is the index; a skill missing from it is invisible.
 for dir in "$SKILLS"/*/; do

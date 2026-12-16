@@ -4,7 +4,8 @@
 - Non-trivial task and no spec: `grill-me` -> `docs/specs/<slug>.md`. No code before an acceptance check.
 - Unfinished spec: `loop`. State lives in `docs/specs/`, not in chat.
 - Done is the `ACCEPT:` command exiting 0 plus `verify`.
-- One ticket per session. If scope grows, stop and re-ticket.
+- One spec per feature; several ready specs may share one session through the main orchestrator (`docs/program.md`). If scope grows, stop and re-spec.
+- A repeated mistake becomes the strongest gate that prevents it: architecture, type, lint, test, then docs.
 - Test-first at the agreed seam; never edit a test to pass; never skip or weaken a check.
 - Shortest complete diff; keep existing patterns; no drive-by refactors, no new deps without asking.
 - Irreversible or externally visible (deploy, send, delete, publish, force-push): ask first.

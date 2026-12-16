@@ -17,7 +17,7 @@ Open a todo list with one entry per phase before launching anything: frame, fan 
 
 1. State the done predicate and the artifact or report the swarm must return.
 2. Choose the shape: partition into slices, race N workers on identical briefs, or mix both. For a race or mix, declare `first pass`, `rank all`, or `best-of` before spawning.
-3. Give each worker its own writable output when it writes. When workers verify or measure commits, the brief names the exact SHAs. A measurement brief also names the method: sample count, what one sample is, and the order.
+3. Give each worker its own writable output when it writes. When workers verify or measure commits, the brief names the exact SHAs. A measurement brief also names the method: sample count, what one sample is, and the order. The main thread is the orchestrator: it validates owned paths and interfaces for overlap before dispatch, integrates results, and grants one heavy build/test lease at a time; workers do not run full builds or suites without that lease.
 4. Decide the evidence each worker must return. No evidence means no result.
 
 ## Phase B: Fan out
@@ -27,8 +27,8 @@ Spawn all N workers in one message when the runtime supports subagents. Run them
 Every brief stands alone. Include:
 
 - the goal and scope
-- the exact slice or race arm
-- how to verify
+- the exact slice or race arm, owned paths and explicit out-of-scope
+- how to verify, including which cheap checks are allowed without a build lease
 - what to report, in `PASS`, `ISSUES` or `BLOCKED` form, with evidence
 
 A worker that can prove a defect reports `ISSUES` and lists every issue it can prove, not only the first. If a worker drops out, proceed with N-1 and note the gap.
@@ -51,6 +51,9 @@ For coverage, every required slice needs a result. For a race, apply the selecti
 
 ## Rules
 
+- The main thread is the orchestrator for one worker or many, and integrates every result.
+- A worker never widens scope, edits another worker's worktree or merges; it reports the issue instead.
+- At most one heavy build or test lease runs at a time on a shared machine.
 - Do not spawn a worker without a standalone brief.
 - Do not count a gap as a pass.
 - Keep raw output in the worker; bring summaries and `file:line` to the main thread.

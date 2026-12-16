@@ -29,4 +29,7 @@ Append-only. One line per decision; never rewrite history.
 2026-12-15  switched benchmark-b from flint to gemini-3.8-flash  because flint spent ten minutes on the first banking run and the matrix has an hour budget  revisit if: flint gets faster or a free-only pair is required
 2026-12-15  stopped the Gemini Flash arm after eight minutes  because the user judged it too expensive for this run  revisit if: the second family is funded
 2026-12-15  benchmark-b is commandcode/reflection/beam-contributor:free  because the second family must be free or DeepSeek-priced, not Gemini Flash  revisit if: the free model fails the banking app
+2026-12-16  removed the 26-skill cap  because skill count is not the cost driver; each skill must still earn its place with one job and a test  revisit if: the set becomes too broad to route
+2026-12-16  integrated the ShipLARP front half as the `workplace` skill with create/refactor tracks, in-place migration and owned-path issues instead of a separate runner  because trust comes from the repo environment, not per-PR review  revisit if: a runtime-specific runner proves unnecessary
+2026-12-16  made the main thread the orchestrator for one or many ready specs through `docs/program.md`  because parallel test and code agents need owned-path validation, one build lease and a single integrator  revisit if: hosts provide native multi-session coordination
 ```

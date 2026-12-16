@@ -86,4 +86,4 @@ For a performance number, [benchmark-checklist.md](benchmark-checklist.md) lists
 
 ## What this skill does not own
 
-Deploy, release and post-release gates belong to CI and the production platform. If the repo has no such gate, say so; do not pretend a local run proves production health. ShipLARP owns codebase initialization and the high-trust environment.
+Deploy, release and post-release gates belong to CI and the production platform. If the repo has no such gate, say so; do not pretend a local run proves production health. The workplace setup skill owns codebase initialization and the high-trust environment.

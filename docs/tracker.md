@@ -85,6 +85,7 @@ branch name is derived from the `spec-slug` marker, so it does not depend on loc
 
 ## Skill wiring
 
-Only `grill-me` and `loop` call the bridge. `grill-me` publishes once the user approves and
-`Status: ready` is set. `loop` gates a tracked spec before planning and stops on a refusal.
-`tdd`, `verify` and `code-review` stay issue-free.
+`grill-me`, `loop` and `workplace` use the bridge. `grill-me` publishes once the user approves
+and `Status: ready` is set. `loop` gates a tracked spec before planning and stops on a refusal.
+`workplace` distributes tasks through the bridge when a tracker is configured; labels the bridge
+does not set stay manual. `tdd`, `verify` and `code-review` stay issue-free.
