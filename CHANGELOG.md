@@ -3,6 +3,13 @@
 User-visible changes to this repo. Format follows Keep a Changelog; versions
 follow Semantic Versioning.
 
+## [0.1.7] - 2026-12-18
+
+### Changes
+
+- feat(workplace): plan-only workplace skill (#29)
+
+
 ## [0.1.6] - 2026-12-18
 
 ### Changes
