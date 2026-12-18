@@ -3,6 +3,14 @@
 User-visible changes to this repo. Format follows Keep a Changelog; versions
 follow Semantic Versioning.
 
+## [0.1.4] - 2026-12-18
+
+### Changes
+
+- feat(context): enable omp notes-backed context without a cap (#23)
+- docs: record goal gaps and implementation order; add root AGENTS.md [skip ci]
+
+
 ## [0.1.3] - 2026-12-16
 
 ### Changes
