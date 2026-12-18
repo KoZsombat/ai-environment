@@ -63,5 +63,17 @@ else
   bad "entry order is wrong"
 fi
 
+workflow="$ROOT/.github/workflows/release.yml"
+if grep -q 'release:skip' "$workflow" && grep -q 'skip_label' "$workflow"; then
+  ok "release workflow skips PRs labeled release:skip"
+else
+  bad "release workflow does not handle release:skip"
+fi
+if grep -q 'release:skip' "$ROOT/README.md"; then
+  ok "README documents release:skip"
+else
+  bad "README does not document release:skip"
+fi
+
 printf '%s passed, %s failed\n' "$pass" "$fail"
 [ "$fail" -eq 0 ]
