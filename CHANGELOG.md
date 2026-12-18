@@ -3,6 +3,13 @@
 User-visible changes to this repo. Format follows Keep a Changelog; versions
 follow Semantic Versioning.
 
+## [0.1.5] - 2026-12-18
+
+### Changes
+
+- feat(auto-route): apply matching installed skills after confirmation (#24)
+
+
 ## [0.1.4] - 2026-12-18
 
 ### Changes
