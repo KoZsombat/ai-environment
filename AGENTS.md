@@ -37,7 +37,7 @@ Current gaps and the ordered plan are in `future.md` under `Goals and gaps (2026
 ## Layout
 
 ```text
-skills/         26 skills, one SKILL.md per folder plus linked references
+skills/         27 skills, one SKILL.md per folder plus linked references
 rules/          global.md (installed working rules) and repo-AGENTS.md (consumer template)
 docs/           project memory: specs, context, decisions, mistakes, constraints, security, tracker
 templates/      starter repo and init.sh

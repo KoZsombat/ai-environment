@@ -20,6 +20,7 @@
 | bootstrap | the skill that copies `templates/starter/` into an empty directory | a scaffold with day-zero gates, not a codebase generator |
 | workplace | the skill that creates or refactors a high-trust repo and hands off owned-path issues | one job: the repo environment agents can be trusted in, not an app generator |
 | program | `docs/program.md`, the table of ready features and their waves | a single feature is a one-row program; same-wave owned paths never overlap |
+| auto-route | the skill that matches a request against the installed skill catalog, confirms the selection, then applies the selected skills | not `router`; `router` only answers which skill applies when asked |
 | context note | the short session note the agent refreshes with what was asked, what changed and the check result; the host's notes-backed context keeps it instead of the whole transcript | not the session journal; raw entries stay on disk and remain searchable |
 
 ## Boundaries

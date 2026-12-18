@@ -74,6 +74,7 @@ If you redistribute this skill set or a substantial part of it, keep this notice
 - `split-build`
 - `agent-lab`, including `references/loop.py`
 - `router`
+- `auto-route`
 - `bootstrap`, including the vendored `templates/starter/` and `templates/init.sh`
 - `workplace`, including `references/` and the starter gates it uses
 

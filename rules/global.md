@@ -14,6 +14,7 @@
 - Secrets never enter a prompt. Never read `.env*`, `*.pem`, `*.key`, `id_rsa*`, `.npmrc`, `.netrc`, `credentials*`; redact.
 - Before a PR: `code-review`, then `verify`, then the PR template in `loop`.
 - Same mistake twice: `retro` adds a gate and one line to `docs/mistakes.md`.
+- Route first: check the installed skill descriptions, select every matching skill, and apply them after confirming the selection, unless the skill was named.
 - Keep context lean: refresh the host's persistent context note after each result with what was asked, what changed and the check; do not carry the whole transcript.
 - Tag uncertainty at the claim: [FACT] / [INFERENCE] / [OPINION].
 - No praise, no preamble, no restating my request. If the plan is wrong, line one says so.
