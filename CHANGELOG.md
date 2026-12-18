@@ -3,6 +3,13 @@
 User-visible changes to this repo. Format follows Keep a Changelog; versions
 follow Semantic Versioning.
 
+## [0.1.6] - 2026-12-18
+
+### Changes
+
+- fix(release): merge generated release PR without auto-merge (#27)
+
+
 ## [0.1.5] - 2026-12-18
 
 ### Changes
