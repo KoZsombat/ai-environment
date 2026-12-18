@@ -90,7 +90,7 @@ Adapted copies with local edits: `code-review`, `create-verification-skill`, `di
 
 ## What it writes
 
-`docs/specs/<slug>.md` (the spec and task list), `<slug>.log.md` (what the loop did and left for next time), `CONTEXT.md`, `decisions.md`, `mistakes.md`, `program.md` (the multi-feature orchestrator table), and an optional `feature-map.md`. Files appear when there is something to write. The spec and log are the handoff.
+`docs/specs/<slug>.md` (the spec and task list), `<slug>.log.md` (what the loop did and left for next time), `CONTEXT.md`, `decisions.md`, `mistakes.md`, `program.md` (the multi-feature orchestrator table), an optional `feature-map.md`, and `workplace-plan.md` (the read-only audit and exact setup steps `workplace` writes before approval). Files appear when there is something to write. The spec and log are the handoff.
 
 ## The gate
 

@@ -13,7 +13,7 @@ Related: `bootstrap` (fallback: copy `templates/starter/` with `sh templates/ini
 
 ## 1. Print the stage and pick the mode
 
-Read `git status`, `AGENTS.md`, `docs/`, `.github/`, specs and plans. Compute the stage from files on disk, not chat:
+Read the current project from disk, even when the directory is empty or has no commits: `git status`, manifests, `AGENTS.md`, `docs/`, `.github/`, `verify.sh`, `scripts/` and `tests/`. Compute the stage from files on disk, not chat:
 
 | Stage | State on disk | Next step |
 | --- | --- | --- |
@@ -26,7 +26,9 @@ Read `git status`, `AGENTS.md`, `docs/`, `.github/`, specs and plans. Compute th
 | 6 rules | guardrails or project skills missing | lock rules and skills |
 | done | every task done and proof green | hand off |
 
-Print the stage and one next step. Mode: **create** for an empty or new repo, **refactor** for an existing repo, **operate** when `doctor` and base checks pass on a fresh clone. Ask the one question that mode needs. Details: [references/pipeline.md](references/pipeline.md).
+Print the stage, the mode and the evidence that chose it. Mode: **create** for an empty directory or new repo, **refactor** for an existing repo, **operate** when `doctor` and base checks pass on a fresh clone. Then write or refresh `docs/workplace-plan.md` in the exact format of [references/plan.md](references/plan.md): `## Mode`, `## Audit`, `## Steps`, `## Start the loop`.
+
+Do not create app files, issues, hooks, rules or any other workplace file before the human approves the plan. After writing the plan, stop and show the ready-to-paste prompt from `## Start the loop`: "Grill me about docs/workplace-plan.md. Read that file first and turn it into a spec." Details: [references/pipeline.md](references/pipeline.md).
 
 ## 2. Idea (only when there is no idea, or for a hackathon)
 
@@ -46,7 +48,7 @@ One issue per task, self-contained: goal, owned paths, interfaces, acceptance co
 
 ## 6. Build the workplace
 
-A high-trust repo makes the wrong thing hard and proves the right thing worked. Do not open issues until a fresh clone passes `doctor`, base checks and `main` is green. **Create** starts from the starter plus a few real exemplar files that pass lint, types and tests. **Refactor** audits the repo first; a human reads the audit before rules are locked, then the baseline is made clean and green under frozen oracle tests. Details: [references/environment.md](references/environment.md) and [references/refactor.md](references/refactor.md).
+Only after the plan is approved and the loop is started. A high-trust repo makes the wrong thing hard and proves the right thing worked. Do not open issues until a fresh clone passes `doctor`, base checks and `main` is green. **Create** starts from the starter plus a few real exemplar files that pass lint, types and tests. **Refactor** audits the repo first; a human reads the audit before rules are locked, then the baseline is made clean and green under frozen oracle tests. Details: [references/environment.md](references/environment.md) and [references/refactor.md](references/refactor.md).
 
 ## 7. Lock rules, skills and gates
 
@@ -58,7 +60,7 @@ The main thread is the orchestrator for a single feature and for a program of re
 
 ## Before finish
 
-- The mode, audit and stage are printed; the human signed every decision and the spec.
+- The mode, audit and stage are printed; `docs/workplace-plan.md` is written before any other change and the human signed every decision and the spec.
 - Owned paths do not overlap in a wave; no issue opened before the baseline gate.
 - The generated repo has the guardrails, one verify command, one CI workflow and no more than the budget.
 - Every repeated mistake has a deterministic gate, not a new prose rule.
