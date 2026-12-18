@@ -41,6 +41,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -eu
+          skip_label=false
           if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
             bump="${{ inputs.bump }}"
           else
@@ -50,14 +51,18 @@ jobs:
             bump=patch
             printf '%s\n' "$labels" | grep -qx 'release:minor' && bump=minor || true
             printf '%s\n' "$labels" | grep -qx 'release:major' && bump=major || true
+            printf '%s\n' "$labels" | grep -qx 'release:skip' && skip_label=true || true
           fi
           echo "bump=$bump" >> "$GITHUB_OUTPUT"
+          echo "skip_label=$skip_label" >> "$GITHUB_OUTPUT"
 
-      - name: Skip a release commit
+      - name: Skip a release commit or release:skip PR
         id: release
         if: github.event_name == 'workflow_run'
         run: |
-          if git log -1 --format=%s | grep -qE '^chore\(release\):'; then
+          if [ "${{ steps.bump.outputs.skip_label }}" = "true" ]; then
+            echo "skip=true" >> "$GITHUB_OUTPUT"
+          elif git log -1 --format=%s | grep -qE '^chore\(release\):'; then
             echo "skip=true" >> "$GITHUB_OUTPUT"
           else
             echo "skip=false" >> "$GITHUB_OUTPUT"

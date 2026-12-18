@@ -102,7 +102,7 @@ Runs the skill budgets, install, model policy, change safety, review panel, retr
 
 ## Releases
 
-A green `verify` on `main` cuts the next **patch** release automatically: it prepends a generated `CHANGELOG.md` entry, tags `vX.Y.(Z+1)` and publishes the release. Add `release:minor` or `release:major` to the PR before merge for a bigger or real release, or run `gh workflow run release.yml -f bump=minor|major`. Minor zeroes the patch; major zeroes both. The latest `vX.Y.Z` tag is the base; the changelog commit is `[skip ci]`, so it does not release itself.
+A green `verify` on `main` cuts the next **patch** release automatically: it prepends a generated `CHANGELOG.md` entry, tags `vX.Y.(Z+1)` and publishes the release. Add `release:minor` or `release:major` to the PR before merge for a bigger or real release, `release:skip` to merge without a release, or run `gh workflow run release.yml -f bump=minor|major`. Minor zeroes the patch; major zeroes both. The latest `vX.Y.Z` tag is the base; the changelog commit is `[skip ci]`, so it does not release itself.
 
 ## Compared
 
