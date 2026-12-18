@@ -1,5 +1,5 @@
 #!/bin/sh
-# Workplace skill, orchestration contract and starter template checks.
+# Workplace plan-only contract, loop/swarm and starter template checks.
 # usage: sh tests/workplace-test.sh
 
 set -u
@@ -7,6 +7,7 @@ set -u
 ROOT=$(CDPATH= cd -- "$(dirname -- "$0")/.." && pwd)
 SKILLS="$ROOT/skills"
 SKILL="$SKILLS/workplace/SKILL.md"
+PLAN="$SKILLS/workplace/references/plan.md"
 LOOP="$SKILLS/loop/SKILL.md"
 SWARM="$SKILLS/swarm/SKILL.md"
 PROGRAM_CHECK="$SKILLS/loop/references/program-check.sh"
@@ -49,9 +50,40 @@ if [ -f "$SKILL" ]; then
 
   truth "workplace Related line has a fallback" grep -q '^Related:.*fallback:' "$SKILL"
 
-  for ref in pipeline.md environment.md refactor.md orchestration.md; do
-    truth "workplace skill mentions $ref" grep -q "$ref" "$SKILL"
+  truth "workplace skill links plan reference" grep -q '](references/plan.md)' "$SKILL"
+  truth "workplace skill mentions docs/workplace-plan.md" grep -q 'docs/workplace-plan.md' "$SKILL"
+  truth "workplace skill mentions create mode" grep -qi 'create' "$SKILL"
+  truth "workplace skill mentions refactor mode" grep -qi 'refactor' "$SKILL"
+  truth "workplace skill mentions operate mode" grep -qi 'operate' "$SKILL"
+  truth "workplace skill reads project state" grep -qiE 'read.*(project|repo|state|status)|(project|repo).*read|inspect.*(project|repo)|scan.*(project|repo)' "$SKILL"
+  truth "workplace skill says only the plan is written" grep -qiE 'only .*docs/workplace-plan\.md|no file other than .*docs/workplace-plan\.md' "$SKILL"
+  truth "workplace skill stops and shows the handoff prompt" grep -q 'Grill me about docs/workplace-plan.md. Read that file first and turn it into a spec.' "$SKILL"
+  truth "workplace skill hands off to the loop" grep -qiE 'normal loop|hands off' "$SKILL"
+  falsy "workplace skill has no creation or orchestration stages" grep -qiE '^## [2-8]\. (Idea|Interview|Plan|Distribute|Build|Lock|Orchestrate)|build the workplace|lock rules, skills|orchestrate single' "$SKILL"
+  falsy "workplace skill links no removed references" grep -qE 'pipeline\.md|environment\.md|orchestration\.md|refactor\.md' "$SKILL"
+fi
+
+truth "workplace plan reference exists" test -f "$PLAN"
+if [ -f "$PLAN" ]; then
+  falsy "workplace plan links no removed references" grep -qE 'pipeline\.md|environment\.md|orchestration\.md|refactor\.md' "$PLAN"
+
+  for heading in '## Mode' '## Audit' '## Steps' '## Start the loop'; do
+    truth "workplace plan has heading $heading" grep -q "^$heading\$" "$PLAN"
   done
+
+  truth "workplace plan says create mode covers an empty repo" grep -qiE 'create.*empty|empty.*create' "$PLAN"
+  truth "workplace plan says refactor mode covers an existing repo" grep -qiE 'refactor.*existing|existing.*refactor' "$PLAN"
+
+  for needle in 'templates/init.sh' 'AGENTS.md' 'docs/security.md' 'docs/CONSTRAINTS.md' 'verify.sh' 'CI'; do
+    truth "workplace plan steps mention $needle" grep -q "$needle" "$PLAN"
+  done
+  for needle in 'audit' 'oracle' 'baseline'; do
+    truth "workplace plan steps mention refactor term $needle" grep -qi "$needle" "$PLAN"
+  done
+
+  truth "start loop prompt includes grill-me" grep -qiE 'grill(-| )me' "$PLAN"
+  truth "start loop prompt includes docs/workplace-plan.md" grep -q 'docs/workplace-plan.md' "$PLAN"
+  truth "start loop says no edits before approval" grep -qiE 'before .*approv|without .*approv|until .*approv|not (edit|create|write)|never (edit|create|write)|no (app|workplace|files|edits)|only .*plan|stop.*plan|stops.*plan' "$PLAN"
 fi
 
 truth "README lists workplace" grep -q '`workplace`' "$ROOT/README.md"

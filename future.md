@@ -22,7 +22,7 @@ The basic request-to-verified feature-addition loop was already nearly complete 
 
 What is still missing:
 
-1. **Production-grade create track (new feature, opt-in).** `workplace` says to start from the starter plus exemplar files, but the starter has no app, stack, auth/DB/UI, deploy config or runtime driver; `docs/EXEMPLARS.md` is empty and no `doctor` or audit script exists.
+1. **Production-grade create track (new feature, opt-in).** `workplace`'s create plan starts from the starter plus exemplar files, but the starter has no app, stack, auth/DB/UI, deploy config or runtime driver; `docs/EXEMPLARS.md` is empty and no `doctor` or audit script exists.
 2. **Guardrails are prose, not shipped (shared hardening for both paths).** Starter `verify.sh` checks shell syntax, docs and tiny shell tests only. There are no strict-type, boundary-import lint, comment/Markdown allow-list, tautological-test, mutation/coverage or stack lint packs. Feature-map drift only warns; `check-mistakes.sh` checks table format, not that a `fix-agent-mistake` PR adds a guardrail.
 3. **Runtime verification is not shipped (shared).** There is no browser/CDP driver, screenshot/video evidence pipeline, accessibility/Core Web Vitals/performance/load/security-header/secret gate, feature-map evidence enforcement, mutation harness or automatic risk-to-tier mapping. Tier 3 safety nets are prose only.
 4. **No landing loop (shared).** `tracker.sh` has no `start` (branch and worktree), claim, wave/status/`one-way` labels, PR owned-path check, auto-merge on green gates plus evidence, one-way human hold, sampling report, CI-fix/rebase loop or merge queue.
@@ -36,7 +36,7 @@ The human still signs product decisions and `one-way` changes and samples merged
 
 Proposal: a skill that builds a high-trust agent workplace when no project exists, so the agent can do everything and does not need ShipLARP.
 
-**Verdict (2026-12-16): shipped as the `workplace` skill.** The earlier plan folded only a starter copy into `bootstrap`; the user removed the skill cap and asked for the full front half, create/refactor tracks and multi-feature orchestration as one integrated skill, not a separate runner.
+**Verdict (2026-12-16): shipped as the `workplace` skill.** The earlier plan folded only a starter copy into `bootstrap`; the user removed the skill cap and asked for the full front half, create/refactor tracks and multi-feature orchestration as one integrated skill, not a separate runner. `workplace` now only writes the plan and hands create/refactor execution to the loop.
 
 Reasons:
 
@@ -101,7 +101,7 @@ Compared with `mattpocock/skills` main and `cursor/plugins` pstack. Each row car
 
 The basic feature-add loop is already nearly done; this order finishes hardening it while opening the new optional scaffold feature. The scaffold stays opt-in and must not displace feature addition. Each step lands with tests and `sh verify.sh` green.
 
-1. **Reference production template and opt-in create track (new feature).** Pick one stack; ship a complete opt-in starter site with auth, DB and migrations, UI, strict types, lint, tests, runtime browser driver, accessibility/perf/security smoke, preview deploy, health and structured logs, and real exemplar files. Make `workplace` create copy it, run `doctor`, and stop on a fresh clone green. Keep the default feature-add path unchanged and add a token/file overbuild guard. Acceptance: empty directory -> running site; a normal feature change still passes on the starter path.
+1. **Reference production template and opt-in create track (new feature).** Pick one stack; ship a complete opt-in starter site with auth, DB and migrations, UI, strict types, lint, tests, runtime browser driver, accessibility/perf/security smoke, preview deploy, health and structured logs, and real exemplar files. Make the create track in the `workplace` plan point at it so the loop copies it, runs `doctor`, and stops on a fresh clone green. Keep the default feature-add path unchanged and add a token/file overbuild guard. Acceptance: empty directory -> running site; a normal feature change still passes on the starter path.
 2. **Goal benchmarks and baseline.** Add the 0-to-prod-quality-site task for the optional scaffold and a many-PR feature-add ledger measuring acceptance, human review minutes, revert/disapproval rate, throughput and cost; run at least two model families and Claude Code. Acceptance: published directional baseline with run counts and no unpublished rows.
 3. **Deterministic guardrail pack (shared).** Ship strict compiler/lint configs, boundary-import lint, comment/Markdown allow-list, tautological-test detection, secret scan, mutation/coverage floor on changed code, and replay fixtures. CI fails on a feature map missing evidence, a `fix-agent-mistake` PR without a guardrail, and an owned-path escape. Acceptance: every rule fails on a bad fixture and passes on the exemplar.
 4. **Runtime verification and evidence (shared).** Ship the reusable browser driver, screenshot/video/trace artifacts, accessibility/Core Web Vitals/performance/load/security checks, mutation on changed code, and the spec-risk-to-tier mapping. CI retains and requires evidence for the mapped layers. Acceptance: a UI feature cannot pass without runtime evidence.
@@ -123,7 +123,7 @@ The basic feature-add loop is already nearly done; this order finishes hardening
 
 - Benchmark v2: DeepSeek `deepseek-v4.1-flash`, n=3 both tasks, 3/3 acceptance both arms, environment/vanilla token ratio 0.80 and 0.65, no overbuild. Second family open; the 2026-12-14 n=1 smoke is history below.
 - Goal benchmarks (0-to-prod scaffold and many-PR feature-add ledger) are not built yet; see implementation order step 2.
-- The production-grade create track is not shipped; `workplace` create is currently prose only. See implementation order step 1.
+- The production-grade create track is not shipped; `workplace` only plans the create track, and the loop executes it. See implementation order step 1.
 - `models.md` has one measured card; add one per model you actually use.
 - `docs/specs/` retention and upstream refresh have scripts; run them after a PR or a pin change.
 - The optional omp guard is written, tested and installed on this machine.
