@@ -2,7 +2,7 @@
 
 **Grill a vague request into a spec. Approve it. One loop builds, tests, reviews and proves it.**
 
-A portable operating kit for AI coding agents: 26 plain `SKILL.md` skills, a spec-first loop, `docs/` memory, a deterministic gate and a real benchmark. It works with omp, Claude Code or a plain Markdown skills directory. No network install, no runtime lock-in.
+A portable operating kit for AI coding agents: 27 plain `SKILL.md` skills, a spec-first loop, `docs/` memory, a deterministic gate and a real benchmark. It works with omp, Claude Code or a plain Markdown skills directory. No network install, no runtime lock-in.
 
 ## The loop
 
@@ -59,7 +59,7 @@ Portability: omp - skills and extras verified, role routing flags verified; Clau
 
 Say **grill me about \<feature\>**, answer the rounds, approve the spec, say **build it**. `loop` plans, builds test-first, reviews and verifies. If the context is lost, point the next session at the spec and `docs/specs/<slug>.log.md`; that is the handoff.
 
-Every skill runs when you name it:
+On a normal request, `auto-route` checks the installed skills, shows the matching skill(s) with a one-line reason, waits for your yes unless you named the skills, then applies them. Every skill also runs when you name it:
 
 `grill me about X` -> `grill-me` · `plan this spec` -> `planning-and-task-breakdown` · `build task 2 test-first` -> `tdd` · `review this branch` -> `code-review` · `try to break this diff` -> `interrogate` · `does this work?` -> `verify` · `why is this failing?` -> `diagnosing-bugs` · `clean this prose` -> `unslop` · `this keeps happening` -> `retro` · `which skill do I use?` -> `router` · `set up or refactor this repo for agents` -> `workplace`.
 
@@ -79,12 +79,12 @@ That is the working psychology: your decisions are signed, the agent prepares an
 
 ## Skills
 
-26 skills: 18 adapted from four MIT-licensed packs, 8 original. No skill count cap; add a skill only for a distinct job with a test.
+27 skills: 18 adapted from four MIT-licensed packs, 9 original. No skill count cap; add a skill only for a distinct job with a test.
 
 - **Spec and build:** `grill-me`, `in-your-own-words`, `planning-and-task-breakdown`, `tdd`, `split-build`, `swarm`, `bootstrap`, `workplace`, `prototype`, `domain-modeling`.
 - **Review and prove:** `code-review`, `interrogate`, `debate`, `verify`, `diagnosing-bugs`, `retro`, `create-verification-skill`.
 - **Learn and write:** `research`, `teach`, `socratic-tutor`, `unslop`, `writing-for-agents`, `principles`.
-- **Run:** `loop`, `router`, `agent-lab`.
+- **Run:** `loop`, `router`, `auto-route`, `agent-lab`.
 
 Adapted copies with local edits: `code-review`, `create-verification-skill`, `diagnosing-bugs`, `domain-modeling`, `grill-me`, `in-your-own-words`, `interrogate`, `planning-and-task-breakdown`, `research`, `retro`, `tdd`, `teach`, `writing-for-agents`. The other five adapted copies are unmodified; [`NOTICE.md`](NOTICE.md) lists every source and the change policy.
 
