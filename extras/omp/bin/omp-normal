@@ -1,4 +1,5 @@
 #!/bin/sh
-# Normal profile: the global config. Asks before destructive and external
-# actions, and before writes outside the project root.
-exec omp "$@"
+# Normal profile: the global config plus the shared context-notes overlay.
+# Asks before destructive and external actions, and before writes outside the
+# project root.
+exec omp --config "$HOME/.omp/profiles/context.yml" "$@"
