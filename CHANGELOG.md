@@ -107,7 +107,7 @@ Plain `SKILL.md` files, deterministic gates, local state, no runtime lock-in.
   upstream pack. Released under the MIT license.
 - **Docs**: README comparison axes (breadth, on-ramp, evidence), an honest
   "when to prefer pstack or Matt's pack" section, architecture decisions and the
-  open items list in `future.md`.
+  open items list in `TODO.md`.
 
 ### Changed
 

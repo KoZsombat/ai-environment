@@ -112,4 +112,4 @@ A green `verify` on `main` cuts the next **patch** release automatically: it pre
 
 ## Attribution
 
-MIT; see [`LICENSE`](LICENSE). Each copied skill names its upstream repo, commit and changes; [`NOTICE.md`](NOTICE.md) lists every source and [`licenses/`](licenses/) holds the texts. What is still open: [`future.md`](future.md).
+MIT; see [`LICENSE`](LICENSE). Each copied skill names its upstream repo, commit and changes; [`NOTICE.md`](NOTICE.md) lists every source and [`licenses/`](licenses/) holds the texts. What is still open: [`TODO.md`](TODO.md).

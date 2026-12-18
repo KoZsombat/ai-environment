@@ -54,7 +54,7 @@ Pointing `workplace` at an arbitrary project (including an empty directory) has 
 - [x] Keep `skills/workplace/references/plan.md` with concrete create/refactor/operate tracks and required headings, inlining anything that pointed to a deleted reference.
 - [x] Remove unused execution-stage references (`pipeline.md`, `environment.md`, `refactor.md`, `orchestration.md`, `program-check.sh`) and ensure no unlinked reference remains.
 - [x] Update `tests/workplace-test.sh`: keep loop/swarm/starter and plan-contract checks, drop assertions for removed references/stages, add assertions that `workplace` executes no creation stages and only writes the plan.
-- [x] Update README and contradictory `future.md` lines to plan-only wording while keeping the 27-skill count unchanged.
+- [x] Update README and contradictory `TODO.md` lines to plan-only wording while keeping the 27-skill count unchanged.
 - [x] Run the ACCEPT command and `sh verify.sh`.
 
 ## Verify

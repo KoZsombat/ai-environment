@@ -11,7 +11,7 @@ ROUTER="$ROOT/skills/router/SKILL.md"
 README="$ROOT/README.md"
 NOTICE="$ROOT/NOTICE.md"
 AGENTS="$ROOT/AGENTS.md"
-FUTURE="$ROOT/future.md"
+FUTURE="$ROOT/TODO.md"
 
 pass=0
 fail=0
@@ -75,8 +75,8 @@ truth "README intro counts 27 SKILL.md skills" grep -qF '27 plain `SKILL.md` ski
 truth "README counts 27 skills with 9 original" grep -qF '27 skills: 18 adapted from four MIT-licensed packs, 9 original' "$README"
 truth "NOTICE lists auto-route as original" grep -q '^- `auto-route`' "$NOTICE"
 truth "AGENTS layout says 27 skills" grep -q '27 skills' "$AGENTS"
-truth "future says twenty-seven skills" grep -qi 'twenty-seven skills' "$FUTURE"
-truth "future says nine original" grep -qi 'nine original' "$FUTURE"
+truth "TODO says twenty-seven skills" grep -qi 'twenty-seven skills' "$FUTURE"
+truth "TODO says nine original" grep -qi 'nine original' "$FUTURE"
 
 if [ -f "$RULES" ]; then
   rule_lines=$(wc -l < "$RULES" | tr -d ' ')
