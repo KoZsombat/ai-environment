@@ -3,6 +3,13 @@
 User-visible changes to this repo. Format follows Keep a Changelog; versions
 follow Semantic Versioning.
 
+## [0.1.8] - 2026-12-18
+
+### Changes
+
+- docs: rename future.md to TODO.md and refresh open work (#31)
+
+
 ## [0.1.7] - 2026-12-18
 
 ### Changes
