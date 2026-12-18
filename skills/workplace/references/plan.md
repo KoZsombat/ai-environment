@@ -55,7 +55,7 @@ Every step is numbered and names exact file paths and commands, not intentions.
 2. Freeze oracle tests before touching implementation: existing end-to-end and contract tests are read-only; a test change is a spec decision with a cited clause.
 3. Make the baseline green: project builds, lint, types and tests pass on `main` under the frozen oracle. Do not start refactoring or lock rules before this gate.
 4. Add what the workplace lacks, one step at a time: `AGENTS.md`, `docs/security.md`, `docs/CONSTRAINTS.md`, `verify.sh`, hooks, `.github/workflows/` CI, `docs/feature-map.md`, `docs/mistakes.md`.
-5. Refactor in-place in small slices following [refactor.md](refactor.md): one component per change, `main` stays green at every commit, old code deleted in the same change as its replacement.
+5. Refactor in-place in small slices: one component per change, `main` stays green at every commit, old code deleted in the same change as its replacement. Freeze existing end-to-end and contract tests as the oracle; a test change is a spec decision with a cited clause. Preserve behavior until the old implementation and scaffolding are gone, then redesign.
 6. Confirm a fresh clone passes `doctor`, base checks and `verify.sh`, and `main` is green.
 
 ## Operate track (already high-trust)
@@ -72,7 +72,7 @@ End the plan with a `## Start the loop` section containing this prompt, ready to
 Grill me about docs/workplace-plan.md. Read that file first and turn it into a spec.
 ```
 
-Do not start editing, create app files, or lock rules after writing the plan. Stop, show the plan path, the mode and the prompt, and wait for the human to run it.
+Do not start editing, create app files, or lock rules after writing the plan. Stop, show the plan path, the mode and the prompt, and wait for the human to run it. The normal loop turns the plan into a spec and executes the steps; this skill never runs the create, refactor or orchestrate stages itself.
 
 ## Boundaries
 

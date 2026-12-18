@@ -61,7 +61,7 @@ Say **grill me about \<feature\>**, answer the rounds, approve the spec, say **b
 
 On a normal request, `auto-route` checks the installed skills, shows the matching skill(s) with a one-line reason, waits for your yes unless you named the skills, then applies them. Every skill also runs when you name it:
 
-`grill me about X` -> `grill-me` · `plan this spec` -> `planning-and-task-breakdown` · `build task 2 test-first` -> `tdd` · `review this branch` -> `code-review` · `try to break this diff` -> `interrogate` · `does this work?` -> `verify` · `why is this failing?` -> `diagnosing-bugs` · `clean this prose` -> `unslop` · `this keeps happening` -> `retro` · `which skill do I use?` -> `router` · `set up or refactor this repo for agents` -> `workplace`.
+`grill me about X` -> `grill-me` · `plan this spec` -> `planning-and-task-breakdown` · `build task 2 test-first` -> `tdd` · `review this branch` -> `code-review` · `try to break this diff` -> `interrogate` · `does this work?` -> `verify` · `why is this failing?` -> `diagnosing-bugs` · `clean this prose` -> `unslop` · `this keeps happening` -> `retro` · `which skill do I use?` -> `router` · `plan a workplace for this repo for agents` -> `workplace`.
 
 ### Use it without installing
 
@@ -90,7 +90,7 @@ Adapted copies with local edits: `code-review`, `create-verification-skill`, `di
 
 ## What it writes
 
-`docs/specs/<slug>.md` (the spec and task list), `<slug>.log.md` (what the loop did and left for next time), `CONTEXT.md`, `decisions.md`, `mistakes.md`, `program.md` (the multi-feature orchestrator table), an optional `feature-map.md`, and `workplace-plan.md` (the read-only audit and exact setup steps `workplace` writes before approval). Files appear when there is something to write. The spec and log are the handoff.
+`docs/specs/<slug>.md` (the spec and task list), `<slug>.log.md` (what the loop did and left for next time), `CONTEXT.md`, `decisions.md`, `mistakes.md`, `program.md` (the multi-feature orchestrator table), an optional `feature-map.md`, and `workplace-plan.md` (the plan `workplace` writes for approval, then hands off to `grill-me`/`loop` to execute). Files appear when there is something to write. The spec and log are the handoff.
 
 ## The gate
 
