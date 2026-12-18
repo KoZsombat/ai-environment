@@ -13,6 +13,7 @@ HOME="$TMP" OMP_HOME="" OMP_BIN="" sh "$ROOT/install.sh" "$TMP/skills" >/dev/nul
 [ -f "$TMP/skills/split-build/SKILL.md" ]
 [ -f "$TMP/skills/_attribution/NOTICE.md" ]
 [ -f "$TMP/.omp/profiles/auto.yml" ]
+[ -f "$TMP/.omp/profiles/context.yml" ]
 [ -f "$TMP/.omp/agent/hooks/pre/guard.js" ]
 [ -f "$TMP/.omp/guard/policy.js" ]
 [ -f "$TMP/.claude/agent/hooks/pre/guard.js" ]
@@ -61,6 +62,7 @@ grep -q "$TMP/noskills/.claude/agent/hooks/pre/guard.js" "$TMP/noskills.out"
 
 HOME="$TMP" OMP_HOME="" OMP_BIN="" sh "$ROOT/install.sh" --uninstall "$TMP/skills" >/dev/null
 [ ! -e "$TMP/.omp/profiles/auto.yml" ]
+[ ! -e "$TMP/.omp/profiles/context.yml" ]
 [ ! -e "$TMP/.omp/agent/hooks/pre/guard.js" ]
 [ ! -e "$TMP/.omp/guard/policy.js" ]
 [ ! -e "$TMP/.claude/agent/hooks/pre/guard.js" ]

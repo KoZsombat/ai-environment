@@ -32,4 +32,5 @@ Append-only. One line per decision; never rewrite history.
 2026-12-16  removed the 26-skill cap  because skill count is not the cost driver; each skill must still earn its place with one job and a test  revisit if: the set becomes too broad to route
 2026-12-16  integrated the ShipLARP front half as the `workplace` skill with create/refactor tracks, in-place migration and owned-path issues instead of a separate runner  because trust comes from the repo environment, not per-PR review  revisit if: a runtime-specific runner proves unnecessary
 2026-12-16  made the main thread the orchestrator for one or many ready specs through `docs/program.md`  because parallel test and code agents need owned-path validation, one build lease and a single integrator  revisit if: hosts provide native multi-session coordination
+2026-12-18  enabled omp notes-backed context in the shared launcher overlay without a threshold cap  because sessions should keep the main context plus a refreshed note of earlier prompts and results, not the whole transcript  revisit if: the experimental mode loses detail or note upkeep costs more than it saves
 ```

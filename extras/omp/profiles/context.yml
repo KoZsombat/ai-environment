@@ -1,0 +1,5 @@
+# omp context profile: keep a persistent context note instead of the whole
+# transcript. Shared by both launchers; no threshold cap, the host default
+# threshold applies.
+compaction:
+  experimentalContextManagement: true
