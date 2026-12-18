@@ -4,15 +4,15 @@ A portable operating kit for AI coding agents: plain Markdown skills, `docs/` st
 
 ## What I want
 
-The basic request-to-verified feature-addition loop was already nearly complete before PR #21. PR #21 started the next feature: an integrated workplace, multi-feature orchestration, and an optional production-grade create/scaffold track for going from an empty repo to a site with the same low-review trust.
+The basic request-to-verified feature-addition loop is shipped, with `workplace` generating a read-only plan for any repo and handing execution to the loop. The production-grade create/scaffold track and 0-to-prod benchmark are not pursued.
 
 Primary goal stays feature addition from request to verified done in an optimized workplace, with no human line-by-line diff review (or at most a small sample). Trust comes from the environment: architecture, deterministic checks, runtime verification and a landing loop. The reference point is Lauren Tan's result: thousands of agent PRs a month with roughly 0.5% reverted after heavy environment work.
 
-The production-grade scaffold is opt-in and must not displace feature addition or re-introduce greenfield overbuild by default.
+Feature addition stays the primary path; `workplace` only plans and never displaces the loop.
 
 The human still signs product decisions and `one-way` changes, and samples merged history. "No review" means no diff review, not autonomy without spot checks.
 
-Current gaps and the ordered plan are in `future.md` under `Goals and gaps (2026-12-16)` and `Implementation order (2026-12-16)`.
+Current gaps and open work are in `TODO.md`.
 
 ## Rules
 
@@ -47,7 +47,7 @@ extras/         omp profiles, launchers and the shared safety guard
 tests/          shell test suites run by verify.sh
 eval/           deterministic cases and adherence suite
 benchmark/      tasks, raw runs and publication checklist
-future.md       goal gaps and ordered implementation plan
+TODO.md         current gaps and open work
 ```
 
 ## Commands
