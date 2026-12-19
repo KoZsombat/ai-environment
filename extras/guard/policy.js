@@ -11,6 +11,7 @@ const LOCAL_DESTRUCTIVE =
   /(git\s+reset\s+--hard|drop\s+database|truncate\s+table|shutdown|format\s+[a-z]:)/i;
 const DESTRUCTIVE_CMD = /\b(rm|rmdir|del|erase|mv|dd|truncate|shred|format|mkfs|diskpart|Remove-Item)\b/i;
 const ABS_PATH = /(?:[A-Za-z]:[\\/][^\s"'|;&)]+|~[\\/][^\s"'|;&)]+|\/[^\s"'|;&)]+)/g;
+const EVAL_SHELL = /\b(?:sh|exec|execSync|spawn|spawnSync|subprocess|os\.system)\s*\(|\bBun\.\$|\bchild_process\b/;
 
 // Anything externally visible or irreversible asks first in every profile.
 const APPROVALS = [
@@ -135,6 +136,10 @@ export function decide(event = {}) {
 
   if (tool === "bash" || tool === "eval") {
     const command = String(tool === "eval" ? (input.code ?? input.script ?? input.command ?? "") : (input.command ?? ""));
+
+    if (tool === "eval" && EVAL_SHELL.test(command)) {
+      return result("deny", "eval-shell", `guard: eval shell helper blocked: ${command} (rule: eval-shell)`);
+    }
 
     if (SECRET_COMMAND.test(command)) {
       return result("deny", "env-access", `guard: .env access blocked: ${command} (rule: env-access)`);

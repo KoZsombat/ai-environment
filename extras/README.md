@@ -20,7 +20,7 @@ Always denied, in every profile:
 
 Ask first (deny when headless):
 
-- every `git push` (including `main`, `master`, agent branches, force-push and branch delete) and `eval` code containing an approval-class command; also `gh pr create`, `gh pr merge`, `gh release`
+- every `git push` (including `main`, `master`, agent branches, force-push and branch delete); `eval` shell helpers and approval-class commands; also `gh pr create`, `gh pr merge`, `gh release`
 - `npm publish`, `docker push`
 - `terraform apply|destroy`, `kubectl apply|delete`
 - migrations: `prisma migrate`, `alembic upgrade`, `flyway migrate`, `db-migrate up`
