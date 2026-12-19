@@ -10,6 +10,10 @@ import re
 import sys
 from pathlib import Path
 
+FORBIDDEN = re.compile(
+    r"\b(TypeScript|React|Next\.js|Tailwind|shadcn|Vue|Angular|Django|Rails|Laravel|Flask|FastAPI|Express|SwiftUI|Jetpack Compose)\b"
+)
+
 
 def parse_frontmatter(text):
     lines = text.splitlines()
@@ -55,6 +59,9 @@ def validate(skills_dir, readme):
         elif len(desc.split()) > 35:
             errors.append("frontmatter: %s description over 35 words" % name)
         body = "\n".join(lines[body_start:])
+        framework = FORBIDDEN.search(body)
+        if framework:
+            errors.append("stack-neutral: %s names a framework rule: %s" % (name, framework.group(1)))
         if not re.search(r"^##\s+\S", body, re.M):
             errors.append("section: %s has no ## section" % name)
         if not re.search(r"^>\s*(Original|Adapted)\b", body, re.M):
