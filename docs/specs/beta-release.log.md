@@ -1,7 +1,7 @@
 # Beta release log
 
 Spec: `docs/specs/beta-release.md` (Status: ready)
-State: prerelease-support (#34), Open 1 (#36, `v0.2.0`), Open 2 (#38) merged; Open 3 guardrail pack ready on `spec/guardrails` with `release:major`.
+State: prerelease-support (#34), Open 1 (#36, `v0.2.0`), Open 2 (#38), Open 3 (#40) merged; Open 4 conventions ready on `spec/conventions` with `release:minor`.
 
 ## PR prerelease-support — release bump mapping and prerelease window
 
@@ -115,9 +115,20 @@ Exemplar: none, asked — no exemplar row for a reference check script; followed
 - Fixtures `tests/fixtures/guardrails/{bad,good}` prove every rule fails on bad and passes on exemplar; `tests/guardrails-test.sh` registered in `verify.sh`.
 - Checks: `sh tests/guardrails-test.sh` -> exit 0, `15 passed, 0 failed`; `sh verify.sh` -> exit 0.
 
+## PR Open 4 — repo-derived commit, hook and changelog conventions
+
+Branch: `spec/conventions` (based on merged main `3f26a7e`).
+Release label: `release:minor`.
+budget: standard
+Exemplar: none, asked — no exemplar row for inference scripts; followed existing shell/python test layout.
+
+- Added `scripts/repo-conventions.py`: infer dominant commit format (conventional, ticket-prefix, plain or none), types, scopes, footers and changelog headings from git history; check message against own repo convention; install commit-msg hook only when a dominant convention exists.
+- Fixtures prove conventional, foreign ticket-prefix and mixed histories keep their own behavior; `tests/conventions-test.sh` registered in `verify.sh`.
+- Checks: `sh tests/conventions-test.sh` -> exit 0, `11 passed, 0 failed`; `sh verify.sh` -> exit 0.
+
 ## Resume
 
-Branch: `spec/guardrails`
-Last green check: `sh tests/guardrails-test.sh` (15/15) and `sh verify.sh` (exit 0)
-Next step: open PR for Open 3 with `release:major`; after merge start Open 4 (commit/branch/PR conventions) in its own PR with `release:minor`.
+Branch: `spec/conventions`
+Last green check: `sh tests/conventions-test.sh` (11/11) and `sh verify.sh` (exit 0)
+Next step: open PR for Open 4 with `release:minor`; after merge start Open 5 (branch-aware autonomy guard) in its own PR with `release:major`.
 Open questions: none.
