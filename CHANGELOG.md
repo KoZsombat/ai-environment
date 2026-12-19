@@ -3,6 +3,13 @@
 User-visible changes to this repo. Format follows Keep a Changelog; versions
 follow Semantic Versioning.
 
+## [1.0.0-beta.1] - 2026-12-19
+
+### Changes
+
+- test(release): add beta release acceptance gate (#66)
+
+
 ## [0.6.2] - 2026-12-19
 
 ### Changes
