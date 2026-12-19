@@ -23,6 +23,8 @@
 | auto-route | the skill that matches a request against the installed skill catalog, confirms the selection, then applies the selected skills | not `router`; `router` only answers which skill applies when asked |
 | context note | the short session note the agent refreshes with what was asked, what changed and the check result; the host's notes-backed context keeps it instead of the whole transcript | not the session journal; raw entries stay on disk and remain searchable |
 | release label | PR label derived from a TODO item's `Release:` tag; `major` bumps x.y+1.0, `minor`/default bumps x.y.z+1, `release` bumps x+1.0.0 | not semantic-version order: `release` is the one that bumps the first number |
+| seed spec | a ground-up spec that fixes only constraints, outcome and the first vertical slice, with later decisions under `## Deferred` tied to tasks | not a full architecture; `## Open questions` still stays empty before `ready` |
+| re-grill | one bounded, task-scoped `grill-me` round before a task marked `Re-grill` | not a second spec and not a re-run of the whole design tree |
 
 ## Boundaries
 

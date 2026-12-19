@@ -29,7 +29,7 @@ Facts are your job: read the code, run the command, search the docs. Decisions a
 
 If `docs/specs/<slug>.md` already exists with `Status: ready`, skip to step 3. Otherwise write it. The `## Problem` starts with the restatement you confirmed. If `grill-me` ran, use the template it wrote; otherwise write the same sections. Required: one-sentence problem, observable outcome, non-goals, constraints, tasks, and one `ACCEPT:` command that exits 0 when the outcome is true. No acceptance check, no build.
 
-Show the spec. Wait for explicit approval. Set `Status: ready` only then. Open questions must be empty.
+Show the spec. Wait for explicit approval. Set `Status: ready` only then. Open questions must be empty; a seed spec may carry `## Deferred` entries tied to tasks.
 
 ## 3. Gate and plan
 
@@ -43,7 +43,7 @@ Before code, create the `spec/<slug>` branch or worktree; the tracker resume ass
 
 ## 4. Build
 
-Work one task at a time. For each task, run `tdd` at the seam agreed in the spec/plan: red, minimal green, next slice. If it is not installed, keep the same discipline yourself: failing test first, then only enough code to pass it. Keep the diff inside the task.
+Work one task at a time. Before a task marked `Re-grill` (or the next task named in a resumed `## Resume`), run one bounded task-scoped `grill-me` round for its deferred decisions, update the same spec's `## Decided`/`## Tasks` and log, then write code. If the answer changes scope or `ACCEPT`, stop for spec approval. For each task, run `tdd` at the seam agreed in the spec/plan: red, minimal green, next slice. If it is not installed, keep the same discipline yourself: failing test first, then only enough code to pass it. Keep the diff inside the task.
 
 Before the first line of code, name the exemplar. Read the context for the files you touch: the longest row in `docs/CONTEXT-MAP.md` when it exists, otherwise `docs/CONTEXT.md`. Then read `docs/EXEMPLARS.md` for the pattern the task changes and follow the golden file's structure, naming and seams. Log `Exemplar: <pattern> -> <file>` in `docs/specs/<slug>.log.md` first. With no row, ask one question before inventing a shape, then log `Exemplar: none, asked`.
 

@@ -39,15 +39,15 @@ the ready-to-paste first prompt
 
 Every step is numbered and names exact file paths and commands, not intentions.
 
-## Create track (empty or new web product)
+## Create track (empty or new project)
 
 Write the plan for the product; do not scaffold or initialise the repo here.
 
-1. **Product surface.** Name the product, its users, its primary web surface, the key routes and flows, and the first feature.
+1. **Product surface.** Name the product, its users, its primary surface, the key routes and flows, and the first vertical slice.
 2. **Chosen stack.** Record the recommended stack and why (one option with the tradeoff), with the exact commands the repo will use for `run`, `build`, `test`, `lint`, `format` and type check. Leave the stack as a decision for the loop; do not write framework files or an init step.
 3. **Trust environment.** List the exact files and steps to reach trust: `AGENTS.md` (layout, commands, autonomy, stop rules), `docs/security.md`, `docs/CONSTRAINTS.md`, `docs/CONTEXT.md`, `docs/decisions.md`, `docs/EXEMPLARS.md`, `docs/specs/README.md`, `docs/feature-map.md`, `docs/mistakes.md`, `docs/program.md`, the one `verify.sh` gate and one `.github/workflows/` CI job running lint, types, tests and acceptance.
 4. **Evidence plan.** Map each user flow to its risk tier and runtime proof: browser screenshots at 1440 and 390, short interaction video, console/network logs, accessibility and Core Web Vitals evidence, and the `check-evidence.sh` tier gate. No feature is done without its artifact.
-5. **Loop handoff.** State the first spec and its `ACCEPT:` command; hand off with the `grill-me` prompt below. The loop creates the files after the human approves the spec.
+5. **Loop handoff.** State the first seed spec, its first vertical slice and `ACCEPT:` command; the spec may carry `## Deferred` entries for task-scoped re-grill. Hand off with the `grill-me` prompt below. The loop creates the files after the human approves the spec; 0-to-prod scaffolding stays out of scope.
 
 ## Refactor track (existing project)
 
