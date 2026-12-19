@@ -11,8 +11,6 @@ const LOCAL_DESTRUCTIVE =
   /(git\s+reset\s+--hard|drop\s+database|truncate\s+table|shutdown|format\s+[a-z]:)/i;
 const DESTRUCTIVE_CMD = /\b(rm|rmdir|del|erase|mv|dd|truncate|shred|format|mkfs|diskpart|Remove-Item)\b/i;
 const ABS_PATH = /(?:[A-Za-z]:[\\/][^\s"'|;&)]+|~[\\/][^\s"'|;&)]+|\/[^\s"'|;&)]+)/g;
-const AGENT_BRANCH = /^(?:refs\/heads\/)?(?:spec|task|worker|agents?)\/[A-Za-z0-9._/-]+$/;
-const PUSH_FORCE = /(?:^|\s)(?:--force(?:-with-lease)?|-f)(?:\s|=|$)/;
 
 // Anything externally visible or irreversible asks first in every profile.
 const APPROVALS = [
@@ -109,29 +107,6 @@ function rmAbsolute(command) {
   return false;
 }
 
-// Allow a single normal `git push` to an agent feature branch; everything
-// else (main, release branches, tags, force-push, deletes, chained commands,
-// and pushes without an explicit branch) stays in the approval class.
-function agentBranchPush(command) {
-  const trimmed = String(command).trim();
-  if (segments(trimmed).length !== 1) return null;
-  if (!/^git\s+(?:-[Cc]\s+\S+\s+)*push(?:\s|$)/i.test(trimmed)) return null;
-  if (PUSH_FORCE.test(trimmed)) return null;
-  const rest = trimmed.replace(/^git\s+(?:-[Cc]\s+\S+\s+)*push\b/i, "").trim();
-  const words = rest.split(/\s+/).filter(Boolean);
-  if (words.some((word) => /^(?:-d|--delete|--mirror|--all|--tags|--prune)$/i.test(word))) {
-    return null;
-  }
-  const positional = words.filter((word) => !word.startsWith("-"));
-  if (positional.length < 2) return null;
-  const refspecs = positional.slice(1);
-  for (const spec of refspecs) {
-    const target = spec.includes(":") ? spec.split(":").pop() : spec;
-    if (!AGENT_BRANCH.test(target)) return null;
-  }
-  return refspecs[0];
-}
-
 function approval(command) {
   for (const rule of APPROVALS) {
     if (rule.test.test(command)) return rule.id;
@@ -158,16 +133,11 @@ export function decide(event = {}) {
     }
   }
 
-  if (tool === "bash") {
-    const command = String(input.command ?? "");
+  if (tool === "bash" || tool === "eval") {
+    const command = String(tool === "eval" ? (input.code ?? input.script ?? input.command ?? "") : (input.command ?? ""));
 
     if (SECRET_COMMAND.test(command)) {
       return result("deny", "env-access", `guard: .env access blocked: ${command} (rule: env-access)`);
-    }
-
-    const branch = agentBranchPush(command);
-    if (branch) {
-      return result("allow", "agent-branch-push", `guard: agent branch push allowed: ${branch} (rule: agent-branch-push)`);
     }
 
     const approvalId = approval(command);

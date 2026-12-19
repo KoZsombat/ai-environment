@@ -23,7 +23,7 @@ Current gaps and open work are in `TODO.md`.
 - Test-first at the agreed seam; never edit a test to pass; never skip or weaken a check.
 - Checks beat prose. A repeated mistake becomes the strongest gate that prevents it: architecture, type, lint, test, hook, then docs.
 - Shortest complete diff; keep existing patterns; no new dependencies without asking; no drive-by refactors.
-- Irreversible or externally visible actions (deploy, send, delete, publish, push, open PR, force-push): follow the current user instruction; keep one PR per task.
+- Irreversible or externally visible actions (deploy, send, delete, publish, push, open PR, merge, force-push): ask the user before every action; never push directly to `main` or `master`; never bypass approval gates with `eval`, shell helpers or environment variables; keep one PR per task.
 - Work in a git worktree and branch per task; commit under the user's configured identity (`KoZsombat <csumpicsumi@gmail.com>`). Never create or configure a fake git user.
 - Before a PR: review the diff, run `sh verify.sh`, then open one PR with the `loop` PR template.
 - Secrets never enter a prompt or a file. Never read `.env*`, `*.pem`, `*.key`, `id_rsa*`, `.npmrc`, `.netrc` or `credentials*`; redact.

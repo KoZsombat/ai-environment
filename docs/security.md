@@ -9,7 +9,7 @@ The project declares its level in `AGENTS.md` as `autonomy: Ln`. The level is a 
 - L0 read-only: no writes, no state-changing commands.
 - L1 reversible edits and tests inside the allowed root.
 - L2 commits and branches.
-- L3 push and pull request; ask first.
+- L3 push and pull request; ask first for each action, never directly to `main` or `master`.
 - L4 merge, release and deploy; human only by default.
 
 Default L1. Raise it only after a clean checkpoint and a green verify. The `auto` profile raises
@@ -30,7 +30,7 @@ Ask before anything irreversible or externally visible:
 - force-push, rewrite history, change a remote
 - new dependency, schema change, CI or permission change
 
-An optional guard shares one policy, `extras/guard/policy.js`, between omp (`extras/omp/hooks/pre/guard.js`) and Claude Code (`extras/claude-code/hooks/pre/guard.js`). It blocks secret reads and `.env` access, allows a normal `git push` to agent branches (`spec/*`, `task/*`, `worker/*`, `agent/*`), asks before pushes to `main`, release branches/tags, force-push or delete, `gh pr create`/`gh release`, `npm publish`, `docker push`, `terraform apply|destroy`, `kubectl apply|delete`, database migrations and `rm -rf` on an absolute path, and denies those when no UI can prompt. Writes outside the project ask or block the same way. No profile or environment variable downgrades that list. It is a guard, not a sandbox. The shared cases in `extras/guard/fixtures/cases.jsonl` are the review surface for what it catches.
+An optional guard shares one policy, `extras/guard/policy.js`, between omp (`extras/omp/hooks/pre/guard.js`) and Claude Code (`extras/claude-code/hooks/pre/guard.js`). It blocks secret reads and `.env` access, asks before every `git push` (including `main`, `master`, release branches/tags, force-push or delete), `eval` code that contains an approval-class command, `gh pr create`/`gh pr merge`/`gh release`, `npm publish`, `docker push`, `terraform apply|destroy`, `kubectl apply|delete`, database migrations and `rm -rf` on an absolute path, and denies those when no UI can prompt. Writes outside the project ask or block the same way. No profile or environment variable downgrades that list. It is a guard, not a sandbox. The shared cases in `extras/guard/fixtures/cases.jsonl` cover every rule.
 
 ## Checkpoints
 

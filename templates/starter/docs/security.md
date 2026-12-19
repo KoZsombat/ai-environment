@@ -9,7 +9,7 @@ The agent is a process with the repo's and your shell's access. Gates, not trust
 - L0 read-only: no writes, no state-changing commands.
 - L1 reversible edits and tests inside the allowed root.
 - L2 commits and branches.
-- L3 push and pull request; ask first.
+- L3 push and pull request; ask first for each action, never directly to `main` or `master`.
 - L4 merge, release and deploy; human only by default.
 
 Default L1. Raise it only after a clean checkpoint and a green `sh verify.sh`.

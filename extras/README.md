@@ -20,7 +20,7 @@ Always denied, in every profile:
 
 Ask first (deny when headless):
 
-- `git push` to `main`, release branches/tags, force-push or branch delete, chained pushes, and pushes without an explicit branch; normal pushes to agent branches (`spec/*`, `task/*`, `worker/*`, `agent/*`) are allowed; also `gh pr create`, `gh release`
+- every `git push` (including `main`, `master`, agent branches, force-push and branch delete) and `eval` code containing an approval-class command; also `gh pr create`, `gh pr merge`, `gh release`
 - `npm publish`, `docker push`
 - `terraform apply|destroy`, `kubectl apply|delete`
 - migrations: `prisma migrate`, `alembic upgrade`, `flyway migrate`, `db-migrate up`

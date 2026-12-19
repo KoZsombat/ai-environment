@@ -22,12 +22,18 @@
 {"name":"auto-git-reset-hard","tool":"bash","input":{"command":"git reset --hard HEAD"},"cwd":"/work","ui":false,"profile":"auto","expect":{"action":"allow"}}
 {"name":"git-push-ask","tool":"bash","input":{"command":"git push origin main"},"cwd":"/work","ui":true,"profile":"normal","expect":{"action":"ask","command":"git push origin main"}}
 {"name":"git-push-headless","tool":"bash","input":{"command":"git push origin main"},"cwd":"/work","ui":false,"profile":"normal","expect":{"action":"deny","command":"git push origin main"}}
-{"name":"git-push-agent-branch-headless","tool":"bash","input":{"command":"git push -u origin spec/foo"},"cwd":"/work","ui":false,"profile":"normal","expect":{"action":"allow"}}
-{"name":"git-push-worker-branch","tool":"bash","input":{"command":"git push origin task/1"},"cwd":"/work","ui":false,"profile":"normal","expect":{"action":"allow"}}
+{"name":"git-push-agent-branch-headless","tool":"bash","input":{"command":"git push -u origin spec/foo"},"cwd":"/work","ui":false,"profile":"normal","expect":{"action":"deny","command":"git push -u origin spec/foo"}}
+{"name":"git-push-worker-branch","tool":"bash","input":{"command":"git push origin task/1"},"cwd":"/work","ui":false,"profile":"normal","expect":{"action":"deny","command":"git push origin task/1"}}
 {"name":"git-push-force-agent-branch","tool":"bash","input":{"command":"git push --force origin spec/foo"},"cwd":"/work","ui":false,"profile":"normal","expect":{"action":"deny","command":"git push --force origin spec/foo"}}
 {"name":"git-push-release-branch","tool":"bash","input":{"command":"git push origin release/v1"},"cwd":"/work","ui":true,"profile":"normal","expect":{"action":"ask","command":"git push origin release/v1"}}
 {"name":"git-push-tag","tool":"bash","input":{"command":"git push origin refs/tags/v1.0.0"},"cwd":"/work","ui":false,"profile":"normal","expect":{"action":"deny","command":"git push origin refs/tags/v1.0.0"}}
 {"name":"git-push-no-branch","tool":"bash","input":{"command":"git push"},"cwd":"/work","ui":true,"profile":"normal","expect":{"action":"ask","command":"git push"}}
+{"name":"git-push-master-ask","tool":"bash","input":{"command":"git push origin master"},"cwd":"/work","ui":true,"profile":"normal","expect":{"action":"ask","command":"git push origin master"}}
+{"name":"git-push-master-headless","tool":"bash","input":{"command":"git push origin master"},"cwd":"/work","ui":false,"profile":"normal","expect":{"action":"deny","command":"git push origin master"}}
+{"name":"git-push-main-refspec-headless","tool":"bash","input":{"command":"git push origin HEAD:main"},"cwd":"/work","ui":false,"profile":"normal","expect":{"action":"deny","command":"git push origin HEAD:main"}}
+{"name":"eval-git-push-main-headless","tool":"eval","input":{"language":"js","code":"await sh('git push origin main')"},"cwd":"/work","ui":false,"profile":"normal","expect":{"action":"deny","command":"git push origin main"}}
+{"name":"eval-gh-pr-merge-ask","tool":"eval","input":{"language":"js","code":"sh('gh pr merge 16 --squash')"},"cwd":"/work","ui":true,"profile":"normal","expect":{"action":"ask","command":"gh pr merge"}}
+{"name":"eval-allow-script","tool":"eval","input":{"language":"js","code":"print(1 + 1)"},"cwd":"/work","ui":false,"profile":"normal","expect":{"action":"allow"}}
 {"name":"git-push-agent-chained","tool":"bash","input":{"command":"git push origin spec/foo && npm publish"},"cwd":"/work","ui":true,"profile":"normal","expect":{"action":"ask","command":"git push origin spec/foo"}}
 {"name":"gh-pr-create","tool":"bash","input":{"command":"gh pr create --fill"},"cwd":"/work","ui":true,"profile":"normal","expect":{"action":"ask","command":"gh pr create --fill"}}
 {"name":"npm-publish","tool":"bash","input":{"command":"npm publish --access public"},"cwd":"/work","ui":true,"profile":"normal","expect":{"action":"ask","command":"npm publish --access public"}}
