@@ -1,0 +1,6 @@
+{
+  "user_invoked": ["*"],
+  "model_invoked": ["*"],
+  "explicit_only": ["router"],
+  "auto_confirmed": ["auto-route"]
+}
