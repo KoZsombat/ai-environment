@@ -1,7 +1,7 @@
 # Beta release log
 
 Spec: `docs/specs/beta-release.md` (Status: ready)
-State: prerelease-support (#34), Open 1 (#36, `v0.2.0`), Open 2 (#38), Open 3 (#40) merged; Open 4 conventions ready on `spec/conventions` with `release:minor`.
+State: prerelease-support (#34), Open 1 (#36, `v0.2.0`), Open 2 (#38), Open 3 (#40), Open 4 (#42) merged; Open 5 branch-aware guard ready on `spec/branch-guard` with `release:major`.
 
 ## PR prerelease-support — release bump mapping and prerelease window
 
@@ -126,9 +126,17 @@ Exemplar: none, asked — no exemplar row for inference scripts; followed existi
 - Fixtures prove conventional, foreign ticket-prefix and mixed histories keep their own behavior; `tests/conventions-test.sh` registered in `verify.sh`.
 - Checks: `sh tests/conventions-test.sh` -> exit 0, `11 passed, 0 failed`; `sh verify.sh` -> exit 0.
 
+## PR Open 5 — branch-aware autonomy guard
+
+Branch: `spec/branch-guard` (based on merged main `89bfc60`).
+Release label: `release:major`.
+- Guard policy allows a single normal `git push` to `spec/*`, `task/*`, `worker/*`, `agent/*`; main, release branches/tags, force-push, branch delete, no-branch pushes and chained pushes remain ask/deny.
+- Shared guard fixtures + both adapter suites updated; README and `docs/security.md` updated.
+- Checks: guard node tests -> exit 0; `sh verify.sh` -> exit 0.
+
 ## Resume
 
-Branch: `spec/conventions`
-Last green check: `sh tests/conventions-test.sh` (11/11) and `sh verify.sh` (exit 0)
-Next step: open PR for Open 4 with `release:minor`; after merge start Open 5 (branch-aware autonomy guard) in its own PR with `release:major`.
+Branch: `spec/branch-guard`
+Last green check: guard tests and `sh verify.sh` (exit 0)
+Next step: open PR for Open 5 with `release:major`; after merge start Open 6 (landing loop) in its own PR with `release:major`.
 Open questions: none.
