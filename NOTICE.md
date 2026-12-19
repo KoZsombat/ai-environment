@@ -77,6 +77,7 @@ If you redistribute this skill set or a substantial part of it, keep this notice
 - `auto-route`
 - `bootstrap`, including the vendored `templates/starter/` and `templates/init.sh`
 - `workplace`, including `references/` and the starter gates it uses
+- `browser-verify`, including `references/scenarios.md` and `references/checklists.md`
 
 ## What changed in the copies
 

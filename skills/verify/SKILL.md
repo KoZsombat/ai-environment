@@ -35,6 +35,7 @@ Drive through the stack-neutral contract in [references/surface-driver.md](refer
 
 - No adapter: report `no driver` on the runtime row and refuse to mark the change done; name the cheapest adapter to add.
 - Adapter fails or produces no evidence: report `no runtime evidence` and fail the rung; a claim with no runtime evidence is refused.
+- Map the change to a tier in [references/risk-tiers.md](references/risk-tiers.md) and confirm with `references/check-evidence.sh --tier <low|ui|api|data> <evidence...>`; a missing tier artifact fails the gate. A UI feature cannot pass without a screenshot or video plus logs.
 
 ## Feature map
 

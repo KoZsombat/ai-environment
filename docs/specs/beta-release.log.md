@@ -1,7 +1,7 @@
 # Beta release log
 
 Spec: `docs/specs/beta-release.md` (Status: ready)
-State: prerelease-support merged as PR #34 (`ca32f4e`); Open 1 ready for PR on `spec/beta-runtime-contract` with `release:major`.
+State: prerelease-support merged as PR #34 (`ca32f4e`); Open 1 merged as PR #36 (`a660660`, release `v0.2.0`); Open 2 ready on `spec/browser-verify` with `release:major`.
 
 ## PR prerelease-support — release bump mapping and prerelease window
 
@@ -91,9 +91,22 @@ panel: 2 (one family resolved)
 tokens: not measured
 wall: not measured
 
+## PR Open 2 — browser-verify skill and risk-tier evidence gate
+
+Branch: `spec/browser-verify` (based on merged main `520fa5a`).
+Release label: `release:major`.
+budget: standard
+Exemplar: skill body -> `skills/verify/SKILL.md`; install smoke test -> `tests/install-test.sh`
+
+- Added `browser-verify` skill and its `references/scenarios.md` and `references/checklists.md` (boundaries, scenarios, evidence checklist).
+- Extended `skills/verify/references/check-evidence.sh` with `--tier low|ui|api|data`; UI requires a visual + log artifact, missing tier artifacts refuse `no runtime evidence`.
+- Added `skills/verify/references/risk-tiers.md` and linked it from `verify`; counts updated to 28 skills (10 original) across README, AGENTS, NOTICE, TODO and `auto-route-test.sh`.
+- Checks: `sh tests/browser-verify-test.sh` -> exit 0, `19 passed, 0 failed`; `sh verify.sh` -> exit 0.
+- Review: single-concern additive skill + tier gate; no open findings.
+
 ## Resume
 
-Branch: `spec/beta-runtime-contract`
-Last green check: after rebase `sh tests/surface-contract-test.sh` (10/10) and `sh verify.sh` (exit 0)
-Next step: open PR for Open 1 with `release:major`; after merge start Open 2 (`browser-verify` + runtime evidence) in its own PR with `release:major`.
+Branch: `spec/browser-verify`
+Last green check: `sh tests/browser-verify-test.sh` (19/19) and `sh verify.sh` (exit 0)
+Next step: open PR for Open 2 with `release:major`; after merge start Open 3 (guardrail pack) in its own PR with `release:major`.
 Open questions: none.
