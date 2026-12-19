@@ -3,6 +3,13 @@
 User-visible changes to this repo. Format follows Keep a Changelog; versions
 follow Semantic Versioning.
 
+## [0.4.1] - 2026-12-19
+
+### Changes
+
+- feat(scripts): infer commit and changelog conventions from history (#42)
+
+
 ## [0.4.0] - 2026-12-19
 
 ### Changes
