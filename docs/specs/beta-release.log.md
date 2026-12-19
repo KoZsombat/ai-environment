@@ -1,7 +1,7 @@
 # Beta release log
 
 Spec: `docs/specs/beta-release.md` (Status: ready)
-State: prerelease-support (#34), Open 1 (#36), Open 2 (#38), Open 3 (#40), Open 4 (#42), Open 5 (#44), Open 6 (#46), Open 7 (#48), Open 8 (#50) merged; Open 10 security-review ready on `spec/security-review` with `release:minor`.
+State: prerelease-support (#34), Open 1 (#36), Open 2 (#38), Open 3 (#40), Open 4 (#42), Open 5 (#44), Open 6 (#46), Open 7 (#48), Open 8 (#50), Open 10 (#52) merged; Open 11 skill validation ready on `spec/skill-validation` with `release:minor`.
 
 ## PR prerelease-support — release bump mapping and prerelease window
 
@@ -165,9 +165,18 @@ Release label: `release:minor`.
 - Added original `security-review` skill + checklist + deterministic scanner (secrets, SQL concatenation, shell injection, raw HTML sinks); counts updated to 30 skills / 12 original.
 - Checks: bad fixture fails all rules, fixed fixture passes; `sh verify.sh` -> exit 0 (`14 passed, 0 failed` on security test).
 
+## PR Open 11 — skill structural validation and routing eval
+
+Branch: `spec/skill-validation` (based on merged main `3688716`).
+Release label: `release:minor`.
+- Added `scripts/skill-validate.py`: frontmatter, name, description budget, required `##` section, source line, reference parity and link targets, README manifest.
+- Added `scripts/routing-eval.py`: deterministic positive/negative owner-pair routing with rank floor.
+- Fixtures prove bad frontmatter/section/unlinked reference fail, wrong owner/floor fails; real skills pass.
+- Checks: `sh tests/skill-validation-test.sh` -> exit 0, `8 passed, 0 failed`; `sh verify.sh` -> exit 0.
+
 ## Resume
 
-Branch: `spec/security-review`
-Last green check: `sh tests/security-review-test.sh` (14/14) and `sh verify.sh` (exit 0)
-Next step: open PR for Open 10 with `release:minor`; after merge start Open 11 (skill validation + routing eval) in its own PR with `release:minor`.
+Branch: `spec/skill-validation`
+Last green check: `sh tests/skill-validation-test.sh` (8/8) and `sh verify.sh` (exit 0)
+Next step: open PR for Open 11 with `release:minor`; after merge start Open 15 (host invocation metadata and distribution) in its own PR with `release:minor`.
 Open questions: none.
