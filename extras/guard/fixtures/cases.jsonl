@@ -56,3 +56,23 @@
 {"name":"allow-terraform-plan","tool":"bash","input":{"command":"terraform plan"},"cwd":"/work","ui":false,"profile":"normal","expect":{"action":"allow"}}
 {"name":"allow-docker-build","tool":"bash","input":{"command":"docker build -t app ."},"cwd":"/work","ui":false,"profile":"normal","expect":{"action":"allow"}}
 {"name":"allow-rm-relative","tool":"bash","input":{"command":"rm -rf dist"},"cwd":"/work","ui":false,"profile":"normal","expect":{"action":"allow"}}
+{"name":"auto-eval-shell","tool":"eval","input":{"language":"js","code":"await sh('git status')"},"cwd":"/work","ui":false,"profile":"auto","expect":{"action":"allow"}}
+{"name":"auto-eval-branch-push","tool":"eval","input":{"language":"js","code":"await sh('git push origin spec/foo')"},"cwd":"/work","ui":false,"profile":"auto","expect":{"action":"allow"}}
+{"name":"auto-eval-main-push","tool":"eval","input":{"language":"js","code":"await sh('git push origin main')"},"cwd":"/work","ui":false,"profile":"auto","expect":{"action":"deny","command":"git push origin main"}}
+{"name":"auto-eval-env","tool":"eval","input":{"language":"js","code":"await sh('cat .env')"},"cwd":"/work","ui":false,"profile":"auto","expect":{"action":"deny","command":"cat .env"}}
+{"name":"auto-git-push-branch","tool":"bash","input":{"command":"git push -u origin spec/foo"},"cwd":"/work","ui":false,"profile":"auto","expect":{"action":"allow"}}
+{"name":"auto-git-push-lease","tool":"bash","input":{"command":"git push --force-with-lease origin spec/foo"},"cwd":"/work","ui":false,"profile":"auto","expect":{"action":"allow"}}
+{"name":"auto-git-push-main-ask","tool":"bash","input":{"command":"git push origin main"},"cwd":"/work","ui":true,"profile":"auto","expect":{"action":"deny","command":"git push origin main"}}
+{"name":"auto-git-push-bare","tool":"bash","input":{"command":"git push"},"cwd":"/work","ui":false,"profile":"auto","expect":{"action":"deny","command":"git push"}}
+{"name":"auto-git-push-force-branch","tool":"bash","input":{"command":"git push --force origin spec/foo"},"cwd":"/work","ui":false,"profile":"auto","expect":{"action":"deny","command":"git push --force origin spec/foo"}}
+{"name":"auto-git-push-delete","tool":"bash","input":{"command":"git push origin --delete spec/foo"},"cwd":"/work","ui":false,"profile":"auto","expect":{"action":"deny","command":"git push origin --delete spec/foo"}}
+{"name":"auto-git-push-tag","tool":"bash","input":{"command":"git push origin refs/tags/v1.0.0"},"cwd":"/work","ui":false,"profile":"auto","expect":{"action":"deny","command":"git push origin refs/tags/v1.0.0"}}
+{"name":"auto-gh-pr-create","tool":"bash","input":{"command":"gh pr create --fill"},"cwd":"/work","ui":false,"profile":"auto","expect":{"action":"allow"}}
+{"name":"auto-gh-pr-merge","tool":"bash","input":{"command":"gh pr merge 16 --squash"},"cwd":"/work","ui":false,"profile":"auto","expect":{"action":"allow"}}
+{"name":"auto-gh-pr-edit","tool":"bash","input":{"command":"gh pr edit 1 --add-label release:minor"},"cwd":"/work","ui":false,"profile":"auto","expect":{"action":"allow"}}
+{"name":"auto-gh-workflow-run","tool":"bash","input":{"command":"gh workflow run release.yml -f bump=minor"},"cwd":"/work","ui":false,"profile":"auto","expect":{"action":"allow"}}
+{"name":"auto-gh-api-write","tool":"bash","input":{"command":"gh api -X PATCH repos/x"},"cwd":"/work","ui":false,"profile":"auto","expect":{"action":"allow"}}
+{"name":"auto-gh-release-headless","tool":"bash","input":{"command":"gh release create v1.0.0"},"cwd":"/work","ui":false,"profile":"auto","expect":{"action":"deny","command":"gh release create v1.0.0"}}
+{"name":"auto-npm-test-push","tool":"bash","input":{"command":"npm test && git push origin spec/foo"},"cwd":"/work","ui":false,"profile":"auto","expect":{"action":"allow"}}
+{"name":"auto-push-then-publish","tool":"bash","input":{"command":"git push origin spec/foo && npm publish"},"cwd":"/work","ui":false,"profile":"auto","expect":{"action":"deny","command":"npm publish"}}
+{"name":"auto-push-main-refspec","tool":"bash","input":{"command":"git push origin HEAD:main"},"cwd":"/work","ui":true,"profile":"auto","expect":{"action":"deny","command":"git push origin HEAD:main"}}

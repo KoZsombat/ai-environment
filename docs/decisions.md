@@ -37,4 +37,5 @@ Append-only. One line per decision; never rewrite history.
 2026-12-19  changed release bump names to major=x.y+1.0, minor/patch=x.y.z+1 and release=x+1.0.0  because the user wants every beta PR to cut a release by its TODO label and the last promotion PR to cut v1.0.0-beta.1  revisit if: standard semver label names are needed again
 2026-12-19  planned v1.0.0-beta.1 as 17 separate PRs with landing site + one OSS PR gating stable v1.0.0  because the public beta ships first and graduation rests on real runtime and contribution evidence  revisit if: the trial evidence cannot be recorded in docs/evidence/beta-launch/
 2026-12-19  moved the prerelease-support PR before the 14 blocker PRs  because blocker release labels need the new bump semantics before the first PR merges  revisit if: labels are changed to the old semantics
+2026-12-19  guard auto profile allows eval shell helpers and task-safe branch push/PR/workflow/API actions  because omp-auto already grants yolo and approval.eval, so hard guard blocks made auto unusable  revisit if: auto sessions need another approval class or a destructive action without a prompt
 ```

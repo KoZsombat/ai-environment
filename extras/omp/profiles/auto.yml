@@ -1,8 +1,9 @@
 # omp approval profile: auto.
-# No prompts for write or exec inside the project: commit, delete, install and
-# publish run. Four deny rules block env dumps. The guard blocks .env reads and
-# key material. Writes and destructive commands aimed outside the project root
-# ask when a UI exists and block when it does not.
+# No prompts for write or exec inside the project: commit, delete, install,
+# branch push and PR operations run. Four deny rules block env dumps. The guard
+# blocks .env reads, key material and default-branch or history-rewrite pushes.
+# Writes and destructive commands aimed outside the project root, and the
+# remaining approval actions, ask when a UI exists and block when it does not.
 tools:
   approvalMode: yolo
   restrictedFolders: []
