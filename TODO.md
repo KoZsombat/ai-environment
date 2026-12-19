@@ -8,7 +8,7 @@ Feature addition from request to verified done in a high-trust workplace, with n
 
 ## Now
 
-Twenty-seven skills: eighteen adapted from four MIT-licensed packs and nine original. The set has no skill count cap; each skill still needs one job and a test.
+Twenty-eight skills: eighteen adapted from four MIT-licensed packs and ten original. The set has no skill count cap; each skill still needs one job and a test.
 
 Shipped operating kit: the request-to-verified loop (`grill-me` → spec → `planning-and-task-breakdown` → `tdd`/`split-build`/`swarm` → `code-review` → `verify` → PR), `loop`, `auto-route`, notes-backed context, `workplace` plan-only generation, tracked specs, release automation, pre-commit + CI gate, eval harness, benchmark v2, guards and the starter.
 
