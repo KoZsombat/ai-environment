@@ -82,6 +82,22 @@ On a normal request, `auto-route` checks the installed skills, shows the matchin
 
 `grill me about X` -> `grill-me` · `plan this spec` -> `planning-and-task-breakdown` · `build task 2 test-first` -> `tdd` · `review this branch` -> `code-review` · `try to break this diff` -> `interrogate` · `does this work?` -> `verify` · `why is this failing?` -> `diagnosing-bugs` · `watch and finish this PR` -> `ship` · `pick up or close an old PR or thread` -> `handoff` · `clean this prose` -> `unslop` · `this keeps happening` -> `retro` · `which skill do I use?` -> `router` · `plan a workplace for this repo for agents` -> `workplace`.
 
+### Start helpers
+
+| Goal | Start with | Say |
+| --- | --- | --- |
+| Plan an existing or empty repo for agents | `workplace` | `Plan a workplace for this repo for agents.` Approve `docs/workplace-plan.md` first. |
+| New site or product from zero | `workplace` -> `grill-me` -> `loop` | Approve the plan, then `Grill me about docs/workplace-plan.md.` Seed spec defers task decisions; `loop` re-grills before each deferred task. |
+| Vague change in an existing repo | `grill-me` -> `loop` | `Grill me about <feature>.` Answer the rounds, approve the spec, then `Use loop on docs/specs/<slug>.md.` |
+| Spec or selected issue to implement | `loop` | `Use loop to implement <issue/feature>; open the PR and run ship in ready mode.` |
+| Open PR needs CI watching, fixes or rebase | `ship` | `Use ship on PR #<n> in ready mode. Do not merge.` |
+| Merge after the gate is green | `ship` | Only on your explicit request: `Use ship to merge PR #<n> once the merge gate takes. Full send.` |
+| Old or someone else's PR, branch or thread | `handoff` | `Pick up <PR/branch/thread> and check whether it should continue, be reworked or closed.` |
+| External open-source contribution | `contribute` | `Use contribute on <repo>#<issue>.` Fix review comments on the same branch; use `ship` for CI watching. |
+| Unsure which skill applies | `router` | `Which skill do I use for <task>?` |
+
+`ship` grants no permissions: the normal profile asks before pushing or merging; an auto/yolo profile allows task-safe branch pushes and PR actions, and merging still needs your explicit request.
+
 ### Use it without installing
 
 No download or skill loader is needed. Copy the method into any plain chat:
