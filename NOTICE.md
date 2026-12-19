@@ -79,6 +79,7 @@ If you redistribute this skill set or a substantial part of it, keep this notice
 - `workplace`, including `references/` and the starter gates it uses
 - `browser-verify`, including `references/scenarios.md` and `references/checklists.md`
 - `contribute`
+- `security-review`, including `references/checklist.md` and `references/security_scan.py`
 
 ## What changed in the copies
 
