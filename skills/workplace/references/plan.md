@@ -39,15 +39,15 @@ the ready-to-paste first prompt
 
 Every step is numbered and names exact file paths and commands, not intentions.
 
-## Create track (empty or new project)
+## Create track (empty or new web product)
 
-1. Copy the starter: `sh templates/init.sh <dir> "<name>"`, or copy `templates/starter/` into the repo.
-2. Run `sh verify.sh` and fix until it exits 0.
-3. Write `AGENTS.md`: layout, one convention per thing, commands, how to take an issue, how to verify, when to stop and ask, autonomy boundaries (what the agent may do alone and what needs human approval).
-4. Write `docs/security.md` (secrets, untrusted input, permissions, dependency policy) and `docs/CONSTRAINTS.md` (budgets: hooks, CI workflows, verify commands, MCP servers, project skills).
-5. Add one real failing test for the first feature, then make it pass; add one exemplar feature file in the repo's layout.
-6. Keep one verify command (`sh verify.sh`) and wire one CI workflow in `.github/workflows/` that runs lint, types, tests, acceptance and verification.
-7. Create `docs/feature-map.md`, `docs/mistakes.md`, `docs/decisions.md`, `docs/CONTEXT.md`; confirm a fresh clone passes `sh verify.sh`.
+Write the plan for the product; do not scaffold or initialise the repo here.
+
+1. **Product surface.** Name the product, its users, its primary web surface, the key routes and flows, and the first feature.
+2. **Chosen stack.** Record the recommended stack and why (one option with the tradeoff), with the exact commands the repo will use for `run`, `build`, `test`, `lint`, `format` and type check. Leave the stack as a decision for the loop; do not write framework files or an init step.
+3. **Trust environment.** List the exact files and steps to reach trust: `AGENTS.md` (layout, commands, autonomy, stop rules), `docs/security.md`, `docs/CONSTRAINTS.md`, `docs/CONTEXT.md`, `docs/decisions.md`, `docs/EXEMPLARS.md`, `docs/specs/README.md`, `docs/feature-map.md`, `docs/mistakes.md`, `docs/program.md`, the one `verify.sh` gate and one `.github/workflows/` CI job running lint, types, tests and acceptance.
+4. **Evidence plan.** Map each user flow to its risk tier and runtime proof: browser screenshots at 1440 and 390, short interaction video, console/network logs, accessibility and Core Web Vitals evidence, and the `check-evidence.sh` tier gate. No feature is done without its artifact.
+5. **Loop handoff.** State the first spec and its `ACCEPT:` command; hand off with the `grill-me` prompt below. The loop creates the files after the human approves the spec.
 
 ## Refactor track (existing project)
 
