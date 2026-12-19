@@ -3,6 +3,14 @@
 User-visible changes to this repo. Format follows Keep a Changelog; versions
 follow Semantic Versioning.
 
+## [0.1.9] - 2026-12-19
+
+### Changes
+
+- feat(release): support beta bump mapping and prerelease window (#34)
+- docs: add upstream gaps to TODO (#33)
+
+
 ## [0.1.8] - 2026-12-18
 
 ### Changes
