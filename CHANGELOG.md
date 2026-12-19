@@ -3,6 +3,13 @@
 User-visible changes to this repo. Format follows Keep a Changelog; versions
 follow Semantic Versioning.
 
+## [0.5.3] - 2026-12-19
+
+### Changes
+
+- feat(security-review): add security skill and deterministic scanner (#52)
+
+
 ## [0.5.2] - 2026-12-19
 
 ### Changes
