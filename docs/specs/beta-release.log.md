@@ -1,12 +1,12 @@
 # Beta release log
 
 Spec: `docs/specs/beta-release.md` (Status: ready)
-State: Phase 1 prerelease-support PR ready on `spec/beta-prerelease-support`; Open 1 is implemented locally on `spec/beta-runtime-contract` (`04dddfa`) and waits for this PR to merge first.
+State: prerelease-support merged as PR #34 (`ca32f4e`); Open 1 ready for PR on `spec/beta-runtime-contract` with `release:major`.
 
 ## PR prerelease-support — release bump mapping and prerelease window
 
-Branch: `spec/beta-prerelease-support` (includes approved planning baseline `12e05fd`).
-Release label: none (default patch, `v0.2.0` on merge under the new mapping).
+Branch: `spec/beta-prerelease-support` (merged in PR #34).
+Release label: none (default patch, `v0.1.9` on merge under the new mapping).
 Exemplar: none, asked — no exemplar row exists for release scripts; followed `scripts/next-version.sh` and `tests/release-test.sh`.
 
 ## Decisions
@@ -41,6 +41,49 @@ Findings fixed in one pass:
 Open findings: none.
 Human review: new bump label semantics and the promotion/prerelease workflow need human spot-check; model panel was one family.
 
+## PR Open 1 — Runtime surface driver contract and adapter fixture
+
+Branch: `spec/beta-runtime-contract` (based on merged main `ca32f4e`).
+Release label: `release:major`.
+budget: standard
+Exemplar: skill body -> `skills/verify/SKILL.md`; install smoke test -> `tests/install-test.sh`
+
+## Decisions
+
+- Surface boundary is an executable adapter protocol `surface/1` with verbs `describe`, `doctor`, `observe`, `act`, `evidence`, `cleanup` | `skills/verify/references/surface-driver.md`, `skills/verify/references/check-surface.py` | reversible yes
+- Probe must act on real state, doctor/observe must not mutate state, cleanup restores initial state | `skills/verify/references/check-surface.py:115-169` | reversible yes
+- No adapter -> `no driver` (exit 2); missing or invalid evidence -> `no runtime evidence` (exit 1); retained files confirmed by `check-evidence.sh` | `skills/verify/references/check-surface.py`, `skills/verify/references/check-evidence.sh` | reversible yes
+- One shared conformance fixture runs a CLI surface and a request/response API surface without network or new dependencies | `tests/surface-contract-test.sh`, `tests/fixtures/surfaces/` | reversible yes
+
+## Checks
+
+- Red: `sh tests/surface-contract-test.sh` -> exit 1, `0 passed, 3 failed`
+- Green: `sh tests/surface-contract-test.sh` -> exit 0, `10 passed, 0 failed`
+- Runtime CLI fixture: `python3 skills/verify/references/check-surface.py tests/fixtures/surfaces/cli_adapter.py --workdir /tmp/surface-cli-work --evidence-dir docs/evidence/beta-runtime-contract/cli` -> exit 0, `surface contract: PASS (surface=cli)`, evidence `docs/evidence/beta-runtime-contract/cli/cli-list.json` sha256 `deffbb8b...`
+- Runtime API fixture: same check with `api_adapter.py` -> exit 0, `surface contract: PASS (surface=api)`, evidence `docs/evidence/beta-runtime-contract/api/api-response.json` sha256 `2303c5a7...`
+- Evidence gate: `sh skills/verify/references/check-evidence.sh` -> exit 0, `runtime evidence: 2/2 artifact(s) retained`
+- Full gate: `sh verify.sh` -> exit 0
+- Spec ACCEPT `sh tests/beta-release-test.sh` -> not run yet; that script is added in the Phase 5 promotion PR per spec.
+
+## Review panel
+
+reviewer-a -> commandcode/deepseek/deepseek-v4.1-flash:low (unknown)
+reviewer-b -> commandcode/deepseek/deepseek-v4.1-flash:low (unknown)
+panel 2 reviewers, 1 family: cross-family panel was not met; both reviewer subagents resolved to the same configured model/deepseek family, not the declared reviewer-a Anthropic / reviewer-b Google roles.
+reviewer-a wall: 4m21s; tokens: unavailable
+reviewer-b wall: 2m0s; tokens: unavailable
+panel total wall: 6m21s; tokens: unavailable
+
+Findings fixed in one pass:
+- Spec/Standards: verify refusal was prose-only -> added `check-evidence.sh` behavioral refusal + tests.
+- Spec: multiline JSON rejected -> parse one JSON value with whitespace allowed.
+- Spec: fixtures did not show act state change / cleanup restore -> runner checks state before/after probe and cleanup; fixtures remove their state.
+- Spec: probe/cleanup contract wording aligned with runner checks.
+- Standards: duplicated ladder bullet and redundant screenshot rule removed; report example generalized.
+- Standards: fixture adapter duplication kept deliberately because the two surfaces must stay independent.
+Open findings: none.
+Human review: the new public contract `surface/1` and refusal rule should be spot-checked before merge; model panel was one family.
+
 ## Cost
 
 budget: standard
@@ -50,7 +93,7 @@ wall: not measured
 
 ## Resume
 
-Branch: `spec/beta-prerelease-support`
-Last green check: `sh tests/release-test.sh` (26/26) and `sh verify.sh` (exit 0)
-Next step: open PR with no release label, merge before Open 1; then rebase `spec/beta-runtime-contract` on main and open its PR with `release:major`.
+Branch: `spec/beta-runtime-contract`
+Last green check: after rebase `sh tests/surface-contract-test.sh` (10/10) and `sh verify.sh` (exit 0)
+Next step: open PR for Open 1 with `release:major`; after merge start Open 2 (`browser-verify` + runtime evidence) in its own PR with `release:major`.
 Open questions: none.
