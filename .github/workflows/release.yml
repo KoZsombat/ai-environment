@@ -8,9 +8,9 @@ on:
   workflow_dispatch:
     inputs:
       bump:
-        description: "patch, minor or major"
+        description: "patch, minor, major, release or stable"
         type: choice
-        options: [patch, minor, major]
+        options: [patch, minor, major, release, stable]
         default: patch
 
 permissions:
@@ -35,32 +35,32 @@ jobs:
           fetch-depth: 0
           ref: ${{ github.event_name == 'workflow_run' && github.event.workflow_run.head_sha || github.sha }}
 
-      - name: Choose the bump
-        id: bump
+      - name: Plan the release
+        id: plan
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -eu
-          skip_label=false
           if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
-            bump="${{ inputs.bump }}"
+            sh scripts/release-plan.sh workflow_dispatch "${{ inputs.bump }}" > /tmp/release-plan
           else
             sha="${{ github.event.workflow_run.head_sha }}"
-            labels=$(gh api "repos/${{ github.repository }}/commits/$sha/pulls" \
-              --jq '.[].labels[].name' 2>/dev/null || true)
-            bump=patch
-            printf '%s\n' "$labels" | grep -qx 'release:minor' && bump=minor || true
-            printf '%s\n' "$labels" | grep -qx 'release:major' && bump=major || true
-            printf '%s\n' "$labels" | grep -qx 'release:skip' && skip_label=true || true
+            gh api "repos/${{ github.repository }}/commits/$sha/pulls" \
+              --jq '.[].labels[].name' 2>/dev/null > /tmp/release-labels || true
+            sh scripts/release-plan.sh workflow_run < /tmp/release-labels > /tmp/release-plan
           fi
-          echo "bump=$bump" >> "$GITHUB_OUTPUT"
-          echo "skip_label=$skip_label" >> "$GITHUB_OUTPUT"
+          cat /tmp/release-plan
+          while IFS='=' read -r key value; do
+            case "$key" in
+              bump|next|skip_label|skip_prerelease) echo "$key=$value" >> "$GITHUB_OUTPUT" ;;
+            esac
+          done < /tmp/release-plan
 
       - name: Skip a release commit or release:skip PR
         id: release
         if: github.event_name == 'workflow_run'
         run: |
-          if [ "${{ steps.bump.outputs.skip_label }}" = "true" ]; then
+          if [ "${{ steps.plan.outputs.skip_label }}" = "true" ]; then
             echo "skip=true" >> "$GITHUB_OUTPUT"
           elif git log -1 --format=%s | grep -qE '^chore\(release\):'; then
             echo "skip=true" >> "$GITHUB_OUTPUT"
@@ -78,31 +78,24 @@ jobs:
             echo "skip=false" >> "$GITHUB_OUTPUT"
           fi
 
-      - name: Compute the version
-        id: version
-        run: |
-          next=$(sh scripts/next-version.sh "${{ steps.bump.outputs.bump }}")
-          echo "next=$next" >> "$GITHUB_OUTPUT"
-          echo "next=$next"
-
       - name: Skip when the tag exists
         id: exists
         run: |
-          if git rev-parse -q --verify "refs/tags/${{ steps.version.outputs.next }}" >/dev/null; then
+          if git rev-parse -q --verify "refs/tags/${{ steps.plan.outputs.next }}" >/dev/null; then
             echo "skip=true" >> "$GITHUB_OUTPUT"
           else
             echo "skip=false" >> "$GITHUB_OUTPUT"
           fi
 
       - name: Open and merge the release PR
-        if: steps.release.outputs.skip != 'true' && steps.head.outputs.skip != 'true' && steps.exists.outputs.skip != 'true'
+        if: steps.release.outputs.skip != 'true' && steps.head.outputs.skip != 'true' && steps.plan.outputs.skip_prerelease != 'true' && steps.exists.outputs.skip != 'true'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -eu
-          next="${{ steps.version.outputs.next }}"
+          next="${{ steps.plan.outputs.next }}"
           version=${next#v}
-          prev=$(git tag --list 'v*' --sort=-v:refname | head -n 1 || true)
+          prev=$(sh scripts/latest-version.sh || true)
           base="${{ github.event_name == 'workflow_run' && github.event.workflow_run.head_sha || github.sha }}"
           sh scripts/changelog-entry.sh "$prev" "$base" "$version" > /tmp/entry.md
           git config user.name "github-actions[bot]"
@@ -128,4 +121,8 @@ jobs:
           git fetch origin main
           git tag -a "$next" "$sha" -m "$next"
           git push origin "$next"
-          gh release create "$next" --title "$next" --notes-file /tmp/entry.md --verify-tag
+          if [ "${next#*-}" != "$next" ]; then
+            gh release create "$next" --title "$next" --notes-file /tmp/entry.md --verify-tag --prerelease
+          else
+            gh release create "$next" --title "$next" --notes-file /tmp/entry.md --verify-tag
+          fi
