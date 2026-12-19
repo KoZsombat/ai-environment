@@ -1,0 +1,10 @@
+{
+  "name": "ai-environment",
+  "version": "1",
+  "host": "omp",
+  "skills": "skills/",
+  "rules": "rules/global.md",
+  "commands": "commands/",
+  "hooks": "extras/omp/hooks/pre/guard.js",
+  "session_start": "scripts/session-start.sh"
+}

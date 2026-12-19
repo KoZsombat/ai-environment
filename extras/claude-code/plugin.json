@@ -1,0 +1,10 @@
+{
+  "name": "ai-environment",
+  "version": "1",
+  "host": "claude-code",
+  "skills": "skills/",
+  "rules": "rules/global.md",
+  "commands": "commands/",
+  "hooks": "extras/claude-code/hooks/pre/guard.js",
+  "session_start": "scripts/session-start.sh"
+}

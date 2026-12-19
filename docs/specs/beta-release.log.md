@@ -1,7 +1,7 @@
 # Beta release log
 
 Spec: `docs/specs/beta-release.md` (Status: ready)
-State: prerelease-support (#34), Open 1 (#36), Open 2 (#38), Open 3 (#40), Open 4 (#42), Open 5 (#44), Open 6 (#46), Open 7 (#48), Open 8 (#50), Open 10 (#52) merged; Open 11 skill validation ready on `spec/skill-validation` with `release:minor`.
+State: prerelease-support (#34), Open 1 (#36), Open 2 (#38), Open 3 (#40), Open 4 (#42), Open 5 (#44), Open 6 (#46), Open 7 (#48), Open 8 (#50), Open 10 (#52), Open 11 (#54) merged; Open 15 host distribution ready on `spec/host-distribution` with `release:minor`.
 
 ## PR prerelease-support — release bump mapping and prerelease window
 
@@ -174,9 +174,16 @@ Release label: `release:minor`.
 - Fixtures prove bad frontmatter/section/unlinked reference fail, wrong owner/floor fails; real skills pass.
 - Checks: `sh tests/skill-validation-test.sh` -> exit 0, `8 passed, 0 failed`; `sh verify.sh` -> exit 0.
 
+## PR Open 15 — host invocation metadata and distribution
+
+Branch: `spec/host-distribution` (based on merged main `5a35152`).
+Release label: `release:minor`.
+- Added omp and Claude Code plugin manifests, invocation metadata (explicit-only router, confirmed auto-route, user/model), generated slash-command wrappers one per skill, session-start script, npx wrapper and one-command host installer for omp/claude-code/plain.
+- Checks: manifests parity, wrapper counts, session-start, stub npx forwarding, all host installs; `sh tests/host-distribution-test.sh` -> exit 0, `9 passed, 0 failed`; `sh verify.sh` -> exit 0.
+
 ## Resume
 
-Branch: `spec/skill-validation`
-Last green check: `sh tests/skill-validation-test.sh` (8/8) and `sh verify.sh` (exit 0)
-Next step: open PR for Open 11 with `release:minor`; after merge start Open 15 (host invocation metadata and distribution) in its own PR with `release:minor`.
+Branch: `spec/host-distribution`
+Last green check: `sh tests/host-distribution-test.sh` (9/9) and `sh verify.sh` (exit 0)
+Next step: open PR for Open 15 with `release:minor`; after merge start Universal 1 (stack-neutral core invariant) in its own PR with `release:minor`.
 Open questions: none.
