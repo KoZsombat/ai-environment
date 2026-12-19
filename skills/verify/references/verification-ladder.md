@@ -81,7 +81,7 @@ For a performance number, [benchmark-checklist.md](benchmark-checklist.md) lists
 - The spec's `ACCEPT:` command.
 - Static checks the repo has: lint, typecheck, build, dependency graph.
 - The focused tests that cover the change, at the lowest useful layer.
-- The artifact itself: CLI or API with a real input; UI in a real browser with a screenshot or video.
+- The artifact itself: CLI or API with a real input; UI in a real browser with a screenshot or video. Drive it through the surface driver contract (`surface-driver.md`); no adapter is `no driver`, missing evidence is `no runtime evidence`, and neither passes silently.
 - A deeper rung only when the change is risky.
 
 ## What this skill does not own

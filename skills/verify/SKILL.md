@@ -13,7 +13,7 @@ Related: `code-review` (fallback: read the diff yourself in a separate pass)
 
 ## The ladder
 
-Run the rungs the change needs. Stop when the change is covered. The full menu is in [references/verification-ladder.md](references/verification-ladder.md).
+Run the rungs the change needs. Stop when the change is covered. The full menu is in [references/verification-ladder.md](references/verification-ladder.md). The runtime boundary is [references/surface-driver.md](references/surface-driver.md).
 
 1. **The spec's check.** The `ACCEPT:` command and any `Also:` checks in `docs/specs/<slug>.md`. If there is no spec, use the task's own acceptance check.
 2. **Static checks.** Lint, format, typecheck, compile, build, dependency graph. Run what the repo has; they are fast and deterministic.
@@ -28,6 +28,13 @@ Run the rungs the change needs. Stop when the change is covered. The full menu i
 5. **Nothing available.** Say so and propose the cheapest check to add. Do not invent one and do not skip silently.
 
 Not every change runs every rung. A typo gets lint and one focused test. A schema, a public API, an MCP tool or a UI flow gets the deeper rungs. Verification is where tokens belong when the change is risky.
+
+## Surface driver
+
+Drive through the stack-neutral contract in [references/surface-driver.md](references/surface-driver.md): run `references/check-surface.py <adapter>` with the project's Python, keep the evidence it prints, and confirm the claim with `references/check-evidence.sh <evidence...>`. Stack details stay in the adapter.
+
+- No adapter: report `no driver` on the runtime row and refuse to mark the change done; name the cheapest adapter to add.
+- Adapter fails or produces no evidence: report `no runtime evidence` and fail the rung; a claim with no runtime evidence is refused.
 
 ## Feature map
 
@@ -54,6 +61,8 @@ test     npm test             PASS   42 passed
 contract mcp tool list        PASS   3 tools, 1 real call
 runtime  GET /report.csv      PASS   200, 3 rows
 ui       screenshot.png       PASS   table renders, button works
+runtime  surface/1 conformance PASS   surface, evidence docs/evidence/<slug>/<file>
+no driver / no runtime evidence  REFUSED  runtime row cannot pass without it
 perf     benchmark            PASS   120ms -> 35ms
 map      check-feature-map    PASS   synced-at current
 ```
