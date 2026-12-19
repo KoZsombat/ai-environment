@@ -37,4 +37,4 @@ After writing the plan, stop. Show the plan path, the mode and the ready-to-past
 Grill me about docs/workplace-plan.md. Read that file first and turn it into a spec.
 ```
 
-The plan's `## Steps` carries the concrete create and refactor steps; do not execute them here. After approval the human pastes the prompt; the normal loop turns the plan into a spec and executes it.
+The plan's `## Steps` carries the concrete create and refactor steps; do not execute them here. After approval the human pastes the prompt; the normal loop turns the plan into a spec and executes it. A create plan hands off to a ground-up seed spec with per-task re-grill; 0-to-prod scaffolding stays out of scope.

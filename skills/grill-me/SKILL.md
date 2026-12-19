@@ -1,6 +1,6 @@
 ---
 name: grill-me
-description: Relentlessly interview me about a plan or design until every branch is resolved, then write docs/specs/<slug>.md. Use for non-trivial changes or when I say grill me.
+description: Relentlessly interview me about a plan or design until every branch is resolved, then write or update docs/specs/<slug>.md. Use for non-trivial changes, ground-up specs, task re-grills, or when I say grill me.
 ---
 
 # grill-me
@@ -8,6 +8,11 @@ description: Relentlessly interview me about a plan or design until every branch
 Turn a vague problem into a shared understanding, then one spec file. Do not write code. No praise, no preamble, no restating my request; if the plan is wrong, say so in the first line.
 
 > Adapted from [mattpocock/skills](https://github.com/mattpocock/skills/blob/7dd7987c1ed67ba8703b93955830fc755546ec21/skills/productivity/grilling/SKILL.md), MIT. Changes: merges the `grill-me` alias, asks and shows a change brief before it writes a local `docs/specs/` file, no runtime-specific invocation flags.
+
+## Scopes
+
+- **Seed spec** (new or empty project): ask only the constraints, outcome and first vertical slice; put later decisions under `## Deferred`, tied to a task. Open questions must still be empty before `ready`.
+- **Task re-grill** (existing spec): read the spec, log and code, ask only that task's deferred decisions, and update the same spec and log. If an answer changes scope or `ACCEPT`, stop for spec approval.
 
 ## Ask first
 
@@ -60,7 +65,7 @@ Wait for an explicit answer. "yes" accepts the brief and the recommendation. "ch
 ## Write the spec
 
 After the yes, write `docs/specs/<slug>.md`:
-Keep the template's section order even when the user supplies different labels: `## Change brief` first, then `## Problem`, then the rest. Every template heading is required: the brief is a four-line summary, never a replacement for `## Problem`. Before you finish, run `grep -n '^## ' docs/specs/<slug>.md` and confirm that order.
+Keep the template's section order even when the user supplies different labels: `## Change brief` first, then `## Problem`, then the rest. Every template heading is required except `## Deferred` (seed specs only): the brief is a four-line summary, never a replacement for `## Problem`. Before you finish, run `grep -n '^## ' docs/specs/<slug>.md` and confirm that order.
 
 ```markdown
 # <title>
@@ -96,6 +101,9 @@ Tracker: none | <url or issue key>
 - [ ] <small, verifiable on its own>
 - [ ] <...>
 
+## Deferred
+- task N: <decision to settle before task N>
+
 ## Verify
 ACCEPT: <one shell command that exits 0 when the outcome is true>
 Also: <project test command, manual step, screenshot>
@@ -110,6 +118,7 @@ Rules:
 - Start every spec as `Status: draft`. Set `Status: ready` only after I approve the spec itself, not the brief.
 - One `ACCEPT:` line at column 0. The loop runs it to decide done. At most 5 tasks.
 - `## Vocabulary` only when the repo uses a word in its own way.
+- `## Deferred` is optional and seed-spec only; each line names a task. Never put a required task decision in `## Open questions`.
 - Show the spec. Open questions must be empty before `ready`.
 
 ## Memory
@@ -123,6 +132,7 @@ Record each resolved term and decision in the same turn, opportunistically:
 ## Size it
 
 - Small (typo, one function, a todo app): 2 to 5 questions, 1 to 3 tasks, one `ACCEPT` command.
+- Ground-up seed spec: ask fewer questions (constraints and first slice), keep coarse tasks, and defer task decisions to re-grill; never guess a task's unresolved choice.
 - Larger: more questions, but still one verifiable check per task.
 - If the work depends on tests, structure or guardrails the repo does not have, say so and name the missing pieces: one verify command, one failing test, a declared autonomy level with its approval list, and a clean checkpoint. Do not pretend this interview creates them.
 

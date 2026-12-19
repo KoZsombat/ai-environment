@@ -13,9 +13,27 @@ const DESTRUCTIVE_CMD = /\b(rm|rmdir|del|erase|mv|dd|truncate|shred|format|mkfs|
 const ABS_PATH = /(?:[A-Za-z]:[\\/][^\s"'|;&)]+|~[\\/][^\s"'|;&)]+|\/[^\s"'|;&)]+)/g;
 const EVAL_SHELL = /\b(?:sh|exec|execSync|spawn|spawnSync|subprocess|os\.system)\s*\(|\bBun\.\$|\bchild_process\b/;
 
-// Anything externally visible or irreversible asks first in every profile.
+// Task-safe external actions the auto/yolo profile may run without a prompt.
+const AUTO_ALLOW = new Set([
+  "branch-push",
+  "gh-pr-create",
+  "gh-pr-edit",
+  "gh-pr-merge",
+  "gh-workflow-run",
+  "gh-api-write",
+]);
+
+// Pushes the auto profile always refuses, whatever UI is present.
+const AUTO_BLOCK = new Set([
+  "git-push-default",
+  "git-push-force",
+  "git-push-delete",
+  "git-push-tag",
+  "git-push-unspecified",
+]);
+
+// Anything externally visible or irreversible asks first in the normal profile.
 const APPROVALS = [
-  { id: "git-push", test: /\bgit\s+(?:-[Cc]\s+\S+\s+)*push\b/i },
   { id: "gh-pr-create", test: /\bgh\s+pr\s+create\b/i },
   { id: "gh-pr-edit", test: /\bgh\s+pr\s+edit\b/i },
   { id: "gh-pr-merge", test: /\bgh\s+pr\s+merge\b/i },
@@ -37,7 +55,12 @@ const APPROVALS = [
 ];
 
 const LABELS = {
-  "git-push": "git push",
+  "branch-push": "git push",
+  "git-push-default": "git push to main or master",
+  "git-push-force": "force push",
+  "git-push-delete": "remote branch delete",
+  "git-push-tag": "tag push",
+  "git-push-unspecified": "git push without an explicit branch",
   "gh-pr-create": "gh pr create",
   "gh-pr-edit": "gh pr edit",
   "gh-pr-merge": "gh pr merge",
@@ -108,12 +131,81 @@ function rmAbsolute(command) {
   return false;
 }
 
-function approval(command) {
-  for (const rule of APPROVALS) {
-    if (rule.test.test(command)) return rule.id;
+function cleanToken(token) {
+  return String(token)
+    .replace(/^[\s("'`]+/, "")
+    .replace(/[\s)"'`,;|&]+$/, "");
+}
+
+function classifyPushArgs(rest) {
+  const tokens = String(rest)
+    .trim()
+    .split(/\s+/)
+    .filter(Boolean)
+    .map(cleanToken)
+    .filter(Boolean);
+  const VALUE_OPTS = new Set(["-o", "--push-option", "--repo", "--receive-pack", "--exec"]);
+  const ALL_FLAGS = new Set(["--tags", "--follow-tags", "--mirror", "--all", "--branches", "--prune"]);
+  let force = false;
+  let del = false;
+  let tag = false;
+  let all = false;
+  const positional = [];
+
+  for (let i = 0; i < tokens.length; i++) {
+    const arg = tokens[i];
+    if (arg === "--") {
+      positional.push(...tokens.slice(i + 1));
+      break;
+    }
+    if (arg.startsWith("-") && arg !== "-") {
+      if (arg === "--force" || (/^-[A-Za-z]+$/.test(arg) && arg.slice(1).includes("f"))) force = true;
+      else if (arg === "--delete" || (/^-[A-Za-z]+$/.test(arg) && arg.slice(1).includes("d"))) del = true;
+      else if (ALL_FLAGS.has(arg)) {
+        if (arg === "--tags" || arg === "--follow-tags") tag = true;
+        else all = true;
+      }
+      if (VALUE_OPTS.has(arg)) i++;
+      continue;
+    }
+    positional.push(arg);
   }
-  if (rmAbsolute(command)) return "rm-absolute";
+
+  if (force) return "git-push-force";
+  if (del) return "git-push-delete";
+  if (tag) return "git-push-tag";
+  if (all) return "git-push-unspecified";
+  if (positional.length < 2) return "git-push-unspecified";
+
+  for (const ref of positional.slice(1)) {
+    if (ref.startsWith("+")) return "git-push-force";
+    if (ref.startsWith(":")) return "git-push-delete";
+    if (ref.startsWith("refs/tags/")) return "git-push-tag";
+    const dst = ref.includes(":") ? ref.slice(ref.lastIndexOf(":") + 1) : ref;
+    const branch = dst.replace(/^refs\/heads\//, "");
+    if (branch === "main" || branch === "master") return "git-push-default";
+    if (branch === "HEAD" || branch === "@" || branch === "") return "git-push-unspecified";
+  }
   return null;
+}
+
+function pushApprovals(command) {
+  const ids = [];
+  for (const segment of segments(command)) {
+    const match = /\bgit\s+(?:-[Cc]\s+\S+\s+)*push\b(.*)$/i.exec(segment);
+    if (!match) continue;
+    ids.push(classifyPushArgs(match[1]) ?? "branch-push");
+  }
+  return ids;
+}
+
+function approvals(command) {
+  const ids = pushApprovals(command);
+  for (const rule of APPROVALS) {
+    if (rule.test.test(command)) ids.push(rule.id);
+  }
+  if (rmAbsolute(command)) ids.push("rm-absolute");
+  return ids;
 }
 
 function result(action, rule, reason) {
@@ -137,7 +229,7 @@ export function decide(event = {}) {
   if (tool === "bash" || tool === "eval") {
     const command = String(tool === "eval" ? (input.code ?? input.script ?? input.command ?? "") : (input.command ?? ""));
 
-    if (tool === "eval" && EVAL_SHELL.test(command)) {
+    if (tool === "eval" && EVAL_SHELL.test(command) && profile === "normal") {
       return result("deny", "eval-shell", `guard: eval shell helper blocked: ${command} (rule: eval-shell)`);
     }
 
@@ -145,8 +237,17 @@ export function decide(event = {}) {
       return result("deny", "env-access", `guard: .env access blocked: ${command} (rule: env-access)`);
     }
 
-    const approvalId = approval(command);
-    if (approvalId) {
+    const approvalIds = approvals(command);
+    if (approvalIds.length > 0) {
+      const blockedId = profile === "auto" ? approvalIds.find((id) => AUTO_BLOCK.has(id)) : null;
+      if (blockedId) {
+        const label = LABELS[blockedId] ?? "command";
+        return result("deny", blockedId, `guard: ${label} blocked in auto: ${command} (rule: ${blockedId})`);
+      }
+      if (profile === "auto" && approvalIds.every((id) => AUTO_ALLOW.has(id))) {
+        return result("allow", "allow", "");
+      }
+      const approvalId = approvalIds[0];
       const action = ui ? "ask" : "deny";
       const label = LABELS[approvalId] ?? "command";
       return result(action, approvalId, `guard: ${label} needs approval: ${command} (rule: ${approvalId})`);

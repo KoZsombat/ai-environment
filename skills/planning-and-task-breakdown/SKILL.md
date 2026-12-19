@@ -79,6 +79,8 @@ Good: "user can create an account" (schema + endpoint + form), then "user can lo
 
 **Dependencies:** none, or one `Depends on: task:N` line per edge.
 
+**Re-grill:** task N when a `## Deferred` entry applies, otherwise none.
+
 **Files likely touched:**
 - `path`
 
@@ -87,7 +89,7 @@ Good: "user can create an account" (schema + endpoint + form), then "user can lo
 
 `Depends on: task:N` names another task by its 1-based index in the same spec, and edges point backwards only. The tracker resolves each to `Depends on: #<n>` on the child issue.
 
-Every task needs acceptance criteria and a verification step. A task that says "implement the feature" is not a task.
+Every task needs acceptance criteria and a verification step. A task that says "implement the feature" is not a task. Mark a task `Re-grill: task N` when a `## Deferred` entry applies; resolve it with a task-scoped interview before implementation.
 
 ## Step 6: Order and checkpoints
 

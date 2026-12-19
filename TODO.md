@@ -8,7 +8,7 @@ Feature addition from request to verified done in a high-trust workplace, with n
 
 ## Now
 
-Thirty skills: eighteen adapted from four MIT-licensed packs and twelve original. The set has no skill count cap; each skill still needs one job and a test.
+Thirty-two skills: eighteen adapted from four MIT-licensed packs and fourteen original. The set has no skill count cap; each skill still needs one job and a test. `ship` and `handoff` now cover post-PR watching/merge-gate and old-work takeover/cleanup; the bounded review loop lives in `code-review` and PR filing/comment rules in `loop/references/pr.md` and `contribute`.
 
 Shipped operating kit: the request-to-verified loop (`grill-me` → spec → `planning-and-task-breakdown` → `tdd`/`split-build`/`swarm` → `code-review` → `verify` → PR), `loop`, `auto-route`, notes-backed context, `workplace` plan-only generation, tracked specs, release automation, pre-commit + CI gate, eval harness, benchmark v2, guards and the starter.
 

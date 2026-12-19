@@ -18,18 +18,28 @@ Always denied, in every profile:
 - secret paths: `.env*`, `*.pem`, `*.key`, `id_rsa*`, `.npmrc`, `.netrc`, `credentials*`
 - shell access to `.env`
 
-Ask first (deny when headless):
+In the `normal` profile, ask first (deny when headless):
 
-- every `git push` (including `main`, `master`, agent branches, force-push and branch delete); `eval` shell helpers and approval-class commands; also `gh pr create`, `gh pr merge`, `gh release`
+- every `git push`, `eval` shell helpers and every approval-class command
+- `gh pr create`/`gh pr edit`/`gh pr merge`/`gh release`, `gh workflow run`, `gh api` writes
 - `npm publish`, `docker push`
 - `terraform apply|destroy`, `kubectl apply|delete`
 - migrations: `prisma migrate`, `alembic upgrade`, `flyway migrate`, `db-migrate up`
 - `rm -rf` with an absolute path
 - writes outside the project
 
-`git reset --hard` and other local destructive commands are denied in the
-`normal` profile and allowed in `auto`. No profile or environment variable
-downgrades the approval list.
+In the `auto` profile (`OMP_GUARD_PROFILE=auto`, `--yolo`, `--auto-approve` or
+`--approval-mode yolo`), allow without a prompt:
+
+- `eval` shell helpers (still scanned for secrets and the blocks below)
+- an explicit non-default branch `git push`, including `--force-with-lease`
+- `gh pr create`, `gh pr edit`, `gh pr merge`, `gh workflow run`, `gh api` writes
+
+Still denied in `auto`: pushes to `main`/`master`, plain `--force`, branch delete,
+tag push, and pushes without an explicit branch. Other approval-class commands and
+writes/destructive commands outside the project ask when a UI exists and block
+headless. `git reset --hard` and other local destructive commands inside the
+project are denied in `normal` and allowed in `auto`.
 
 The tests for both adapters are driven by `guard/fixtures/cases.jsonl`; add a
 JSON line there to lock in a new pattern, then run
@@ -63,7 +73,7 @@ The two approval profiles change permissions only; the shared `context.yml` over
 
 - `context` is loaded by both launchers: it sets `compaction.experimentalContextManagement: true` so the model keeps a persistent context note and recent tool units instead of the whole transcript, with no threshold cap. The agent refreshes the note after each result per `rules/global.md`.
 - `normal` is the global config plus the context overlay: `yolo` plus the existing `bash.patterns` and `restrictedFolders`. It asks before destructive and external commands, `eval`, and writes outside the project root.
-- `auto` sets `approvalMode: yolo`, empties `bash.patterns` except four env-dump denies, and empties `restrictedFolders`; it allows `eval` and subagents. It runs commits, deletes, installs and publishes without asking. It loads on top of the context overlay. The guard blocks `.env` and key material; writes outside the project root and destructive commands aimed outside ask when a UI exists and block otherwise.
+- `auto` sets `approvalMode: yolo`, empties `bash.patterns` except four env-dump denies, and empties `restrictedFolders`; it allows `eval` and subagents. It runs commits, deletes, installs, branch pushes and PR operations without asking. It loads on top of the context overlay. The guard blocks `.env` and key material, default-branch/history-rewrite pushes; writes outside the project root, destructive commands aimed outside and the remaining approval actions ask when a UI exists and block otherwise.
 
 Arrays replace rather than append, so `auto.yml` replaces the global patterns and folder list instead of extending them.
 
@@ -85,4 +95,4 @@ sh install.sh ~/.omp/agent/skills --no-omp
 
 Launch `omp-normal` for ask-first and `omp-auto` for no prompts. A plain `omp` keeps the global config without the context overlay. The launchers pass `--config` only for the kit's overlays, so they keep the installed skills and config instead of isolating a named profile.
 
-`omp-auto` exports `OMP_GUARD_PROFILE=auto`. The profile denies env dumps with four `bash.patterns`; the guard still blocks `.env` reads, key material and the approval list above. In auto, writes outside the project root and local destructive commands outside it ask when a UI exists; without one they are blocked.
+`omp-auto` exports `OMP_GUARD_PROFILE=auto`. The profile denies env dumps with four `bash.patterns`; the guard blocks `.env` reads, key material, default-branch/history-rewrite pushes and allows the task-safe actions above. In auto, writes outside the project root, destructive commands outside it and the remaining approval actions ask when a UI exists; without one they are blocked.

@@ -59,6 +59,7 @@ if [ -f "$SKILL" ]; then
   truth "workplace skill says only the plan is written" grep -qiE 'only .*docs/workplace-plan\.md|no file other than .*docs/workplace-plan\.md' "$SKILL"
   truth "workplace skill stops and shows the handoff prompt" grep -q 'Grill me about docs/workplace-plan.md. Read that file first and turn it into a spec.' "$SKILL"
   truth "workplace skill hands off to the loop" grep -qiE 'normal loop|hands off' "$SKILL"
+  truth "workplace skill hands create to seed spec and re-grill" grep -qiE 'seed spec.*re-grill|re-grill.*seed spec' "$SKILL"
   falsy "workplace skill has no creation or orchestration stages" grep -qiE '^## [2-8]\. (Idea|Interview|Plan|Distribute|Build|Lock|Orchestrate)|build the workplace|lock rules, skills|orchestrate single' "$SKILL"
   falsy "workplace skill links no removed references" grep -qE 'pipeline\.md|environment\.md|orchestration\.md|refactor\.md' "$SKILL"
 fi
@@ -79,6 +80,8 @@ if [ -f "$PLAN" ]; then
   done
   falsy "workplace plan create track does not scaffold or init" grep -qiE 'copy the starter|templates/init\.sh.*<dir>|sh templates/init' "$PLAN"
   truth "workplace plan create track is plan-only" grep -qi 'do not scaffold or initialise' "$PLAN"
+  falsy "workplace plan create track has no web-only heading" grep -q 'new web product' "$PLAN"
+  truth "workplace plan create track hands off to seed spec and re-grill" grep -qiE 'seed spec.*re-grill|re-grill.*seed spec' "$PLAN"
   for needle in 'audit' 'oracle' 'baseline'; do
     truth "workplace plan steps mention refactor term $needle" grep -qi "$needle" "$PLAN"
   done
@@ -105,7 +108,18 @@ if [ -f "$LOOP" ]; then
   for needle in 'docs/program.md' 'references/program.md' 'main thread is the orchestrator' 'heavy build/test lease'; do
     truth "loop skill mentions $needle" grep -q "$needle" "$LOOP"
   done
+  truth "loop re-grills before a deferred task" grep -qE 'Re-grill.*grill-me|grill-me.*Re-grill' "$LOOP"
 fi
+
+GRILL="$SKILLS/grill-me/SKILL.md"
+PLAN_SKILL="$SKILLS/planning-and-task-breakdown/SKILL.md"
+if [ -f "$GRILL" ]; then
+  truth "grill-me defines seed spec scope" grep -Fq '**Seed spec**' "$GRILL"
+  truth "grill-me defines task re-grill scope" grep -Fq '**Task re-grill**' "$GRILL"
+  truth "grill-me template has Deferred section" grep -q '^## Deferred$' "$GRILL"
+  truth "grill-me keeps Deferred out of open questions" grep -q 'Never put a required task decision in `## Open questions`' "$GRILL"
+fi
+truth "planning marks Re-grill tasks" grep -q 'Re-grill: task N' "$PLAN_SKILL"
 truth "loop program reference exists" test -f "$SKILLS/loop/references/program.md"
 truth "loop program check exists" test -f "$PROGRAM_CHECK"
 

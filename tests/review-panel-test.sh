@@ -145,6 +145,21 @@ else
   bad "loop does not name docs/specs/<slug>.log.md"
 fi
 
+# --- code-review links the bounded review loop after fixes.
+REVIEW_LOOP="$ROOT/skills/code-review/references/review-loop.md"
+if [ -f "$REVIEW_LOOP" ] && grep -qF 'review-loop.md' "$CODE_REVIEW" 2>/dev/null; then
+  ok "code-review links the review loop reference"
+else
+  bad "code-review does not link review-loop.md"
+fi
+for needle in 'Default: 2 rounds' 'VERDICT: APPROVE or CHANGES' 'Round 2+' 'scope'; do
+  if grep -qF "$needle" "$REVIEW_LOOP" 2>/dev/null; then
+    ok "review-loop names: $needle"
+  else
+    bad "review-loop missing: $needle"
+  fi
+done
+
 # --- verify.sh runs this check.
 if grep -qF 'tests/review-panel-test.sh' "$VERIFY" 2>/dev/null; then
   ok "verify.sh runs tests/review-panel-test.sh"

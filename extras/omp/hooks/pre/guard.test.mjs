@@ -79,3 +79,33 @@ test("ask shows the reason and the command to confirm", async () => {
     delete process.env.OMP_GUARD_PROFILE;
   }
 });
+
+test("omp yolo flags select the auto profile", async () => {
+  delete process.env.OMP_GUARD_PROFILE;
+  const base = process.argv.length;
+  try {
+    for (const extra of [["--yolo"], ["--auto-approve"], ["--approval-mode", "yolo"]]) {
+      process.argv.push(...extra);
+      try {
+        const allowed = await call({
+          cwd: "/work",
+          ui: false,
+          tool: "bash",
+          input: { command: "git push origin spec/foo" },
+        });
+        assert.equal(allowed, undefined);
+        const blocked = await call({
+          cwd: "/work",
+          ui: true,
+          tool: "bash",
+          input: { command: "git push origin main" },
+        });
+        assert.equal(blocked?.block, true);
+      } finally {
+        process.argv.length = base;
+      }
+    }
+  } finally {
+    process.argv.length = base;
+  }
+});

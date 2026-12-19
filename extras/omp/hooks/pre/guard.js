@@ -2,11 +2,22 @@
 // Copy to ~/.omp/agent/hooks/pre/guard.js with the shared policy at
 // ~/.omp/agent/guard/policy.js and restart omp.
 //
-// The policy lives in guard/policy.js; this file only maps its decisions onto
-// omp's hook protocol. OMP_GUARD_PROFILE selects normal|auto for the local
-// destructive cases; it never disables the approval class.
+// The policy lives in guard/policy.js; this file maps its decisions onto omp's
+// hook protocol and selects auto from OMP_GUARD_PROFILE or omp yolo flags.
 
 import { decide } from "../../../guard/policy.js";
+
+function runtimeAuto() {
+  if (process.env.OMP_GUARD_PROFILE === "auto") return true;
+  const argv = process.argv.slice(1);
+  for (let i = 0; i < argv.length; i++) {
+    const arg = argv[i];
+    if (arg === "--yolo" || arg === "--auto-approve") return true;
+    if (arg === "--approval-mode" && argv[i + 1] === "yolo") return true;
+    if (arg === "--approval-mode=yolo") return true;
+  }
+  return false;
+}
 
 export default function guard(pi) {
   pi.on("tool_call", async (event, ctx) => {
@@ -15,7 +26,7 @@ export default function guard(pi) {
       input: event.input || {},
       cwd: ctx.cwd,
       ui: Boolean(ctx.hasUI),
-      profile: process.env.OMP_GUARD_PROFILE === "auto" ? "auto" : "normal",
+      profile: runtimeAuto() ? "auto" : "normal",
     });
 
     if (decision.action === "allow") return;
