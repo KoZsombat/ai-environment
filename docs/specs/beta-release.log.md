@@ -1,7 +1,7 @@
 # Beta release log
 
 Spec: `docs/specs/beta-release.md` (Status: ready)
-State: prerelease-support (#34), Open 1 (#36), Open 2 (#38), Open 3 (#40), Open 4 (#42), Open 5 (#44), Open 6 (#46), Open 7 (#48), Open 8 (#50), Open 10 (#52), Open 11 (#54) merged; Open 15 host distribution ready on `spec/host-distribution` with `release:minor`.
+State: prerelease-support (#34), Open 1 (#36), Open 2 (#38), Open 3 (#40), Open 4 (#42), Open 5 (#44), Open 6 (#46), Open 7 (#48), Open 8 (#50), Open 10 (#52), Open 11 (#54), Open 15 (#56) merged; Universal 1 stack-neutral core ready on `spec/universal-core` with `release:minor`.
 
 ## PR prerelease-support — release bump mapping and prerelease window
 
@@ -181,9 +181,17 @@ Release label: `release:minor`.
 - Added omp and Claude Code plugin manifests, invocation metadata (explicit-only router, confirmed auto-route, user/model), generated slash-command wrappers one per skill, session-start script, npx wrapper and one-command host installer for omp/claude-code/plain.
 - Checks: manifests parity, wrapper counts, session-start, stub npx forwarding, all host installs; `sh tests/host-distribution-test.sh` -> exit 0, `9 passed, 0 failed`; `sh verify.sh` -> exit 0.
 
+## PR Universal 1 — stack-neutral core invariant
+
+Branch: `spec/universal-core` (based on merged main `3fc9eac`).
+Release label: `release:minor`.
+- Extended skill validator and `tests/skills-test.sh` framework token guard; core skills must name surfaces, not frameworks.
+- Fixture proves a framework rule added to a core skill fails validation; real core skills pass.
+- Checks: `sh tests/universal-core-test.sh` -> exit 0, `3 passed, 0 failed`; `sh verify.sh` -> exit 0.
+
 ## Resume
 
-Branch: `spec/host-distribution`
-Last green check: `sh tests/host-distribution-test.sh` (9/9) and `sh verify.sh` (exit 0)
-Next step: open PR for Open 15 with `release:minor`; after merge start Universal 1 (stack-neutral core invariant) in its own PR with `release:minor`.
+Branch: `spec/universal-core`
+Last green check: `sh tests/universal-core-test.sh` (3/3) and `sh verify.sh` (exit 0)
+Next step: open PR for Universal 1 with `release:minor`; after merge start Universal 2 (one surface contract, multiple adapters) in its own PR with `release:major`.
 Open questions: none.

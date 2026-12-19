@@ -10,7 +10,7 @@ RULES="$ROOT/rules/global.md"
 MAX_DESC_WORDS=35
 MAX_BODY_LINES=150
 MAX_RULE_LINES=20
-FORBIDDEN='disable-model-invocation|argument-hint|Claude Code|Codex|~/\\.|subagent_type|Skill tool|Task tool|TypeScript|React|Next\\.js|Tailwind|shadcn|pstack-models'
+FORBIDDEN='disable-model-invocation|argument-hint|Claude Code|Codex|~/\\.|subagent_type|Skill tool|Task tool|TypeScript|React|Next\\.js|Tailwind|shadcn|pstack-models|Vue|Angular|Django|Rails|Laravel|Flask|FastAPI|SwiftUI|Jetpack Compose'
 
 pass=0
 fail=0
