@@ -3,6 +3,13 @@
 User-visible changes to this repo. Format follows Keep a Changelog; versions
 follow Semantic Versioning.
 
+## [0.5.2] - 2026-12-19
+
+### Changes
+
+- feat(workplace): plan web product trust environment without scaffold (#50)
+
+
 ## [0.5.1] - 2026-12-19
 
 ### Changes
