@@ -3,6 +3,13 @@
 User-visible changes to this repo. Format follows Keep a Changelog; versions
 follow Semantic Versioning.
 
+## [0.6.1] - 2026-12-19
+
+### Changes
+
+- feat(verify): prove stack detection uses the repo's own tools (#62)
+
+
 ## [0.6.0] - 2026-12-19
 
 ### Changes
