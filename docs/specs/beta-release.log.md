@@ -1,7 +1,7 @@
 # Beta release log
 
 Spec: `docs/specs/beta-release.md` (Status: ready)
-State: prerelease-support merged as PR #34 (`ca32f4e`); Open 1 merged as PR #36 (`a660660`, release `v0.2.0`); Open 2 ready on `spec/browser-verify` with `release:major`.
+State: prerelease-support (#34), Open 1 (#36, `v0.2.0`), Open 2 (#38) merged; Open 3 guardrail pack ready on `spec/guardrails` with `release:major`.
 
 ## PR prerelease-support — release bump mapping and prerelease window
 
@@ -104,9 +104,20 @@ Exemplar: skill body -> `skills/verify/SKILL.md`; install smoke test -> `tests/i
 - Checks: `sh tests/browser-verify-test.sh` -> exit 0, `19 passed, 0 failed`; `sh verify.sh` -> exit 0.
 - Review: single-concern additive skill + tier gate; no open findings.
 
+## PR Open 3 — deterministic guardrail pack
+
+Branch: `spec/guardrails` (based on merged main `d21d85d`).
+Release label: `release:major`.
+budget: standard
+Exemplar: none, asked — no exemplar row for a reference check script; followed `skills/verify/references/check-surface.py` and shell fixture tests.
+
+- Added `skills/verify/references/guardrails.py`: secret scan, suppression allow-list, tautological-test detection, boundary-import lint, feature-map evidence check, owned-path escape, fix-agent-mistake guardrail requirement, stack detection without writing configs.
+- Fixtures `tests/fixtures/guardrails/{bad,good}` prove every rule fails on bad and passes on exemplar; `tests/guardrails-test.sh` registered in `verify.sh`.
+- Checks: `sh tests/guardrails-test.sh` -> exit 0, `15 passed, 0 failed`; `sh verify.sh` -> exit 0.
+
 ## Resume
 
-Branch: `spec/browser-verify`
-Last green check: `sh tests/browser-verify-test.sh` (19/19) and `sh verify.sh` (exit 0)
-Next step: open PR for Open 2 with `release:major`; after merge start Open 3 (guardrail pack) in its own PR with `release:major`.
+Branch: `spec/guardrails`
+Last green check: `sh tests/guardrails-test.sh` (15/15) and `sh verify.sh` (exit 0)
+Next step: open PR for Open 3 with `release:major`; after merge start Open 4 (commit/branch/PR conventions) in its own PR with `release:minor`.
 Open questions: none.
