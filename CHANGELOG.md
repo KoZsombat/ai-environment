@@ -3,6 +3,13 @@
 User-visible changes to this repo. Format follows Keep a Changelog; versions
 follow Semantic Versioning.
 
+## [0.6.0] - 2026-12-19
+
+### Changes
+
+- feat(verify): prove non-web surface adapters and forbid browser assumption (#60)
+
+
 ## [0.5.6] - 2026-12-19
 
 ### Changes
