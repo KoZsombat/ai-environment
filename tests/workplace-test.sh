@@ -74,9 +74,11 @@ if [ -f "$PLAN" ]; then
   truth "workplace plan says create mode covers an empty repo" grep -qiE 'create.*empty|empty.*create' "$PLAN"
   truth "workplace plan says refactor mode covers an existing repo" grep -qiE 'refactor.*existing|existing.*refactor' "$PLAN"
 
-  for needle in 'templates/init.sh' 'AGENTS.md' 'docs/security.md' 'docs/CONSTRAINTS.md' 'verify.sh' 'CI'; do
+  for needle in 'Product surface' 'Chosen stack' 'run' 'build' 'test' 'lint' 'AGENTS.md' 'docs/security.md' 'docs/CONSTRAINTS.md' 'verify.sh' 'CI' 'browser screenshots' 'Core Web Vitals' 'check-evidence.sh'; do
     truth "workplace plan steps mention $needle" grep -q "$needle" "$PLAN"
   done
+  falsy "workplace plan create track does not scaffold or init" grep -qiE 'copy the starter|templates/init\.sh.*<dir>|sh templates/init' "$PLAN"
+  truth "workplace plan create track is plan-only" grep -qi 'do not scaffold or initialise' "$PLAN"
   for needle in 'audit' 'oracle' 'baseline'; do
     truth "workplace plan steps mention refactor term $needle" grep -qi "$needle" "$PLAN"
   done

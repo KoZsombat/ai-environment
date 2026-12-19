@@ -1,7 +1,7 @@
 # Beta release log
 
 Spec: `docs/specs/beta-release.md` (Status: ready)
-State: prerelease-support (#34), Open 1 (#36), Open 2 (#38), Open 3 (#40), Open 4 (#42), Open 5 (#44), Open 6 (#46) merged; Open 7 contribute + refactor tooling ready on `spec/contribute` with `release:minor`.
+State: prerelease-support (#34), Open 1 (#36), Open 2 (#38), Open 3 (#40), Open 4 (#42), Open 5 (#44), Open 6 (#46), Open 7 (#48) merged; Open 8 workplace web planning path ready on `spec/workplace-plan` with `release:minor`.
 
 ## PR prerelease-support — release bump mapping and prerelease window
 
@@ -150,9 +150,17 @@ Release label: `release:minor`.
 - Added `scripts/doctor.py`: stack/baseline doctor, frozen-oracle hash check, owned-path escape check; fixture messy repo becomes green before issues open with oracle unchanged.
 - Checks: `sh tests/contribute-test.sh` -> exit 0, `15 passed, 0 failed`; `sh verify.sh` -> exit 0.
 
+## PR Open 8 — plan-only web product workplace path
+
+Branch: `spec/workplace-plan` (based on merged main `73b60e3`).
+Release label: `release:minor`.
+- Rewrote workplace create track for a new web product: product surface, chosen stack and exact commands, trust-environment files, evidence plan, loop handoff; no scaffold, init or framework files.
+- Updated `tests/workplace-test.sh` to prove plan-only web details and absence of scaffold/init conflict.
+- Checks: `sh tests/workplace-test.sh` -> exit 0, `80 passed, 0 failed`; `sh verify.sh` -> exit 0.
+
 ## Resume
 
-Branch: `spec/contribute`
-Last green check: `sh tests/contribute-test.sh` (15/15) and `sh verify.sh` (exit 0)
-Next step: open PR for Open 7 with `release:minor`; after merge start Open 8 (workplace web planning path) in its own PR with `release:minor`.
+Branch: `spec/workplace-plan`
+Last green check: `sh tests/workplace-test.sh` (80/80) and `sh verify.sh` (exit 0)
+Next step: open PR for Open 8 with `release:minor`; after merge start Open 10 (`security-review` skill) in its own PR with `release:minor`.
 Open questions: none.
