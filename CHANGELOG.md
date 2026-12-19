@@ -3,6 +3,13 @@
 User-visible changes to this repo. Format follows Keep a Changelog; versions
 follow Semantic Versioning.
 
+## [0.4.0] - 2026-12-19
+
+### Changes
+
+- feat(verify): add deterministic guardrail pack (#40)
+
+
 ## [0.3.0] - 2026-12-19
 
 ### Changes
