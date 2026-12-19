@@ -1,7 +1,7 @@
 # Beta release log
 
 Spec: `docs/specs/beta-release.md` (Status: ready)
-State: prerelease-support (#34), Open 1 (#36), Open 2 (#38), Open 3 (#40), Open 4 (#42), Open 5 (#44), Open 6 (#46), Open 7 (#48), Open 8 (#50), Open 10 (#52), Open 11 (#54), Open 15 (#56), Universal 1 (#58) merged; Universal 2 surface adapters ready on `spec/universal-surfaces` with `release:major`.
+State: prerelease-support (#34), Open 1 (#36), Open 2 (#38), Open 3 (#40), Open 4 (#42), Open 5 (#44), Open 6 (#46), Open 7 (#48), Open 8 (#50), Open 10 (#52), Open 11 (#54), Open 15 (#56), Universal 1 (#58), Universal 2 (#60) merged; Universal 3 stack detection ready on `spec/universal-stack` with `release:minor`.
 
 ## PR prerelease-support — release bump mapping and prerelease window
 
@@ -197,9 +197,16 @@ Release label: `release:major`.
 - Loop and surface-driver docs forbid assuming a browser or one surface; missing adapter reports no driver.
 - Checks: `sh tests/universal-surfaces-test.sh` -> exit 0, `4 passed, 0 failed`; `sh verify.sh` -> exit 0.
 
+## PR Universal 3 — detect and use the repo's stack
+
+Branch: `spec/universal-stack` (based on merged main `100f691`).
+Release label: `release:minor`.
+- Proved Python CLI and JS service fixtures pass through their own verify commands via doctor and stack detection without prescriptive kit configs; workplace plan records chosen stack/commands.
+- Checks: `sh tests/universal-stack-test.sh` -> exit 0, `9 passed, 0 failed`; `sh verify.sh` -> exit 0.
+
 ## Resume
 
-Branch: `spec/universal-surfaces`
-Last green check: `sh tests/universal-surfaces-test.sh` (4/4) and `sh verify.sh` (exit 0)
-Next step: open PR for Universal 2 with `release:major`; after merge start Universal 3 (detect the repo's stack, never prescribe) in its own PR with `release:minor`.
+Branch: `spec/universal-stack`
+Last green check: `sh tests/universal-stack-test.sh` (9/9) and `sh verify.sh` (exit 0)
+Next step: open PR for Universal 3 with `release:minor`; after merge open docs PR (no label) and then promotion PR with `release:release`.
 Open questions: none.
