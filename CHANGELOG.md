@@ -3,6 +3,13 @@
 User-visible changes to this repo. Format follows Keep a Changelog; versions
 follow Semantic Versioning.
 
+## [0.6.2] - 2026-12-19
+
+### Changes
+
+- docs: document webapp and OSS first path for beta (#64)
+
+
 ## [0.6.1] - 2026-12-19
 
 ### Changes
