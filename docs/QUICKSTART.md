@@ -3,6 +3,12 @@
 Five minutes, three runs: install the skills, use one skill alone, then use the
 loop. No network, no dependencies, and nothing to configure.
 
+## Start with your use case
+
+- **New web product:** use `workplace` to write the plan-only `docs/workplace-plan.md` (surface, chosen stack, trust steps, evidence plan), then `grill-me` and `loop`. Prove UI changes with `browser-verify` and the UI risk-tier evidence gate.
+- **Existing project or open-source PR:** run `contribute`; it reads the repo's own conventions, runs the baseline first, keeps the diff scoped and uses the repo's PR format. `doctor` checks baseline, frozen oracle and owned paths.
+- **Hosts:** `sh scripts/host-install.sh omp <dest>`, `claude-code <dest>` or `plain <dest>` installs one host package. omp is verified; Claude Code install + guard smoke are verified, role routing unverified; other Markdown hosts are plain-path.
+
 ## 1. Install
 
 From the repository root:

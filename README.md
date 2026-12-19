@@ -30,6 +30,12 @@ flowchart LR
 
 Small change? Skip the loop and name `tdd`, `code-review` or `verify` directly.
 
+## Start here: web app or open-source PR
+
+- **New web app:** run `workplace` to write the plan-only `docs/workplace-plan.md` (product surface, chosen stack and exact commands, trust-environment files, evidence plan) and hand it to `grill-me`/`loop`. `browser-verify` drives the real browser and captures 1440/390 screenshots, interaction video, console/network logs, accessibility tree, trace and Core Web Vitals; `check-evidence.sh --tier ui` refuses a claim without a visual plus log artifact.
+- **External open-source PR:** run `contribute`: read `CONTRIBUTING`, the PR template, CI config and commit history; run the repo's baseline before editing; keep the diff inside the issue; prove with the repo's own checks and evidence; open in the repo's format; fix CI/review comments without scope creep. The first external push/PR asks the human.
+- **Hosts:** omp is fully verified (skills, hooks, launchers, role routing). Claude Code install and guard smoke are verified; role routing is unverified. Other Markdown hosts use the plain-skills path and are unverified for role routing. Zero-network fallback stays `sh install.sh <dir>`.
+
 ## Results (2026-12-15)
 
 Real-model adherence, DeepSeek `deepseek-v4.1-flash`, n=11: **11/11**. The probe answered for every role.
