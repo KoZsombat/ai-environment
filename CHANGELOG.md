@@ -3,6 +3,13 @@
 User-visible changes to this repo. Format follows Keep a Changelog; versions
 follow Semantic Versioning.
 
+## [0.3.0] - 2026-12-19
+
+### Changes
+
+- feat(browser-verify): add browser evidence skill and risk-tier gate (#38)
+
+
 ## [0.2.0] - 2026-12-19
 
 ### Changes
