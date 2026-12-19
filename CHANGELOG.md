@@ -3,6 +3,13 @@
 User-visible changes to this repo. Format follows Keep a Changelog; versions
 follow Semantic Versioning.
 
+## [0.5.5] - 2026-12-19
+
+### Changes
+
+- feat(host): add plugin manifests, wrappers and host installer (#56)
+
+
 ## [0.5.4] - 2026-12-19
 
 ### Changes
