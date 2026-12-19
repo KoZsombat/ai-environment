@@ -1,0 +1,20 @@
+$ sh tests/skill-validation-test.sh
+ok    real skills pass structural validation
+ok    good fixture passes validation
+ok    bad frontmatter fails validation
+ok    missing section fails validation
+ok    unlinked reference fails validation
+ok    routing eval scores every owner pair against floor
+ok    score below floor fails routing eval
+ok    wrong owner positive fails routing eval
+
+8 passed, 0 failed
+exit=0
+
+$ sh verify.sh (tail)
+ℹ pass 5
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1541.324667
