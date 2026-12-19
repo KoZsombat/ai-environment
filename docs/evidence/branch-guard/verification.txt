@@ -1,0 +1,22 @@
+$ node --test extras/omp/hooks/pre/guard.test.mjs extras/claude-code/hooks/pre/guard.test.mjs
+✔ bad input still exits 0 with one JSON object (30.172667ms)
+✔ shared fixtures drive the omp adapter (2.643417ms)
+✔ ask blocks when the user refuses (0.095125ms)
+✔ ask shows the reason and the command to confirm (0.09475ms)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 5
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1647.164792
+exit=0
+
+$ sh verify.sh (tail)
+ℹ pass 5
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1623.608375
