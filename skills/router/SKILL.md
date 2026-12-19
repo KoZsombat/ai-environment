@@ -22,6 +22,8 @@ Name the user's goal, not the tool. Pick the one row whose trigger matches. If t
 | One agent writes code and a different agent writes the checks | `split-build` |
 | Independent slices need parallel workers | `swarm` |
 | A branch, PR or WIP needs review | `code-review` |
+| An open PR needs watching, fixes, base-drift handling or an explicitly granted merge | `ship` |
+| Someone else's PR or branch, or an old thread, needs takeover, modernization or cleanup | `handoff` |
 | A finished diff needs fresh adversaries | `interrogate` |
 | A decision is expensive to reverse | `debate` |
 | A failure, flake or surprise | `diagnosing-bugs` |

@@ -6,12 +6,12 @@
 
 **Grill a vague request into a spec. Approve it. One loop builds, tests, reviews and proves it.**
 
-A portable operating kit for AI coding agents: 30 plain `SKILL.md` skills, a spec-first loop, `docs/` memory, a deterministic gate and a real benchmark. It works with omp, Claude Code or a plain Markdown skills directory. No network install, no runtime lock-in.
+A portable operating kit for AI coding agents: 32 plain `SKILL.md` skills, a spec-first loop, `docs/` memory, a deterministic gate and a real benchmark. It works with omp, Claude Code or a plain Markdown skills directory. No network install, no runtime lock-in.
 
 **[Quickstart](docs/QUICKSTART.md) · [GitHub](https://github.com/KoZsombat/ai-environment) · [Exemplars](docs/EXEMPLARS.md) · [Roadmap](TODO.md)**
 
-![skills](https://img.shields.io/badge/skills-30-3fb950?style=flat-square)
-![reference files](https://img.shields.io/badge/reference%20files-29-3fb950?style=flat-square)
+![skills](https://img.shields.io/badge/skills-32-3fb950?style=flat-square)
+![reference files](https://img.shields.io/badge/reference%20files-30-3fb950?style=flat-square)
 ![runtime](https://img.shields.io/badge/runtime-any%20agent%20CLI-3fb950?style=flat-square)
 ![verified](https://img.shields.io/badge/verified-sh%20verify.sh-1f6feb?style=flat-square)
 
@@ -39,14 +39,14 @@ flowchart LR
 4. **`loop`** builds one task at a time with `tdd`. `split-build` puts the tests in a different model family; `swarm` fans out independent slices.
 5. **`code-review`** checks the diff on standards and spec; run `interrogate` or `debate` when the change warrants. A human reviews the stake-dependent subset.
 6. **`verify`** runs the `ACCEPT` command, the project's checks, then the real artifact.
-7. Done is `ACCEPT` exiting 0 plus a passing `verify`, not the agent saying so. The PR body is the proof; the loop stops at opening it.
+7. Done is `ACCEPT` exiting 0 plus a passing `verify`, not the agent saying so. The PR body is the proof; the loop stops at opening it unless you hand post-PR watching or an explicitly granted merge to `ship`.
 
 Small change? Skip the loop and name `tdd`, `code-review` or `verify` directly.
 
 ## Start here: web app or open-source PR
 
 - **New web app:** run `workplace` to write the plan-only `docs/workplace-plan.md` (product surface, chosen stack and exact commands, trust-environment files, evidence plan) and hand it to `grill-me`/`loop`. `browser-verify` drives the real browser and captures 1440/390 screenshots, interaction video, console/network logs, accessibility tree, trace and Core Web Vitals; `check-evidence.sh --tier ui` refuses a claim without a visual plus log artifact.
-- **External open-source PR:** run `contribute`: read `CONTRIBUTING`, the PR template, CI config and commit history; run the repo's baseline before editing; keep the diff inside the issue; prove with the repo's own checks and evidence; open in the repo's format; fix CI/review comments without scope creep. The first external push/PR asks the human.
+- **External open-source PR:** run `contribute`: read `CONTRIBUTING`, the PR template, CI config and commit history; run the repo's baseline before editing; keep the diff inside the issue; prove with the repo's own checks and evidence; open in the repo's format; fix CI/review comments without scope creep. The first external push/PR asks the human in the normal profile; auto/yolo allows task-safe pushes and PRs. Use `ship` to watch an open PR and `handoff` to resume an old PR or branch with credit intact.
 - **Hosts:** omp is fully verified (skills, hooks, launchers, role routing). Claude Code install and guard smoke are verified; role routing is unverified. Other Markdown hosts use the plain-skills path and are unverified for role routing. Zero-network fallback stays `sh install.sh <dir>`.
 
 ## Results (2026-12-15)
@@ -80,7 +80,7 @@ Say **grill me about \<feature\>**, answer the rounds, approve the spec, say **b
 
 On a normal request, `auto-route` checks the installed skills, shows the matching skill(s) with a one-line reason, waits for your yes unless you named the skills, then applies them. Every skill also runs when you name it:
 
-`grill me about X` -> `grill-me` · `plan this spec` -> `planning-and-task-breakdown` · `build task 2 test-first` -> `tdd` · `review this branch` -> `code-review` · `try to break this diff` -> `interrogate` · `does this work?` -> `verify` · `why is this failing?` -> `diagnosing-bugs` · `clean this prose` -> `unslop` · `this keeps happening` -> `retro` · `which skill do I use?` -> `router` · `plan a workplace for this repo for agents` -> `workplace`.
+`grill me about X` -> `grill-me` · `plan this spec` -> `planning-and-task-breakdown` · `build task 2 test-first` -> `tdd` · `review this branch` -> `code-review` · `try to break this diff` -> `interrogate` · `does this work?` -> `verify` · `why is this failing?` -> `diagnosing-bugs` · `watch and finish this PR` -> `ship` · `pick up or close an old PR or thread` -> `handoff` · `clean this prose` -> `unslop` · `this keeps happening` -> `retro` · `which skill do I use?` -> `router` · `plan a workplace for this repo for agents` -> `workplace`.
 
 ### Use it without installing
 
@@ -98,10 +98,11 @@ That is the working psychology: your decisions are signed, the agent prepares an
 
 ## Skills
 
-30 skills: 18 adapted from four MIT-licensed packs, 12 original. No skill count cap; add a skill only for a distinct job with a test.
+32 skills: 18 adapted from four MIT-licensed packs, 14 original. No skill count cap; add a skill only for a distinct job with a test.
 
 - **Spec and build:** `grill-me`, `in-your-own-words`, `planning-and-task-breakdown`, `tdd`, `split-build`, `swarm`, `bootstrap`, `workplace`, `contribute`, `prototype`, `domain-modeling`.
 - **Review and prove:** `code-review`, `interrogate`, `debate`, `verify`, `browser-verify`, `security-review`, `diagnosing-bugs`, `retro`, `create-verification-skill`.
+- **Delivery and handoff:** `ship`, `handoff`.
 - **Learn and write:** `research`, `teach`, `socratic-tutor`, `unslop`, `writing-for-agents`, `principles`.
 - **Run:** `loop`, `router`, `auto-route`, `agent-lab`.
 

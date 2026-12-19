@@ -74,6 +74,8 @@ At size 2, reviewer-a takes the Standards brief and reviewer-b takes the Spec br
 
 Each reviewer reports input tokens, output tokens and wall time. Print them per reviewer, then a `panel total` with the summed tokens and wall time. When the runtime does not expose tokens, print `tokens: unavailable`; never estimate tokens or wall time.
 
+After accepted findings are fixed, re-run the panel under the bounded budget in [references/review-loop.md](references/review-loop.md): default 2 rounds, stop on approval, and return to the human if review changes grow the PR.
+
 ## 5. Blast radius
 
 Listing the callers is not the check. Ask **what could break outside the diff**, and name **the one fact that makes the change safe**. Walk the failure path, then prove that fact at the cheapest level: a `file:line`, a script or test that calls the real code, or a repro in the running app.

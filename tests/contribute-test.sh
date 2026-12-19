@@ -21,7 +21,7 @@ if [ -f "$SKILL" ] && grep -q 'name: contribute' "$SKILL" && grep -q '^> Origina
 else
   bad "contribute skill missing"
 fi
-for token in 'CONTRIBUTING' 'PR template' 'commit' 'Baseline first' 'Minimal change' 'their format' 'reviewer comments' 'scope creep'; do
+for token in 'CONTRIBUTING' 'PR template' 'commit' 'Baseline first' 'Minimal change' 'their format' 'reviewer comments' 'scope creep' 'existing open PR' 'attribution' 'resolve a thread' 'REST'; do
   if grep -q "$token" "$SKILL"; then
     ok "contribute names: $token"
   else

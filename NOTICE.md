@@ -63,6 +63,7 @@ If you redistribute this skill set or a substantial part of it, keep this notice
 - Cindy Sridharan's testing taxonomy, as shown in the slide supplied with this repo. `skills/verify/references/verification-ladder.md` uses it as the menu of check types.
 - Lauren Tan, "All Code Is Slop (Except Mine)", AI Engineer CODE 2026. https://www.youtube.com/watch?v=O_zcc6Xl12g. The runtime-verification ladder, the feature map and the Chrome DevTools Protocol evidence path in `verify` and `code-review` are adapted from the talk.
 - Lauren Tan's mistake-to-check approach (pstack `correct` and `no-prose`, covered in Paul Kuo's article on turning agent mistakes into checks): the inverse pyramid and deterministic-gate ladder live in `retro`, `principles`, and the `workplace` references.
+- [t3dotgg/tstack](https://github.com/t3dotgg/tstack) at commit `b4260d887cf22bd26617cdf86847138577d46414` (MIT, Copyright (c) 2026 Theo Browne): the post-PR watching/fix/merge-gate flow in `ship`, old-work takeover/modernization/cleanup in `handoff`, the review-loop budget in `code-review/references/review-loop.md`, and the PR filing/comment attribution rules in `loop/references/pr.md` and `contribute` are independently written summaries of its skill ideas; no upstream code or prose was copied.
 - Stephen Toub, "Migrating the GitHub Copilot runtime to Rust, using Copilot", GitHub Blog, 2026-09-16. https://github.blog/ai-and-ml/generative-ai/migrating-the-github-copilot-runtime-to-rust-using-copilot/. The in-place refactor, oracle-protection and orchestration lessons in `workplace` are drawn from this account.
 - The loop/review/verify framing also draws on the four repos above.
 
@@ -80,6 +81,8 @@ If you redistribute this skill set or a substantial part of it, keep this notice
 - `browser-verify`, including `references/scenarios.md` and `references/checklists.md`
 - `contribute`
 - `security-review`, including `references/checklist.md` and `references/security_scan.py`
+- `ship`, including `scripts/pr_state.py`
+- `handoff`
 
 ## What changed in the copies
 

@@ -15,6 +15,8 @@ Compose the body in a temp file outside the repo and pass it with `--body-file`.
 
 Issue: #<n>
 
+Agent: <model name and harness, or unknown>
+
 ## Could break
 <the one place this can hurt: auth, data, API, UI, cost, consumers; and the rollback>
 
@@ -29,6 +31,8 @@ Issue: #<n>
 
 ![<the fact it proves>](https://raw.githubusercontent.com/<owner>/<repo>/<branch>/docs/evidence/<slug>/<file>)
 ```
+
+When no permanent test cleared the repo's testing bar, write `Tests kept: none` and show the proof instead.
 
 ## What
 
@@ -60,20 +64,30 @@ Embed images and the video with the branch's raw URL, never a relative path and 
 
 Capture evidence from seeded or fake data. No secrets, tokens, emails or customer data on screen. Review every file against its `Shows` row before attaching.
 
+## Title and attribution
+
+Titles usually become commit messages, so follow the repo's recent merged PR titles. Make the title one line that leads with why the change matters (for example `perf(server): cut websocket frame size by 70%`), not an implementation inventory. End the description with the model and harness that made the change: `Agent: <model name> in <harness>.` Use the harness name alone only when the model is not exposed, and write `Agent: unknown` when neither is known; never invent or substitute a model name.
+
 ## Opening it
 
-Push the branch, then open the PR with the temp file:
+Check for an existing open PR on the branch first: `gh pr list --state open --head <branch> --json number`. If one exists, edit its body from a temp file (`gh pr edit <n> --body-file <temp>`); do not open a duplicate. Preview the title, body, quoted text and attachments for secrets and private details.
+
+Push the branch, then open a real PR with the temp file:
 
 ```sh
 git push -u origin <branch>
 gh pr create --title '<one line>' --body-file <temp>
 ```
 
-Headless, print the exact `git push` and `gh pr create` commands and stop. Approval is required before either. Stop at opening the PR: no CI fixing, no review-comment handling, no merge.
+If `gh pr create` fails because the GraphQL rate limit is used up, open it through REST instead: `gh api repos/<owner>/<repo>/pulls -f title=<title> -f head=<branch> -f base=<base> -F body=@<temp>`. Edit through `gh api -X PATCH repos/<owner>/<repo>/pulls/<n> -F body=@<temp>`.
+
+Headless, print the exact `git push` and `gh pr create` commands and stop. The normal profile asks before either; an auto/yolo profile allows the task-safe branch push and PR creation. Stop at opening the PR unless the user asked to land it: post-PR watching/fixes and an explicitly granted merge belong to `ship`.
 
 ## Rules
 
 - Do not paste the diff as the body; show the change in plain language.
 - Do not claim a check passed that did not run.
 - Do not include secrets, tokens or personal data.
+- Check for an existing PR before creating one; never open a duplicate.
+- Use `Agent: <model> in <harness>` or `Agent: unknown`; never invent a model name.
 - One PR, one concern. If the diff mixes concerns, propose a split first.
