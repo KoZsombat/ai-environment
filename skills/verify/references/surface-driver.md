@@ -41,4 +41,4 @@ python3 references/check-surface.py <adapter> [--workdir <dir>] [--evidence-dir 
 - Exit 1 with `no runtime evidence` or another failure: the claim is refused until the artifact is driven and evidence is captured.
 - Before reporting done, confirm the retained files with `sh references/check-evidence.sh <evidence...>`; it exits non-zero with `no runtime evidence` when no non-empty artifact is present.
 
-The source repo's fixtures under `tests/fixtures/surfaces/` show a CLI adapter and a request/response API adapter passing the same conformance check.
+The source repo's fixtures under `tests/fixtures/surfaces/` show a CLI adapter and a request/response API adapter passing the same conformance check. Never assume a browser or a single surface; a missing adapter reports `no driver` instead of passing silently.

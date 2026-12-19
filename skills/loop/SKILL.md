@@ -63,7 +63,7 @@ When every task is ticked, run `code-review` on the diff since the spec started.
 
 ## 6. Verify
 
-Run `verify`. The spec's `ACCEPT` command comes first, then the project's own checks, then run the artifact and look. If it is absent, run the same ladder yourself. A green build is not evidence. For UI, capture 1440px and 390px. For a CLI or API, run it with a real input. If `ACCEPT` fails, return to step 4 with the failure. Review findings get one fix pass; a frozen-check dispute goes to the spec. If the fix needs a human decision, stop at Blocked.
+Run `verify`. The spec's `ACCEPT` command comes first, then the project's own checks, then run the artifact and look. If it is absent, run the same ladder yourself. A green build is not evidence. Runtime proof goes through the surface contract: never assume a browser or one surface; a missing adapter reports `no driver`. For UI, capture 1440px and 390px. For a CLI or API, run it with a real input. If `ACCEPT` fails, return to step 4 with the failure. Review findings get one fix pass; a frozen-check dispute goes to the spec. If the fix needs a human decision, stop at Blocked.
 
 ## 7. Done and PR
 

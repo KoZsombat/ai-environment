@@ -1,7 +1,7 @@
 # Beta release log
 
 Spec: `docs/specs/beta-release.md` (Status: ready)
-State: prerelease-support (#34), Open 1 (#36), Open 2 (#38), Open 3 (#40), Open 4 (#42), Open 5 (#44), Open 6 (#46), Open 7 (#48), Open 8 (#50), Open 10 (#52), Open 11 (#54), Open 15 (#56) merged; Universal 1 stack-neutral core ready on `spec/universal-core` with `release:minor`.
+State: prerelease-support (#34), Open 1 (#36), Open 2 (#38), Open 3 (#40), Open 4 (#42), Open 5 (#44), Open 6 (#46), Open 7 (#48), Open 8 (#50), Open 10 (#52), Open 11 (#54), Open 15 (#56), Universal 1 (#58) merged; Universal 2 surface adapters ready on `spec/universal-surfaces` with `release:major`.
 
 ## PR prerelease-support — release bump mapping and prerelease window
 
@@ -189,9 +189,17 @@ Release label: `release:minor`.
 - Fixture proves a framework rule added to a core skill fails validation; real core skills pass.
 - Checks: `sh tests/universal-core-test.sh` -> exit 0, `3 passed, 0 failed`; `sh verify.sh` -> exit 0.
 
+## PR Universal 2 — one surface contract, multiple non-web adapters
+
+Branch: `spec/universal-surfaces` (based on merged main `3bd0f6d`).
+Release label: `release:major`.
+- Proved CLI and API non-web surfaces pass the same `surface/1` conformance fixture; added missing-adapter `no driver` check.
+- Loop and surface-driver docs forbid assuming a browser or one surface; missing adapter reports no driver.
+- Checks: `sh tests/universal-surfaces-test.sh` -> exit 0, `4 passed, 0 failed`; `sh verify.sh` -> exit 0.
+
 ## Resume
 
-Branch: `spec/universal-core`
-Last green check: `sh tests/universal-core-test.sh` (3/3) and `sh verify.sh` (exit 0)
-Next step: open PR for Universal 1 with `release:minor`; after merge start Universal 2 (one surface contract, multiple adapters) in its own PR with `release:major`.
+Branch: `spec/universal-surfaces`
+Last green check: `sh tests/universal-surfaces-test.sh` (4/4) and `sh verify.sh` (exit 0)
+Next step: open PR for Universal 2 with `release:major`; after merge start Universal 3 (detect the repo's stack, never prescribe) in its own PR with `release:minor`.
 Open questions: none.
