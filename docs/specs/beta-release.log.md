@@ -1,7 +1,7 @@
 # Beta release log
 
 Spec: `docs/specs/beta-release.md` (Status: ready)
-State: prerelease-support (#34), Open 1 (#36), Open 2 (#38), Open 3 (#40), Open 4 (#42), Open 5 (#44), Open 6 (#46), Open 7 (#48) merged; Open 8 workplace web planning path ready on `spec/workplace-plan` with `release:minor`.
+State: prerelease-support (#34), Open 1 (#36), Open 2 (#38), Open 3 (#40), Open 4 (#42), Open 5 (#44), Open 6 (#46), Open 7 (#48), Open 8 (#50) merged; Open 10 security-review ready on `spec/security-review` with `release:minor`.
 
 ## PR prerelease-support — release bump mapping and prerelease window
 
@@ -158,9 +158,16 @@ Release label: `release:minor`.
 - Updated `tests/workplace-test.sh` to prove plan-only web details and absence of scaffold/init conflict.
 - Checks: `sh tests/workplace-test.sh` -> exit 0, `80 passed, 0 failed`; `sh verify.sh` -> exit 0.
 
+## PR Open 10 — security-review skill and scanner
+
+Branch: `spec/security-review` (based on merged main `5782822`).
+Release label: `release:minor`.
+- Added original `security-review` skill + checklist + deterministic scanner (secrets, SQL concatenation, shell injection, raw HTML sinks); counts updated to 30 skills / 12 original.
+- Checks: bad fixture fails all rules, fixed fixture passes; `sh verify.sh` -> exit 0 (`14 passed, 0 failed` on security test).
+
 ## Resume
 
-Branch: `spec/workplace-plan`
-Last green check: `sh tests/workplace-test.sh` (80/80) and `sh verify.sh` (exit 0)
-Next step: open PR for Open 8 with `release:minor`; after merge start Open 10 (`security-review` skill) in its own PR with `release:minor`.
+Branch: `spec/security-review`
+Last green check: `sh tests/security-review-test.sh` (14/14) and `sh verify.sh` (exit 0)
+Next step: open PR for Open 10 with `release:minor`; after merge start Open 11 (skill validation + routing eval) in its own PR with `release:minor`.
 Open questions: none.
