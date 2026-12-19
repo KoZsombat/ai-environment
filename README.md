@@ -102,7 +102,9 @@ Runs the skill budgets, install, model policy, change safety, review panel, retr
 
 ## Releases
 
-A green `verify` on `main` cuts the next **patch** release automatically: it prepends a generated `CHANGELOG.md` entry, tags `vX.Y.(Z+1)` and publishes the release. Add `release:minor` or `release:major` to the PR before merge for a bigger or real release, `release:skip` to merge without a release, or run `gh workflow run release.yml -f bump=minor|major`. Minor zeroes the patch; major zeroes both. The latest `vX.Y.Z` tag is the base; the changelog commit is `[skip ci]`, so it does not release itself.
+A green `verify` on `main` cuts the next release automatically: it prepends a generated `CHANGELOG.md` entry, tags the version and publishes the release. The latest `vX.Y.Z[-pre]` tag is the base; the changelog commit is `[skip ci]`, so it does not release itself.
+
+Release labels on the PR pick the bump: no label or `release:minor` bumps x.y.z+1; `release:major` bumps x.y+1.0 and zeroes z; `release:release` bumps x+1.0.0. `release:skip` merges without a release. While the latest tag is a prerelease, automatic release is suppressed; a promotion PR labeled `release:release` from the 0.x line cuts `v1.0.0-beta.1` automatically and publishes it as a prerelease. After graduation, cut stable `v1.0.0` with `gh workflow run release.yml -f bump=stable` (drops the prerelease suffix), then automatic releases resume. Manual dispatch accepts `patch|minor|major|release|stable`.
 
 ## Compared
 

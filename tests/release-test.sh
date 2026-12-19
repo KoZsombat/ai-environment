@@ -17,9 +17,20 @@ check() {
 }
 
 check "patch bumps the last number" "$(sh "$ROOT/scripts/next-version.sh" patch v1.2.3)" "v1.2.4"
-check "minor zeroes the last number" "$(sh "$ROOT/scripts/next-version.sh" minor v1.2.3)" "v1.3.0"
-check "major zeroes the middle and last" "$(sh "$ROOT/scripts/next-version.sh" major v1.2.3)" "v2.0.0"
+check "minor bumps the last number" "$(sh "$ROOT/scripts/next-version.sh" minor v1.2.3)" "v1.2.4"
+check "major bumps the middle number" "$(sh "$ROOT/scripts/next-version.sh" major v1.2.3)" "v1.3.0"
+check "release bumps the first number" "$(sh "$ROOT/scripts/next-version.sh" release v1.2.3)" "v2.0.0"
+check "release accepts a prerelease suffix" "$(sh "$ROOT/scripts/next-version.sh" release v0.7.2 beta.1)" "v1.0.0-beta.1"
+check "stable drops a prerelease suffix" "$(sh "$ROOT/scripts/next-version.sh" stable v1.0.0-beta.1)" "v1.0.0"
 check "no tags starts at v0.0.1" "$(sh "$ROOT/scripts/next-version.sh" patch v0.0.0)" "v0.0.1"
+if out=$(sh "$ROOT/scripts/next-version.sh" stable v1.2.3 2>&1); then
+  bad "stable accepted a plain tag"
+else
+  case "$out" in
+    *prerelease*) ok "stable refuses a tag without a prerelease suffix" ;;
+    *) bad "stable failure does not name prerelease: $out" ;;
+  esac
+fi
 
 tmp=$(mktemp -d)
 trap 'rm -rf "$tmp"' EXIT INT TERM
@@ -63,16 +74,110 @@ else
   bad "entry order is wrong"
 fi
 
-workflow="$ROOT/.github/workflows/release.yml"
-if grep -q 'release:skip' "$workflow" && grep -q 'skip_label' "$workflow"; then
-  ok "release workflow skips PRs labeled release:skip"
+# Behavioral release-plan tests in an isolated tag repository.
+plan_repo="$tmp/plan-repo"
+mkdir -p "$plan_repo"
+cd "$plan_repo"
+git init -q
+git config user.email test@example.com
+git config user.name test
+git commit --allow-empty -qm base
+git tag v0.7.2
+
+plan_run() {
+  printf '%s\n' "$@" | sh "$ROOT/scripts/release-plan.sh" workflow_run
+}
+has_line() {
+  printf '%s\n' "$1" | grep -qx "$2"
+}
+
+out=$(plan_run)
+if has_line "$out" 'bump=patch' && has_line "$out" 'next=v0.7.3'; then
+  ok "a plain PR plans a patch bump"
 else
-  bad "release workflow does not handle release:skip"
+  bad "plain PR plan: $out"
 fi
-if grep -q 'release:skip' "$ROOT/README.md"; then
-  ok "README documents release:skip"
+
+out=$(plan_run release:minor)
+if has_line "$out" 'bump=minor' && has_line "$out" 'next=v0.7.3'; then
+  ok "release:minor plans the patch bump"
 else
-  bad "README does not document release:skip"
+  bad "release:minor plan: $out"
+fi
+
+out=$(plan_run release:major)
+if has_line "$out" 'bump=major' && has_line "$out" 'next=v0.8.0'; then
+  ok "release:major plans the middle bump"
+else
+  bad "release:major plan: $out"
+fi
+
+out=$(plan_run release:release)
+if has_line "$out" 'bump=release' && has_line "$out" 'next=v1.0.0-beta.1'; then
+  ok "release:release from 0.x plans v1.0.0-beta.1"
+else
+  bad "release:release plan: $out"
+fi
+
+out=$(plan_run release:skip)
+if has_line "$out" 'skip_label=true'; then
+  ok "release:skip plans no release"
+else
+  bad "release:skip plan: $out"
+fi
+
+git tag v1.0.0-beta.1
+out=$(plan_run)
+if has_line "$out" 'skip_prerelease=true'; then
+  ok "automatic release is suppressed while a prerelease is latest"
+else
+  bad "prerelease suppression plan: $out"
+fi
+if [ "$(sh "$ROOT/scripts/latest-version.sh")" = "v1.0.0-beta.1" ]; then
+  ok "latest-version picks the prerelease while it is highest"
+else
+  bad "latest-version did not pick v1.0.0-beta.1"
+fi
+
+out=$(sh "$ROOT/scripts/release-plan.sh" workflow_dispatch stable)
+if has_line "$out" 'next=v1.0.0'; then
+  ok "manual stable dispatch drops the prerelease suffix"
+else
+  bad "stable dispatch plan: $out"
+fi
+
+if out=$(sh "$ROOT/scripts/release-plan.sh" workflow_dispatch patch 2>&1); then
+  bad "manual patch dispatch was accepted during a prerelease"
+else
+  case "$out" in
+    *prerelease*stable*) ok "manual non-stable dispatch is refused during a prerelease" ;;
+    *) bad "manual dispatch refusal text: $out" ;;
+  esac
+fi
+
+git tag v1.0.0
+if [ "$(sh "$ROOT/scripts/latest-version.sh")" = "v1.0.0" ]; then
+  ok "latest-version prefers stable over same-version prerelease"
+else
+  bad "latest-version did not pick stable v1.0.0"
+fi
+out=$(plan_run release:major)
+if has_line "$out" 'next=v1.1.0' && has_line "$out" 'skip_prerelease=false'; then
+  ok "automatic release resumes after stable v1.0.0"
+else
+  bad "post-stable plan: $out"
+fi
+
+workflow="$ROOT/.github/workflows/release.yml"
+if grep -q 'scripts/release-plan.sh' "$workflow" && grep -q -- '--prerelease' "$workflow"; then
+  ok "release workflow uses the release plan and marks prerelease releases"
+else
+  bad "release workflow does not use release-plan.sh or --prerelease"
+fi
+if grep -q 'release:release' "$ROOT/README.md" && grep -q 'x.y+1.0' "$ROOT/README.md" && grep -q 'release:skip' "$ROOT/README.md"; then
+  ok "README documents the new release mapping and release:skip"
+else
+  bad "README does not document the new release mapping"
 fi
 
 printf '%s passed, %s failed\n' "$pass" "$fail"
