@@ -1,8 +1,21 @@
+<div align="center">
+
+<img src="docs/assets/logo.svg" alt="ai-environment logo" width="72" height="72">
+
 # ai-environment
 
 **Grill a vague request into a spec. Approve it. One loop builds, tests, reviews and proves it.**
 
 A portable operating kit for AI coding agents: 30 plain `SKILL.md` skills, a spec-first loop, `docs/` memory, a deterministic gate and a real benchmark. It works with omp, Claude Code or a plain Markdown skills directory. No network install, no runtime lock-in.
+
+**[Quickstart](docs/QUICKSTART.md) · [GitHub](https://github.com/KoZsombat/ai-environment) · [Exemplars](docs/EXEMPLARS.md) · [Roadmap](TODO.md)**
+
+![skills](https://img.shields.io/badge/skills-30-3fb950?style=flat-square)
+![reference files](https://img.shields.io/badge/reference%20files-29-3fb950?style=flat-square)
+![runtime](https://img.shields.io/badge/runtime-any%20agent%20CLI-3fb950?style=flat-square)
+![verified](https://img.shields.io/badge/verified-sh%20verify.sh-1f6feb?style=flat-square)
+
+</div>
 
 ## The loop
 
