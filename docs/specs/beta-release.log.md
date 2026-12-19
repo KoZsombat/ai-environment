@@ -1,7 +1,7 @@
 # Beta release log
 
 Spec: `docs/specs/beta-release.md` (Status: ready)
-State: prerelease-support (#34), Open 1 (#36), Open 2 (#38), Open 3 (#40), Open 4 (#42), Open 5 (#44), Open 6 (#46), Open 7 (#48), Open 8 (#50), Open 10 (#52), Open 11 (#54), Open 15 (#56), Universal 1 (#58), Universal 2 (#60), Universal 3 (#62) merged; docs PR ready on `spec/beta-docs`.
+State: prerelease-support (#34), Open 1 (#36), Open 2 (#38), Open 3 (#40), Open 4 (#42), Open 5 (#44), Open 6 (#46), Open 7 (#48), Open 8 (#50), Open 10 (#52), Open 11 (#54), Open 15 (#56), Universal 1 (#58), Universal 2 (#60), Universal 3 (#62), docs (#64) merged; promotion PR ready on `spec/beta-promotion` with `release:release`.
 
 ## PR prerelease-support — release bump mapping and prerelease window
 
@@ -212,9 +212,16 @@ Release label: none (default patch bump).
 - TODO records beta.1 blockers merged, Open 16 + landing site as stable graduation gate, post-stable items.
 - Checks: `sh verify.sh` -> exit 0.
 
+## PR promotion — final v1.0.0-beta.1 gate
+
+Branch: `spec/beta-promotion` (based on merged main `e85ac94`).
+Release label: `release:release`.
+- Added `tests/beta-release-test.sh` verifying required beta artifacts, docs claims, skill/manifest/release/surface/guardrail checks and promotion plan from 0.x -> v1.0.0-beta.1; registered in `verify.sh`; all spec phase tasks ticked.
+- Checks: `sh tests/beta-release-test.sh` -> exit 0; `sh verify.sh` -> exit 0.
+
 ## Resume
 
-Branch: `spec/beta-docs`
-Last green check: `sh verify.sh` (exit 0)
-Next step: open PR for docs (no label); after merge open promotion PR with `release:release` to cut `v1.0.0-beta.1`.
+Branch: `spec/beta-promotion`
+Last green check: `sh tests/beta-release-test.sh` and `sh verify.sh` (exit 0)
+Next step: open promotion PR with `release:release`; merge cuts `v1.0.0-beta.1` and suppresses auto-release until stable graduation (landing site visual sign-off + one OSS PR approved/merged).
 Open questions: none.
