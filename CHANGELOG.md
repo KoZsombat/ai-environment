@@ -3,6 +3,13 @@
 User-visible changes to this repo. Format follows Keep a Changelog; versions
 follow Semantic Versioning.
 
+## [0.5.0] - 2026-12-19
+
+### Changes
+
+- feat(scripts): add landing loop for issue start and green gates (#46)
+
+
 ## [0.4.2] - 2026-12-19
 
 ### Changes
