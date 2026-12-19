@@ -3,6 +3,13 @@
 User-visible changes to this repo. Format follows Keep a Changelog; versions
 follow Semantic Versioning.
 
+## [0.5.4] - 2026-12-19
+
+### Changes
+
+- feat(scripts): validate skill structure and routing owner pairs (#54)
+
+
 ## [0.5.3] - 2026-12-19
 
 ### Changes
