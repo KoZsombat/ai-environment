@@ -2,7 +2,7 @@
 
 **Grill a vague request into a spec. Approve it. One loop builds, tests, reviews and proves it.**
 
-A portable operating kit for AI coding agents: 28 plain `SKILL.md` skills, a spec-first loop, `docs/` memory, a deterministic gate and a real benchmark. It works with omp, Claude Code or a plain Markdown skills directory. No network install, no runtime lock-in.
+A portable operating kit for AI coding agents: 29 plain `SKILL.md` skills, a spec-first loop, `docs/` memory, a deterministic gate and a real benchmark. It works with omp, Claude Code or a plain Markdown skills directory. No network install, no runtime lock-in.
 
 ## The loop
 
@@ -79,9 +79,9 @@ That is the working psychology: your decisions are signed, the agent prepares an
 
 ## Skills
 
-28 skills: 18 adapted from four MIT-licensed packs, 10 original. No skill count cap; add a skill only for a distinct job with a test.
+29 skills: 18 adapted from four MIT-licensed packs, 11 original. No skill count cap; add a skill only for a distinct job with a test.
 
-- **Spec and build:** `grill-me`, `in-your-own-words`, `planning-and-task-breakdown`, `tdd`, `split-build`, `swarm`, `bootstrap`, `workplace`, `prototype`, `domain-modeling`.
+- **Spec and build:** `grill-me`, `in-your-own-words`, `planning-and-task-breakdown`, `tdd`, `split-build`, `swarm`, `bootstrap`, `workplace`, `contribute`, `prototype`, `domain-modeling`.
 - **Review and prove:** `code-review`, `interrogate`, `debate`, `verify`, `browser-verify`, `diagnosing-bugs`, `retro`, `create-verification-skill`.
 - **Learn and write:** `research`, `teach`, `socratic-tutor`, `unslop`, `writing-for-agents`, `principles`.
 - **Run:** `loop`, `router`, `auto-route`, `agent-lab`.

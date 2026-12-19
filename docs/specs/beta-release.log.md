@@ -1,7 +1,7 @@
 # Beta release log
 
 Spec: `docs/specs/beta-release.md` (Status: ready)
-State: prerelease-support (#34), Open 1 (#36, `v0.2.0`), Open 2 (#38), Open 3 (#40), Open 4 (#42), Open 5 (#44) merged; Open 6 landing loop ready on `spec/landing-loop` with `release:major`.
+State: prerelease-support (#34), Open 1 (#36), Open 2 (#38), Open 3 (#40), Open 4 (#42), Open 5 (#44), Open 6 (#46) merged; Open 7 contribute + refactor tooling ready on `spec/contribute` with `release:minor`.
 
 ## PR prerelease-support — release bump mapping and prerelease window
 
@@ -142,9 +142,17 @@ Release label: `release:major`.
 - `tests/landing-test.sh` proves green lands, bad/one-way cannot, start creates worktree; registered in `verify.sh`.
 - Checks: `sh tests/landing-test.sh` -> exit 0, `9 passed, 0 failed`; `sh verify.sh` -> exit 0.
 
+## PR Open 7 — contribute skill and refactor doctor
+
+Branch: `spec/contribute` (based on merged main `ef6bd31`).
+Release label: `release:minor`.
+- Added original `contribute` skill (29 skills, 11 original; README/AGENTS/NOTICE/TODO and count tests updated).
+- Added `scripts/doctor.py`: stack/baseline doctor, frozen-oracle hash check, owned-path escape check; fixture messy repo becomes green before issues open with oracle unchanged.
+- Checks: `sh tests/contribute-test.sh` -> exit 0, `15 passed, 0 failed`; `sh verify.sh` -> exit 0.
+
 ## Resume
 
-Branch: `spec/landing-loop`
-Last green check: `sh tests/landing-test.sh` (9/9) and `sh verify.sh` (exit 0)
-Next step: open PR for Open 6 with `release:major`; after merge start Open 7 (contribute + refactor tooling) in its own PR with `release:minor`.
+Branch: `spec/contribute`
+Last green check: `sh tests/contribute-test.sh` (15/15) and `sh verify.sh` (exit 0)
+Next step: open PR for Open 7 with `release:minor`; after merge start Open 8 (workplace web planning path) in its own PR with `release:minor`.
 Open questions: none.

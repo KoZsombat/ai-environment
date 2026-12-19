@@ -78,6 +78,7 @@ If you redistribute this skill set or a substantial part of it, keep this notice
 - `bootstrap`, including the vendored `templates/starter/` and `templates/init.sh`
 - `workplace`, including `references/` and the starter gates it uses
 - `browser-verify`, including `references/scenarios.md` and `references/checklists.md`
+- `contribute`
 
 ## What changed in the copies
 

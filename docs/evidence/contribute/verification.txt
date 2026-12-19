@@ -1,0 +1,27 @@
+$ sh tests/contribute-test.sh
+ok    contribute skill exists with source line
+ok    contribute names: CONTRIBUTING
+ok    contribute names: PR template
+ok    contribute names: commit
+ok    contribute names: Baseline first
+ok    contribute names: Minimal change
+ok    contribute names: their format
+ok    contribute names: reviewer comments
+ok    contribute names: scope creep
+ok    doctor refuses a red baseline before issues open
+ok    doctor accepts the cleaned fixture baseline
+ok    oracle baseline verifies unchanged
+ok    frozen oracle test edit is refused
+ok    owned-path escape is refused
+ok    owned path passes
+
+15 passed, 0 failed
+exit=0
+
+$ sh verify.sh (tail)
+ℹ pass 5
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1641.348584
