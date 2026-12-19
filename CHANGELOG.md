@@ -3,6 +3,13 @@
 User-visible changes to this repo. Format follows Keep a Changelog; versions
 follow Semantic Versioning.
 
+## [0.2.0] - 2026-12-19
+
+### Changes
+
+- feat(verify): add surface driver contract and adapter fixture (#36)
+
+
 ## [0.1.9] - 2026-12-19
 
 ### Changes
