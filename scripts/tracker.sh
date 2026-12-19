@@ -32,7 +32,7 @@ starter=""
 TMP=""
 
 usage() {
-  printf '%s\n' "usage: sh scripts/tracker.sh <config|publish|seal|gate|tickets|fetch|resume> [args]" >&2
+  printf '%s\n' "usage: sh scripts/tracker.sh <config|publish|seal|gate|tickets|fetch|resume|start> [args]" >&2
   exit 2
 }
 
@@ -474,6 +474,13 @@ cmd_resume() {
   printf 'log: %s\n' "${log:-none}"
 }
 
+cmd_start() {
+  [ $# -eq 1 ] || usage
+  py=${PYTHON:-$(command -v python3 || command -v python || true)}
+  [ -n "$py" ] || die "python not found"
+  "$py" "$ROOT/scripts/landing.py" --root "$ROOT" start "$1"
+}
+
 command=${1:-}
 [ -n "$command" ] || usage
 shift || true
@@ -485,5 +492,6 @@ case "$command" in
   tickets) cmd_tickets "$@" ;;
   fetch) cmd_fetch "$@" ;;
   resume) cmd_resume "$@" ;;
+  start) cmd_start "$@" ;;
   *) usage ;;
 esac

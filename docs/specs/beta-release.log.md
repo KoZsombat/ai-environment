@@ -1,7 +1,7 @@
 # Beta release log
 
 Spec: `docs/specs/beta-release.md` (Status: ready)
-State: prerelease-support (#34), Open 1 (#36, `v0.2.0`), Open 2 (#38), Open 3 (#40), Open 4 (#42) merged; Open 5 branch-aware guard ready on `spec/branch-guard` with `release:major`.
+State: prerelease-support (#34), Open 1 (#36, `v0.2.0`), Open 2 (#38), Open 3 (#40), Open 4 (#42), Open 5 (#44) merged; Open 6 landing loop ready on `spec/landing-loop` with `release:major`.
 
 ## PR prerelease-support — release bump mapping and prerelease window
 
@@ -134,9 +134,17 @@ Release label: `release:major`.
 - Shared guard fixtures + both adapter suites updated; README and `docs/security.md` updated.
 - Checks: guard node tests -> exit 0; `sh verify.sh` -> exit 0.
 
+## PR Open 6 — landing loop
+
+Branch: `spec/landing-loop` (based on merged main `0650038`).
+Release label: `release:major`.
+- Added `scripts/landing.py` with issue branch/worktree start, gate evaluation (green required checks + retained evidence, refuse failing/missing/one-way), deterministic merged-PR sampling; wired `tracker.sh start`.
+- `tests/landing-test.sh` proves green lands, bad/one-way cannot, start creates worktree; registered in `verify.sh`.
+- Checks: `sh tests/landing-test.sh` -> exit 0, `9 passed, 0 failed`; `sh verify.sh` -> exit 0.
+
 ## Resume
 
-Branch: `spec/branch-guard`
-Last green check: guard tests and `sh verify.sh` (exit 0)
-Next step: open PR for Open 5 with `release:major`; after merge start Open 6 (landing loop) in its own PR with `release:major`.
+Branch: `spec/landing-loop`
+Last green check: `sh tests/landing-test.sh` (9/9) and `sh verify.sh` (exit 0)
+Next step: open PR for Open 6 with `release:major`; after merge start Open 7 (contribute + refactor tooling) in its own PR with `release:minor`.
 Open questions: none.
