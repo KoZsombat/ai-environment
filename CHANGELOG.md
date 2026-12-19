@@ -3,6 +3,13 @@
 User-visible changes to this repo. Format follows Keep a Changelog; versions
 follow Semantic Versioning.
 
+## [0.5.6] - 2026-12-19
+
+### Changes
+
+- feat(verify): enforce stack-neutral core skill invariant (#58)
+
+
 ## [0.5.5] - 2026-12-19
 
 ### Changes
