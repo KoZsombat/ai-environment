@@ -65,7 +65,7 @@ From `~/.omp/agent/config.yml`; the runtime routes by role, not by a single mode
 | --- | --- |
 | default | `commandcode/deepseek/deepseek-v4.1-flash` |
 | code | `commandcode/deepseek/deepseek-v4.1-flash` |
-| smol | `commandcode/deepseek/deepseek-v4.1-flash-fast` |
+| smol | `commandcode/recursive/flint-v1.0:free` |
 | slow | `commandcode/claude-sonnet-5-5:high` |
 | plan | `commandcode/google/gemini-4-carbon:high` |
 | review | `commandcode/claude-sonnet-5-5:high` |
@@ -73,7 +73,7 @@ From `~/.omp/agent/config.yml`; the runtime routes by role, not by a single mode
 | commit | `commandcode/deepseek/deepseek-v4.1-flash-fast` |
 | learn | `commandcode/claude-sonnet-5-5:high` |
 
-This is a snapshot of one machine. The routing policy above is the durable part; the model ids are perishable.
+Host aliases in the same `modelRoles` keep the union: `cheap` and `tiny` -> `commandcode/recursive/flint-v1.0:free`, `judge` -> `commandcode/stealth/glyph-cluster:free`, and `smol` -> `@cheap`. These are configured, not probed: model ids are perishable and callability needs the opt-in probe. The routing policy above is the durable part.
 
 ## Review panel
 
@@ -129,7 +129,7 @@ the app.
  role | family | model | effort | fallbacks | diversity_required
  default | DeepSeek | commandcode/deepseek/deepseek-v4.1-flash | standard | code | false
  code | DeepSeek | commandcode/deepseek/deepseek-v4.1-flash | standard | smol | false
- smol | DeepSeek | commandcode/deepseek/deepseek-v4.1-flash-fast | low | - | false
+ smol | Reflection | commandcode/recursive/flint-v1.0:free | low | - | false
  slow | Anthropic | commandcode/claude-sonnet-5-5:high | high | review | false
  review | Anthropic | commandcode/claude-sonnet-5-5:high | high | learn | false
  learn | Anthropic | commandcode/claude-sonnet-5-5:high | high | - | false

@@ -16,13 +16,12 @@ Turn a vague problem into a shared understanding, then one spec file. Do not wri
 
 ## Ask first
 
-Map the work as a design tree: every decision branches into the decisions that depend on it.
-
-Work the tree in **rounds**. The **frontier** is every decision whose prerequisites are settled: the questions you can ask now without guessing. Ask the whole frontier in one round, then wait for my answers before the next round.
+Map the work as a design tree: every decision branches into the decisions that depend on it. Work the tree in **rounds**. The **frontier** is every decision whose prerequisites are settled: the questions you can ask now without guessing. Ask the whole frontier in one round, then wait for my answers before the next round.
 
 - Number every question.
 - Give every question a recommended answer, worded so "yes" accepts it.
-- Use the runtime's structured question form when it offers one; otherwise print one numbered text block. Do not mix the two.
+- When the host exposes a structured question form, call it in every round: one form per round, one field per question, recommended option preselected. Never print the numbered block alongside it. Only a host with no form uses the numbered block.
+- The first round of a feature's first grill (not a task re-grill) includes Q1 for models: which models fill `implementer`, `test-author`, `reviewer-a` and `reviewer-b`, with resolved defaults from `models.md` and an override option. Record the answer in `## Decided` as `Models: implementer -> <model> (<family>); test-author -> ...; reviewer-a -> ...; reviewer-b -> ...`; task re-grills reuse it unless scope changes the roles.
 - A question whose answer depends on another open question belongs to a later round.
 
 ```text
@@ -86,6 +85,8 @@ Tracker: none | <url or issue key>
 
 ## Decided
 - <each decision, one line>
+- Models: implementer -> <model> (<family>); test-author -> <model> (<family>); reviewer-a -> <model> (<family>); reviewer-b -> <model> (<family>)
+- Cleanup: preauthorized (worktrees/branches, spec/log, evidence, scratch)
 - Exemplar: <pattern> -> <file>, or `Exemplar: none, asked`
 
 ## Non-goals
@@ -114,11 +115,11 @@ Also: <project test command, manual step, screenshot>
 
 Rules:
 
-- Keep the brief identical to the one I confirmed.
-- Start every spec as `Status: draft`. Set `Status: ready` only after I approve the spec itself, not the brief.
+- Keep the brief identical to the one I confirmed; start every spec as `Status: draft` and set `Status: ready` only after I approve the spec itself, not the brief.
 - One `ACCEPT:` line at column 0. The loop runs it to decide done. At most 5 tasks.
 - `## Vocabulary` only when the repo uses a word in its own way.
 - `## Deferred` is optional and seed-spec only; each line names a task. Never put a required task decision in `## Open questions`.
+- First grill records `Models:` and `Cleanup: preauthorized (worktrees/branches, spec/log, evidence, scratch)` in `## Decided`; a task re-grill reuses both unless scope, roles or items change.
 - Show the spec. Open questions must be empty before `ready`.
 
 ## Memory

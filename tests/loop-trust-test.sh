@@ -1,0 +1,92 @@
+#!/bin/sh
+# Loop trust fixes: grill ask format and model question, split-build dispatch,
+# final Evidence proof, cleanup consent/stages and uncapped context notes.
+# usage: sh tests/loop-trust-test.sh
+set -u
+
+ROOT=$(CDPATH= cd -- "$(dirname -- "$0")/.." && pwd)
+GRILL="$ROOT/skills/grill-me/SKILL.md"
+LOOP="$ROOT/skills/loop/SKILL.md"
+SPLIT="$ROOT/skills/split-build/SKILL.md"
+PR="$ROOT/skills/loop/references/pr.md"
+MODELS="$ROOT/models.md"
+RULES="$ROOT/rules/global.md"
+EXTRAS="$ROOT/extras/README.md"
+CONTEXT="$ROOT/docs/CONTEXT.md"
+SPECS="$ROOT/docs/specs/README.md"
+AGENTS="$ROOT/AGENTS.md"
+DECISIONS="$ROOT/docs/decisions.md"
+VERIFY="$ROOT/verify.sh"
+PROFILE="$ROOT/extras/omp/profiles/context.yml"
+
+pass=0
+fail=0
+
+ok()  { pass=$((pass + 1)); printf 'ok    %s\n' "$1"; }
+bad() { fail=$((fail + 1)); printf 'FAIL  %s\n' "$1"; }
+
+has_all() {
+  file=$1
+  shift
+  for needle in "$@"; do
+    grep -Fq -- "$needle" "$ROOT/$file" || return 1
+  done
+}
+
+has_none() {
+  file=$1
+  shift
+  for needle in "$@"; do
+    if grep -Fq -- "$needle" "$ROOT/$file"; then return 1; fi
+  done
+}
+
+truth() { label=$1; shift; if "$@" >/dev/null 2>&1; then ok "$label"; else bad "$label"; fi; }
+
+# grill-me: structured form every round, first-grill model question, cleanup consent.
+truth "grill-me requires the structured question form every round" has_all skills/grill-me/SKILL.md 'structured question form' 'every round'
+truth "grill-me forbids mixing the numbered block with a structured form" has_all skills/grill-me/SKILL.md 'Never print the numbered block alongside it'
+truth "grill-me first grill asks the model roles" has_all skills/grill-me/SKILL.md "first round of a feature's first grill" 'Q1 for models'
+for role in implementer test-author reviewer-a reviewer-b; do
+  truth "grill-me asks model for $role" grep -Fq -- "$role" "$GRILL"
+done
+truth "grill-me records Models in Decided" has_all skills/grill-me/SKILL.md 'Models: implementer -> <model> (<family>)'
+truth "grill-me records Cleanup consent in Decided" has_all skills/grill-me/SKILL.md 'Cleanup: preauthorized'
+truth "grill-me re-grills reuse the recorded models" has_all skills/grill-me/SKILL.md 'task re-grills reuse'
+
+# split-build: explicit host subagent dispatch and serial fallback.
+truth "split-build dispatches through the host subagent facility" has_all skills/split-build/SKILL.md "host's subagent facility"
+truth "split-build keeps the serial fresh-session fallback" has_all skills/split-build/SKILL.md 'two separate fresh sessions'
+truth "split-build keeps the one-family refusal fallback" has_all skills/split-build/SKILL.md 'only one model family'
+
+# loop: default split-build, printed reason, full Evidence, cleanup stages, lean context.
+truth "loop defaults split-build for every behavior-changing task" has_all skills/loop/SKILL.md 'every behavior-changing task' 'at least two families resolve'
+truth "loop drops the non-trivial split gate" has_none skills/loop/SKILL.md 'When the task is non-trivial, run'
+truth "loop prints resolution and fallback reason" has_all skills/loop/SKILL.md 'Print' 'reason' 'serial'
+truth "loop keeps swarm only for independent tasks" has_all skills/loop/SKILL.md 'independent tasks'
+truth "loop output has full Evidence block" has_all skills/loop/SKILL.md '## Evidence' 'raw output' 'artifact path' 'review panel'
+truth "loop waits for explicit good before PR" has_all skills/loop/SKILL.md 'explicit `good`'
+truth "loop records cleanup consent and local-only docs" has_all skills/loop/SKILL.md 'Cleanup: preauthorized' 'local-only' 'untracked'
+truth "loop keeps evidence as the PR-proof exception" has_all skills/loop/SKILL.md 'docs/evidence/<slug>/' 'PR-proof exception'
+truth "loop removes worktrees, merged branches and evidence post-merge" has_all skills/loop/SKILL.md 'post-merge' 'merged branches'
+truth "loop keeps context lean via note and subagents" has_all skills/loop/SKILL.md 'context note' 'few-line' 'raw output in the worker'
+truth "loop reads references on demand" has_all skills/loop/SKILL.md 'on demand'
+
+# pr.md: cleanup consent persisted in the PR body and evidence exception rule.
+truth "pr.md records cleanup consent" has_all skills/loop/references/pr.md 'Cleanup: preauthorized'
+truth "pr.md keeps evidence committed until post-merge" has_all skills/loop/references/pr.md 'committed exception' 'post-merge cleanup'
+
+# Docs and contracts.
+truth "docs/specs README describes local-only loop docs and evidence exception" has_all docs/specs/README.md 'untracked' 'docs/evidence/<slug>/' 'local'
+truth "CONTEXT defines first grill, local workflow docs and evidence exception" has_all docs/CONTEXT.md 'first grill' 'local workflow docs' 'evidence exception'
+truth "AGENTS carries local workflow state and evidence exception" has_all AGENTS.md 'local' 'docs/evidence/<slug>/'
+truth "decisions record the cleanup, model and context choices" has_all docs/decisions.md 'first-grill consent' 'first-grill model-role question' 'notes-backed context'
+truth "extras README says global config enables notes for plain omp" has_all extras/README.md 'experimentalContextManagement' 'global config'
+truth "models.md snapshot lists live roles" has_all models.md '| review |' '| learn |' '| commit |'
+truth "models.md mentions host aliases" has_all models.md 'cheap' 'tiny' 'judge'
+truth "context overlay still has no threshold cap" has_none extras/omp/profiles/context.yml 'thresholdPercent' 'thresholdTokens'
+truth "rules stay at 20 lines or fewer and name context note" sh -c "test \$(wc -l < '$RULES') -le 20 && grep -Fq 'context note' '$RULES'"
+truth "verify.sh runs the loop trust test" has_all verify.sh 'tests/loop-trust-test.sh'
+
+printf '\n%s passed, %s failed\n' "$pass" "$fail"
+[ "$fail" -eq 0 ]

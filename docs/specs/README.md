@@ -20,4 +20,4 @@ a cache: `sh scripts/tracker.sh fetch <n>` rebuilds it. `tracker: none` in `docs
 
 ## Retention
 
-Delete a done spec after its PR merges. `sh scripts/prune-specs.sh` lists done specs; add `--delete` to remove each spec and its log. Keep the decision in `docs/decisions.md` if it changes policy.
+During an active loop the spec, log and scratch are local-only untracked workflow docs. Commits hold code and tests, plus `docs/evidence/<slug>/` as the committed PR-proof exception so raw URLs resolve in the PR. After the user says `good` and before PR creation, delete the local spec, log and scratch (`sh scripts/prune-specs.sh --delete` or `rm -f`); the PR body carries the cleanup consent and the resume after cleanup. After the PR merges and with that recorded consent, the post-merge cleanup commit removes `docs/evidence/<slug>/` and any remaining tracked spec/log; `sh scripts/prune-specs.sh` lists done specs and `--delete` removes each spec and log. Existing tracked specs keep this post-merge path. Keep the decision in `docs/decisions.md` if it changes policy.

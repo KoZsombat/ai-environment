@@ -71,7 +71,7 @@ Remove the installed files to disable a guard.
 
 The two approval profiles change permissions only; the shared `context.yml` overlay changes context handling in both launchers; skills, rules, models and MCP stay shared.
 
-- `context` is loaded by both launchers: it sets `compaction.experimentalContextManagement: true` so the model keeps a persistent context note and recent tool units instead of the whole transcript, with no threshold cap. The agent refreshes the note after each result per `rules/global.md`.
+- `context` is loaded by both launchers and the same `compaction.experimentalContextManagement: true` is set in the global config (`~/.omp/agent/config.yml`), so plain `omp` also keeps a persistent context note and recent tool units instead of the whole transcript, with no threshold cap. The agent refreshes a few-line note after each result per `rules/global.md`.
 - `normal` is the global config plus the context overlay: `yolo` plus the existing `bash.patterns` and `restrictedFolders`. It asks before destructive and external commands, `eval`, and writes outside the project root.
 - `auto` sets `approvalMode: yolo`, empties `bash.patterns` except four env-dump denies, and empties `restrictedFolders`; it allows `eval` and subagents. It runs commits, deletes, installs, branch pushes and PR operations without asking. It loads on top of the context overlay. The guard blocks `.env` and key material, default-branch/history-rewrite pushes; writes outside the project root, destructive commands aimed outside and the remaining approval actions ask when a UI exists and block otherwise.
 
@@ -93,6 +93,6 @@ cp extras/omp/hooks/pre/guard.js ~/.omp/agent/hooks/pre/guard.js
 sh install.sh ~/.omp/agent/skills --no-omp
 ```
 
-Launch `omp-normal` for ask-first and `omp-auto` for no prompts. A plain `omp` keeps the global config without the context overlay. The launchers pass `--config` only for the kit's overlays, so they keep the installed skills and config instead of isolating a named profile.
+Launch `omp-normal` for ask-first and `omp-auto` for no prompts. A plain `omp` uses the global config, which also enables the notes-backed context; the launchers pass `--config` only for the kit's overlays, so they keep the installed skills and config instead of isolating a named profile.
 
 `omp-auto` exports `OMP_GUARD_PROFILE=auto`. The profile denies env dumps with four `bash.patterns`; the guard blocks `.env` reads, key material, default-branch/history-rewrite pushes and allows the task-safe actions above. In auto, writes outside the project root, destructive commands outside it and the remaining approval actions ask when a UI exists; without one they are blocked.

@@ -18,12 +18,13 @@ Current gaps and open work are in `TODO.md`.
 
 - Verify, then speak: command + exit code, `file:line`, a number, or "I did not check". A green build is not evidence.
 - Non-trivial task and no spec: restate, interview, then write `docs/specs/<slug>.md` with one `ACCEPT:` command. No code before that acceptance check.
-- State lives in `docs/` and git, never in chat. One spec per feature; several ready specs may share a session through the main orchestrator using `docs/program.md` and `sh scripts/program-check.sh`.
+- Workflow state lives in `docs/`, never in chat: an active loop's spec, log and scratch stay local and untracked, are deleted after the user's explicit good before the PR, and the PR body is the resume; commits hold code, tests and the `docs/evidence/<slug>/` PR-proof exception. One spec per feature; several ready specs may share a session through the main orchestrator using `docs/program.md` and `sh scripts/program-check.sh`.
 - Done is the `ACCEPT:` command exiting 0 plus `sh verify.sh`.
 - Test-first at the agreed seam; never edit a test to pass; never skip or weaken a check.
 - Checks beat prose. A repeated mistake becomes the strongest gate that prevents it: architecture, type, lint, test, hook, then docs.
 - Shortest complete diff; keep existing patterns; no new dependencies without asking; no drive-by refactors.
 - Irreversible or externally visible actions (deploy, send, delete, publish, push, open PR, merge, force-push): ask the user before every action; never push directly to `main` or `master`; never bypass approval gates with `eval`, shell helpers or environment variables; run commands through `bash` so the guard sees them; keep one PR per task.
+- Loop cleanup needs recorded first-grill consent; after the PR merges, remove worktrees, merged branches, `docs/evidence/<slug>/` and any remaining spec/log in a post-merge cleanup commit, never pushing `main`/`master`.
 - Work in a git worktree and branch per task; commit under the user's configured identity (`KoZsombat <csumpicsumi@gmail.com>`). Never create or configure a fake git user.
 - Before a PR: review the diff, run `sh verify.sh`, then open one PR with the `loop` PR template.
 - Secrets never enter a prompt or a file. Never read `.env*`, `*.pem`, `*.key`, `id_rsa*`, `.npmrc`, `.netrc` or `credentials*`; redact.

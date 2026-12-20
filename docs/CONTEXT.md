@@ -8,7 +8,7 @@
 | reference | a file under a skill that loads only when the skill points at it | an unlinked reference is dead weight |
 | spec | `docs/specs/<slug>.md`, starts `Status: draft`, approved with `Status: ready` and one `ACCEPT:` command | no acceptance check, no build |
 | change brief | four plain-language lines shown before a spec is written: problem, current behavior, proposed approach, what could break | "yes" confirms understanding, not implementation; the spec still needs its own approval |
-| loop | the interactive path from vague request to verified done | not a shell script; state lives in `docs/specs/` |
+| loop | the interactive path from vague request to verified done | not a shell script; state lives in local workflow docs during the run and the PR body after cleanup |
 | gate | a deterministic check that fails on a real mistake | prose is a suggestion, not a gate |
 | adapted | copied from an upstream repo, with source line, commit and license | the source line is part of the contract |
 | original | written for this repo | still needs evidence and a source line |
@@ -25,6 +25,9 @@
 | release label | PR label derived from a TODO item's `Release:` tag; `major` bumps x.y+1.0, `minor`/default bumps x.y.z+1, `release` bumps x+1.0.0 | not semantic-version order: `release` is the one that bumps the first number |
 | seed spec | a ground-up spec that fixes only constraints, outcome and the first vertical slice, with later decisions under `## Deferred` tied to tasks | not a full architecture; `## Open questions` still stays empty before `ready` |
 | re-grill | one bounded, task-scoped `grill-me` round before a task marked `Re-grill` | not a second spec and not a re-run of the whole design tree |
+| first grill | the first interview round for a new feature/spec; it asks the model roles and records `Models:` and `Cleanup:` in `## Decided` | not a task re-grill; re-grills reuse the recorded models and cleanup consent |
+| local workflow docs | spec, log and scratch kept untracked in the worktree during the loop, deleted after an explicit `good` before the PR; commits carry code, tests and the evidence exception | not git state after cleanup; the PR body is the resume |
+| evidence exception | `docs/evidence/<slug>/` committed with the PR so raw URLs resolve, then removed in the post-merge cleanup commit | not local scratch; it is the one proof artifact kept until merge |
 
 ## Boundaries
 
