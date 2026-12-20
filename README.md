@@ -126,7 +126,7 @@ Adapted copies with local edits: `code-review`, `create-verification-skill`, `di
 
 ## What it writes
 
-`docs/specs/<slug>.md` (the spec and task list), `<slug>.log.md` (what the loop did and left for next time), `CONTEXT.md`, `decisions.md`, `mistakes.md`, `program.md` (the multi-feature orchestrator table), an optional `feature-map.md`, and `workplace-plan.md` (the plan `workplace` writes for approval, then hands off to `grill-me`/`loop` to execute). Files appear when there is something to write. The spec and log are the handoff.
+`docs/specs/<slug>.md` (the spec and task list), `<slug>.log.md` (what the loop did and left for next time), `CONTEXT.md`, `decisions.md`, `mistakes.md`, `program.md` (the multi-feature orchestrator table), an optional `feature-map.md`, and `workplace-plan.md` (the plan `workplace` writes for approval, then hands off to `grill-me`/`loop` to execute). Files appear when there is something to write. During an active loop the spec, log and scratch are local-only and deleted after the user's `good` before the PR; `docs/evidence/<slug>/` is the committed PR-proof exception and the PR body carries the resume after cleanup.
 
 ## The gate
 

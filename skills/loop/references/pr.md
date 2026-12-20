@@ -17,6 +17,8 @@ Issue: #<n>
 
 Agent: <model name and harness, or unknown>
 
+Cleanup: preauthorized (worktrees/branches, spec/log, evidence, scratch) | not preauthorized
+
 ## Could break
 <the one place this can hurt: auth, data, API, UI, cost, consumers; and the rollback>
 
@@ -52,7 +54,7 @@ Record the exact spec `ACCEPT` command, its exit code and the real output tail, 
 
 ## Evidence
 
-The table maps each claim to a file. `Path` is repo-relative under `docs/evidence/<slug>/`; `Shows` is one fact per row, so the reviewer knows why the file exists.
+The table maps each claim to a file. `Path` is repo-relative under `docs/evidence/<slug>/`; `Shows` is one fact per row, so the reviewer knows why the file exists. `docs/evidence/<slug>/` is the committed exception to local-only loop docs: keep it on the branch so the raw URLs resolve in this PR, then delete it in the post-merge cleanup commit after the user reports the PR merged and cleanup consent exists.
 
 Capture the artifact proof of behavior:
 
@@ -86,6 +88,7 @@ Headless, print the exact `git push` and `gh pr create` commands and stop. The n
 ## Rules
 
 - Do not paste the diff as the body; show the change in plain language.
+- Record the cleanup consent line from the spec in the PR body.
 - Do not claim a check passed that did not run.
 - Do not include secrets, tokens or personal data.
 - Check for an existing PR before creating one; never open a duplicate.
