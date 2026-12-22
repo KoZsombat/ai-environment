@@ -1,0 +1,1569 @@
+<!doctype html>
+<html lang="en" id="top">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Halden Works: identity and type studio, Copenhagen</title>
+<meta name="description" content="Halden Works is an independent identity and type studio in Copenhagen. Selected work titled by outcome, the in-house typeface Halden Text with a live type tester, studio, process and project enquiry form.">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#FBFBFB">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='2' fill='%23FBFBFB'/%3E%3Crect x='6' y='7' width='4' height='18' fill='%23191615'/%3E%3Crect x='22' y='7' width='4' height='18' fill='%23191615'/%3E%3Crect x='10' y='14' width='12' height='4' fill='%23191615'/%3E%3Crect x='14' y='7' width='4' height='18' fill='%23CC441D'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* EXEMPLAR: quiet-mono, light only, paper ground.
+   Main #CC441D; tokens derived with scripts/palette.py --main "#CC441D".
+   Genre lens: quiet. Saturation gap: studio sites in this category default to neutral case-study
+   cards; the gap is proofing-sheet typography doing the visual work — the Aa cover with measurement
+   guides and a working type tester, everything else hairlines and whitespace.
+   Product stance / defaults held: outcomes are titled by the job they solved, never invented metrics;
+   the enquiry form shows only five fields, one named person owns each project, small brief field.
+   Joy note: the tester measures the visitor's own longest line in pixels.
+   Lock: 2px radius, hairlines, one family (Geist), 16px body, near-monochrome with main + derived accent
+   as proofing inks; main on primary action and cap-height guide, accent on x-height guide. */
+:root{
+  color-scheme:light;
+  --bg:#FBFBFB; --bg-subtle:#F7F6F6; --surface:#FFFFFF; --surface-hover:#F4F3F3; --surface-active:#EDEBEB;
+  --border-subtle:#EEEDEC; --border:#E6E3E3; --border-strong:#CFCBC9;
+  --text:#191615; --text-muted:#706866; --text-faint:#978E8C;
+  --main:#CC441D; --main-hover:#B13B19; --main-subtle:#F9EFEC; --on-main:#FFFFFF;
+  --accent:#1F2CD9; --accent-on:#FFFFFF; --accent-subtle:#EDEDF8;
+  --tone-light:#D5CBC8; --tone-dark:#531C0C;
+  --pt-face:#E6BBA6; --pt-face-b:#DDB098; --pt-neck:#D3A18B; --pt-neck-b:#C7957F;
+  --pt-line:#B9816E; --pt-mouth:#8E4F43; --pt-mouth-b:#7E4539; --pt-shadow:#A97561;
+  --success:#1C8252; --warning:#A46404; --danger:#C7232E; --info:#1B60BB;
+  --font:"Geist",ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  --r:2px;
+  --ease:cubic-bezier(.2,.7,.2,1);
+  --hair:color-mix(in srgb,var(--text) 11%,transparent);
+  --hair-strong:color-mix(in srgb,var(--text) 26%,transparent);
+  --wrap:1080px;
+  --t-xs:13px; --t-sm:14px; --t-md:15px; --t-base:16px; --t-lg:17px; --t-xl:18px; --t-2xl:20px;
+  /* Shadow strength tiers: 0 = static panels (hairline only), 1 = sticky preview layer,
+     2 = raised notices (form summary, result, offline flag). Soft, text-tinted, never heavy. */
+  --shadow-1:0 1px 2px color-mix(in srgb,var(--text) 5%,transparent),0 8px 20px color-mix(in srgb,var(--text) 5%,transparent);
+  --shadow-2:0 2px 4px color-mix(in srgb,var(--text) 6%,transparent),0 14px 36px color-mix(in srgb,var(--text) 10%,transparent);
+}
+*,*::before,*::after{box-sizing:border-box}
+[hidden]{display:none}
+html{-webkit-text-size-adjust:100%;scroll-padding-top:96px}
+body{margin:0;background:var(--bg);color:var(--text);font:400 16px/1.6 var(--font);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;font-optical-sizing:auto;touch-action:manipulation}
+img,svg{display:block;max-width:100%}
+a{color:inherit}
+button{font:inherit;color:inherit}
+h1,h2,h3,h4,p,ul,ol,li,figure,blockquote,dl,dd,dt{margin:0}
+ul,ol{padding:0;list-style:none}
+:focus-visible{outline:2px solid var(--main);outline-offset:2px;border-radius:var(--r)}
+::selection{background:var(--main-subtle);color:var(--text)}
+.skip{position:absolute;left:-9999px;top:8px;display:inline-flex;align-items:center;min-height:44px;padding:10px 14px;background:var(--surface);border:1px solid var(--border-strong);border-radius:var(--r);z-index:20;font-size:var(--t-sm)}
+.skip:focus{left:12px}
+.wrap{max-width:var(--wrap);margin:0 auto;padding:0 32px}
+.num{font-variant-numeric:tabular-nums}
+.w400{font-weight:400}
+.w500{font-weight:500}
+.w600{font-weight:600}
+.sr{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+
+/* Header */
+.site-head{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--hair)}
+.head-in{display:flex;align-items:center;gap:24px;min-height:64px}
+.brand{display:inline-flex;align-items:center;gap:10px;font-weight:600;font-size:var(--t-lg);letter-spacing:-.02em;text-decoration:none;white-space:nowrap;min-height:44px}
+.brand-mark{width:22px;height:22px;flex:none}
+.head-nav{display:flex;gap:2px;margin-left:auto}
+.head-nav a{display:inline-flex;align-items:center;min-height:44px;padding:0 11px;font-size:var(--t-sm);color:var(--text-muted);text-decoration:none;border-radius:var(--r);transition:color 140ms var(--ease),background-color 140ms var(--ease),transform 80ms var(--ease)}
+.head-nav a:active{background:var(--surface-active);color:var(--text);transform:translateY(1px)}
+.head-cta{margin-left:6px}
+@media (hover:hover) and (pointer:fine){
+  .head-nav a:hover{color:var(--text);background:var(--surface-hover)}
+}
+
+/* Buttons and link sweeps */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 20px;border:1px solid transparent;border-radius:var(--r);font-size:var(--t-md);font-weight:500;line-height:1;text-decoration:none;cursor:pointer;white-space:nowrap;transition:background-color 140ms var(--ease),border-color 140ms var(--ease),color 140ms var(--ease),transform 80ms var(--ease)}
+.btn-primary{background:var(--main);color:var(--on-main)}
+.btn-primary:active{transform:scale(.97);background:var(--main-hover)}
+@media (hover:hover) and (pointer:fine){
+  .btn-primary:hover{background:var(--main-hover)}
+}
+.sweep{position:relative;display:inline-block}
+.sweep::after{content:"";position:absolute;left:0;right:0;bottom:-3px;height:1px;background:currentColor;transform:scaleX(0);transform-origin:left center;transition:transform 160ms var(--ease)}
+.quiet-link{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0;border:0;background:none;font-size:var(--t-md);font-weight:500;color:var(--text);text-decoration:none;cursor:pointer;border-radius:var(--r)}
+.quiet-link .ico{width:13px;height:13px;flex:none;transition:transform 140ms var(--ease)}
+.quiet-link:active{color:var(--text-muted)}
+.quiet-link:active .ico{transform:translate(1px,-1px)}
+@media (hover:hover) and (pointer:fine){
+  .quiet-link:hover .sweep::after{transform:scaleX(1)}
+  .quiet-link:hover .ico{transform:translate(2px,-2px)}
+}
+
+/* Shared section chrome */
+.section{padding-top:clamp(48px,5.8vw,78px)}
+.section-head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px 40px;padding-bottom:24px}
+.kicker{display:inline-flex;align-items:center;gap:10px;font-size:var(--t-xs);color:var(--text-muted);letter-spacing:.02em;margin-bottom:12px}
+.kicker-no{color:var(--text)}
+.kicker-rule{width:24px;height:1px;background:var(--hair);flex:none}
+.display{font-size:clamp(28px,3.6vw,44px);font-weight:500;letter-spacing:-.03em;line-height:1.08;text-wrap:balance}
+.section-note{max-width:42ch;font-size:var(--t-md);line-height:1.6;color:var(--text-muted);text-wrap:pretty}
+
+/* Hero cover: the signature typographic moment — Aa on proofing guides */
+.hero{padding-top:0}
+.hero-meta{display:flex;flex-wrap:wrap;gap:4px 28px;align-items:center;justify-content:space-between;padding:14px 0;border-bottom:1px solid var(--hair);font-size:var(--t-xs);color:var(--text-muted);letter-spacing:.01em}
+.hero-meta .meta-first{color:var(--text)}
+.hero-meta .meta-end{display:inline-flex;gap:20px}
+.hero h1{margin-top:clamp(22px,3vw,38px);font-size:clamp(42px,8.4vw,118px);font-weight:500;letter-spacing:-.03em;line-height:.94;text-wrap:balance}
+.hero h1 .line{display:block}
+.hero h1 .mark{color:var(--main)}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:32px clamp(32px,5vw,64px);align-items:start;padding:clamp(24px,3vw,38px) 0 clamp(28px,3.6vw,44px)}
+.hero-lead{max-width:44ch;font-size:var(--t-lg);line-height:1.58;color:var(--text-muted);text-wrap:pretty}
+.hero-lead strong{color:var(--text);font-weight:500}
+.hero-actions{display:flex;flex-wrap:wrap;align-items:center;gap:10px 22px;margin-top:22px}
+.hero-index{margin-top:26px;border-top:1px solid var(--hair)}
+.hero-index li{display:flex;align-items:baseline;gap:14px;padding:9px 0;border-bottom:1px solid var(--hair);font-size:var(--t-md);line-height:1.4}
+.hero-index .num{font-size:var(--t-xs);color:var(--text-muted);min-width:20px}
+.cover{margin:0;padding-top:2px}
+.cover-sample{position:relative;display:block;width:100%}
+.cover-glyph{display:block;font-size:clamp(136px,16.5vw,236px);line-height:.78;letter-spacing:-.03em;white-space:nowrap;font-weight:400}
+.cover-glyph .g500{font-weight:500}
+.guide{position:absolute;left:0;right:0;height:1px;pointer-events:none}
+.g-cap{top:4.3%;background:var(--main)}
+.g-x{top:25.7%;background:var(--accent)}
+.g-base{top:95.5%;background:var(--hair-strong)}
+.glabel{position:absolute;right:0;font-size:var(--t-xs);line-height:1;transform:translateY(calc(-100% - 5px));white-space:nowrap}
+.gl-cap{top:4.3%;color:var(--main)}
+.gl-x{top:25.7%;color:var(--accent)}
+.gl-base{top:95.5%;color:var(--text-muted)}
+.cover-cap{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:4px 16px;margin-top:14px;padding-top:12px;border-top:1px solid var(--hair)}
+.cover-name{font-size:var(--t-xl);font-weight:500;letter-spacing:-.015em}
+.cover-meta{font-size:var(--t-xs);color:var(--text-muted)}
+
+/* Type tester */
+.tester{margin-top:16px;border:1px solid var(--hair);border-radius:var(--r);background:var(--surface);padding:0 clamp(16px,2.4vw,28px)}
+.tester-bar{display:grid;gap:12px;padding:14px 0;border-bottom:1px solid var(--hair)}
+.tester-row{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px}
+.tester-label{width:58px;flex:none;font-size:var(--t-xs);color:var(--text-muted)}
+.chip{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 13px;border:1px solid var(--border);border-radius:var(--r);background:transparent;color:var(--text-muted);font-size:var(--t-sm);font-weight:500;line-height:1.25;text-align:left;cursor:pointer;transition:background-color 130ms var(--ease),border-color 130ms var(--ease),color 130ms var(--ease),transform 80ms var(--ease)}
+.chip:active{transform:scale(.97);background:var(--surface-active);color:var(--text)}
+.chip[aria-pressed="true"]{background:var(--text);border-color:var(--text);color:var(--bg)}
+.tester-row .chip[aria-pressed="true"]:active{background:var(--text);color:var(--bg)}
+.presets{display:flex;flex-wrap:wrap;gap:8px 8px;flex:1 1 0;min-width:0}
+.weight-group{display:flex;flex-wrap:wrap;gap:6px}
+.size-group{display:inline-flex;align-items:center;gap:10px}
+.size-group input[type="range"]{-webkit-appearance:none;appearance:none;width:140px;height:44px;background:transparent;cursor:pointer}
+.size-group input[type="range"]::-webkit-slider-runnable-track{height:1px;background:var(--border-strong)}
+.size-group input[type="range"]::-webkit-slider-thumb{-webkit-appearance:none;width:12px;height:12px;margin-top:-5.5px;border:0;border-radius:var(--r);background:var(--text)}
+.size-group input[type="range"]::-moz-range-track{height:1px;background:var(--border-strong)}
+.size-group input[type="range"]::-moz-range-thumb{width:12px;height:12px;border:0;border-radius:var(--r);background:var(--text)}
+.size-group input[type="range"]:focus-visible{outline:2px solid var(--main);outline-offset:-4px}
+.size-out{min-width:44px;font-size:var(--t-sm);color:var(--text-muted)}
+@media (hover:hover) and (pointer:fine){
+  .chip:hover{color:var(--text);border-color:var(--border-strong)}
+  .chip[aria-pressed="true"]:hover{color:var(--bg);border-color:var(--text)}
+}
+.tester-stage{padding:clamp(22px,3vw,38px) 0 clamp(18px,2vw,26px);position:relative}
+.stage-meta{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 16px;margin-bottom:12px;font-size:var(--t-xs);color:var(--text-muted)}
+.sample{font-size:88px;font-weight:500;line-height:1.06;letter-spacing:-.03em;white-space:pre-wrap;overflow-wrap:anywhere;min-height:1.06em;caret-color:var(--main);border-radius:var(--r);transition:font-size 140ms var(--ease)}
+.sample:focus-visible{outline:2px solid var(--main);outline-offset:10px}
+.tester-foot{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:6px 24px;padding:12px 0 16px;border-top:1px solid var(--hair)}
+.measure{font-size:var(--t-sm);line-height:1.5;color:var(--text-muted);font-variant-numeric:tabular-nums}
+.measure strong{font-weight:500;color:var(--text)}
+.tester-hint{font-size:var(--t-xs);line-height:1.5;color:var(--text-muted)}
+
+/* Specimen spread */
+.weights{margin-top:24px;border-top:1px solid var(--hair)}
+.weight-row{display:grid;grid-template-columns:140px minmax(0,1fr) 150px;grid-template-areas:"meta line use";align-items:baseline;gap:8px 24px;padding:22px 0;border-bottom:1px solid var(--hair)}
+.weight-meta{grid-area:meta;display:flex;align-items:baseline;gap:10px}
+.weight-name{font-size:var(--t-base);font-weight:500;letter-spacing:-.01em}
+.weight-no{font-size:var(--t-xs);color:var(--text-muted)}
+.weight-line{grid-area:line;min-width:0;font-size:clamp(18px,2.6vw,34px);line-height:1.12;letter-spacing:-.02em;overflow-wrap:anywhere}
+.weight-use{grid-area:use;justify-self:end;font-size:var(--t-xs);color:var(--text-muted);text-align:right;line-height:1.4}
+.set-line{margin-top:0;padding:18px 0;border-bottom:1px solid var(--hair);font-size:var(--t-sm);line-height:1.7;color:var(--text-muted);letter-spacing:.01em;overflow-wrap:anywhere}
+.set-line .set-label{color:var(--text);font-weight:500;margin-right:10px}
+.pull{margin-top:clamp(40px,5.4vw,72px);padding-top:clamp(28px,3.4vw,44px);border-top:1px solid var(--hair);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px 48px;align-items:end}
+.pull blockquote p{font-size:clamp(26px,3.5vw,46px);font-weight:400;line-height:1.16;letter-spacing:-.03em;max-width:23ch;text-wrap:balance}
+.pull figcaption{font-size:var(--t-sm);color:var(--text-muted);line-height:1.5;text-align:right}
+.pull figcaption strong{display:block;color:var(--text);font-weight:500}
+
+/* Selected work: outcome-titled rows */
+.filters{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.filter .count{margin-left:6px;font-weight:400;font-variant-numeric:tabular-nums;color:var(--text-muted)}
+.filter[aria-pressed="true"] .count{color:inherit;opacity:.64}
+.work-toolbar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 20px;margin-top:14px;min-height:44px}
+.work-status{font-size:var(--t-sm);color:var(--text-muted);line-height:1.5}
+.clear-filters{font-size:var(--t-sm);color:var(--text);text-decoration:underline;text-underline-offset:.22em;text-decoration-thickness:1px;text-decoration-color:var(--border-strong)}
+.work-empty{margin-top:18px;border-top:1px solid var(--hair);border-bottom:1px solid var(--hair);padding:28px 0;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 24px}
+.work-empty[hidden],.work-layout[hidden],.clear-filters[hidden]{display:none}
+.work-frame{position:relative}
+.work-empty p{font-size:var(--t-md);line-height:1.55;color:var(--text-muted);max-width:52ch;text-wrap:pretty}
+.work-empty p strong{color:var(--text);font-weight:500}
+.work-layout{display:grid;grid-template-columns:minmax(0,1fr) 292px;gap:clamp(24px,3vw,44px);align-items:start;margin-top:18px}
+.work-list{border-top:1px solid var(--hair);min-width:0}
+.work-item{border-bottom:1px solid var(--hair)}
+.work-item[hidden]{display:none}
+.work-row{display:grid;grid-template-columns:32px minmax(0,1fr) 24px;grid-template-areas:"idx body toggle";align-items:start;gap:4px 14px;width:100%;min-height:92px;padding:20px 8px 20px 0;border:0;background:transparent;text-align:left;cursor:pointer;border-radius:var(--r);transition:background-color 130ms var(--ease),transform 80ms var(--ease)}
+.work-row:active{background:var(--surface-active);transform:scale(.997)}
+.work-idx{grid-area:idx;font-size:var(--t-xs);color:var(--text-muted);padding-left:8px;padding-top:3px}
+.work-body{grid-area:body;display:grid;gap:4px;min-width:0}
+.work-meta{font-size:var(--t-xs);line-height:1.45;color:var(--text-muted);letter-spacing:.01em;overflow-wrap:anywhere}
+.work-outcome{min-width:0;font-size:clamp(20px,2.15vw,27px);line-height:1.18;letter-spacing:-.022em;overflow-wrap:anywhere}
+.work-role{font-size:var(--t-xs);line-height:1.45;color:var(--text-muted);overflow-wrap:anywhere}
+.toggle{grid-area:toggle;position:relative;justify-self:end;align-self:center;width:24px;height:24px;border:1px solid var(--border);border-radius:var(--r);flex:none;transition:border-color 120ms var(--ease),background-color 120ms var(--ease)}
+.toggle::before,.toggle::after{content:"";position:absolute;left:50%;top:50%;width:10px;height:1.5px;background:var(--text-muted);transform:translate(-50%,-50%);transition:transform 180ms cubic-bezier(.5,0,.8,.4)}
+.toggle::after{transform:translate(-50%,-50%) rotate(90deg)}
+.work-row[aria-expanded="true"] .sweep::after{transform:scaleX(1)}
+.work-row[aria-expanded="true"] .toggle{background:var(--surface-active);border-color:var(--border-strong)}
+.work-row[aria-expanded="true"] .toggle::before{transform:translate(-50%,-50%) rotate(180deg);transition:transform 220ms var(--ease)}
+.work-row[aria-expanded="true"] .toggle::after{transform:translate(-50%,-50%) rotate(180deg);transition:transform 220ms var(--ease)}
+@media (hover:hover) and (pointer:fine){
+  .work-row:hover{background:var(--surface-hover)}
+  .work-row:hover .sweep::after{transform:scaleX(1)}
+  .work-row:hover .toggle{border-color:var(--border-strong)}
+}
+.project-detail{display:grid;grid-template-rows:0fr;opacity:0;transition:grid-template-rows 180ms cubic-bezier(.5,0,.8,.4),opacity 150ms cubic-bezier(.5,0,.8,.4)}
+.work-item[data-open="true"] .project-detail{grid-template-rows:1fr;opacity:1;transition:grid-template-rows 220ms var(--ease),opacity 180ms var(--ease)}
+.detail-clip{overflow:hidden;min-height:0}
+.detail-inner{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,280px);gap:14px 36px;padding:0 16px 26px 46px}
+.detail-inner p{font-size:var(--t-md);line-height:1.62;color:var(--text-muted);max-width:52ch;text-wrap:pretty}
+.detail-meta{font-size:var(--t-xs);line-height:1.55;color:var(--text-muted)}
+.detail-meta dt{font-size:var(--t-xs);color:var(--text);font-weight:500;margin-bottom:2px}
+.detail-meta div+div{margin-top:10px}
+.detail-meta dd{margin:0}
+.work-preview{position:sticky;top:88px}
+.preview-inner{border-top:1px solid var(--hair);padding-top:14px}
+.preview-art{position:relative;display:grid;place-items:center;aspect-ratio:5/4;border:1px solid var(--hair);border-radius:var(--r);background:var(--bg-subtle);overflow:hidden}
+.preview-tag{position:absolute;top:10px;font-size:var(--t-xs);line-height:1.3;color:var(--text-muted)}
+.preview-tag.left{left:12px}
+.preview-tag.right{right:12px}
+.preview-glyph{font-size:clamp(100px,10vw,148px);line-height:.8;letter-spacing:-.03em;font-weight:600;transform:translateY(-3px)}
+.preview-baseline{position:absolute;left:0;right:0;bottom:29.2%;height:1px;background:var(--accent)}
+.preview-caption{padding-top:14px;border-bottom:1px solid var(--hair);padding-bottom:16px}
+.preview-index{display:block;min-height:1.3em;font-size:var(--t-xs);color:var(--text-muted)}
+.preview-outcome{margin-top:8px;min-height:2.4em;font-size:21px;font-weight:500;letter-spacing:-.02em;line-height:1.2;text-wrap:balance}
+.preview-name{margin-top:10px;min-height:1.4em;font-size:var(--t-sm);font-weight:500;line-height:1.4}
+.preview-role{margin-top:2px;min-height:1.45em;font-size:var(--t-xs);line-height:1.45;color:var(--text-muted)}
+.preview-client{margin-top:2px;min-height:1.45em;font-size:var(--t-xs);line-height:1.45;color:var(--text-muted)}
+
+/* Inverted ink: studio and process */
+.ink{background:var(--text);color:var(--bg);margin-top:clamp(64px,8vw,112px);padding:clamp(60px,7.5vw,104px) 0 clamp(52px,6.5vw,88px);--ink-hair:color-mix(in srgb,var(--bg) 17%,transparent);--ink-muted:color-mix(in srgb,var(--bg) 68%,transparent);--ink-faint:color-mix(in srgb,var(--bg) 54%,transparent)}
+.ink .kicker{color:var(--ink-muted)}
+.ink .kicker-no{color:var(--bg)}
+.ink .kicker-rule{background:var(--ink-hair)}
+.ink .section-head{padding-bottom:30px;border-bottom:1px solid var(--ink-hair)}
+.ink .section-note{color:var(--ink-muted)}
+.ink-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px clamp(40px,5vw,72px);padding-top:36px}
+.ink-col{min-width:0}
+.people{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-bottom:30px}
+.person{min-width:0}
+.portrait{position:relative;aspect-ratio:1/1;border-radius:var(--r);overflow:hidden;background:var(--tone-light);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--text) 10%,transparent)}
+.portrait svg{width:100%;height:100%}
+.person-name{margin-top:10px;font-size:var(--t-base);font-weight:500;letter-spacing:-.01em;line-height:1.3}
+.person-role{margin-top:2px;font-size:var(--t-xs);line-height:1.5;color:var(--ink-muted)}
+.ink-sub{font-size:var(--t-xl);font-weight:500;letter-spacing:-.01em;margin-bottom:14px}
+.ink-intro{font-size:var(--t-lg);line-height:1.62;color:var(--ink-muted);margin-bottom:20px;text-wrap:pretty}
+.ink-intro strong{color:var(--bg);font-weight:500}
+.caps{border-top:1px solid var(--ink-hair)}
+.cap{display:grid;grid-template-columns:32px minmax(0,1fr);gap:2px 14px;padding:16px 0;border-bottom:1px solid var(--ink-hair)}
+.cap-idx{font-size:var(--t-xs);color:var(--ink-faint);padding-top:4px}
+.cap h4{font-size:var(--t-lg);font-weight:500;letter-spacing:-.01em;line-height:1.3}
+.cap p{grid-column:2;font-size:var(--t-sm);line-height:1.6;color:var(--ink-muted);max-width:48ch;text-wrap:pretty}
+.week{margin-top:26px}
+.week-bar{display:flex;gap:4px;height:10px}
+.week-day{flex:1 1 0;background:color-mix(in srgb,var(--bg) 32%,transparent);border-radius:var(--r)}
+.week-review{flex:1.4 1 0;background:var(--bg)}
+.week-labels{display:flex;justify-content:space-between;gap:12px;margin-top:8px;font-size:var(--t-xs);color:var(--ink-faint)}
+.week figcaption{margin-top:6px;font-size:var(--t-sm);line-height:1.55;color:var(--ink-muted);max-width:42ch}
+.process-note{font-size:var(--t-lg);line-height:1.62;color:var(--ink-muted);margin-bottom:20px;max-width:46ch;text-wrap:pretty}
+.rhythm{margin-bottom:24px}
+.rhythm-row{display:flex;gap:4px}
+.rhythm-row span{min-width:0;font-size:var(--t-xs);line-height:1.4;white-space:nowrap}
+.rhythm-labels{margin-bottom:8px;color:var(--bg);font-weight:500}
+.rhythm-bar{display:flex;gap:4px;height:12px}
+.seg{display:block;border-radius:var(--r)}
+.seg-1{flex:1 1 0;background:color-mix(in srgb,var(--bg) 32%,transparent)}
+.seg-2{flex:5 1 0;background:var(--bg)}
+.seg-3{flex:2 1 0;background:color-mix(in srgb,var(--bg) 58%,transparent)}
+.rhythm-tracks{margin-top:8px;color:var(--ink-faint)}
+.rhythm figcaption{margin-top:10px;font-size:var(--t-sm);line-height:1.55;color:var(--ink-muted);max-width:44ch}
+.steps{border-top:1px solid var(--ink-hair)}
+.step{display:grid;grid-template-columns:32px minmax(0,1fr);gap:2px 14px;padding:16px 0;border-bottom:1px solid var(--ink-hair)}
+.step-idx{font-size:var(--t-xs);color:var(--ink-faint);padding-top:4px}
+.step h4{font-size:var(--t-lg);font-weight:500;letter-spacing:-.01em}
+.step p{grid-column:2;font-size:var(--t-sm);line-height:1.6;color:var(--ink-muted);max-width:50ch;text-wrap:pretty}
+.step .step-note{font-size:var(--t-xs);color:var(--ink-faint);margin-top:4px}
+.ink-foot{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:10px 32px;margin-top:clamp(34px,4.5vw,52px);padding-top:22px;border-top:1px solid var(--ink-hair)}
+.ink-foot p{font-size:var(--t-lg);line-height:1.5;max-width:48ch}
+.ink-link{display:inline-flex;align-items:center;min-height:44px;font-size:var(--t-md);font-weight:500;text-decoration:underline;text-underline-offset:.25em;text-decoration-thickness:1px;text-decoration-color:var(--ink-faint);border-radius:var(--r);transition:text-decoration-color 140ms var(--ease),color 140ms var(--ease)}
+.ink-link:active{color:var(--ink-muted)}
+@media (hover:hover) and (pointer:fine){
+  .ink-link:hover{text-decoration-color:var(--bg)}
+}
+
+/* Contact and project enquiry */
+.contact{margin-top:clamp(64px,8vw,112px);border-top:1px solid var(--hair);padding:clamp(44px,6vw,72px) 0 clamp(48px,6vw,84px)}
+.contact-title{margin-top:12px;font-size:clamp(42px,6.6vw,84px);font-weight:500;letter-spacing:-.03em;line-height:.98;text-wrap:balance}
+.contact-grid{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:28px clamp(36px,5vw,64px);align-items:start;margin-top:26px}
+.contact-lede{max-width:44ch;font-size:var(--t-lg);line-height:1.6;color:var(--text-muted);text-wrap:pretty}
+.contact-actions{display:flex;flex-wrap:wrap;align-items:center;gap:12px 26px;margin-top:24px}
+.contact-mail{display:inline-flex;align-items:center;min-height:44px;font-size:clamp(18px,1.8vw,24px);font-weight:500;letter-spacing:-.02em;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.24em;text-decoration-color:var(--border-strong);border-radius:var(--r);transition:text-decoration-color 140ms var(--ease),color 140ms var(--ease);overflow-wrap:anywhere}
+.contact-mail:active{color:var(--text-muted)}
+.contact-facts{margin-top:28px;border-top:1px solid var(--hair)}
+.contact-facts div{display:grid;grid-template-columns:82px minmax(0,1fr);gap:12px;padding:13px 0;border-bottom:1px solid var(--hair)}
+.contact-facts dt{font-size:var(--t-xs);color:var(--text-muted);padding-top:2px}
+.contact-facts dd{font-size:var(--t-sm);line-height:1.55}
+@media (hover:hover) and (pointer:fine){
+  .contact-mail:hover{text-decoration-color:var(--text)}
+}
+.enquiry{background:var(--surface);border:1px solid var(--hair);border-radius:var(--r);padding:clamp(18px,2.4vw,28px);min-width:0}
+.enquiry-title{font-size:var(--t-2xl);font-weight:500;letter-spacing:-.02em;line-height:1.2}
+.enquiry-sub{margin-top:4px;font-size:var(--t-xs);line-height:1.5;color:var(--text-muted)}
+.enquiry-notices{position:relative;height:192px;margin-top:16px}
+.enquiry-notices > *{position:absolute;left:0;right:0;top:0;max-height:100%;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin}
+.form-restored{display:flex;flex-wrap:wrap;align-items:center;gap:6px 16px;margin-top:0;font-size:var(--t-xs);line-height:1.5;color:var(--text-muted)}
+.form-restored .link-btn{font-size:var(--t-xs);min-height:44px}
+.form-restored[hidden]{display:none}
+.form-summary,.form-offline,.form-result{margin-top:0;padding:16px 18px;border-radius:var(--r);background:var(--surface)}
+.form-summary,.form-offline{border-left:2px solid var(--danger)}
+.form-result{border-left:2px solid var(--main)}
+.form-summary,.form-result{box-shadow:var(--shadow-2)}
+.form-offline{box-shadow:var(--shadow-2)}
+.form-summary h3,.form-offline h3,.form-result h3{font-size:var(--t-base);font-weight:500;letter-spacing:-.01em;line-height:1.35}
+.form-summary ul{margin-top:8px;display:grid;gap:4px}
+.form-summary li{font-size:var(--t-sm);line-height:1.55}
+.form-summary li a{color:var(--text);text-decoration:underline;text-underline-offset:.2em;text-decoration-thickness:1px;text-decoration-color:var(--border-strong)}
+.form-summary p,.form-offline p,.form-result p{margin-top:6px;font-size:var(--t-sm);line-height:1.6;color:var(--text-muted);max-width:52ch;text-wrap:pretty}
+.form-offline p a,.form-result p a{color:var(--text);text-decoration:underline;text-underline-offset:.2em;text-underline-offset:.2em}
+.result-actions{display:flex;flex-wrap:wrap;align-items:center;gap:10px 20px;margin-top:14px}
+.field{display:grid;gap:6px;margin-top:16px}
+.field:first-of-type{margin-top:16px}
+.field label{font-size:var(--t-sm);font-weight:500;letter-spacing:-.005em;line-height:1.4}
+.field .opt{font-weight:400;color:var(--text-muted)}
+.field input,.field select,.field textarea{width:100%;min-height:44px;padding:10px 12px;border:1px solid var(--border-strong);border-radius:var(--r);background:var(--bg);color:var(--text);font:400 16px/1.5 var(--font);transition:border-color 120ms var(--ease)}
+.field textarea{min-height:112px;resize:vertical}
+.field input::placeholder,.field textarea::placeholder{color:var(--text-muted);opacity:1}
+.field input[aria-invalid="true"],.field select[aria-invalid="true"],.field textarea[aria-invalid="true"]{border-color:var(--danger)}
+.select-wrap{position:relative}
+.select-wrap select{appearance:none;-webkit-appearance:none;padding-right:40px;cursor:pointer}
+.select-wrap .chev{position:absolute;right:14px;top:50%;transform:translateY(-50%);width:16px;height:16px;pointer-events:none;color:var(--text-muted)}
+.field-help{font-size:var(--t-xs);line-height:1.55;color:var(--text-muted);text-wrap:pretty}
+.field-error{font-size:var(--t-xs);line-height:1.5;color:var(--danger);font-weight:500;min-height:1.5em}
+.consent{display:flex;align-items:flex-start;gap:6px;margin-top:18px;font-size:var(--t-sm);line-height:1.55;color:var(--text-muted);cursor:pointer}
+.check{position:relative;flex:none;width:44px;height:44px;display:grid;place-items:center;margin:-11px 0 -11px -11px}
+.check input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.check-box{width:20px;height:20px;display:grid;place-items:center;border:1px solid var(--border-strong);border-radius:var(--r);background:var(--bg);transition:background-color 120ms var(--ease),border-color 120ms var(--ease);pointer-events:none}
+.check input:checked + .check-box{background:var(--main);border-color:var(--main)}
+.check input:checked + .check-box::after{content:"";width:9px;height:5px;border-left:2px solid var(--on-main);border-bottom:2px solid var(--on-main);transform:rotate(-45deg) translateY(-1px)}
+.check input:focus-visible{outline:2px solid transparent;outline-offset:0}
+.check input:focus-visible + .check-box{outline:2px solid var(--main);outline-offset:2px}
+.check input[aria-invalid="true"] + .check-box{border-color:var(--danger)}
+.consent a{color:var(--text);text-decoration:underline;text-underline-offset:.2em;text-decoration-color:var(--border-strong)}
+.consent .field-error{display:block;margin-top:2px}
+.field-error[hidden]{display:block;visibility:hidden}
+.privacy{margin-top:14px;border-top:1px solid var(--hair);padding-top:4px}
+.privacy-toggle{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0;border:0;background:none;border-radius:var(--r);cursor:pointer;font:500 var(--t-sm)/1.5 var(--font);color:var(--text);text-align:left}
+.privacy-toggle::after{content:"";width:7px;height:7px;border-right:1px solid var(--text-muted);border-bottom:1px solid var(--text-muted);transform:rotate(45deg) translateY(-1px);transition:transform 180ms cubic-bezier(.5,0,.8,.4)}
+.privacy.is-open .privacy-toggle::after{transform:rotate(-135deg) translateY(-1px);transition:transform 220ms var(--ease)}
+.privacy-body{display:grid;grid-template-rows:0fr;opacity:0;transition:grid-template-rows 180ms cubic-bezier(.5,0,.8,.4),opacity 150ms cubic-bezier(.5,0,.8,.4)}
+.privacy.is-open .privacy-body{grid-template-rows:1fr;opacity:1;transition:grid-template-rows 220ms var(--ease),opacity 180ms var(--ease)}
+.privacy-clip{overflow:hidden;min-height:0}
+.privacy-inner{padding:2px 0 12px;display:grid;gap:8px}
+.privacy-inner p{font-size:var(--t-sm);line-height:1.6;color:var(--text-muted);max-width:56ch;text-wrap:pretty}
+.form-foot{display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px;margin-top:18px}
+.form-micro{font-size:var(--t-xs);line-height:1.55;color:var(--text-muted);max-width:38ch;text-wrap:pretty}
+.form-micro a{color:var(--text);text-decoration:underline;text-underline-offset:.2em;text-decoration-color:var(--border-strong)}
+.link-btn{display:inline-flex;align-items:center;min-height:44px;padding:0;border:0;background:none;font-size:var(--t-sm);font-weight:500;color:var(--text);text-decoration:underline;text-underline-offset:.22em;text-decoration-thickness:1px;text-decoration-color:var(--border-strong);cursor:pointer;border-radius:var(--r)}
+.link-btn:active{color:var(--text-muted)}
+@media (hover:hover) and (pointer:fine){
+  .link-btn:hover{text-decoration-color:var(--text)}
+  .form-summary li a:hover,.form-micro a:hover,.consent a:hover{text-decoration-color:var(--text)}
+}
+
+/* Footer */
+.foot{border-top:1px solid var(--hair);padding:28px 0 36px}
+.foot-grid{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:20px 48px;align-items:start}
+.foot-desc{margin-top:10px;max-width:40ch;font-size:var(--t-sm);line-height:1.6;color:var(--text-muted);text-wrap:pretty}
+.foot-links{display:flex;flex-wrap:wrap;gap:0 22px;justify-content:flex-end}
+.foot-links a{display:inline-flex;align-items:center;min-height:44px;font-size:var(--t-sm);color:var(--text-muted);text-decoration:none;border-radius:var(--r);transition:color 120ms var(--ease)}
+.foot-links a:active{color:var(--text)}
+@media (hover:hover) and (pointer:fine){
+  .foot-links a:hover{color:var(--text)}
+}
+.foot-in{margin-top:16px;padding-top:16px;border-top:1px solid var(--hair);display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px 32px;font-size:var(--t-xs);color:var(--text-muted);line-height:1.6}
+.foot-in a{color:var(--text-muted);text-decoration:underline;text-underline-offset:.22em;text-decoration-thickness:1px;text-decoration-color:var(--border-strong);transition:color 120ms var(--ease)}
+.foot-in a:active{color:var(--text)}
+@media (hover:hover) and (pointer:fine){
+  .foot-in a:hover{color:var(--text)}
+}
+
+/* Entrance: one restrained rise for the cover */
+@media (prefers-reduced-motion:no-preference){
+  .rise{animation:rise 560ms var(--ease) both}
+  .rise-2{animation-delay:90ms}
+  .rise-3{animation-delay:180ms}
+}
+@keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+
+/* Responsive */
+@media (max-width:980px){
+  .work-layout{grid-template-columns:1fr}
+  .work-preview{display:none}
+  .ink-grid{grid-template-columns:1fr}
+  .contact-grid{grid-template-columns:1fr}
+  .contact-facts{max-width:520px}
+}
+@media (max-width:860px){
+  .hero-grid{grid-template-columns:1fr;gap:30px}
+  .cover{max-width:560px}
+  .weight-row{grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"meta use" "line line";row-gap:8px;column-gap:16px;padding:18px 0}
+  .weight-line{grid-row:2}
+  .pull{grid-template-columns:1fr;align-items:start}
+  .pull figcaption{text-align:left}
+  .foot-grid{grid-template-columns:1fr}
+  .foot-links{justify-content:flex-start;margin-left:-10px}
+  .foot-links a{padding:0 10px}
+}
+@media (max-width:720px){
+  html{scroll-padding-top:128px}
+  .wrap{padding:0 20px}
+  .head-in{flex-wrap:wrap;gap:0 12px;min-height:0;padding-top:8px}
+  .brand{min-height:44px}
+  .head-cta{margin-left:auto;order:1;padding:0 14px;font-size:var(--t-sm)}
+  .head-nav{order:2;flex-basis:100%;margin-left:-10px;gap:0;margin-top:2px}
+  .head-nav a{padding:0 10px}
+  .hero-meta{gap:2px 16px;padding:10px 0}
+  .hero-meta .meta-third{display:none}
+  .hero-grid{padding-top:22px}
+  .hero-actions{gap:8px 18px;margin-top:18px}
+  .cover-glyph{font-size:clamp(120px,36vw,190px)}
+  .section{padding-top:56px}
+  .section-head{gap:12px 24px;padding-bottom:18px}
+  .work-toolbar{flex-direction:column;align-items:flex-start;gap:2px 0;min-height:88px}
+  .work-status{min-height:3em}
+  .clear-filters[hidden]{display:inline-flex;visibility:hidden}
+  .tester{padding:0 16px}
+  .tester-label{width:100%}
+  .size-group input[type="range"]{width:118px}
+  .sample{line-height:1.08}
+  .tester-stage{padding:20px 0 16px}
+  .weight-line{font-size:clamp(18px,4.8vw,26px);line-height:1.25}
+  .work-row{grid-template-columns:26px minmax(0,1fr) 24px;gap:6px 12px;padding:16px 6px 16px 0;min-height:0}
+  .work-idx{padding-left:6px}
+  .work-outcome{font-size:clamp(19px,4.9vw,23px);line-height:1.22}
+  .detail-inner{grid-template-columns:1fr;padding:0 8px 22px 38px}
+  .ink{padding:56px 0 44px}
+  .ink-grid{padding-top:28px}
+  .people{gap:12px;margin-bottom:26px}
+  .pull{padding-top:28px;margin-top:40px}
+  .contact{margin-top:56px;padding:40px 0 48px}
+  .contact-actions{gap:10px 20px;margin-top:22px}
+  .foot{padding:24px 0 28px}
+  .foot-in{padding-bottom:8px}
+}
+@media (max-width:520px){
+  .hero h1{font-size:clamp(40px,11vw,52px)}
+  .hero-meta{justify-content:flex-start}
+  .hero-meta .meta-end{margin-left:auto}
+  .weight-use{display:none}
+  .weight-row{grid-template-columns:1fr;grid-template-areas:"meta" "line"}
+  .cap,.step{grid-template-columns:26px minmax(0,1fr);gap:2px 10px}
+  .contact-facts div{grid-template-columns:76px minmax(0,1fr);gap:10px}
+  .hero-index li{font-size:var(--t-sm)}
+  .kicker-rule{width:18px}
+  .enquiry{padding:16px 14px}
+  .enquiry-notices{height:244px}
+  .form-foot{gap:10px 16px}
+}
+@media (max-width:380px){
+  .head-cta{padding:0 10px}
+  .head-nav a{padding:0 8px}
+  .presets .chip{width:100%;justify-content:flex-start}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms !important;animation-iteration-count:1 !important;transition-duration:.01ms !important;scroll-behavior:auto !important}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-head">
+  <div class="wrap head-in">
+    <a class="brand" href="#top" aria-label="Halden Works, home">
+      <svg class="brand-mark" viewBox="0 0 22 22" aria-hidden="true" focusable="false">
+        <rect x="1" y="2" width="3" height="18" fill="currentColor"/>
+        <rect x="18" y="2" width="3" height="18" fill="currentColor"/>
+        <rect x="4" y="9.5" width="14" height="3" fill="currentColor"/>
+        <rect x="9.5" y="2" width="3" height="18" fill="var(--main)"/>
+      </svg>
+      <span>Halden Works</span>
+    </a>
+    <nav class="head-nav" aria-label="Primary">
+      <a href="#tester">Tester</a>
+      <a href="#specimen">Specimen</a>
+      <a href="#work">Work</a>
+      <a href="#studio">Studio</a>
+    </nav>
+    <a class="btn btn-primary head-cta" href="#contact">Start a project</a>
+  </div>
+</header>
+
+<main id="main">
+  <section class="wrap hero" aria-labelledby="hero-title">
+    <div class="hero-meta">
+      <span class="meta-first">Independent identity and type studio</span>
+      <span class="meta-end">
+        <span>Copenhagen, Denmark</span>
+        <span class="meta-third num">Index 2026 / 27</span>
+      </span>
+    </div>
+
+    <h1 id="hero-title" class="rise">
+      <span class="line">Identity and type,</span>
+      <span class="line rise rise-2">drawn to last<span class="mark">.</span></span>
+    </h1>
+
+    <div class="hero-grid">
+      <div class="hero-copy rise rise-2">
+        <p class="hero-lead">Halden Works is <strong>Ida Halden</strong> and <strong>Jonas Vester</strong>, a two-person studio in Copenhagen drawing wordmarks, typefaces and identity systems for organisations that need to be recognised on paper, on a wall and on a screen.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#contact">Start a project</a>
+          <a class="quiet-link" href="#tester"><span class="sweep">Try Halden Text</span>
+            <svg class="ico" viewBox="0 0 13 13" aria-hidden="true" focusable="false"><path d="M3 10L10 3M4.5 3H10v5.5" fill="none" stroke="currentColor" stroke-width="1.2"/></svg>
+          </a>
+        </div>
+        <ol class="hero-index" aria-label="What the studio draws">
+          <li><span class="num" aria-hidden="true">01</span>Identity systems</li>
+          <li><span class="num" aria-hidden="true">02</span>Custom typefaces</li>
+          <li><span class="num" aria-hidden="true">03</span>Editorial and print</li>
+        </ol>
+      </div>
+
+      <figure class="cover rise rise-3">
+        <div class="cover-sample">
+          <span class="cover-glyph" aria-hidden="true">A<span class="g500">a</span></span>
+          <span class="guide g-cap" aria-hidden="true"></span>
+          <span class="guide g-x" aria-hidden="true"></span>
+          <span class="guide g-base" aria-hidden="true"></span>
+          <span class="glabel gl-cap num" aria-hidden="true">Cap 720</span>
+          <span class="glabel gl-x num" aria-hidden="true">x-height 520</span>
+          <span class="glabel gl-base num" aria-hidden="true">Baseline</span>
+        </div>
+        <figcaption class="cover-cap">
+          <span class="cover-name">Halden Text</span>
+          <span class="cover-meta">Specimen: Regular 400 and Medium 500</span>
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="wrap section" id="tester" aria-labelledby="tester-title">
+    <div class="section-head">
+      <div>
+        <span class="kicker"><span class="kicker-no num">01</span><span class="kicker-rule" aria-hidden="true"></span><span>Type tester</span></span>
+        <h2 class="display" id="tester-title">Set a line in Halden Text.</h2>
+      </div>
+      <p class="section-note">A working cut of our in-house grotesque. Pick a line, then change the size and weight, or click into the specimen and type your own words.</p>
+    </div>
+
+    <div class="tester" role="group" aria-label="Halden Text type tester">
+      <div class="tester-bar">
+        <div class="tester-row">
+          <span class="tester-label" id="preset-label">Sample</span>
+          <div class="presets" role="group" aria-labelledby="preset-label">
+            <button class="chip" type="button" data-preset="Quiet is a decision." aria-pressed="true">Quiet is a decision.</button>
+            <button class="chip" type="button" data-preset="The quiet page still has to be drawn." aria-pressed="false">The quiet page still has to be drawn.</button>
+            <button class="chip" type="button" data-preset="0123456789 10:24" aria-pressed="false">0123456789 10:24</button>
+            <button class="chip" type="button" data-preset="&amp;?!;: “A” (g) / 09" aria-pressed="false">&amp;?!;: “A” (g) / 09</button>
+          </div>
+        </div>
+        <div class="tester-row">
+          <span class="tester-label" id="weight-label">Weight</span>
+          <div class="weight-group" role="group" aria-labelledby="weight-label">
+            <button class="chip" type="button" data-weight="400" aria-pressed="false">Regular 400</button>
+            <button class="chip" type="button" data-weight="500" aria-pressed="true">Medium 500</button>
+            <button class="chip" type="button" data-weight="600" aria-pressed="false">Semibold 600</button>
+          </div>
+          <div class="size-group">
+            <label class="tester-label" for="size" style="width:auto">Size</label>
+            <input id="size" type="range" min="32" max="144" step="2" value="88">
+            <output class="size-out num" id="size-out" for="size">88 px</output>
+          </div>
+        </div>
+      </div>
+
+      <div class="tester-stage">
+        <p class="stage-meta"><span>Halden Text, <span id="meta-weight">Medium 500</span></span><span>Live specimen</span></p>
+        <div class="sample" id="sample" contenteditable="true" role="textbox" aria-multiline="true" aria-label="Sample text in Halden Text" aria-describedby="measure tester-hint" spellcheck="false" autocapitalize="off" autocorrect="off">Quiet is a decision.</div>
+      </div>
+
+      <div class="tester-foot">
+        <p class="measure" id="measure">Widest line <strong id="m-chars" class="num">17</strong> characters, <strong id="m-width" class="num">—</strong> px wide at <strong id="m-size" class="num">88</strong> px. <span id="m-lines-wrap"><span id="m-lines" class="num">1</span> <span id="m-plural">line</span>.</span></p>
+        <p class="tester-hint" id="tester-hint">Click the line to edit. Text stays selectable and copyable, and your last weight, size and line are remembered in this browser.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap section" id="specimen" aria-labelledby="specimen-title">
+    <div class="section-head">
+      <div>
+        <span class="kicker"><span class="kicker-no num">02</span><span class="kicker-rule" aria-hidden="true"></span><span>Specimen</span></span>
+        <h2 class="display" id="specimen-title">Three weights, one skeleton.</h2>
+      </div>
+      <p class="section-note">Every character below is Halden Text, drawn as a single family. Weight and scale change; the structure stays put.</p>
+    </div>
+
+    <ul class="weights" aria-label="Halden Text weights with character sets">
+      <li class="weight-row">
+        <div class="weight-meta"><span class="weight-name">Regular</span><span class="weight-no num">400</span></div>
+        <p class="weight-line w400">ABCDEFGHIJKLMNOPQRSTUVWXYZ</p>
+        <span class="weight-use">Text and display</span>
+      </li>
+      <li class="weight-row">
+        <div class="weight-meta"><span class="weight-name">Medium</span><span class="weight-no num">500</span></div>
+        <p class="weight-line w500">abcdefghijklmnopqrstuvwxyz&amp;</p>
+        <span class="weight-use">Headings and wordmarks</span>
+      </li>
+      <li class="weight-row">
+        <div class="weight-meta"><span class="weight-name">Semibold</span><span class="weight-no num">600</span></div>
+        <p class="weight-line w600">0123456789 ?!.,:;()/—</p>
+        <span class="weight-use">Signage and interfaces</span>
+      </li>
+    </ul>
+    <p class="set-line"><span class="set-label">Full set</span>ABCDEFGHIJKLMNOPQRSTUVWXYZ abcdefghijklmnopqrstuvwxyz 0123456789 &amp;?!.,:;()</p>
+
+    <figure class="pull">
+      <blockquote><p>“A typeface is a set of repeated decisions, held together at every size.”</p></blockquote>
+      <figcaption><strong>Ida Halden</strong>Partner, Halden Works</figcaption>
+    </figure>
+  </section>
+
+  <section class="wrap section" id="work" aria-labelledby="work-title">
+    <div class="section-head">
+      <div>
+        <span class="kicker"><span class="kicker-no num">03</span><span class="kicker-rule" aria-hidden="true"></span><span>Selected work</span></span>
+        <h2 class="display" id="work-title">Six projects, titled by what they solved.</h2>
+      </div>
+      <div class="filters" role="group" aria-label="Filter projects by discipline">
+        <button class="chip filter" type="button" data-filter="all" data-label="All" aria-pressed="true">All <span class="count">6</span></button>
+        <button class="chip filter" type="button" data-filter="identity" data-label="Identity" aria-pressed="false">Identity <span class="count">4</span></button>
+        <button class="chip filter" type="button" data-filter="type" data-label="Type" aria-pressed="false">Type <span class="count">1</span></button>
+        <button class="chip filter" type="button" data-filter="editorial" data-label="Editorial" aria-pressed="false">Editorial <span class="count">1</span></button>
+      </div>
+    </div>
+
+    <div class="work-toolbar">
+      <p class="work-status" id="work-status" aria-live="polite">Showing all 6 projects. Open a row for details.</p>
+      <button class="quiet-link clear-filters" type="button" id="clear-filters" hidden>Clear all filters</button>
+    </div>
+
+    <div class="work-frame" id="work-frame">
+    <div class="work-empty" id="work-empty" hidden>
+      <p><strong>No projects match <span id="work-empty-label">that discipline</span> yet.</strong> The studio has six projects in this index across identity, type and editorial.</p>
+      <button class="btn btn-primary" type="button" id="empty-clear">Clear all filters</button>
+    </div>
+
+    <div class="work-layout" id="work-layout">
+      <ul class="work-list" aria-labelledby="work-title">
+        <li class="work-item" data-cat="identity" data-open="false">
+          <button class="work-row" type="button" aria-expanded="false" aria-controls="detail-1" data-glyph="T" data-weight="600" data-name="Tidewater" data-outcome="One alphabet from a 14px ticket to a nine-metre sign" data-role="Identity, custom typeface" data-client="Solvang Museum" data-year="2026" data-index="01">
+            <span class="work-idx num" aria-hidden="true">01</span>
+            <span class="work-body">
+              <span class="work-meta">Tidewater, Solvang Museum</span>
+              <span class="work-outcome w600"><span class="sweep">One alphabet from a 14px ticket to a nine-metre sign</span></span>
+              <span class="work-role">Identity, custom typeface, 2026</span>
+            </span>
+            <span class="toggle" aria-hidden="true"></span>
+          </button>
+          <div class="project-detail" id="detail-1">
+            <div class="detail-clip">
+              <div class="detail-inner">
+                <p>A coastal museum needed one voice across its building, print and signage. We drew a companion text face from the museum’s old ticket stubs, then built a wordmark that holds at 14px and at nine metres.</p>
+                <dl class="detail-meta">
+                  <div><dt>Delivered</dt><dd>Wordmark, Halden Text display cut, wayfinding manual</dd></div>
+                  <div><dt>Team</dt><dd>Ida Halden, Jonas Vester, one fabricator</dd></div>
+                </dl>
+              </div>
+            </div>
+          </div>
+        </li>
+
+        <li class="work-item" data-cat="identity" data-open="false">
+          <button class="work-row" type="button" aria-expanded="false" aria-controls="detail-2" data-glyph="H" data-weight="400" data-name="Halfday" data-outcome="Nine shops printing labels from one calm rule set" data-role="Brand identity, packaging" data-client="Halfday Grocer" data-year="2025" data-index="02">
+            <span class="work-idx num" aria-hidden="true">02</span>
+            <span class="work-body">
+              <span class="work-meta">Halfday, Halfday Grocer</span>
+              <span class="work-outcome w400"><span class="sweep">Nine shops printing labels from one calm rule set</span></span>
+              <span class="work-role">Brand identity, packaging, 2025</span>
+            </span>
+            <span class="toggle" aria-hidden="true"></span>
+          </button>
+          <div class="project-detail" id="detail-2">
+            <div class="detail-clip">
+              <div class="detail-inner">
+                <p>A nine-shop grocer moving from photocopied price tags to a calm, legible shelf system. The identity is one wordmark, one paper stock and a set of rules the shop staff can actually keep.</p>
+                <dl class="detail-meta">
+                  <div><dt>Delivered</dt><dd>Wordmark, label system, stock and print specification</dd></div>
+                  <div><dt>Team</dt><dd>Ida Halden, with the in-house design lead</dd></div>
+                </dl>
+              </div>
+            </div>
+          </div>
+        </li>
+
+        <li class="work-item" data-cat="editorial" data-open="false">
+          <button class="work-row" type="button" aria-expanded="false" aria-controls="detail-3" data-glyph="M" data-weight="500" data-name="Margin Notes" data-outcome="Four covers a year that still read as one house" data-role="Editorial system, text face" data-client="Antenne Press" data-year="2025" data-index="03">
+            <span class="work-idx num" aria-hidden="true">03</span>
+            <span class="work-body">
+              <span class="work-meta">Margin Notes, Antenne Press</span>
+              <span class="work-outcome w500"><span class="sweep">Four covers a year that still read as one house</span></span>
+              <span class="work-role">Editorial system, text face, 2025</span>
+            </span>
+            <span class="toggle" aria-hidden="true"></span>
+          </button>
+          <div class="project-detail" id="detail-3">
+            <div class="detail-clip">
+              <div class="detail-inner">
+                <p>Antenne Press publishes four essay titles a year, each broadly unplanned, each handled by a different designer. We wrote the grid, the type scale and a short set of rules so every cover feels like the same house without looking stamped.</p>
+                <dl class="detail-meta">
+                  <div><dt>Delivered</dt><dd>Editorial grid, text face, cover and caption templates</dd></div>
+                  <div><dt>Team</dt><dd>Jonas Vester, Ida Halden</dd></div>
+                </dl>
+              </div>
+            </div>
+          </div>
+        </li>
+
+        <li class="work-item" data-cat="identity" data-open="false">
+          <button class="work-row" type="button" aria-expanded="false" aria-controls="detail-4" data-glyph="N" data-weight="400" data-name="Northline" data-outcome="One stencil kit that six terminals can repaint" data-role="Wayfinding, lettering" data-client="Northline Ferries" data-year="2024" data-index="04">
+            <span class="work-idx num" aria-hidden="true">04</span>
+            <span class="work-body">
+              <span class="work-meta">Northline, Northline Ferries</span>
+              <span class="work-outcome w400"><span class="sweep">One stencil kit that six terminals can repaint</span></span>
+              <span class="work-role">Wayfinding, lettering, 2024</span>
+            </span>
+            <span class="toggle" aria-hidden="true"></span>
+          </button>
+          <div class="project-detail" id="detail-4">
+            <div class="detail-clip">
+              <div class="detail-inner">
+                <p>Six harbour terminals, one hand-painted signage system. We cut the alphabet down to 14 strokes, tested it in salt air on three surfaces, and handed painters a simple stencil kit they can reproduce for years.</p>
+                <dl class="detail-meta">
+                  <div><dt>Delivered</dt><dd>Signage alphabet, stencil kit, terminal plans</dd></div>
+                  <div><dt>Team</dt><dd>Ida Halden, with two signwriters</dd></div>
+                </dl>
+              </div>
+            </div>
+          </div>
+        </li>
+
+        <li class="work-item" data-cat="identity" data-open="false">
+          <button class="work-row" type="button" aria-expanded="false" aria-controls="detail-5" data-glyph="P" data-weight="600" data-name="Pleat" data-outcome="A wordmark that survives stitch, emboss and stamp" data-role="Wordmark, stationery" data-client="Pleat Atelier" data-year="2024" data-index="05">
+            <span class="work-idx num" aria-hidden="true">05</span>
+            <span class="work-body">
+              <span class="work-meta">Pleat, Pleat Atelier</span>
+              <span class="work-outcome w600"><span class="sweep">A wordmark that survives stitch, emboss and stamp</span></span>
+              <span class="work-role">Wordmark, stationery, 2024</span>
+            </span>
+            <span class="toggle" aria-hidden="true"></span>
+          </button>
+          <div class="project-detail" id="detail-5">
+            <div class="detail-clip">
+              <div class="detail-inner">
+                <p>A two-person curtain workshop asked for a mark that could be stitched, embossed and stamped by hand. One wordmark, one fold, and an invoice pad that looks like it came from a stationer, not a workshop.</p>
+                <dl class="detail-meta">
+                  <div><dt>Delivered</dt><dd>Wordmark, stationery suite, stamp and woven label</dd></div>
+                  <div><dt>Team</dt><dd>Ida Halden</dd></div>
+                </dl>
+              </div>
+            </div>
+          </div>
+        </li>
+
+        <li class="work-item" data-cat="type" data-open="false">
+          <button class="work-row" type="button" aria-expanded="false" aria-controls="detail-6" data-glyph="V" data-weight="500" data-name="Vakt" data-outcome="A stopwatch and a storefront set in one family" data-role="Typeface, interface" data-client="Vakt Watch Co." data-year="2023" data-index="06">
+            <span class="work-idx num" aria-hidden="true">06</span>
+            <span class="work-body">
+              <span class="work-meta">Vakt, Vakt Watch Co.</span>
+              <span class="work-outcome w500"><span class="sweep">A stopwatch and a storefront set in one family</span></span>
+              <span class="work-role">Typeface, interface, 2023</span>
+            </span>
+            <span class="toggle" aria-hidden="true"></span>
+          </button>
+          <div class="project-detail" id="detail-6">
+            <div class="detail-clip">
+              <div class="detail-inner">
+                <p>Vakt makes one watch and a slow app for it. We cut Halden Text’s tabular figures for their companion display and set the whole interface in one family, so a stopwatch and a storefront share the same skeleton.</p>
+                <dl class="detail-meta">
+                  <div><dt>Delivered</dt><dd>Tabular figures, display cut, interface type scale</dd></div>
+                  <div><dt>Team</dt><dd>Jonas Vester, Ida Halden</dd></div>
+                </dl>
+              </div>
+            </div>
+          </div>
+        </li>
+      </ul>
+
+      <aside class="work-preview" aria-hidden="true">
+        <div class="preview-inner" id="work-preview">
+          <div class="preview-art">
+            <span class="preview-tag left">Halden Text</span>
+            <span class="preview-tag right num" id="pv-weight">600</span>
+            <span class="preview-glyph" id="pv-glyph">T</span>
+            <span class="preview-baseline"></span>
+          </div>
+          <div class="preview-caption">
+            <span class="preview-index num" id="pv-index">01 / 06</span>
+            <p class="preview-outcome" id="pv-outcome">One alphabet from a 14px ticket to a nine-metre sign</p>
+            <p class="preview-name" id="pv-name">Tidewater</p>
+            <p class="preview-role" id="pv-role">Identity, custom typeface</p>
+            <p class="preview-client" id="pv-client">Solvang Museum, 2026</p>
+          </div>
+        </div>
+      </aside>
+    </div>
+    </div>
+  </section>
+
+  <section class="ink" id="studio" aria-labelledby="studio-title">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <span class="kicker"><span class="kicker-no num">04</span><span class="kicker-rule" aria-hidden="true"></span><span>Studio and process</span></span>
+          <h2 class="display" id="studio-title">Two people. One alphabet.</h2>
+        </div>
+        <p class="section-note">The studio stays small on purpose. Every project is drawn by the people you speak to, and we take on six to eight each year.</p>
+      </div>
+
+      <div class="ink-grid">
+        <div class="ink-col">
+          <div class="people">
+            <figure class="person">
+              <div class="portrait">
+                <svg viewBox="0 0 96 96" role="img" aria-label="Illustrated portrait of Ida Halden">
+                  <rect width="96" height="96" fill="var(--tone-light)"/>
+                  <path d="M12 96c2-16 13-24 36-24s34 8 36 24z" fill="var(--text)"/>
+                  <rect x="42" y="59" width="12" height="14" fill="var(--pt-neck)"/>
+                  <path d="M29 46c0-18 8-28 19-28s19 10 19 28v14H29z" fill="var(--text)"/>
+                  <ellipse cx="48" cy="42" rx="13" ry="16.5" fill="var(--pt-face)"/>
+                  <path d="M35 38c1-11 6-17 13-17s12 6 13 17c-3-6-8-8-13-8s-10 2-13 8z" fill="var(--text)"/>
+                  <circle cx="34" cy="49" r="1.8" fill="var(--main)"/>
+                  <circle cx="62" cy="49" r="1.8" fill="var(--main)"/>
+                  <circle cx="43" cy="43" r="1.3" fill="var(--text)"/>
+                  <circle cx="53" cy="43" r="1.3" fill="var(--text)"/>
+                  <path d="M39.5 39.5c1.8-1.2 4.2-1.2 6 0M50.5 39.5c1.8-1.2 4.2-1.2 6 0" fill="none" stroke="var(--text)" stroke-width="1.1" stroke-linecap="round"/>
+                  <path d="M48 44v5.5" fill="none" stroke="var(--pt-line)" stroke-width="1.2" stroke-linecap="round"/>
+                  <path d="M44 53.5c2.5 2 5.5 2 8 0" fill="none" stroke="var(--pt-mouth)" stroke-width="1.3" stroke-linecap="round"/>
+                  <path d="M40 71l8 7 8-7" fill="none" stroke="var(--tone-light)" stroke-width="1.4" stroke-linecap="round"/>
+                </svg>
+              </div>
+              <figcaption class="person-name">Ida Halden</figcaption>
+              <p class="person-role">Identity and type. Draws every wordmark and cut.</p>
+            </figure>
+            <figure class="person">
+              <div class="portrait">
+                <svg viewBox="0 0 96 96" role="img" aria-label="Illustrated portrait of Jonas Vester">
+                  <rect width="96" height="96" fill="var(--tone-light)"/>
+                  <path d="M12 96c2-16 13-24 36-24s34 8 36 24z" fill="var(--tone-dark)"/>
+                  <rect x="42" y="59" width="12" height="14" fill="var(--pt-neck-b)"/>
+                  <ellipse cx="48" cy="43" rx="13" ry="17.5" fill="var(--pt-face-b)"/>
+                  <path d="M34 39c0-12 6-19 14-19s14 7 14 19c-4-7-8-9-14-9s-10 2-14 9z" fill="var(--text)"/>
+                  <ellipse cx="34.8" cy="45" rx="2.2" ry="3.4" fill="var(--pt-face-b)"/>
+                  <ellipse cx="61.2" cy="45" rx="2.2" ry="3.4" fill="var(--pt-face-b)"/>
+                  <g fill="none" stroke="var(--text)" stroke-width="1.4">
+                    <circle cx="42.5" cy="43.5" r="5"/>
+                    <circle cx="54" cy="43.5" r="5"/>
+                    <path d="M47.5 43.5h1.5"/>
+                    <path d="M37.5 42.6l-3-.5"/>
+                    <path d="M59 42.6l3-.5"/>
+                  </g>
+                  <circle cx="42.5" cy="43.5" r="1.2" fill="var(--text)"/>
+                  <circle cx="54" cy="43.5" r="1.2" fill="var(--text)"/>
+                  <path d="M48 45v5" fill="none" stroke="var(--pt-shadow)" stroke-width="1.2" stroke-linecap="round"/>
+                  <path d="M44 54c2.5 1.8 5.5 1.8 8 0" fill="none" stroke="var(--pt-mouth-b)" stroke-width="1.3" stroke-linecap="round"/>
+                  <path d="M40 71l8 7 8-7" fill="none" stroke="var(--tone-light)" stroke-width="1.4" stroke-linecap="round"/>
+                </svg>
+              </div>
+              <figcaption class="person-name">Jonas Vester</figcaption>
+              <p class="person-role">Editorial and production. Runs print and testing.</p>
+            </figure>
+          </div>
+
+          <h3 class="ink-sub">What we draw</h3>
+          <p class="ink-intro">Most of our work starts with organisations that need to be recognised on paper, on a wall and on a screen at once. <strong>Ida Halden</strong> leads identity and type; <strong>Jonas Vester</strong> leads editorial and production. One of us owns your project from first call to handover.</p>
+          <ul class="caps">
+            <li class="cap">
+              <span class="cap-idx num" aria-hidden="true">01</span>
+              <h4>Identity systems</h4>
+              <p>Wordmarks, colour, typography and the rules that hold them together across print, signage and screen. Delivered as a short, usable manual, not a brand book.</p>
+            </li>
+            <li class="cap">
+              <span class="cap-idx num" aria-hidden="true">02</span>
+              <h4>Custom typefaces</h4>
+              <p>Display and text faces drawn for one organisation, with a working file you own outright. We test each face in the places it will actually be set before release.</p>
+            </li>
+            <li class="cap">
+              <span class="cap-idx num" aria-hidden="true">03</span>
+              <h4>Editorial and print</h4>
+              <p>Grids, type scales and cover systems for publishers, museums and annuals, made to be used by other designers without losing their footing.</p>
+            </li>
+            <li class="cap">
+              <span class="cap-idx num" aria-hidden="true">04</span>
+              <h4>Type in use</h4>
+              <p>Signage, wayfinding and interface alphabets. We work with fabricators, developers and signwriters directly, from first drawing to the first installed piece.</p>
+            </li>
+          </ul>
+
+          <figure class="week" aria-label="A typical studio week: four days drawing and testing, with Friday set aside for a review">
+            <div class="week-bar" aria-hidden="true">
+              <span class="week-day"></span><span class="week-day"></span><span class="week-day"></span><span class="week-day"></span><span class="week-review"></span>
+            </div>
+            <div class="week-labels" aria-hidden="true"><span>Monday to Thursday</span><span>Friday</span></div>
+            <figcaption>Four days drawing and testing. Friday, work on the table for review.</figcaption>
+          </figure>
+        </div>
+
+        <div class="ink-col">
+          <h3 class="ink-sub">How the weeks go</h3>
+          <p class="process-note">Projects usually run eight to fourteen weeks, with two rounds of drawings and one round of testing in the real place. You see work every Friday, and there are no surprise presentations.</p>
+
+          <figure class="rhythm" aria-label="Typical eight-week project: one week reading and listening, five weeks drawing and testing, two weeks finishing and handover">
+            <div class="rhythm-row rhythm-labels" aria-hidden="true">
+              <span style="flex:1 1 0">Read</span>
+              <span style="flex:5 1 0">Draw and test</span>
+              <span style="flex:2 1 0">Finish</span>
+            </div>
+            <div class="rhythm-bar" aria-hidden="true">
+              <span class="seg seg-1"></span><span class="seg seg-2"></span><span class="seg seg-3"></span>
+            </div>
+            <div class="rhythm-row rhythm-tracks num" aria-hidden="true">
+              <span style="flex:1 1 0">Wk 1</span>
+              <span style="flex:5 1 0">Weeks 2–6</span>
+              <span style="flex:2 1 0">Weeks 7–8</span>
+            </div>
+            <figcaption>Start to handover on a typical project. Support continues for a year after.</figcaption>
+          </figure>
+
+          <ol class="steps">
+            <li class="step">
+              <span class="step-idx num" aria-hidden="true">01</span>
+              <h4>Read and listen</h4>
+              <p>One week of interviews, a review of what you already have and a look at where the work will live. We leave with a written brief and a fixed fee.</p>
+              <p class="step-note">Week 1</p>
+            </li>
+            <li class="step">
+              <span class="step-idx num" aria-hidden="true">02</span>
+              <h4>Draw and test</h4>
+              <p>Two or three directions, drawn by hand first and then in type. We test them at final size, in place or in print, before choosing one.</p>
+              <p class="step-note">Weeks 2 to 6</p>
+            </li>
+            <li class="step">
+              <span class="step-idx num" aria-hidden="true">03</span>
+              <h4>Finish and hand over</h4>
+              <p>Final artwork, working files, a short guide to the system, and a hand-over session with whoever will use it. You own every file.</p>
+              <p class="step-note">Weeks 7 to 8, then a year of support</p>
+            </li>
+          </ol>
+        </div>
+      </div>
+
+      <div class="ink-foot">
+        <p>You own the working files, the typefaces and the right to set your own name in them. One of us answers every email.</p>
+        <a class="ink-link" href="#contact">Start a project</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap" id="contact" aria-labelledby="contact-title">
+    <div class="contact">
+      <span class="kicker"><span class="kicker-no num">05</span><span class="kicker-rule" aria-hidden="true"></span><span>Contact</span></span>
+      <h2 class="contact-title" id="contact-title">Start with a note.</h2>
+      <div class="contact-grid">
+        <div>
+          <p class="contact-lede">Tell us what the organisation does, what is not working and when you need it. We reply within two working days, and a first conversation costs nothing.</p>
+          <div class="contact-actions">
+            <a class="contact-mail" href="mailto:hello@haldenworks.example">hello@haldenworks.example</a>
+          </div>
+          <dl class="contact-facts">
+            <div><dt>Studio</dt><dd>Refshalevej 163A<br>1432 Copenhagen K</dd></div>
+            <div><dt>Visits</dt><dd>By appointment, Tuesday to Thursday</dd></div>
+            <div><dt>Availability</dt><dd>Booking new work from February 2027</dd></div>
+          </dl>
+        </div>
+
+        <form class="enquiry" id="enquiry-form" aria-labelledby="enquiry-title" novalidate>
+          <h3 class="enquiry-title" id="enquiry-title">Project note</h3>
+          <p class="enquiry-sub">Five fields. Every field is required unless marked optional.</p>
+
+          <div class="enquiry-notices" id="enquiry-notices">
+            <div class="form-restored" id="form-restored" hidden>
+              <span>We remembered what you typed last time in this browser.</span>
+              <button class="link-btn" type="button" id="start-over">Start over</button>
+            </div>
+
+            <div class="form-summary" id="form-summary" tabindex="-1" role="alert" hidden>
+              <h3 id="form-summary-title">Check a few things before sending</h3>
+              <ul id="form-summary-list"></ul>
+            </div>
+
+            <div class="form-offline" id="form-offline" role="alert" hidden>
+              <h3>You’re offline, so nothing left this browser.</h3>
+              <p>Your note is kept here. Reconnect and press Send note again, or <a id="offline-mail" href="mailto:hello@haldenworks.example">email the studio</a> with your note.</p>
+            </div>
+
+            <div class="form-result" id="form-result" tabindex="-1" role="status" hidden>
+              <h3>Note saved in this browser.</h3>
+              <p>Nothing was sent from this demo page. On the live studio site, Ida or Jonas would reply at the address you gave within two working days. To send the note now, open it in your email app.</p>
+              <div class="result-actions">
+                <a class="btn btn-primary" id="result-mail" href="mailto:hello@haldenworks.example">Email the note</a>
+                <button class="link-btn" type="button" id="new-note">Start a new note</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="f-name">Your name</label>
+            <input id="f-name" name="name" type="text" autocomplete="name" enterkeyhint="next" placeholder="First and last name" aria-describedby="help-name err-name">
+            <p class="field-help" id="help-name">So we know who we’re writing back to.</p>
+            <p class="field-error" id="err-name" hidden></p>
+          </div>
+
+          <div class="field">
+            <label for="f-email">Email</label>
+            <input id="f-email" name="email" type="email" inputmode="email" autocomplete="email" spellcheck="false" enterkeyhint="next" placeholder="name@organisation.dk" aria-describedby="help-email err-email">
+            <p class="field-help" id="help-email">We reply here within two working days. Never shared or added to a list.</p>
+            <p class="field-error" id="err-email" hidden></p>
+          </div>
+
+          <div class="field">
+            <label for="f-org">Organisation <span class="opt">(optional)</span></label>
+            <input id="f-org" name="organisation" type="text" autocomplete="organization" enterkeyhint="next" placeholder="Studio, museum, company" aria-describedby="help-org">
+            <p class="field-help" id="help-org">Used only so we can look you up before we reply.</p>
+          </div>
+
+          <div class="field">
+            <label for="f-note">What do you need</label>
+            <textarea id="f-note" name="note" rows="4" enterkeyhint="enter" placeholder="What the organisation does, and what isn’t working yet" aria-describedby="help-note err-note"></textarea>
+            <p class="field-help" id="help-note">Read by Ida and Jonas only. A sentence or two is enough; we’ll ask the rest on the call.</p>
+            <p class="field-error" id="err-note" hidden></p>
+          </div>
+
+          <div class="field">
+            <label for="f-window">When do you need it</label>
+            <div class="select-wrap">
+              <select id="f-window" name="window" aria-describedby="help-window err-window">
+                <option value="" selected disabled>Choose a start window</option>
+                <option value="Within 4 weeks">Within 4 weeks</option>
+                <option value="1–3 months">1–3 months</option>
+                <option value="3–6 months">3–6 months</option>
+                <option value="Not sure yet">Not sure yet</option>
+              </select>
+              <svg class="chev" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3.5 6l4.5 4.5L12.5 6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </div>
+            <p class="field-help" id="help-window">Used to check studio availability. It does not book a slot.</p>
+            <p class="field-error" id="err-window" hidden></p>
+          </div>
+
+          <label class="consent" for="f-consent">
+            <span class="check">
+              <input id="f-consent" name="consent" type="checkbox" aria-describedby="help-consent err-consent">
+              <span class="check-box" aria-hidden="true"></span>
+            </span>
+            <span>I agree to the privacy notice below. We keep your note for one year, then delete it, and we never add you to a list.
+              <span class="field-error" id="err-consent" hidden></span>
+            </span>
+          </label>
+
+          <div class="privacy" id="privacy-note">
+            <button class="privacy-toggle" type="button" id="privacy-toggle" aria-expanded="false" aria-controls="privacy-body">Privacy notice</button>
+            <div class="privacy-body" id="privacy-body" role="region" aria-labelledby="privacy-toggle" aria-hidden="true">
+              <div class="privacy-clip">
+                <div class="privacy-inner">
+                  <p>This demo form stores your note in this browser only; it sends nothing. On the live studio site, Ida and Jonas would read your note to reply, keep it for one year if a project goes ahead, and delete it otherwise.</p>
+                  <p>We never share your address with anyone else, and we do not run a mailing list. Ask us to delete your note at any time and we will remove it within two working days.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="form-foot">
+            <button class="btn btn-primary" type="submit" id="send-btn">Send note</button>
+            <p class="form-micro">By sending this you agree to the <a href="#privacy-note" data-open-privacy>privacy notice</a>. Demo form: your note stays in this browser and nothing leaves it.</p>
+          </div>
+        </form>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <a class="brand" href="#top" aria-label="Halden Works, back to top">
+          <svg class="brand-mark" viewBox="0 0 22 22" aria-hidden="true" focusable="false">
+            <rect x="1" y="2" width="3" height="18" fill="currentColor"/>
+            <rect x="18" y="2" width="3" height="18" fill="currentColor"/>
+            <rect x="4" y="9.5" width="14" height="3" fill="currentColor"/>
+            <rect x="9.5" y="2" width="3" height="18" fill="var(--main)"/>
+          </svg>
+          <span>Halden Works</span>
+        </a>
+        <p class="foot-desc">Independent identity and type studio in Copenhagen. Wordmarks, custom typefaces and editorial systems, drawn to last.</p>
+      </div>
+      <nav class="foot-links" aria-label="Footer">
+        <a href="#tester">Type tester</a>
+        <a href="#specimen">Specimen</a>
+        <a href="#work">Work</a>
+        <a href="#studio">Studio</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+    <div class="foot-in">
+      <p>© 2026 Halden Works, Copenhagen.</p>
+      <p>This page is an illustrative demo; studio, projects and Halden Text are fictional.</p>
+      <p><a href="#top">Back to top</a></p>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var store = {
+    get: function (k, fb) { try { var v = window.localStorage.getItem(k); return v ? JSON.parse(v) : fb; } catch (e) { return fb; } },
+    set: function (k, v) { try { window.localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} },
+    del: function (k) { try { window.localStorage.removeItem(k); } catch (e) {} }
+  };
+
+  /* Type tester: controls, live measurement, remembered settings */
+  var sample = document.getElementById('sample');
+  if (sample) {
+    var TKEY = 'halden.tester.v1';
+    var presets = Array.prototype.slice.call(document.querySelectorAll('[data-preset]'));
+    var weightBtns = Array.prototype.slice.call(document.querySelectorAll('[data-weight]'));
+    var size = document.getElementById('size');
+    var sizeOut = document.getElementById('size-out');
+    var metaWeight = document.getElementById('meta-weight');
+    var mChars = document.getElementById('m-chars');
+    var mWidth = document.getElementById('m-width');
+    var mSize = document.getElementById('m-size');
+    var mLines = document.getElementById('m-lines');
+    var mPlural = document.getElementById('m-plural');
+    var weightNames = { 400: 'Regular 400', 500: 'Medium 500', 600: 'Semibold 600' };
+    var canvas = document.createElement('canvas');
+    var ctx = canvas.getContext('2d');
+    var saved = store.get(TKEY, null);
+    var weight = saved && weightNames[saved.weight] ? saved.weight : 500;
+    var px = saved && saved.size >= 32 && saved.size <= 144 ? saved.size : (window.innerWidth <= 600 ? 60 : 88);
+
+    if (saved && typeof saved.sample === 'string' && saved.sample.trim()) {
+      sample.textContent = saved.sample;
+      presets.forEach(function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-preset') === saved.sample ? 'true' : 'false'); });
+    } else {
+      weight = 500;
+    }
+    size.value = String(px);
+    weightBtns.forEach(function (b) { b.setAttribute('aria-pressed', parseInt(b.getAttribute('data-weight'), 10) === weight ? 'true' : 'false'); });
+
+    function saveTester() {
+      store.set(TKEY, { weight: weight, size: px, sample: sample.innerText.slice(0, 400) });
+    }
+    function lines() {
+      return sample.innerText.replace(/\u00a0/g, ' ').split(/\r?\n/).map(function (l) { return l.trim(); });
+    }
+    function update() {
+      sample.style.fontSize = px + 'px';
+      sample.style.fontWeight = String(weight);
+      sizeOut.textContent = px + ' px';
+      metaWeight.textContent = weightNames[weight];
+      mSize.textContent = String(px);
+
+      var arr = lines();
+      var count = arr.filter(function (l) { return l.length > 0; }).length;
+      var longest = '';
+      arr.forEach(function (l) { if (l.length > longest.length) longest = l; });
+
+      var family = getComputedStyle(sample).fontFamily || 'Geist, sans-serif';
+      ctx.font = weight + ' ' + px + 'px ' + family;
+      var width = Math.round(ctx.measureText(longest).width);
+
+      mChars.textContent = String(longest.length);
+      mWidth.textContent = String(width);
+      mLines.textContent = String(count);
+      mPlural.textContent = count === 1 ? 'line' : 'lines';
+    }
+
+    presets.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        presets.forEach(function (b) { b.setAttribute('aria-pressed', b === btn ? 'true' : 'false'); });
+        sample.textContent = btn.getAttribute('data-preset');
+        update();
+        saveTester();
+      });
+    });
+
+    weightBtns.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        weightBtns.forEach(function (b) { b.setAttribute('aria-pressed', b === btn ? 'true' : 'false'); });
+        weight = parseInt(btn.getAttribute('data-weight'), 10);
+        update();
+        saveTester();
+      });
+    });
+
+    size.addEventListener('input', function () {
+      px = parseInt(size.value, 10);
+      update();
+      saveTester();
+    });
+
+    sample.addEventListener('input', function () {
+      presets.forEach(function (b) { b.setAttribute('aria-pressed', 'false'); });
+      update();
+      saveTester();
+    });
+
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(update);
+    update();
+  }
+
+  /* Selected work: outcome rows, one-at-a-time disclosure, filters with Clear all, preview */
+  var list = document.querySelector('.work-list');
+  if (list) {
+    var items = Array.prototype.slice.call(list.querySelectorAll('.work-item'));
+    var filters = Array.prototype.slice.call(document.querySelectorAll('.filter'));
+    var status = document.getElementById('work-status');
+    var preview = document.getElementById('work-preview');
+    var layout = document.getElementById('work-layout');
+    var frame = document.getElementById('work-frame');
+    var empty = document.getElementById('work-empty');
+    var emptyLabel = document.getElementById('work-empty-label');
+    var clearBtn = document.getElementById('clear-filters');
+    var emptyClear = document.getElementById('empty-clear');
+    var pvGlyph = document.getElementById('pv-glyph');
+    var pvWeight = document.getElementById('pv-weight');
+    var pvOutcome = document.getElementById('pv-outcome');
+    var pvName = document.getElementById('pv-name');
+    var pvRole = document.getElementById('pv-role');
+    var pvClient = document.getElementById('pv-client');
+    var pvIndex = document.getElementById('pv-index');
+    var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var fine = window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+    var currentPreview = null;
+    var total = String(items.length).padStart(2, '0');
+
+    function setDetail(li, open) {
+      var btn = li.querySelector('.work-row');
+      var detail = li.querySelector('.project-detail');
+      li.dataset.open = open ? 'true' : 'false';
+      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      if ('inert' in detail) detail.inert = !open;
+      detail.setAttribute('aria-hidden', open ? 'false' : 'true');
+    }
+
+    function setPreview(li, animate) {
+      if (!li || li.hidden) return;
+      if (li === currentPreview && animate) return;
+      var row = li.querySelector('.work-row');
+      pvGlyph.textContent = row.getAttribute('data-glyph');
+      pvGlyph.style.fontWeight = row.getAttribute('data-weight');
+      pvWeight.textContent = row.getAttribute('data-weight');
+      pvOutcome.textContent = row.getAttribute('data-outcome');
+      pvName.textContent = row.getAttribute('data-name');
+      pvRole.textContent = row.getAttribute('data-role');
+      pvClient.textContent = row.getAttribute("data-client") + ", " + row.getAttribute("data-year");
+      pvIndex.textContent = row.getAttribute('data-index') + ' / ' + total;
+      var changed = currentPreview !== null && currentPreview !== li;
+      currentPreview = li;
+      if (animate && changed && !reduce && preview && preview.animate) {
+        preview.animate([
+          { opacity: .25, transform: 'translateY(4px)' },
+          { opacity: 1, transform: 'translateY(0)' }
+        ], { duration: 240, easing: 'cubic-bezier(.2,.7,.2,1)' });
+      }
+    }
+
+    function filterLabel(f) {
+      for (var i = 0; i < filters.length; i++) {
+        if (filters[i].getAttribute('data-filter') === f) return filters[i].getAttribute('data-label');
+      }
+      return 'that discipline';
+    }
+
+    function applyFilter(f) {
+      var shown = 0;
+      var firstVisible = null;
+      var prevH = (frame && !layout.hidden) ? Math.round(layout.getBoundingClientRect().height) : 0;
+      filters.forEach(function (b) { b.setAttribute('aria-pressed', b === btnFor(f) ? 'true' : 'false'); });
+      items.forEach(function (li) {
+        var match = f === 'all' || li.dataset.cat === f;
+        li.hidden = !match;
+        if (!match) setDetail(li, false);
+        if (match) {
+          shown++;
+          if (!firstVisible) firstVisible = li;
+        }
+      });
+      clearBtn.hidden = f === 'all';
+      if (shown === 0) {
+        if (frame && prevH) frame.style.minHeight = prevH + 'px';
+        empty.hidden = false;
+        layout.hidden = true;
+        emptyLabel.textContent = filterLabel(f);
+        status.textContent = 'No projects match ' + filterLabel(f) + '. Clear all filters to see all ' + items.length + '.';
+      } else {
+        if (frame) frame.style.minHeight = '';
+        empty.hidden = true;
+        layout.hidden = false;
+        if (!currentPreview || currentPreview.hidden) setPreview(firstVisible, true);
+        status.textContent = (f === 'all')
+          ? 'Showing all ' + shown + ' projects. Open a row for details.'
+          : 'Showing ' + shown + ' of ' + items.length + ' projects in ' + filterLabel(f) + '. Open a row for details.';
+      }
+    }
+
+    function btnFor(f) {
+      for (var i = 0; i < filters.length; i++) {
+        if (filters[i].getAttribute('data-filter') === f) return filters[i];
+      }
+      return null;
+    }
+
+    function clearToAll() {
+      applyFilter('all');
+      var all = btnFor('all');
+      if (all) all.focus();
+    }
+
+    items.forEach(function (li) { setDetail(li, false); });
+    setPreview(items[0], false);
+
+    list.addEventListener('click', function (e) {
+      var btn = e.target.closest('.work-row');
+      if (!btn) return;
+      var li = btn.closest('.work-item');
+      setDetail(li, li.dataset.open !== 'true');
+      setPreview(li, true);
+    });
+
+    list.addEventListener('focusin', function (e) {
+      var btn = e.target.closest('.work-row');
+      if (btn) setPreview(btn.closest('.work-item'), true);
+    });
+
+    if (fine) {
+      items.forEach(function (li) {
+        var btn = li.querySelector('.work-row');
+        btn.addEventListener('pointerenter', function () { setPreview(li, true); });
+      });
+    }
+
+    filters.forEach(function (btn) {
+      btn.addEventListener('click', function () { applyFilter(btn.getAttribute('data-filter')); });
+    });
+    clearBtn.addEventListener('click', clearToAll);
+    emptyClear.addEventListener('click', clearToAll);
+  }
+
+  /* Privacy notice: button + panel disclosure, animated open and close, link opens it in place */
+  var privacy = document.getElementById('privacy-note');
+  if (privacy) {
+    var privacyToggle = document.getElementById('privacy-toggle');
+    var privacyBody = document.getElementById('privacy-body');
+    var privacyReduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var setPrivacy = function (open) {
+      privacy.classList.toggle('is-open', open);
+      privacyToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+      privacyBody.setAttribute('aria-hidden', open ? 'false' : 'true');
+      if ('inert' in privacyBody) privacyBody.inert = !open;
+    };
+    setPrivacy(false);
+    privacyToggle.addEventListener('click', function () {
+      setPrivacy(privacyToggle.getAttribute('aria-expanded') !== 'true');
+    });
+    Array.prototype.slice.call(document.querySelectorAll('[data-open-privacy]')).forEach(function (a) {
+      a.addEventListener('click', function (e) {
+        e.preventDefault();
+        setPrivacy(true);
+        privacy.scrollIntoView({ block: 'nearest', behavior: privacyReduce ? 'auto' : 'smooth' });
+        privacyToggle.focus();
+      });
+    });
+  }
+
+  /* Project enquiry form: remembered draft, validation, offline + saved states, exits */
+  var form = document.getElementById('enquiry-form');
+  if (form) {
+    var FKEY = 'halden.enquiry.v1';
+    var els = {
+      name: document.getElementById('f-name'),
+      email: document.getElementById('f-email'),
+      org: document.getElementById('f-org'),
+      note: document.getElementById('f-note'),
+      window: document.getElementById('f-window'),
+      consent: document.getElementById('f-consent')
+    };
+    var restored = document.getElementById('form-restored');
+    var summary = document.getElementById('form-summary');
+    var summaryTitle = document.getElementById('form-summary-title');
+    var summaryList = document.getElementById('form-summary-list');
+    var offline = document.getElementById('form-offline');
+    var offlineMail = document.getElementById('offline-mail');
+    var result = document.getElementById('form-result');
+    var resultMail = document.getElementById('result-mail');
+    var startOver = document.getElementById('start-over');
+    var newNote = document.getElementById('new-note');
+    var rules = {
+      name: function () { return els.name.value.trim() ? '' : 'Enter your name so we can reply.'; },
+      email: function () {
+        var v = els.email.value.trim();
+        if (!v) return 'Enter an email address so we can reply.';
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)) return 'Check the address: it needs @ and a domain.';
+        return '';
+      },
+      note: function () { return els.note.value.trim() ? '' : 'A sentence on what the organisation needs.'; },
+      window: function () { return els.window.value ? '' : 'Choose a start window, or Not sure yet.'; },
+      consent: function () { return els.consent.checked ? '' : 'Tick the box to agree to the notice.'; }
+    };
+    var keys = Object.keys(rules);
+
+    function showError(key, msg) {
+      var err = document.getElementById('err-' + key);
+      var field = els[key];
+      if (err) {
+        err.textContent = msg;
+        err.hidden = !msg;
+      }
+      if (msg) field.setAttribute('aria-invalid', 'true');
+      else field.removeAttribute('aria-invalid');
+      var desc = field.getAttribute('aria-describedby') || '';
+      if (msg && desc.indexOf('err-' + key) < 0) field.setAttribute('aria-describedby', (desc + ' err-' + key).trim());
+    }
+
+    function validate(key) {
+      var msg = rules[key]();
+      showError(key, msg);
+      return msg;
+    }
+
+    function readDraft() {
+      return {
+        name: els.name.value,
+        email: els.email.value,
+        org: els.org.value,
+        note: els.note.value,
+        window: els.window.value
+      };
+    }
+
+    function saveDraft() {
+      var d = readDraft();
+      if (d.name || d.email || d.org || d.note || d.window) store.set(FKEY, d);
+    }
+
+    function hideNotices() {
+      restored.hidden = true;
+      summary.hidden = true;
+      offline.hidden = true;
+      result.hidden = true;
+    }
+
+    function mailtoHref() {
+      var d = readDraft();
+      var subject = 'Project enquiry from ' + (d.name.trim() || 'the Halden Works site');
+      var body = [
+        'Name: ' + d.name.trim(),
+        'Email: ' + d.email.trim(),
+        d.org.trim() ? 'Organisation: ' + d.org.trim() : '',
+        'Start window: ' + (d.window || 'Not chosen'),
+        '',
+        d.note.trim(),
+        '',
+        'Sent from the Halden Works project note form.'
+      ].filter(function (line) { return line !== ''; }).join('\n');
+      return 'mailto:hello@haldenworks.example?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+    }
+
+    function resetForm() {
+      form.reset();
+      keys.forEach(function (k) { showError(k, ''); });
+      hideNotices();
+      restored.hidden = true;
+      store.del(FKEY);
+      els.name.focus();
+    }
+
+    var draft = store.get(FKEY, null);
+    if (draft) {
+      if (typeof draft.name === 'string') els.name.value = draft.name;
+      if (typeof draft.email === 'string') els.email.value = draft.email;
+      if (typeof draft.org === 'string') els.org.value = draft.org;
+      if (typeof draft.note === 'string') els.note.value = draft.note;
+      if (typeof draft.window === 'string' && draft.window) els.window.value = draft.window;
+      if (draft.name || draft.email || draft.org || draft.note || draft.window) restored.hidden = false;
+    }
+
+    form.addEventListener('input', function (e) {
+      var key = e.target.name;
+      if (key && rules[key]) {
+        if (e.target.getAttribute('aria-invalid') === 'true') validate(key);
+        saveDraft();
+      }
+    });
+    form.addEventListener('change', function (e) {
+      var key = e.target.name;
+      if (key && rules[key]) {
+        validate(key);
+        saveDraft();
+      }
+    });
+    form.addEventListener('focusout', function (e) {
+      var key = e.target.name;
+      if (key && rules[key] && e.target.value !== undefined && e.target.type !== 'checkbox') validate(key);
+    });
+
+    startOver.addEventListener('click', resetForm);
+    newNote.addEventListener('click', resetForm);
+
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      hideNotices();
+      var errors = [];
+      keys.forEach(function (k) {
+        var msg = validate(k);
+        if (msg) errors.push({ key: k, msg: msg, label: k === 'consent' ? 'Privacy consent' : (els[k].labels && els[k].labels[0] ? els[k].labels[0].textContent.trim() : k) });
+      });
+      if (errors.length) {
+        summaryTitle.textContent = errors.length === 1 ? 'Check one thing before sending' : 'Check ' + errors.length + ' things before sending';
+        summaryList.innerHTML = '';
+        errors.forEach(function (er) {
+          var li = document.createElement('li');
+          var a = document.createElement('a');
+          a.href = '#' + els[er.key].id;
+          a.textContent = er.label + ': ' + er.msg;
+          a.addEventListener('click', function (ev) {
+            ev.preventDefault();
+            els[er.key].focus();
+          });
+          li.appendChild(a);
+          summaryList.appendChild(li);
+        });
+        summary.hidden = false;
+        els[errors[0].key].focus();
+        return;
+      }
+      var link = mailtoHref();
+      offlineMail.href = link;
+      if (navigator.onLine === false) {
+        offline.hidden = false;
+        offline.scrollIntoView({ block: 'nearest', behavior: reduce ? 'auto' : 'smooth' });
+        return;
+      }
+      store.set(FKEY, readDraft());
+      resultMail.href = link;
+      result.hidden = false;
+      result.focus();
+      saveDraft();
+    });
+  }
+})();
+</script>
+</body>
+</html>

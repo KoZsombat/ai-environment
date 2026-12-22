@@ -79,6 +79,7 @@ If you redistribute this skill set or a substantial part of it, keep this notice
 - `bootstrap`, including the vendored `templates/starter/` and `templates/init.sh`
 - `workplace`, including `references/` and the starter gates it uses
 - `browser-verify`, including `references/scenarios.md` and `references/checklists.md`
+- `product-ui`, including references, assets, scripts and flow fixtures, integrated from the user's design-skill draft at https://github.com/KoZsombat/design-skill commit `748f54b392eb904b221cd275814b2ce19f617701` (no upstream license file; first-party source); local edits condense `SKILL.md` to this repo's budget and add `references/checklist.md` and `references/verification.md`
 - `contribute`
 - `security-review`, including `references/checklist.md` and `references/security_scan.py`
 - `ship`, including `scripts/pr_state.py`

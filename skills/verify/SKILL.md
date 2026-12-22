@@ -74,7 +74,7 @@ Mark anything you could not run as `not run`, with the reason. If a check fails,
 ## Rules
 
 - Do not weaken, skip or delete a check to get green. If a check looks wrong, report that instead.
-- Do not read `.env*`, `*.pem`, `*.key`, `id_rsa*`, `.npmrc`, `.netrc` or `credentials*`; redact secrets from anything you paste.
+- Do not read `.env*` (except `.env.example`), `*.pem`, `*.key`, `id_rsa*`, `.npmrc`, `.netrc` or `credentials*`; redact secrets from anything you paste.
 - Scale to the task: a small change gets one or two rungs, not all of them.
 - When the same failure repeats, add a deterministic gate (test, lint, check) instead of another prose reminder.
 - Verification is not code review. Review reads the diff; this skill runs the proof.

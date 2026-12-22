@@ -2,7 +2,7 @@
 
 > Adapted from [mattpocock/skills](https://github.com/mattpocock/skills/blob/7dd7987c1ed67ba8703b93955830fc755546ec21/skills/engineering/pr/SKILL.md), MIT. The PR shape credits Dex Horthy / Humanlayer's `show-me` skill, as noted upstream. Changes: local verify gate, no runtime assumptions.
 
-Run `verify` first. A PR body describes proof, not hope: a reviewer must be able to judge the change without reading the diff, and every claim must point at an artifact.
+Run `verify` first. A PR body describes proof, not hope: a reviewer must be able to judge the change without reading the diff, and every claim must point at an artifact. Compose the PR body from the spec while it still exists; if the PR body still needs spec content, keep the spec until after PR creation, then delete it.
 
 Compose the body in a temp file outside the repo and pass it with `--body-file`. No untracked body file is left behind.
 

@@ -1,0 +1,20 @@
+$ sh verify.sh
+verify exit=0
+guard exit=0
+54
+archive check exit=0
+ACCEPT exit=0
+
+$ node --test extras/omp/hooks/pre/guard.test.mjs extras/claude-code/hooks/pre/guard.test.mjs
+✔ shared fixtures drive the omp adapter (3.253333ms)
+✔ ask blocks when the user refuses (0.09325ms)
+✔ ask shows the reason and the command to confirm (0.08ms)
+✔ omp yolo flags select the auto profile (0.137333ms)
+ℹ tests 6
+ℹ suites 0
+ℹ pass 6
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2880.150417

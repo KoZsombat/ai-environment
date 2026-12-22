@@ -88,7 +88,7 @@ Default panel size: 2 reviewers, one per family.
 
 ### Budget
 
-`loop` picks one budget per task from this table; the default is standard. Panel size is the reviewer count for a review, and reviewers per axis is how many reviewers take the Standards and Spec briefs.
+`loop` picks one budget per task from this table: default `low` for a single-file/typo task, `standard` for multi-file, `high` for one-way. Panel size is the reviewer count for a review, and reviewers per axis is how many reviewers take the Standards and Spec briefs.
 
 | Budget | Panel size | Effort | Reviewers per axis |
 | --- | --- | --- | --- |

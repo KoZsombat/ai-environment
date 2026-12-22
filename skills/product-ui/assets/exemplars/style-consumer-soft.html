@@ -1,0 +1,1779 @@
+<!doctype html>
+<html lang="en" id="top">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Nest — the whole day, in one calm note</title>
+<meta name="description" content="Nest turns preschool photos, naps, meals and notes into one quiet daily digest for parents. No group chat, no nightly catch-up.">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#FBF6EC" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#101312" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='10' fill='%23198066'/%3E%3Cpath d='M7 18c1 6 4.5 7.6 9 7.6s8-1.6 9-7.6Z' fill='%23FBF6EC'/%3E%3Ccircle cx='12.6' cy='13.4' r='2.6' fill='%23FBF6EC'/%3E%3Ccircle cx='18.6' cy='13.6' r='2.3' fill='%23FBF6EC'/%3E%3Cpath d='M22 7c2.4-.9 4.2-.3 5 1.6-2.4.8-4.2.1-5-1.6Z' fill='%23E8AE72'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@1,9..144,500&amp;family=Manrope:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+<style>
+/* EXEMPLAR: consumer-soft preset landing page. Product: Nest, preschool daily digests for parents.
+   Tokens from scripts/palette.py --main "#16735B". World: warm cream paper, morning sun, sage wash,
+   terracotta accent for warmth only. Colour meanings: main green = action, shared state, focus;
+   accent terracotta = art, warmth, sun; success = acknowledged only; deep forest = the digest stage.
+   Signature moments: day tabs settle the nap bars, acknowledging draws the tick; teacher composer
+   previews a draft live; privacy view switches what a grandparent sees.
+   Radii: 14px small, 20px cards, 28px shells, pill. Motion: 180-260ms, press .98, reduced-motion path. */
+:root{
+  color-scheme: light dark;
+  --bg:#FBFBFB; --bg-subtle:#F6F7F6; --surface:#FFFFFF; --surface-hover:#F3F4F4; --surface-active:#EBEDEC;
+  --border-subtle:#ECEEEE; --border:#E3E6E5; --border-strong:#C9CFCD;
+  --text:#151918; --text-muted:#66706E; --text-faint:#899492;
+  --main:#198066; --main-hover:#146652; --main-subtle:#ECF8F5; --on-main:#FFFFFF;
+  --accent:#804719; --accent-on:#FFFFFF; --accent-subtle:#F7F2ED;
+  --tone-light:#CCD1D0; --tone-dark:#082C23;
+  --success:#1C8252; --warning:#A46404; --danger:#C7232E; --info:#1B60BB; --on-success:#FFFFFF;
+  --paper:#FBF6EC; --paper-2:#F4EDDF; --paper-3:#ECE3D2; --paper-line:#E7DDCB; --card:#FFFDF8; --muted-warm:#5C6865;
+  --leaf-wash:#DCEBE4; --leaf-wash-2:#B7D8CC;
+  --apricot:#E8AE72; --apricot-soft:#F7E3CC; --apricot-deep:#A9622E;
+  --shade:#082C23; --wash-text:#2E3A35; --wash-muted:#4B5B54;
+  --deep:#082C23; --deep-surface:#10362B; --deep-line:rgba(236,248,245,.16); --deep-ink:#F1F7F4; --deep-muted:#A9C4BA; --deep-faint:#7D9D92;
+  --focus:#198066; --focus-on-deep:#8FE3C9;
+  --font-body:"Manrope",ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --font-serif:"Fraunces","Iowan Old Style",Georgia,"Times New Roman",serif;
+  --r-s:20px; --r-m:20px; --r-l:20px; --r-pill:20px;
+  --f-xs:12px; --f-sm:14px; --f-base:17px; --f-md:18px; --f-lg:20px; --f-xl:24px;
+  --f-h2:clamp(32px,4vw,48px); --f-h1:clamp(42px,5.4vw,76px);
+  --ease:cubic-bezier(.2,.7,.2,1); --ease-soft:cubic-bezier(.25,.8,.3,1);
+  --shadow-card:0 22px 46px -26px rgba(8,44,35,.42), 0 2px 5px rgba(8,44,35,.06);
+  --shadow-float:0 30px 60px -30px rgba(8,44,35,.5), 0 6px 14px -8px rgba(8,44,35,.16);
+  --grain:rgba(21,25,24,.05);
+  --pf-skin-1:#E7BA95; --pf-skin-2:#B9794F; --pf-skin-3:#96603C; --pf-skin-4:#EDC7AC; --pf-skin-shade:#D7A17A;
+  --pf-hair-1:#5A3D29; --pf-hair-2:#241B19; --pf-hair-3:#3A2B27; --pf-hair-4:#BDB8B0; --pf-hair-5:#231A17;
+  --pf-ink:#2B1E16; --pf-mouth:#8B4D3A; --pf-mouth-deep:#6B3524; --pf-blush:#E09B80;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    color-scheme: dark;
+    --bg:#0D0F0E; --bg-subtle:#121414; --surface:#171919; --surface-hover:#1E2121; --surface-active:#262A28;
+    --border-subtle:#1D201F; --border:#282C2B; --border-strong:#393F3D;
+    --text:#EFF0F0; --text-muted:#A4ADAA; --text-faint:#6F7B78;
+    --main:#46D2AE; --main-hover:#5FD8B9; --main-subtle:#153C32; --on-main:#0D0F0E;
+    --accent:#D28546; --accent-on:#0D0F0E; --accent-subtle:#392718;
+    --success:#61D19D; --warning:#F0B44C; --danger:#F36871; --info:#68A4F3; --on-success:#0D0F0E;
+    --paper:#101312; --paper-2:#151A18; --paper-3:#1B221F; --paper-line:#26302C; --card:#171B19; --muted-warm:#AAB2AF;
+    --leaf-wash:#143329; --leaf-wash-2:#1E4A3C;
+    --apricot:#D18E52; --apricot-soft:#3A2A1B; --apricot-deep:#E5A971;
+    --shade:#000000; --wash-text:#D6E2DD; --wash-muted:#AEC2BA;
+    --deep:#07110E; --deep-surface:#0F201A; --deep-line:rgba(236,248,245,.14); --deep-ink:#EEF5F1; --deep-muted:#9DB6AC; --deep-faint:#6E8A80;
+    --focus:#46D2AE; --focus-on-deep:#7FE2C6;
+    --shadow-card:0 22px 46px -26px rgba(0,0,0,.7), 0 0 0 1px rgba(236,248,245,.05);
+    --shadow-float:0 30px 60px -28px rgba(0,0,0,.8), 0 0 0 1px rgba(236,248,245,.06);
+    --grain:rgba(236,248,245,.04);
+  }
+}
+:root[data-theme="dark"]{
+  color-scheme: dark;
+  --bg:#0D0F0E; --bg-subtle:#121414; --surface:#171919; --surface-hover:#1E2121; --surface-active:#262A28;
+  --border-subtle:#1D201F; --border:#282C2B; --border-strong:#393F3D;
+  --text:#EFF0F0; --text-muted:#A4ADAA; --text-faint:#6F7B78;
+  --main:#46D2AE; --main-hover:#5FD8B9; --main-subtle:#153C32; --on-main:#0D0F0E;
+  --accent:#D28546; --accent-on:#0D0F0E; --accent-subtle:#392718;
+  --success:#61D19D; --warning:#F0B44C; --danger:#F36871; --info:#68A4F3; --on-success:#0D0F0E;
+  --paper:#101312; --paper-2:#151A18; --paper-3:#1B221F; --paper-line:#26302C; --card:#171B19; --muted-warm:#AAB2AF;
+  --leaf-wash:#143329; --leaf-wash-2:#1E4A3C;
+  --apricot:#D18E52; --apricot-soft:#3A2A1B; --apricot-deep:#E5A971;
+  --shade:#000000; --wash-text:#D6E2DD; --wash-muted:#AEC2BA;
+  --deep:#07110E; --deep-surface:#0F201A; --deep-line:rgba(236,248,245,.147); --deep-ink:#EEF5F1; --deep-muted:#9DB6AC; --deep-faint:#6E8A80;
+  --focus:#46D2AE; --focus-on-deep:#7FE2C6;
+  --shadow-card:0 22px 46px -26px rgba(0,0,0,.7), 0 0 0 1px rgba(236,248,245,.05);
+  --shadow-float:0 30px 60px -28px rgba(0,0,0,.8), 0 0 0 1px rgba(236,248,245,.06);
+  --grain:rgba(236,248,245,.04);
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:98px}
+body{
+  margin:0; color:var(--text); font:400 var(--f-base)/1.6 var(--font-body);
+  background-color:var(--paper);
+  /* design-allow: slop/gradient paper grain texture */
+  background-image:radial-gradient(var(--grain) .8px, transparent .8px);
+  background-size:22px 22px;
+  -webkit-font-smoothing:antialiased; text-rendering:optimizeLegibility;
+}
+svg{display:block}
+a{color:inherit}
+button{font:inherit;color:inherit;cursor:pointer}
+img,svg{max-width:100%}
+h1,h2,h3,p,figure,dl,dd{margin:0}
+ul,ol{margin:0;padding:0;list-style:none}
+::selection{background:var(--main-subtle);color:var(--text)}
+:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
+.wrap{width:100%;max-width:1220px;margin:0 auto;padding:0 clamp(20px,4vw,44px)}
+.ic{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.skip{position:absolute;left:-9999px;top:12px;z-index:80;padding:10px 18px;border-radius:var(--r-pill);background:var(--card);color:var(--text);border:1px solid var(--paper-line);font-weight:700;text-decoration:none;box-shadow:var(--shadow-card)}
+.skip:focus{left:16px}
+h1,h2,h3{font-weight:800;text-wrap:balance}
+h2{font-size:var(--f-h2);line-height:1.04;letter-spacing:-.03em}
+h3{font-size:var(--f-xl);line-height:1.2;letter-spacing:-.015em}
+p{text-wrap:pretty}
+
+/* ---------- Nav ---------- */
+.site-head{position:sticky;top:0;z-index:30;background:color-mix(in srgb, var(--paper) 94%, transparent);border-bottom:1px solid var(--paper-line)}
+.nav{display:flex;align-items:center;gap:18px;min-height:76px}
+.brand{display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:4px 0;font-size:var(--f-xl);font-weight:800;letter-spacing:-.02em;line-height:1;text-decoration:none;flex:none}
+.brand-mark{width:36px;height:36px;flex:none}
+.bm-bg{fill:var(--main)}
+.bm-bowl,.bm-egg{fill:var(--on-main)}
+.bm-weave{fill:none;stroke:var(--main);stroke-width:1.4;stroke-linecap:round}
+.bm-leaf{fill:var(--apricot)}
+.nav-links{display:flex;align-items:center;gap:2px;margin-left:12px}
+.nav-links a{display:inline-flex;align-items:center;min-height:44px;padding:0 13px;border-radius:var(--r-pill);font-size:var(--f-sm);font-weight:600;color:var(--text-muted);text-decoration:none;transition:background-color 180ms var(--ease),color 180ms var(--ease)}
+.nav-cta{margin-left:auto}
+
+/* ---------- Buttons and pills ---------- */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:52px;padding:0 24px;border:1px solid transparent;border-radius:var(--r-pill);font:700 var(--f-base)/1 var(--font-body);text-decoration:none;white-space:nowrap;cursor:pointer;transition:background-color 200ms var(--ease),border-color 200ms var(--ease),color 200ms var(--ease),transform 130ms var(--ease)}
+.btn .ic{width:18px;height:18px}
+.btn--main{background:var(--main);color:var(--on-main)}
+.btn--quiet{background:var(--card);color:var(--text);border-color:var(--border-strong)}
+.btn--sm{min-height:44px;padding:0 18px;font-size:var(--f-sm)}
+.btn:active{transform:scale(.98)}
+.pill{display:inline-flex;align-items:center;gap:6px;min-height:28px;padding:0 11px;border-radius:var(--r-pill);font-size:var(--f-xs);font-weight:700;line-height:1;white-space:nowrap;flex:none}
+.pill--soft{background:var(--main-subtle);color:color-mix(in srgb, var(--main) 78%, var(--text))}
+.pill--main{background:var(--main);color:var(--on-main)}
+.pill--warm{background:var(--accent-subtle);color:color-mix(in srgb, var(--accent) 82%, var(--text))}
+.micro{display:block;font-size:var(--f-xs);font-weight:600;color:var(--text-muted);line-height:1.4}
+.kicker{display:inline-flex;align-items:center;gap:10px;margin:0;font-size:var(--f-xs);font-weight:700;color:var(--text-muted)}
+.kicker::before{content:"";width:22px;height:1px;background:currentColor;opacity:.5;flex:none}
+.kicker .ic{display:none}
+
+/* ---------- Hero ---------- */
+.hero{position:relative;overflow:clip;padding:clamp(36px,4.6vw,68px) 0 clamp(56px,6.4vw,92px)}
+.hero::before{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  /* design-allow: slop/gradient one morning light wash at hero scale */
+  background:radial-gradient(56% 52% at 78% 4%, var(--apricot-soft), transparent 70%);
+  opacity:.8;
+}
+.hero-grid{position:relative;display:grid;grid-template-columns:minmax(0,.94fr) minmax(0,1.06fr);gap:clamp(30px,4.4vw,60px);align-items:center}
+.hero-copy{min-width:0;max-width:570px;position:relative;z-index:1}
+.hero-copy > *{animation:riseIn 560ms var(--ease-soft) both}
+.hero-copy > *:nth-child(2){animation-delay:60ms}
+.hero-copy > *:nth-child(3){animation-delay:120ms}
+.hero-copy > *:nth-child(4){animation-delay:180ms}
+.hero-copy > *:nth-child(5){animation-delay:230ms}
+.hero-copy > *:nth-child(6){animation-delay:280ms}
+.hero h1{margin:20px 0 20px;font-size:var(--f-h1);line-height:.98;letter-spacing:-.035em}
+.lead{font-size:var(--f-md);line-height:1.6;color:var(--text-muted);max-width:45ch}
+.hero-cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.hero-note{display:flex;align-items:center;gap:8px;margin-top:18px;font-size:var(--f-sm);font-weight:600;color:var(--text-muted)}
+.hero-note .ic{width:17px;height:17px;color:var(--main)}
+.hero-facts{display:flex;flex-wrap:wrap;gap:10px 22px;margin-top:32px;padding-top:22px;border-top:1px solid var(--paper-line)}
+.hero-facts li{display:inline-flex;align-items:center;gap:8px;font-size:var(--f-sm);font-weight:600;color:var(--text)}
+.hero-facts .ic{width:18px;height:18px;color:var(--main)}
+
+.hero-stage{position:relative;min-height:620px;border-radius:var(--r-l);background:var(--leaf-wash);box-shadow:var(--shadow-card);overflow:hidden;isolation:isolate;animation:riseIn 640ms var(--ease-soft) 120ms both}
+.stage-art{position:absolute;inset:0;width:100%;height:100%;z-index:0}
+.f-main{fill:var(--main)} .f-mainh{fill:var(--main-hover)} .f-card{fill:var(--card)} .f-apr{fill:var(--apricot)} .f-aprsoft{fill:var(--apricot-soft)} .f-aprdeep{fill:var(--apricot-deep)}
+.f-wash{fill:var(--leaf-wash)} .f-wash2{fill:var(--leaf-wash-2)} .f-deep{fill:var(--deep)} .f-ink{fill:var(--deep-ink)} .f-shade{fill:var(--shade)} .f-accent{fill:var(--accent)} .f-text{fill:var(--text)}
+.k-wash{stroke:var(--leaf-wash)} .k-card{stroke:var(--card)} .k-main{stroke:var(--main)} .k-apr{stroke:var(--apricot)} .k-aprdeep{stroke:var(--apricot-deep)} .k-accent{stroke:var(--accent)} .k-deep{stroke:var(--deep)} .k-line{stroke:var(--paper-line)}
+.phone{position:absolute;left:5%;top:76px;width:min(286px,54%);z-index:2;margin:0;background:var(--tone-dark);border-radius:var(--r-l);padding:9px;box-shadow:inset 0 0 0 1px color-mix(in srgb, var(--card) 16%, transparent),var(--shadow-float)}
+.phone-screen{background:var(--paper);border-radius:calc(var(--r-l) - 9px);overflow:hidden}
+.ph-top{display:flex;align-items:center;justify-content:space-between;padding:10px 16px 3px;font-size:var(--f-xs);font-weight:800;color:var(--text)}
+.ph-top svg{width:42px;height:12px;fill:none;stroke:var(--text);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.ph-app{padding:7px 14px 13px;display:grid;gap:10px}
+.ph-head{display:flex;align-items:center;gap:9px;min-width:0}
+.av{flex:none;width:32px;height:32px;border-radius:50%;overflow:hidden;border:2px solid var(--card);background:var(--leaf-wash);line-height:1;padding:0}
+.av--sm{width:32px;height:32px}
+.av--xs{width:24px;height:24px;border-width:1.5px}
+.ph-name{display:block;font-size:var(--f-sm);font-weight:800;line-height:1.2}
+.ph-sub{display:block;font-size:var(--f-xs);color:var(--text-muted);line-height:1.3;margin-top:1px}
+.ph-photo{border-radius:var(--r-s);overflow:hidden;aspect-ratio:16/9;background:var(--leaf-wash)}
+.ph-photo svg{width:100%;height:100%}
+.ph-title{font-size:var(--f-base);font-weight:800;letter-spacing:-.015em;line-height:1.25}
+.ph-note{font-size:var(--f-xs);line-height:1.5;color:var(--text-muted);margin-top:3px}
+.ph-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;background:var(--card);border:1px solid var(--paper-line);border-radius:var(--r-s);padding:8px}
+.ph-stat{display:grid;gap:2px;min-width:0}
+.ph-stat span{font-size:var(--f-xs);color:var(--text-muted);line-height:1.2}
+.ph-stat b{font-size:var(--f-xs);font-weight:800;line-height:1.3;white-space:nowrap}
+.ph-ack{display:flex;align-items:center;justify-content:center;gap:7px;min-height:44px;border-radius:var(--r-pill);background:var(--success);color:var(--on-success);font-size:var(--f-sm);font-weight:800}
+.ph-ack .ic{width:16px;height:16px;stroke-width:2.4}
+
+.float-card{position:absolute;right:3%;top:46px;width:min(252px,47%);z-index:3;background:var(--card);border-radius:var(--r-m);padding:16px;box-shadow:var(--shadow-float)}
+.fc-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.fc-title{font-size:var(--f-base);font-weight:800;letter-spacing:-.015em;line-height:1.25;margin:10px 0 9px}
+.fc-list{display:grid;gap:8px}
+.fc-list li{display:flex;align-items:flex-start;gap:8px;font-size:var(--f-xs);font-weight:600;line-height:1.4;color:var(--text)}
+.fc-ic{width:22px;height:22px;border-radius:50%;display:grid;place-items:center;background:var(--leaf-wash);color:var(--main);flex:none;margin-top:1px}
+.fc-ic .ic{width:13px;height:13px;stroke-width:2.2}
+.fc-foot{display:flex;align-items:center;gap:8px;margin-top:12px;padding-top:10px;border-top:1px solid var(--paper-line);font-size:var(--f-xs);font-weight:600;color:var(--text-muted);line-height:1.35}
+
+.float-photo{position:absolute;right:7%;bottom:28px;width:min(204px,38%);z-index:4;margin:0;background:var(--card);padding:8px 8px 12px;border-radius:var(--r-s);box-shadow:var(--shadow-float);transform:rotate(-2.2deg)}
+.float-photo::before{content:"";position:absolute;top:-9px;left:50%;width:64px;height:18px;border-radius:var(--r-pill);transform:translateX(-50%) rotate(2deg);background:var(--apricot-soft);border-left:1px dashed color-mix(in srgb, var(--apricot-deep) 35%, transparent);border-right:1px dashed color-mix(in srgb, var(--apricot-deep) 35%, transparent);z-index:2}
+.float-photo svg{width:100%;aspect-ratio:4/3;border-radius:var(--r-s);overflow:hidden}
+.float-photo figcaption{margin-top:8px;font-size:var(--f-xs);font-weight:600;color:var(--text-muted);line-height:1.35;padding:0 3px}
+
+/* ---------- Digest on the deep forest stage ---------- */
+.day-sec{background:var(--deep);color:var(--deep-ink);--focus:var(--focus-on-deep);padding:clamp(68px,8vw,108px) 0 clamp(72px,9vw,116px)}
+.day-head{display:grid;grid-template-columns:minmax(0,1.04fr) minmax(0,.96fr);gap:16px 48px;align-items:end;margin-bottom:38px}
+.day-head .kicker{color:var(--deep-muted)}
+.day-head h2{color:var(--deep-ink);margin-top:16px}
+.day-head .lead{justify-self:end;max-width:46ch;color:var(--deep-muted);font-size:var(--f-base)}
+.digest{background:var(--card);color:var(--text);border-radius:var(--r-l);box-shadow:var(--shadow-float);overflow:hidden}
+.digest-top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px 22px;padding:20px 26px;border-bottom:1px solid var(--paper-line);background:color-mix(in srgb, var(--leaf-wash) 42%, var(--card))}
+.digest-who{display:flex;align-items:center;gap:12px;min-width:0}
+.digest-name{font-size:var(--f-lg);font-weight:800;letter-spacing:-.015em;line-height:1.15}
+.digest-meta{font-size:var(--f-sm);color:var(--text-muted);line-height:1.4;margin-top:1px}
+.seg{position:relative;display:grid;padding:4px;border-radius:var(--r-pill);background:var(--bg-subtle);border:1px solid var(--paper-line);min-width:0}
+.seg--days{grid-template-columns:repeat(3,minmax(0,1fr))}
+.seg--2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.seg-ind{position:absolute;top:4px;bottom:4px;left:4px;width:calc((100% - 8px)/3);border-radius:var(--r-pill);background:var(--main);transition:transform 220ms var(--ease);transform:translateX(calc(var(--i,0) * 100%))}
+.seg .seg-ind{border-radius:calc(var(--r-m) - 4px)}
+.seg--2 .seg-ind{width:calc((100% - 8px)/2)}
+.seg-btn{position:relative;z-index:1;min-height:44px;padding:0 12px;border:0;border-radius:var(--r-pill);background:transparent;color:var(--text-muted);font:700 var(--f-sm)/1 var(--font-body);white-space:nowrap;cursor:pointer;transition:color 200ms var(--ease),transform 120ms var(--ease)}
+.seg-btn[aria-selected="true"],.seg-btn[aria-pressed="true"]{color:var(--on-main)}
+.seg-btn:active{transform:scale(.97)}
+.digest-body{display:grid;grid-template-columns:minmax(0,1.34fr) minmax(0,.66fr)}
+.digest-main{padding:26px;min-width:0;display:grid;gap:20px;align-content:start}
+.digest-side{padding:26px;min-width:0;background:var(--bg-subtle);border-left:1px solid var(--paper-line);display:flex;flex-direction:column;gap:16px}
+.photo-print{position:relative;margin:0}
+.photo-frame{position:relative;border-radius:var(--r-m);overflow:hidden;background:var(--leaf-wash);aspect-ratio:560/340;box-shadow:var(--shadow-card)}
+.photo-frame svg{width:100%;height:100%}
+.photo-print::before{content:"";position:absolute;top:-10px;left:50%;width:92px;height:21px;border-radius:4px;background:color-mix(in srgb, var(--apricot) 55%, var(--card));transform:translateX(-50%) rotate(-1.5deg);z-index:2;opacity:.92;box-shadow:0 1px 0 color-mix(in srgb, var(--shade) 18%, transparent)}
+.motif{opacity:0;transform:translateY(4px) scale(.992);transition:opacity 240ms var(--ease),transform 260ms var(--ease-soft)}
+.photo-print[data-motif="leaves"] .motif--leaves,.photo-print[data-motif="blocks"] .motif--blocks,.photo-print[data-motif="sun"] .motif--sun{opacity:1;transform:none}
+.photo-cap{display:flex;align-items:center;gap:8px;margin-top:12px;font-size:var(--f-sm);font-weight:600;color:var(--text-muted)}
+.photo-cap .ic{width:16px;height:16px;color:var(--main)}
+.note-copy{display:grid;gap:8px;justify-items:start}
+.tag{display:inline-flex;align-items:center;gap:6px;min-height:28px;padding:0 11px;border-radius:var(--r-pill);font-size:var(--f-xs);font-weight:700;line-height:1}
+.tag--warm{background:var(--accent-subtle);color:color-mix(in srgb, var(--accent) 82%, var(--text))}
+.note-title{font-size:clamp(24px,2.5vw,31px);font-weight:800;letter-spacing:-.025em;line-height:1.1}
+.note-body{font-size:var(--f-md);line-height:1.6;max-width:60ch}
+.note-by{display:inline-flex;align-items:center;gap:8px;font-size:var(--f-sm);font-weight:600;color:var(--text-muted);margin-top:2px}
+.timeline{display:grid;border-top:1px solid var(--paper-line)}
+.trow{display:grid;grid-template-columns:78px 34px minmax(0,1fr) auto;gap:12px;align-items:center;padding:13px 0;border-bottom:1px solid var(--paper-line)}
+.trow:last-child{border-bottom:0;padding-bottom:0}
+.trow-time{font-size:var(--f-sm);font-weight:700;color:var(--text-muted);font-variant-numeric:tabular-nums}
+.trow-ic{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--leaf-wash);color:var(--main)}
+.trow-ic .ic{width:17px;height:17px}
+.trow-label{display:block;font-size:var(--f-base);font-weight:700;line-height:1.3}
+.trow-detail{display:block;font-size:var(--f-sm);color:var(--text-muted);line-height:1.45;margin-top:1px}
+.trow-chip{align-self:center;justify-self:end;padding:5px 10px;border-radius:var(--r-pill);background:var(--main-subtle);color:color-mix(in srgb, var(--main) 78%, var(--text));font-size:var(--f-xs);font-weight:700;white-space:nowrap}
+
+.side-card{border-radius:var(--r-m);padding:20px;background:var(--card);border:1px solid var(--paper-line)}
+.side-head{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-bottom:14px}
+.side-title{font-size:var(--f-base);font-weight:800;letter-spacing:-.015em}
+.side-sub{font-size:var(--f-xs);font-weight:600;color:var(--text-muted)}
+.bars{display:grid;gap:11px}
+.bar-row{display:grid;grid-template-columns:36px minmax(0,1fr) 68px;gap:10px;align-items:center;font-size:var(--f-sm)}
+.bar-day{font-weight:700;color:var(--text-muted)}
+.bar-track{height:12px;border-radius:var(--r-pill);background:var(--bg-subtle);overflow:hidden}
+.bar-fill{display:block;width:100%;height:100%;border-radius:var(--r-pill);background:var(--leaf-wash-2);transform-origin:left center;transform:scaleX(var(--s));transition:transform 440ms var(--ease-soft),background-color 240ms var(--ease)}
+.bar-row.is-on .bar-day{color:var(--text)}
+.bar-row.is-on .bar-fill{background:var(--main)}
+.bar-row.is-on .bar-val{color:var(--text);font-weight:800}
+.bar-row.is-empty .bar-track{background:transparent;border:1px dashed var(--border)}
+.bar-row.is-empty .bar-fill{display:none}
+.bar-row.is-empty .bar-val{color:var(--text-muted)}
+.bar-val{text-align:right;font-variant-numeric:tabular-nums;font-weight:600;color:var(--text-muted)}
+.nap-note{margin-top:14px;padding-top:12px;border-top:1px solid var(--paper-line);font-size:var(--f-sm);line-height:1.5;color:var(--text-muted)}
+.week-list{display:grid}
+.week-row{border-bottom:1px solid var(--paper-line);font-size:var(--f-xs);font-weight:600;color:var(--text-muted)}
+.week-row:last-child{border-bottom:0}
+.week-btn,.week-static{display:grid;grid-template-columns:48px minmax(0,1fr) auto;gap:8px;align-items:center;width:100%;min-height:44px;padding:9px 6px;border:0;border-radius:var(--r-s);background:transparent;font:inherit;color:inherit;text-align:left}
+.week-btn{cursor:pointer;transition:background-color 160ms var(--ease),transform 120ms var(--ease)}
+.week-row.is-on .week-btn .week-state{border-radius:calc(var(--r-s) - 6px)}
+.week-btn:active{transform:scale(.99)}
+.week-row.is-on .week-btn{background:color-mix(in srgb, var(--main-subtle) 60%, transparent)}
+.week-day{font-weight:800;font-variant-numeric:tabular-nums;color:var(--text-muted)}
+.week-row.is-on .week-day,.week-row.is-on .week-note{color:var(--text)}
+.week-row.is-seen .week-day{color:var(--text)}
+.week-note{font-weight:600;line-height:1.4;overflow-wrap:anywhere}
+.week-state{display:inline-flex;align-items:center;justify-content:center;min-width:64px;min-height:24px;padding:0 9px;border-radius:var(--r-pill);background:var(--bg-subtle);color:var(--text-muted);font-size:var(--f-xs);font-weight:700;white-space:nowrap;transition:background-color 220ms var(--ease),color 220ms var(--ease)}
+.week-row.is-seen .week-state{background:var(--main-subtle);color:color-mix(in srgb, var(--main) 78%, var(--text))}
+.week-row.is-empty .week-state{background:transparent;border:1px dashed var(--border);color:var(--text-muted)}
+.side-foot{display:grid;grid-template-columns:34px minmax(0,1fr);gap:10px;align-items:start;margin-top:auto;padding-top:16px;border-top:1px solid var(--paper-line)}
+.side-foot-ic{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--main-subtle);color:var(--main);flex:none}
+.side-foot-ic .ic{width:17px;height:17px}
+.side-foot p{font-size:var(--f-xs);line-height:1.5;color:var(--text-muted)}
+.side-foot b{display:block;font-size:var(--f-sm);font-weight:800;letter-spacing:-.005em;color:var(--text);line-height:1.35;margin-bottom:1px}
+.ack-card{border-radius:var(--r-m);padding:20px;background:color-mix(in srgb, var(--main-subtle) 72%, var(--card));border:1px solid color-mix(in srgb, var(--main) 18%, var(--paper-line));transition:background-color 260ms var(--ease),border-color 260ms var(--ease)}
+.ack-card.is-done{background:color-mix(in srgb, var(--success) 9%, var(--card));border-color:color-mix(in srgb, var(--success) 34%, var(--paper-line))}
+.ack-title{font-size:var(--f-base);font-weight:800;letter-spacing:-.015em}
+.ack-copy{margin:8px 0 14px;font-size:var(--f-sm);line-height:1.55;color:var(--text-muted)}
+.ack-btn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:52px;padding:0 16px;border:0;border-radius:var(--r-pill);background:var(--main);color:var(--on-main);font:700 var(--f-base)/1 var(--font-body);cursor:pointer;transition:background-color 200ms var(--ease),color 200ms var(--ease),transform 130ms var(--ease)}
+.ack-btn[aria-pressed="true"]{background:var(--success);color:var(--on-success)}
+.ack-btn:active{transform:scale(.98)}
+.ack-ic{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:color-mix(in srgb, var(--on-main) 20%, transparent);flex:none;transition:background-color 200ms var(--ease)}
+.ack-ic svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.ack-ic .ring{opacity:.6}
+.ack-ic .tick{stroke-dasharray:20;stroke-dashoffset:20;transition:stroke-dashoffset 340ms var(--ease-soft) 60ms}
+.ack-btn[aria-pressed="true"] .tick{stroke-dashoffset:0}
+.ack-btn.just-done .ack-ic{animation:tickPop 320ms var(--ease-soft) both}
+.ack-status{margin-top:12px;font-size:var(--f-sm);line-height:1.5;color:var(--text-muted);min-height:63px}
+
+/* ---------- Rhythm of a day ---------- */
+.rhythm{padding:clamp(68px,8vw,108px) 0}
+.sec-head{display:grid;grid-template-columns:minmax(0,1.04fr) minmax(0,.86fr);gap:16px 48px;align-items:end;margin-bottom:34px}
+.sec-head h2{margin-top:16px}
+.sec-head .lead{justify-self:end;max-width:46ch;font-size:var(--f-base)}
+.dayline{position:relative;background:var(--leaf-wash);border-radius:var(--r-l);padding:26px 30px 32px;overflow:hidden;color:var(--wash-text)}
+.dayline-top{display:flex;align-items:center;justify-content:space-between;gap:14px;padding-bottom:20px;margin-bottom:24px;border-bottom:1px solid color-mix(in srgb, var(--main) 20%, var(--paper-line))}
+.dayline-label{display:inline-flex;align-items:center;gap:8px;font-size:var(--f-sm);font-weight:700;color:var(--wash-text)}
+.dayline-label .ic{width:18px;height:18px;color:var(--main)}
+.arc{width:min(230px,40%);height:auto;flex:none}
+.stops{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+.stop{padding:0 22px;min-width:0;position:relative}
+.stop:first-child{padding-left:0}
+.stop:last-child{padding-right:0}
+.stop + .stop::before{content:"";position:absolute;left:0;top:6px;bottom:6px;border-left:1px dashed color-mix(in srgb, var(--main) 28%, transparent)}
+.stop-visual{min-height:48px;display:flex;align-items:center;margin-bottom:12px;min-width:0}
+.mini-card{display:inline-flex;align-items:center;gap:7px;min-height:40px;padding:0 12px;border-radius:var(--r-pill);background:var(--card);color:var(--text);font-size:var(--f-xs);font-weight:700;box-shadow:0 8px 16px -12px color-mix(in srgb, var(--shade) 45%, transparent)}
+.mini-card .ic{width:16px;height:16px;color:var(--main)}
+.mini-thumb{width:68px;height:46px;border-radius:var(--r-s);overflow:hidden;background:var(--card);box-shadow:0 8px 16px -12px color-mix(in srgb, var(--shade) 45%, transparent);flex:none}
+.mini-thumb svg{width:100%;height:100%}
+.stop-time{display:inline-flex;align-items:center;min-height:26px;padding:0 9px;border-radius:var(--r-pill);background:var(--card);color:var(--text);font-size:var(--f-xs);font-weight:800;font-variant-numeric:tabular-nums}
+.stop h3{margin:10px 0 6px;font-size:var(--f-lg);font-weight:800;letter-spacing:-.015em;color:var(--wash-text)}
+.stop p{font-size:var(--f-sm);line-height:1.55;color:var(--wash-muted);max-width:30ch}
+
+/* ---------- Teachers composer ---------- */
+.teachers{--text-muted:var(--muted-warm);background:var(--paper-2);border-top:1px solid var(--paper-line);border-bottom:1px solid var(--paper-line);padding:clamp(68px,8vw,108px) 0}
+.teacher-grid{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(32px,5vw,72px);align-items:center}
+.teacher-copy .lead{margin-top:18px;max-width:44ch}
+.t-list{display:grid;gap:18px;margin-top:28px}
+.t-list li{display:grid;grid-template-columns:44px minmax(0,1fr);gap:14px;align-items:start}
+.t-ic{width:44px;height:44px;border-radius:var(--r-s);display:grid;place-items:center;background:var(--card);border:1px solid var(--paper-line);color:var(--main)}
+.t-list li > div > b{display:block;font-size:var(--f-base);font-weight:800;letter-spacing:-.01em;line-height:1.35}
+.t-list li > div > span{display:block;font-size:var(--f-sm);color:var(--text-muted);line-height:1.55;margin-top:2px}
+.composer{background:var(--card);border-radius:var(--r-l);box-shadow:var(--shadow-card);overflow:hidden;max-width:600px;margin-left:auto}
+.comp-head{display:flex;align-items:center;gap:11px;flex-wrap:wrap;padding:17px 22px;background:color-mix(in srgb, var(--leaf-wash) 50%, var(--card));border-bottom:1px solid var(--paper-line)}
+.comp-head .av{width:38px;height:38px}
+.comp-who{min-width:0;line-height:1.25}
+.comp-who b{display:block;font-size:var(--f-base);font-weight:800}
+.comp-who span{display:block;font-size:var(--f-xs);color:var(--text-muted);margin-top:2px}
+.comp-head .pill{margin-left:auto}
+.comp-body{padding:22px;display:grid;gap:16px}
+.qrow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.qbtn{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:48px;padding:0 8px;border:1px solid var(--paper-line);border-radius:var(--r-pill);background:var(--paper);color:var(--text);font:700 var(--f-sm)/1 var(--font-body);cursor:pointer;white-space:nowrap;transition:background-color 180ms var(--ease),color 180ms var(--ease),border-color 180ms var(--ease),transform 120ms var(--ease)}
+.qbtn .ic{width:18px;height:18px}
+.qbtn[aria-pressed="true"]{background:var(--main);border-color:var(--main);color:var(--on-main)}
+.qbtn:active{transform:scale(.98)}
+.part-panels{display:grid}
+.ppanel{grid-area:1/1;background:var(--paper);border:1px solid var(--paper-line);border-radius:var(--r-m);padding:18px;display:grid;gap:12px;opacity:1;visibility:visible;transition:opacity 240ms var(--ease-soft),visibility 0s linear 0s}
+.ppanel[hidden]{display:grid;opacity:0;visibility:hidden;pointer-events:none;transition:opacity 180ms var(--ease),visibility 0s linear 180ms}
+.nap-log{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+.log-cell{flex:1 1 118px;min-width:0;background:var(--card);border:1px solid var(--paper-line);border-radius:var(--r-s);padding:10px 12px}
+.log-cell b{display:block;font-size:var(--f-md);font-weight:800;font-variant-numeric:tabular-nums;line-height:1.2}
+.log-link{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:var(--main-subtle);color:var(--main);flex:none}
+.log-link .ic{width:15px;height:15px}
+.comp-hint{font-size:var(--f-xs);line-height:1.5;color:var(--text-muted)}
+.meal-name{display:block;font-size:var(--f-base);font-weight:800;line-height:1.35}
+.field-label{display:block;font-size:var(--f-sm);font-weight:700;color:var(--text);line-height:1.4}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{min-height:44px;padding:0 16px;border-radius:var(--r-pill);border:1px solid var(--border);background:var(--card);color:var(--text);font:700 var(--f-sm)/1 var(--font-body);cursor:pointer;transition:background-color 180ms var(--ease),border-color 180ms var(--ease),color 180ms var(--ease),transform 120ms var(--ease)}
+.chip[aria-pressed="true"]{background:var(--main);border-color:var(--main);color:var(--on-main)}
+.chip:active{transform:scale(.98)}
+.field-input{width:100%;min-height:48px;padding:11px 14px;border:1px solid var(--border);border-radius:var(--r-s);background:var(--card);color:var(--text);font:500 var(--f-base)/1.45 var(--font-body);transition:border-color 160ms var(--ease)}
+textarea.field-input{min-height:92px;resize:vertical}
+.field-input:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+.photo-add{display:grid;grid-template-columns:116px minmax(0,1fr);gap:14px;align-items:start}
+.thumb{margin:0;border-radius:var(--r-s);overflow:hidden;aspect-ratio:4/3;background:var(--leaf-wash)}
+.thumb svg{width:100%;height:100%}
+.photo-fields{display:grid;gap:8px;min-width:0}
+.comp-preview{background:var(--main-subtle);border:1px solid color-mix(in srgb, var(--main) 18%, var(--paper-line));border-radius:var(--r-m);padding:13px 14px;display:grid;gap:8px}
+.comp-preview .micro{color:color-mix(in srgb, var(--main) 72%, var(--text));line-height:1.45}
+.preview-head{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.comp-preview .micro{min-height:2.8em}
+.preview-head .pill{min-width:70px;justify-content:center}
+.preview-list{display:grid;gap:2px}
+.pv-item{display:grid;grid-template-columns:46px minmax(0,1fr);gap:8px;align-items:baseline;padding:6px 8px;border-radius:var(--r-s);transition:background-color 160ms var(--ease)}
+.pv-item.is-on{background:color-mix(in srgb, var(--card) 62%, transparent)}
+.pv-label{font-size:var(--f-xs);font-weight:800;color:color-mix(in srgb, var(--main) 74%, var(--text));line-height:1.4}
+.pv-val{font-size:var(--f-sm);font-weight:600;line-height:1.45;overflow-wrap:anywhere;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;min-height:1.45em}
+.pv-item[data-p="photo"] .pv-val,.pv-item[data-p="note"] .pv-val{min-height:2.9em}
+.pv-val.is-empty{color:var(--text-muted);font-weight:500}
+.comp-foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 14px;padding:13px 22px;border-top:1px solid var(--paper-line);font-size:var(--f-xs);font-weight:700;color:var(--text-muted)}
+.comp-foot-note{font-weight:600}
+
+/* ---------- Privacy ---------- */
+.privacy{padding:clamp(68px,8vw,108px) 0}
+.privacy-grid{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(32px,5vw,72px);align-items:center}
+.privacy-copy .lead{margin-top:18px;max-width:44ch}
+.p-list{display:grid;gap:18px;margin-top:28px}
+.p-list li{display:grid;grid-template-columns:42px minmax(0,1fr);gap:14px;align-items:start}
+.p-ic{width:42px;height:42px;border-radius:var(--r-s);display:grid;place-items:center;background:var(--leaf-wash);color:var(--main)}
+.p-list li > div > b{display:block;font-size:var(--f-base);font-weight:800;letter-spacing:-.01em;line-height:1.35}
+.p-list li > div > span{display:block;font-size:var(--f-sm);color:var(--text-muted);line-height:1.55;margin-top:2px}
+.access{background:var(--card);border-radius:var(--r-l);box-shadow:var(--shadow-card);padding:24px;max-width:560px;margin-left:auto}
+.access-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.access-title{font-size:var(--f-lg);font-weight:800;letter-spacing:-.015em;line-height:1.25}
+.access-sub{font-size:var(--f-sm);color:var(--text-muted);line-height:1.5;margin-top:4px;max-width:44ch}
+.view-seg{margin:16px 0 6px}
+.perm-list{display:grid;margin-top:12px}
+.perm{display:grid;grid-template-columns:34px minmax(0,1fr) auto;gap:10px;align-items:center;padding:11px 0;border-bottom:1px solid var(--paper-line)}
+.perm-ic{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--leaf-wash);color:var(--main);transition:background-color 200ms var(--ease),color 200ms var(--ease)}
+.perm-ic .ic{width:17px;height:17px}
+.perm-txt{min-width:0}
+.perm-txt b{display:block;font-size:var(--f-sm);font-weight:800;line-height:1.35}
+.perm-txt span{display:block;font-size:var(--f-xs);color:var(--text-muted);line-height:1.4;margin-top:1px}
+.perm-state{display:inline-flex;align-items:center;min-height:28px;padding:0 10px;border-radius:var(--r-pill);background:var(--main-subtle);color:color-mix(in srgb, var(--main) 78%, var(--text));font-size:var(--f-xs);font-weight:700;white-space:nowrap;transition:background-color 220ms var(--ease),color 220ms var(--ease)}
+.perm.is-off .perm-ic{background:var(--bg-subtle);color:var(--text-faint)}
+.perm.is-off .perm-txt b{color:var(--text-muted);font-weight:700}
+.perm.is-off .perm-state{background:var(--bg-subtle);color:var(--text-muted)}
+.access-foot{display:flex;align-items:center;gap:12px;margin-top:16px}
+.av-stack{display:flex;align-items:center;padding-left:8px;flex:none}
+.av-stack .av{margin-left:-8px;width:30px;height:30px;border-color:var(--card)}
+.access-foot p{font-size:var(--f-xs);line-height:1.5;color:var(--text-muted)}
+.access-foot b{color:var(--text);font-weight:800}
+
+/* ---------- Pricing ---------- */
+.pricing{padding:clamp(60px,7.6vw,100px) 0 clamp(68px,9vw,112px)}
+.price-grid{display:grid;grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);gap:clamp(32px,5vw,72px);align-items:center}
+.price-copy .lead{margin-top:18px;max-width:44ch}
+.price-points{display:grid;gap:10px;margin-top:24px}
+.price-points li{display:flex;align-items:flex-start;gap:9px;font-size:var(--f-sm);font-weight:600;line-height:1.5}
+.price-points .ic{width:19px;height:19px;color:var(--main);margin-top:1px}
+.price-note{display:flex;align-items:center;gap:8px;margin-top:18px;font-size:var(--f-sm);color:var(--text-muted)}
+.price-note .ic{width:17px;height:17px;color:var(--main)}
+.plan{background:var(--card);border-radius:var(--r-l);box-shadow:var(--shadow-card);padding:clamp(22px,2.6vw,32px);max-width:560px;margin-left:auto}
+.plan-top{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.plan-top h3{font-size:clamp(24px,2.4vw,30px);letter-spacing:-.02em;line-height:1.15;margin-top:5px}
+.plan-price{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.amount{font-size:clamp(46px,5vw,64px);font-weight:800;letter-spacing:-.04em;line-height:1;font-variant-numeric:tabular-nums}
+.per{font-size:var(--f-sm);font-weight:600;color:var(--text-muted)}
+.plan-desc{margin:10px 0 18px;font-size:var(--f-sm);line-height:1.55;color:var(--text-muted);max-width:40ch}
+.plan-list{display:grid;gap:10px;padding:16px 0;margin-bottom:20px;border-top:1px solid var(--paper-line);border-bottom:1px solid var(--paper-line)}
+.plan-list li{display:grid;grid-template-columns:20px minmax(0,1fr);gap:9px;align-items:start;font-size:var(--f-sm);font-weight:600;line-height:1.45}
+.plan-list .ic{width:20px;height:20px;color:var(--main)}
+.plan-btn{width:100%;min-height:54px}
+.plan-note-slot{margin-top:12px;min-height:70px}
+.plan-note{display:grid;grid-template-rows:0fr;opacity:0;visibility:hidden;transition:grid-template-rows 180ms var(--ease) ,opacity 180ms var(--ease),visibility 0s linear 180ms}
+.plan-note.is-open{grid-template-rows:1fr;opacity:1;visibility:visible;transition:grid-template-rows 240ms var(--ease-soft),opacity 220ms var(--ease-soft),visibility 0s linear 0s}
+.plan-note-inner{position:relative;overflow:hidden;min-height:0;padding:0 56px 0 12px;border-radius:var(--r-s);background:var(--main-subtle);font-size:var(--f-sm);line-height:1.45}
+.plan-note-inner p{padding:10px 0}
+.note-dismiss{position:absolute;top:6px;right:6px;width:44px;height:44px;display:grid;place-items:center;border:0;border-radius:50%;background:transparent;color:var(--text-muted);transition:background-color 140ms var(--ease),color 140ms var(--ease),transform 120ms var(--ease)}
+.note-dismiss .ic{width:18px;height:18px}
+.note-dismiss:active{transform:scale(.94)}
+.plan-note b{font-weight:800}
+.plan-note a{color:inherit;font-weight:700;text-decoration:underline;text-underline-offset:.18em}
+.plan-alt{margin-top:14px;font-size:var(--f-sm);line-height:1.5;color:var(--text-muted)}
+.plan-alt b{color:var(--text);font-weight:800}
+
+/* ---------- Footer ---------- */
+.foot{background:var(--deep);color:var(--deep-ink);--focus:var(--focus-on-deep);padding:32px 0 30px}
+.foot-in{display:grid;grid-template-columns:auto 1fr;gap:18px 32px;align-items:center}
+.foot-brand{display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:5px 0;font-size:var(--f-lg);font-weight:800;letter-spacing:-.015em;text-decoration:none}
+.foot-brand .brand-mark{width:34px;height:34px}
+.foot-tag{font-size:var(--f-sm);color:var(--deep-muted);margin-top:2px}
+.foot-nav{display:flex;flex-wrap:wrap;gap:4px 6px;justify-content:flex-end}
+.foot-nav a{display:inline-flex;align-items:center;min-height:44px;padding:0 12px;border-radius:var(--r-pill);font-size:var(--f-sm);font-weight:600;color:var(--deep-muted);text-decoration:none;transition:background-color 180ms var(--ease),color 180ms var(--ease)}
+.demo-line{grid-column:1/-1;padding-top:16px;border-top:1px solid var(--deep-line);font-size:var(--f-xs);line-height:1.55;color:var(--deep-muted)}
+
+/* ---------- Hover: tone steps only ---------- */
+@media (hover:hover) and (pointer:fine){
+  .brand:hover,.foot-brand:hover{color:var(--main)}
+  .foot-brand:hover{color:var(--deep-ink)}
+  .nav-links a:hover{background:var(--surface-hover);color:var(--text)}
+  .btn--main:hover,.ack-btn:hover{background:var(--main-hover)}
+  .btn--quiet:hover{background:var(--surface-hover)}
+  .ack-btn[aria-pressed="true"]:hover{background:color-mix(in srgb, var(--success) 86%, var(--text))}
+  .seg-btn:hover{color:var(--text)}
+  .seg-btn[aria-selected="true"]:hover,.seg-btn[aria-pressed="true"]:hover{color:var(--on-main)}
+  .qbtn:hover{background:var(--surface-hover);border-color:var(--border-strong)}
+  .qbtn[aria-pressed="true"]:hover{background:var(--main-hover);border-color:var(--main-hover);color:var(--on-main)}
+  .chip:hover{background:var(--surface-hover);border-color:var(--border-strong)}
+  .chip[aria-pressed="true"]:hover{background:var(--main-hover);border-color:var(--main-hover);color:var(--on-main)}
+  .week-btn:hover{background:var(--surface-hover);color:var(--text)}
+  .note-dismiss:hover{background:color-mix(in srgb, var(--text) 8%, transparent);color:var(--text)}
+  .week-row.is-on .week-btn:hover{background:var(--main-subtle)}
+  .foot-nav a:hover{background:color-mix(in srgb, var(--deep-ink) 10%, transparent);color:var(--deep-ink)}
+}
+
+/* ---------- Motion ---------- */
+@keyframes riseIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes fadeSwap{from{opacity:.4;transform:translateY(4px)}to{opacity:1;transform:none}}
+@keyframes tickPop{0%{transform:scale(.82)}60%{transform:scale(1.06)}100%{transform:scale(1)}}
+
+/* ---------- Responsive ---------- */
+@media (max-width:1040px){
+  .hero-grid{grid-template-columns:minmax(0,1fr);gap:36px}
+  .hero-copy{max-width:640px}
+  .hero-stage{width:100%;max-width:660px;margin:0 auto}
+  .day-head,.sec-head{grid-template-columns:minmax(0,1fr);align-items:start}
+  .day-head .lead,.sec-head .lead{justify-self:start;max-width:48ch}
+  .teacher-grid,.privacy-grid,.price-grid{grid-template-columns:minmax(0,1fr)}
+  .composer,.access,.plan{margin-left:0;max-width:660px}
+  .digest-body{grid-template-columns:minmax(0,1fr)}
+  .digest-side{display:grid;border-left:0;border-top:1px solid var(--paper-line);grid-template-columns:repeat(2,minmax(0,1fr));align-content:start}
+  .side-week,.side-foot{grid-column:1/-1}
+  .side-foot{margin-top:6px}
+}
+@media (max-width:900px){
+  .nav-links{display:none}
+  .nav{min-height:70px}
+  .stops{grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 24px}
+  .stop{padding:0}
+  .stop + .stop::before{display:none}
+}
+@media (max-width:720px){
+  .hero{padding-top:30px}
+  .hero h1{margin-top:16px}
+  .hero-stage{min-height:0;display:grid;gap:16px;padding:18px 14px 24px;max-width:520px}
+  .phone{position:static;width:min(282px,100%);margin:0 auto}
+  .float-card{position:static;width:100%;background:var(--card)}
+  .float-photo{position:static;width:min(206px,72%);margin:-4px 0 0 auto;transform:rotate(-2deg)}
+  .dayline{padding:22px 20px 26px}
+  .dayline-top{flex-wrap:wrap}
+  .arc{width:170px}
+  .digest-side{grid-template-columns:minmax(0,1fr);grid-auto-rows:auto}
+  .side-week,.side-foot{grid-column:auto}
+  .foot-in{grid-template-columns:minmax(0,1fr)}
+  .foot-nav{justify-content:flex-start;margin-left:-12px}
+}
+@media (max-width:620px){
+  .wrap{padding:0 20px}
+  .hero-cta .btn{flex:1 1 100%}
+  .hero-facts{gap:10px 16px;margin-top:26px;padding-top:18px}
+  .digest-top{padding:18px}
+  .digest-main,.digest-side{padding:20px 18px}
+  .seg--days{width:100%}
+  .seg-btn{padding:0 8px}
+  .photo-print::before{width:72px}
+  .trow{grid-template-columns:66px 32px minmax(0,1fr);row-gap:6px;align-items:start}
+  .trow-ic{width:32px;height:32px;margin-top:1px}
+  .trow-chip{grid-column:3;justify-self:start}
+  .stops{grid-template-columns:minmax(0,1fr);gap:24px}
+  .stop p{max-width:46ch}
+  .composer,.access,.plan{border-radius:var(--r-m)}
+  .comp-head{padding:15px 18px}
+  .comp-body{padding:18px}
+  .comp-foot{padding:12px 18px}
+  .access{padding:18px 16px}
+  .qrow{gap:6px}
+  .ppanel{padding:14px}
+  .ppanel .log-cell{border-radius:calc(var(--r-m) - 14px)}
+  .photo-add{grid-template-columns:104px minmax(0,1fr);gap:12px}
+  .access-head{gap:10px}
+  .plan-note-slot{min-height:112px}
+.pv-val{-webkit-line-clamp:2;min-height:2.9em}
+  .pv-item[data-p="note"] .pv-val{-webkit-line-clamp:3;min-height:4.35em}
+  .note-title{min-height:2.2em}
+}
+@media (max-width:440px){
+  .qrow{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .perm{grid-template-columns:32px minmax(0,1fr);row-gap:6px}
+  .perm-state{grid-column:2;justify-self:start}
+  .plan-top{flex-direction:column}
+  .brand{font-size:var(--f-lg)}
+  .brand-mark{width:32px;height:32px}
+  .ph-stats{gap:4px;padding:7px}
+  .ph-stat b{font-size:var(--f-xs)}
+}
+@media (prefers-reduced-motion: reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+  .hero-copy > *,.hero-stage{opacity:1;transform:none}
+  .btn:active,.ack-btn:active,.qbtn:active,.chip:active,.seg-btn:active{transform:none}
+  .float-photo{transform:rotate(-2deg)}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<!-- Nest demo. Genre: quiet consumer with warm illustration that does product work (not a mascot).
+     Defaults we hold: one note at 4:10 pm, no chat thread, digest shows only what the room logged,
+     sharing hidden until set, invite-only family, one classroom owner. Small win: acknowledging a digest. -->
+<svg width="0" height="0" aria-hidden="true" focusable="false" style="position:absolute;overflow:hidden">
+  <symbol id="pf-milo" viewBox="0 0 40 40">
+    <rect width="40" height="40" fill="var(--leaf-wash)"/>
+    <path d="M5.5 40c1.8-8.4 7.6-11.8 14.5-11.8S32.7 31.6 34.5 40Z" fill="var(--main)"/>
+    <rect x="17" y="26" width="6" height="6" rx="3" fill="var(--pf-skin-shade)"/>
+    <circle cx="20" cy="21" r="9" fill="var(--pf-skin-1)"/>
+    <path d="M10.6 22.4C9.6 14.6 14 8.6 20 8.6s10.4 6 9.4 13.8c-1.2-4.6-4-7.2-9.4-7.2s-8.2 2.6-9.4 7.2Z" fill="var(--pf-hair-1)"/>
+    <path d="M21.8 9.6c1.6-2.4 4.2-2.4 5.4-.8-1.8 1.8-4 2-5.4.8Z" fill="var(--apricot)"/>
+    <circle cx="16.4" cy="21.6" r="1.15" fill="var(--pf-ink)"/><circle cx="23.6" cy="21.6" r="1.15" fill="var(--pf-ink)"/>
+    <path d="M17.4 25.2c1.5 1.5 3.7 1.5 5.2 0" fill="none" stroke="var(--pf-mouth)" stroke-width="1.3" stroke-linecap="round"/>
+    <circle cx="13.6" cy="24.2" r="1.5" fill="var(--pf-blush)" opacity=".55"/><circle cx="26.4" cy="24.2" r="1.5" fill="var(--pf-blush)" opacity=".55"/>
+  </symbol>
+  <symbol id="pf-priya" viewBox="0 0 40 40">
+    <rect width="40" height="40" fill="var(--accent-subtle)"/>
+    <path d="M5.5 40c1.8-8.4 7.6-11.8 14.5-11.8S32.7 31.6 34.5 40Z" fill="var(--accent)"/>
+    <circle cx="20" cy="8.4" r="4.4" fill="var(--pf-hair-2)"/>
+    <rect x="17" y="26" width="6" height="6" rx="3" fill="var(--pf-mouth-deep)"/>
+    <circle cx="20" cy="21.4" r="9" fill="var(--pf-skin-2)"/>
+    <path d="M10.6 22.8C9.4 14.6 14 8.8 20 8.8s10.6 5.8 9.4 14c-1.4-5-4-7.6-9.4-7.6s-8 2.6-9.4 7.6Z" fill="var(--pf-hair-2)"/>
+    <circle cx="16.2" cy="21.8" r="3" fill="none" stroke="var(--pf-ink)" stroke-width="1.1"/><circle cx="23.8" cy="21.8" r="3" fill="none" stroke="var(--pf-ink)" stroke-width="1.1"/>
+    <path d="M19.2 21.8h1.6" fill="none" stroke="var(--pf-ink)" stroke-width="1.1"/>
+    <circle cx="16.2" cy="21.8" r="1" fill="var(--pf-ink)"/><circle cx="23.8" cy="21.8" r="1" fill="var(--pf-ink)"/>
+    <path d="M17 26.2c1.7 1.6 4.3 1.6 6 0" fill="none" stroke="var(--pf-mouth-deep)" stroke-width="1.3" stroke-linecap="round"/>
+    <circle cx="13.2" cy="25.4" r="1.4" fill="var(--pf-mouth)" opacity=".6"/><circle cx="26.8" cy="25.4" r="1.4" fill="var(--pf-mouth)" opacity=".6"/>
+  </symbol>
+  <symbol id="pf-sam" viewBox="0 0 40 40">
+    <rect width="40" height="40" fill="var(--main-subtle)"/>
+    <path d="M5.5 40c1.8-8.4 7.6-11.8 14.5-11.8S32.7 31.6 34.5 40Z" fill="var(--main-hover)"/>
+    <rect x="17" y="26" width="6" height="6" rx="3" fill="var(--pf-skin-shade)"/>
+    <circle cx="20" cy="21" r="9" fill="var(--pf-skin-1)"/>
+    <path d="M11 21.2c-.8-7.4 3.4-12.6 9-12.6s9.8 5.2 9 12.6c-1.6-4.2-4.2-6.4-9-6.4s-7.4 2.2-9 6.4Z" fill="var(--pf-hair-3)"/>
+    <path d="M13.2 26.2c1.4 3.4 4 5 6.8 5s5.4-1.6 6.8-5c-2.2 1.4-4.4 2-6.8 2s-4.6-.6-6.8-2Z" fill="var(--pf-hair-3)" opacity=".75"/>
+    <circle cx="16.4" cy="21.4" r="1.15" fill="var(--pf-ink)"/><circle cx="23.6" cy="21.4" r="1.15" fill="var(--pf-ink)"/>
+    <path d="M17.4 25.6c1.5 1 3.7 1 5.2 0" fill="none" stroke="var(--pf-mouth)" stroke-width="1.3" stroke-linecap="round"/>
+  </symbol>
+  <symbol id="pf-ruth" viewBox="0 0 40 40">
+    <rect width="40" height="40" fill="var(--apricot-soft)"/>
+    <path d="M5.5 40c1.8-8.4 7.6-11.8 14.5-11.8S32.7 31.6 34.5 40Z" fill="var(--accent)"/>
+    <rect x="17" y="26" width="6" height="6" rx="3" fill="var(--pf-skin-shade)"/>
+    <circle cx="20" cy="21.4" r="9" fill="var(--pf-skin-4)"/>
+    <path d="M10.4 22.6C9 14 13.8 7.8 20 7.8s11 6.2 9.6 14.8c-1-4.8-3.8-7.8-9.6-7.8s-8.6 3-9.6 7.8Z" fill="var(--pf-hair-4)"/>
+    <path d="M11.8 13.4c1.2-2 3.4-2.6 4.6-1.2M28.2 13.4c-1.2-2-3.4-2.6-4.6-1.2" fill="none" stroke="var(--pf-hair-4)" stroke-width="2" stroke-linecap="round"/>
+    <circle cx="16.4" cy="21.6" r="1.1" fill="var(--pf-ink)"/><circle cx="23.6" cy="21.6" r="1.1" fill="var(--pf-ink)"/>
+    <path d="M15.6 20.4c.6-.5 1.4-.5 2 0M22.4 20.4c.6-.5 1.4-.5 2 0" fill="none" stroke="var(--pf-hair-4)" stroke-width=".9" stroke-linecap="round"/>
+    <path d="M17.4 25.6c1.5 1.4 3.7 1.4 5.2 0" fill="none" stroke="var(--pf-mouth)" stroke-width="1.3" stroke-linecap="round"/>
+    <circle cx="13.4" cy="24.6" r="1.5" fill="var(--pf-blush)" opacity=".55"/><circle cx="26.6" cy="24.6" r="1.5" fill="var(--pf-blush)" opacity=".55"/>
+  </symbol>
+  <symbol id="pf-jonah" viewBox="0 0 40 40">
+    <rect width="40" height="40" fill="var(--leaf-wash-2)"/>
+    <path d="M5.5 40c1.8-8.4 7.6-11.8 14.5-11.8S32.7 31.6 34.5 40Z" fill="var(--main)"/>
+    <rect x="17" y="26" width="6" height="6" rx="3" fill="var(--pf-mouth-deep)"/>
+    <circle cx="20" cy="21" r="9" fill="var(--pf-skin-3)"/>
+    <path d="M10.2 22.4C9.4 12.6 14 8 20 8s10.6 4.6 9.8 14.4c-.8-3.2-1.6-4.6-3.2-5.2-1 .8-2.4.4-3-.6-.8-1.6-2.6-2-3.6-.8-.8-1.4-2.6-1.4-3.2.2-.8 1-2.2 1.4-3.4.8-2.4 1.4-2.8 3.6-3.2 5.6Z" fill="var(--pf-hair-5)"/>
+    <circle cx="16.4" cy="21.6" r="1.15" fill="var(--pf-hair-5)"/><circle cx="23.6" cy="21.6" r="1.15" fill="var(--pf-hair-5)"/>
+    <path d="M17.4 25.4c1.5 1.4 3.7 1.4 5.2 0" fill="none" stroke="var(--pf-mouth-deep)" stroke-width="1.3" stroke-linecap="round"/>
+    <circle cx="13.6" cy="24.4" r="1.4" fill="var(--pf-mouth)" opacity=".5"/><circle cx="26.4" cy="24.4" r="1.4" fill="var(--pf-mouth)" opacity=".5"/>
+  </symbol>
+</svg>
+
+<header class="site-head">
+  <div class="wrap nav">
+    <a class="brand" href="#top" aria-label="Nest home">
+      <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true">
+        <rect x="1" y="1" width="30" height="30" rx="11" class="bm-bg"/>
+        <circle cx="12.8" cy="16" r="2.6" class="bm-egg"/>
+        <circle cx="18.4" cy="16.2" r="2.3" class="bm-egg"/>
+        <path d="M7 17.2c1.2 6.4 4.8 8 9 8s7.8-1.6 9-8Z" class="bm-bowl"/>
+        <path d="M9.6 20.4c3.4 1.6 7.6 1.6 10.8 0" class="bm-weave"/>
+        <path d="M22.2 6.3c2.3-.9 4.3-.3 5.2 1.6-2.5.8-4.4.1-5.2-1.6Z" class="bm-leaf"/>
+      </svg>
+      Nest
+    </a>
+    <nav class="nav-links" aria-label="Primary">
+      <a href="#day">The digest</a>
+      <a href="#rhythm">A day at Nest</a>
+      <a href="#teachers">For teachers</a>
+      <a href="#privacy">Privacy</a>
+      <a href="#pricing">Pricing</a>
+    </nav>
+    <a class="btn btn--main btn--sm nav-cta" href="#pricing">Start free trial</a>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <p class="kicker">
+          <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M19.1 4.9l-1.8 1.8M6.7 17.3l-1.8 1.8"/></svg>
+          Daily notes from Little Ferns Preschool
+        </p>
+        <h1 id="hero-title">The whole day, in one calm note.</h1>
+        <p class="lead">Nest turns the photos, naps, meals and small notes from preschool into one quiet daily digest. No group chat, no nightly catch-up.</p>
+        <div class="hero-cta">
+          <a class="btn btn--main" href="#pricing">Start free trial</a>
+          <a class="btn btn--quiet" href="#day">Preview Milo's Wednesday</a>
+        </div>
+        <p class="hero-note">
+          <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 4C11 4 5 8.5 5 15c0 2.4 1 4.2 2.4 5C8 15 12 11.5 17 9.5c-4 3.4-7 7-8 10.4"/></svg>
+          Free for 30 days. No card needed until day 31.
+        </p>
+        <ul class="hero-facts" aria-label="How Nest works for parents">
+          <li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 8v4.5l3 1.8"/></svg>One note at 4:10 pm</li>
+          <li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 15a2 2 0 0 1-2 2H8l-4 3V5a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2Z"/></svg>No group chat</li>
+          <li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10" width="14" height="10" rx="3"/><path d="M8.5 10V7.5a3.5 3.5 0 0 1 7 0V10"/></svg>Invite-only family</li>
+        </ul>
+      </div>
+
+      <div class="hero-stage" role="group" aria-label="A phone showing Milo's Wednesday digest, beside a ready-to-read note and a block bridge photo">
+        <svg class="stage-art" viewBox="0 0 600 620" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <circle cx="86" cy="64" r="92" class="f-aprsoft" opacity=".9"/>
+          <circle cx="86" cy="64" r="46" class="f-apr"/>
+          <g fill="none" class="k-apr" stroke-width="3" stroke-linecap="round" opacity=".3">
+            <path d="M112 132 330 350M86 178 286 378M162 84 420 342"/>
+          </g>
+          <path class="f-wash2" d="M0 548c90-36 176-30 258 2 96 38 200 34 342-24v94H0Z"/>
+          <path class="f-main" d="M0 592c130-24 254-16 362 8 86 20 160 16 238 0v20H0Z" opacity=".24"/>
+          <g fill="none" class="k-main" stroke-width="3" stroke-linecap="round" opacity=".72">
+            <path d="M-8 34C64 18 138 22 212 46"/>
+            <path d="M612 40C548 22 486 22 426 44"/>
+          </g>
+          <g class="f-main" opacity=".72">
+            <ellipse cx="34" cy="24" rx="17" ry="7" transform="rotate(-26 34 24)"/>
+            <ellipse cx="86" cy="22" rx="15" ry="6.5" transform="rotate(18 86 22)"/>
+            <ellipse cx="140" cy="30" rx="16" ry="7" transform="rotate(-22 140 30)"/>
+            <ellipse cx="560" cy="24" rx="16" ry="7" transform="rotate(24 560 24)"/>
+            <ellipse cx="508" cy="26" rx="15" ry="6.5" transform="rotate(-18 508 26)"/>
+            <ellipse cx="458" cy="34" rx="15" ry="6.5" transform="rotate(22 458 34)"/>
+          </g>
+          <g transform="translate(152 552)">
+            <ellipse cx="-13" cy="0" rx="12" ry="15" class="f-card k-accent" stroke-width="2" transform="rotate(-8 -13 0)"/>
+            <ellipse cx="12" cy="2" rx="11" ry="14" class="f-card k-accent" stroke-width="2" transform="rotate(9 12 2)"/>
+            <path d="M-48 4C-44 34-24 48 0 48S44 34 48 4Z" class="f-aprsoft"/>
+            <path d="M-48 4H48" fill="none" class="k-accent" stroke-width="3" stroke-linecap="round"/>
+            <path d="M-38 16c10 8 22 12 38 12s28-4 38-12M-28 32c8 8 18 10 28 10s20-2 28-10" fill="none" class="k-accent" stroke-width="2" stroke-linecap="round" opacity=".55"/>
+            <path d="M-48 12c-10 6-14 16-12 28M48 12c10 6 14 16 12 28" fill="none" class="k-accent" stroke-width="2.6" stroke-linecap="round"/>
+            <g class="f-aprdeep">
+              <ellipse cx="-62" cy="0" rx="14" ry="6" transform="rotate(-40 -62 0)"/>
+              <ellipse cx="62" cy="-2" rx="14" ry="6" transform="rotate(40 62 -2)"/>
+            </g>
+          </g>
+        </svg>
+
+        <div class="phone" aria-label="Milo's digest on a phone">
+          <div class="phone-screen">
+            <div class="ph-top" aria-hidden="true">
+              <span>9:41</span>
+              <svg viewBox="0 0 42 12"><path d="M2 9.5v-3M6 9.5v-6M10 9.5v-8.5M16 4.5a8 8 0 0 1 10 0M18.5 7a4.4 4.4 0 0 1 5 0"/><rect x="30" y="2" width="10" height="8" rx="2.4"/></svg>
+            </div>
+            <div class="ph-app">
+              <div class="ph-head">
+                <svg class="av av--sm" viewBox="0 0 40 40" aria-hidden="true"><use href="#pf-milo"/></svg>
+                <div>
+                  <span class="ph-name">Milo's Wednesday</span>
+                  <span class="ph-sub">Sunflower room, Little Ferns</span>
+                </div>
+              </div>
+              <div class="ph-photo">
+                <svg viewBox="0 0 300 170" aria-hidden="true">
+                  <rect width="300" height="170" class="f-wash"/>
+                  <circle cx="52" cy="40" r="24" class="f-apr" opacity=".85"/>
+                  <g transform="translate(120 94) rotate(-18)">
+                    <path d="M-56 0C-30-32 30-32 56 0C30 32-30 32-56 0Z" class="f-main"/>
+                    <path d="M-40 0H44" fill="none" class="k-wash" stroke-width="4" stroke-linecap="round"/>
+                    <path d="M-26 0l8-13M2 0l8-16M26 0l8-12M-26 0l8 13M2 0l8 16M26 0l8 12" fill="none" class="k-wash" stroke-width="2.6" stroke-linecap="round" opacity=".7"/>
+                  </g>
+                  <g transform="translate(218 104) rotate(24)">
+                    <path d="M-42 0C-22-24 22-24 42 0C22 24-22 24-42 0Z" class="f-aprdeep"/>
+                    <path d="M-30 0H32" fill="none" class="k-card" stroke-width="3.4" stroke-linecap="round"/>
+                  </g>
+                  <rect y="140" width="300" height="30" class="f-wash2" opacity=".55"/>
+                </svg>
+              </div>
+              <div>
+                <p class="ph-title">Milo's leaf print</p>
+                <p class="ph-note">Pressed leaves into green paint at the art table. A full lunch and an easy drop-off.</p>
+              </div>
+              <div class="ph-stats">
+                <div class="ph-stat"><span>Arrived</span><b>8:10 am</b></div>
+                <div class="ph-stat"><span>Lunch</span><b>Ate well</b></div>
+                <div class="ph-stat"><span>Nap</span><b>1 h 45 m</b></div>
+              </div>
+              <span class="ph-ack">
+                <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.2 4.2L19 6.8"/></svg>
+                Acknowledged
+              </span>
+            </div>
+          </div>
+        </div>
+
+        <aside class="float-card" aria-label="Today's digest summary">
+          <div class="fc-top">
+            <span class="pill pill--soft">Today's digest</span>
+            <span class="side-sub">4:10 pm</span>
+          </div>
+          <p class="fc-title">Ready for pickup</p>
+          <ul class="fc-list">
+            <li><span class="fc-ic" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="14" rx="3"/><circle cx="12" cy="13" r="3.2"/><path d="M8 6l1.4-2h5.2L16 6"/></svg></span>Leaf prints from the art table</li>
+            <li><span class="fc-ic" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24"><path d="M4 12h16a8 8 0 0 1-16 0Z"/><path d="M9 7.5c0-1 .8-1.4.8-2.5M13 7.5c0-1 .8-1.4.8-2.5"/></svg></span>Lentil soup, ate most of it</li>
+            <li><span class="fc-ic" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg></span>Napped 1 h 45 m, woke up smiling</li>
+          </ul>
+          <div class="fc-foot">
+            <svg class="av av--xs" viewBox="0 0 40 40" aria-hidden="true"><use href="#pf-priya"/></svg>
+            Ms. Priya added a photo
+          </div>
+        </aside>
+
+        <figure class="float-photo">
+          <svg viewBox="0 0 240 180" aria-hidden="true">
+            <rect width="240" height="180" class="f-aprsoft"/>
+            <circle cx="196" cy="38" r="22" class="f-apr"/>
+            <rect y="126" width="240" height="54" class="f-card" opacity=".72"/>
+            <rect x="64" y="94" width="34" height="34" rx="8" class="f-main"/>
+            <rect x="68" y="62" width="26" height="32" rx="7" class="f-mainh"/>
+            <rect x="142" y="94" width="34" height="34" rx="8" class="f-main"/>
+            <rect x="146" y="62" width="26" height="32" rx="7" class="f-aprdeep"/>
+            <rect x="44" y="40" width="152" height="24" rx="11" class="f-main"/>
+            <rect x="52" y="45" width="136" height="6" rx="3" class="f-card" opacity=".38"/>
+            <g class="f-card">
+              <rect x="84" y="20" width="28" height="18" rx="9"/>
+              <circle cx="82" cy="24" r="8"/>
+              <path d="M80 16l-7-6 10 0z"/>
+              <path d="M111 29c7-2 8 6 3 9" fill="none" class="k-card" stroke-width="4" stroke-linecap="round"/>
+            </g>
+            <circle cx="79" cy="24" r="1.8" class="f-text"/>
+            <g class="f-aprdeep">
+              <rect x="142" y="22" width="26" height="16" rx="8"/>
+              <circle cx="140" cy="25" r="7"/>
+              <path d="M138 18l-6-5 9 0z"/>
+              <path d="M167 30c6-2 7 5 2 8" fill="none" class="k-accent" stroke-width="3.6" stroke-linecap="round"/>
+            </g>
+            <circle cx="137" cy="25" r="1.6" class="f-card"/>
+            <rect x="92" y="142" width="30" height="30" rx="8" class="f-main" opacity=".9"/>
+            <rect x="120" y="148" width="22" height="24" rx="7" class="f-aprdeep" opacity=".85"/>
+          </svg>
+          <figcaption>Block bridge, 10:05 am</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="day-sec" id="day" aria-labelledby="day-title">
+    <div class="wrap">
+      <div class="day-head">
+        <div>
+          <p class="kicker">
+            <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 4C11 4 5 8.5 5 15c0 2.4 1 4.2 2.4 5C8 15 12 11.5 17 9.5c-4 3.4-7 7-8 10.4"/></svg>
+            See a real digest
+          </p>
+          <h2 id="day-title">Milo's Wednesday, as his parents see it.</h2>
+        </div>
+        <p class="lead">Switch between Monday and Wednesday, then mark a day as seen. It arrives as one calm screen at pickup, not a feed to keep up with.</p>
+      </div>
+
+      <div class="digest" aria-label="Sample daily digest for Milo">
+        <div class="digest-top">
+          <div class="digest-who">
+            <svg class="av av--sm" viewBox="0 0 40 40" aria-hidden="true" id="digestAv"><use href="#pf-milo"/></svg>
+            <div>
+              <p class="digest-name" id="digestName">Milo's Wednesday</p>
+              <p class="digest-meta">Sunflower room, Little Ferns Preschool</p>
+            </div>
+          </div>
+          <div class="seg seg--days" id="daySeg" role="tablist" aria-label="Choose a day" style="--i:2">
+            <span class="seg-ind" aria-hidden="true"></span>
+            <button class="seg-btn" type="button" role="tab" id="tab-mon" aria-selected="false" aria-controls="digestDay" tabindex="-1" data-day="mon">Mon 14</button>
+            <button class="seg-btn" type="button" role="tab" id="tab-tue" aria-selected="false" aria-controls="digestDay" tabindex="-1" data-day="tue">Tue 15</button>
+            <button class="seg-btn" type="button" role="tab" id="tab-wed" aria-selected="true" aria-controls="digestDay" tabindex="0" data-day="wed">Wed 16</button>
+          </div>
+        </div>
+
+        <div class="digest-body" id="digestDay" role="tabpanel" aria-labelledby="tab-wed">
+          <div class="digest-main">
+            <figure class="photo-print" id="photo" data-motif="leaves">
+              <div class="photo-frame">
+                <svg viewBox="0 0 560 340" role="img" aria-labelledby="photoTitle">
+                  <title id="photoTitle">Leaf prints drying on the art table, 10:20 am</title>
+                  <g class="motif motif--leaves">
+                    <rect width="560" height="340" class="f-wash"/>
+                    <ellipse cx="300" cy="296" rx="200" ry="18" class="f-shade" opacity=".12"/>
+                    <rect x="70" y="48" width="436" height="250" rx="18" class="f-shade" opacity=".12"/>
+                    <rect x="64" y="40" width="436" height="250" rx="18" class="f-card"/>
+                    <rect x="92" y="30" width="72" height="20" rx="4" class="f-apr" opacity=".55" transform="rotate(-7 92 30)"/>
+                    <rect x="404" y="32" width="72" height="20" rx="4" class="f-apr" opacity=".55" transform="rotate(6 404 32)"/>
+                    <g transform="translate(206 152) rotate(-28)">
+                      <path d="M-88 0C-50-46 50-46 88 0C50 46-50 46-88 0Z" class="f-main"/>
+                      <path d="M-76 0H78" fill="none" class="k-wash" stroke-width="5" stroke-linecap="round"/>
+                      <path d="M-48 0l14-22M-8 0l14-30M32 0l14-26M-48 0l14 22M-8 0l14 30M32 0l14 26" fill="none" class="k-wash" stroke-width="3.4" stroke-linecap="round" opacity=".75"/>
+                    </g>
+                    <g transform="translate(364 164) rotate(22)">
+                      <path d="M-78 0C-44-40 44-40 78 0C44 40-44 40-78 0Z" class="f-mainh"/>
+                      <path d="M-66 0H68" fill="none" class="k-wash" stroke-width="4.5" stroke-linecap="round"/>
+                      <path d="M-42 0l12-20M-6 0l12-26M28 0l12-22M-42 0l12 20M-6 0l12 26M28 0l12 22" fill="none" class="k-wash" stroke-width="3" stroke-linecap="round" opacity=".7"/>
+                    </g>
+                    <g transform="translate(292 244) rotate(4)">
+                      <path d="M-52 0C-30-28 30-28 52 0C30 28-30 28-52 0Z" class="f-aprdeep"/>
+                      <path d="M-42 0H44" fill="none" class="k-card" stroke-width="3.5" stroke-linecap="round"/>
+                    </g>
+                    <circle cx="120" cy="70" r="6" class="f-main" opacity=".3"/>
+                    <circle cx="454" cy="236" r="9" class="f-main" opacity=".22"/>
+                    <circle cx="110" cy="228" r="4" class="f-aprdeep" opacity=".5"/>
+                    <path d="M100 264h360" fill="none" class="k-line" stroke-width="2" stroke-dasharray="2 9" stroke-linecap="round"/>
+                  </g>
+                  <g class="motif motif--blocks">
+                    <rect width="560" height="340" class="f-aprsoft"/>
+                    <circle cx="466" cy="66" r="42" class="f-apr" opacity=".82"/>
+                    <rect y="252" width="560" height="88" class="f-card" opacity=".72"/>
+                    <ellipse cx="280" cy="302" rx="174" ry="16" class="f-shade" opacity=".1"/>
+                    <rect x="152" y="196" width="62" height="56" rx="12" class="f-main"/>
+                    <rect x="158" y="142" width="50" height="54" rx="11" class="f-mainh"/>
+                    <rect x="162" y="94" width="42" height="48" rx="10" class="f-aprdeep"/>
+                    <rect x="346" y="196" width="62" height="56" rx="12" class="f-main"/>
+                    <rect x="352" y="142" width="50" height="54" rx="11" class="f-aprdeep"/>
+                    <rect x="356" y="94" width="42" height="48" rx="10" class="f-mainh"/>
+                    <rect x="110" y="60" width="340" height="34" rx="16" class="f-main"/>
+                    <rect x="126" y="68" width="308" height="7" rx="3.5" class="f-card" opacity=".38"/>
+                    <g class="f-card">
+                      <rect x="196" y="28" width="46" height="30" rx="15"/>
+                      <circle cx="192" cy="34" r="13"/>
+                      <path d="M190 24l-10-8 14 0z"/>
+                      <path d="M242 44c10-4 12 8 4 12" fill="none" class="k-card" stroke-width="5" stroke-linecap="round"/>
+                    </g>
+                    <circle cx="186" cy="34" r="2.2" class="f-text"/>
+                    <g class="f-aprdeep">
+                      <rect x="308" y="32" width="44" height="26" rx="13"/>
+                      <circle cx="304" cy="36" r="11"/>
+                      <path d="M300 28l-8-7 12 0z"/>
+                      <path d="M352 46c9-3 10 7 3 10" fill="none" class="k-accent" stroke-width="4.5" stroke-linecap="round"/>
+                    </g>
+                    <circle cx="298" cy="36" r="2" class="f-card"/>
+                    <rect x="88" y="250" width="34" height="34" rx="9" class="f-main" opacity=".9"/>
+                    <rect x="438" y="252" width="30" height="30" rx="8" class="f-aprdeep" opacity=".85"/>
+                    <circle cx="488" cy="196" r="7" class="f-main" opacity=".28"/>
+                    <path d="M60 286h440" fill="none" class="k-line" stroke-width="2" stroke-dasharray="2 9" stroke-linecap="round"/>
+                  </g>
+                  <g class="motif motif--sun">
+                    <rect width="560" height="340" class="f-deep"/>
+                    <g fill="none" class="k-apr" stroke-width="5" stroke-linecap="round" opacity=".65">
+                      <path d="M280 32V62M280 254V284M118 158H148M412 158H442M166 60l21 21M373 256l21 21M394 60l-21 21M187 256l-21 21"/>
+                    </g>
+                    <circle cx="280" cy="158" r="82" class="f-apr"/>
+                    <circle cx="280" cy="158" r="82" fill="none" class="k-ink" stroke-width="2" opacity=".25"/>
+                    <g class="f-ink" opacity=".92">
+                      <g transform="translate(92 236) rotate(-24)">
+                        <path d="M-66 0C-40-24 40-24 66 0C40 24-40 24-66 0Z"/>
+                        <path d="M-54 0H56" fill="none" class="k-deep" stroke-width="4" stroke-linecap="round"/>
+                      </g>
+                      <g transform="translate(452 222) rotate(26)">
+                        <path d="M-58 0C-34-20 34-20 58 0C34 20-34 20-58 0Z"/>
+                        <path d="M-46 0H48" fill="none" class="k-deep" stroke-width="4" stroke-linecap="round"/>
+                      </g>
+                    </g>
+                    <path d="M0 300c90-26 180-22 264 2 92 26 196 22 296-14v52H0Z" class="f-main" opacity=".45"/>
+                    <rect x="22" y="20" width="516" height="300" rx="20" fill="none" class="k-card" stroke-width="2" opacity=".22"/>
+                    <rect x="60" y="20" width="72" height="20" rx="4" class="f-apr" opacity=".6" transform="rotate(-6 60 20)"/>
+                    <rect x="428" y="22" width="72" height="20" rx="4" class="f-apr" opacity=".6" transform="rotate(5 428 22)"/>
+                  </g>
+                </svg>
+              </div>
+              <figcaption class="photo-cap">
+                <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="14" rx="3"/><circle cx="12" cy="13" r="3.2"/><path d="M8 6l1.4-2h5.2L16 6"/></svg>
+                <span id="photoCaption">Leaf prints drying on the art table, 10:20 am</span>
+              </figcaption>
+            </figure>
+
+            <div class="note-copy">
+              <span class="tag tag--warm" id="noteTag">From the art table</span>
+              <h3 class="note-title" id="noteTitle">Milo's leaf print</h3>
+              <p class="note-body" id="noteBody">Milo spent the morning at the art table pressing leaves into green paint. A full lunch and no tears at drop-off.</p>
+              <p class="note-by">
+                <svg class="av av--xs" viewBox="0 0 40 40" aria-hidden="true"><use href="#pf-priya"/></svg>
+                <span id="noteBy">Ms. Priya, 2:05 pm</span>
+              </p>
+            </div>
+
+            <ul class="timeline" aria-label="Milo's day at a glance">
+              <li class="trow">
+                <span class="trow-time" data-f="time">8:10 am</span>
+                <span class="trow-ic" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24"><path d="M4 11.5 12 4l8 7.5"/><path d="M6.5 10.5V20h11v-9.5"/><path d="M10 20v-4.5h4V20"/></svg></span>
+                <div class="trow-main">
+                  <b class="trow-label" data-f="label">Arrived</b>
+                  <span class="trow-detail" data-f="detail">Settled in after two stories and waved you off.</span>
+                </div>
+                <span class="trow-chip" data-f="chip">Settled</span>
+              </li>
+              <li class="trow">
+                <span class="trow-time" data-f="time">11:30 am</span>
+                <span class="trow-ic" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24"><path d="M4 12h16a8 8 0 0 1-16 0Z"/><path d="M9 7.5c0-1 .8-1.4.8-2.5M13 7.5c0-1 .8-1.4.8-2.5"/></svg></span>
+                <div class="trow-main">
+                  <b class="trow-label" data-f="label">Lunch</b>
+                  <span class="trow-detail" data-f="detail">Lentil soup, rice and pear. Ate most of it.</span>
+                </div>
+                <span class="trow-chip" data-f="chip">Ate well</span>
+              </li>
+              <li class="trow">
+                <span class="trow-time" data-f="time">12:40 pm</span>
+                <span class="trow-ic" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg></span>
+                <div class="trow-main">
+                  <b class="trow-label" data-f="label">Nap</b>
+                  <span class="trow-detail" data-f="detail">Slept 1 h 45 m and woke at 2:25 pm.</span>
+                </div>
+                <span class="trow-chip" data-f="chip">1 h 45 m</span>
+              </li>
+              <li class="trow">
+                <span class="trow-time" data-f="time">3:15 pm</span>
+                <span class="trow-ic" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></span>
+                <div class="trow-main">
+                  <b class="trow-label" data-f="label">Afternoon</b>
+                  <span class="trow-detail" data-f="detail">Lantern walk in the garden with coats on.</span>
+                </div>
+                <span class="trow-chip" data-f="chip">Outdoors</span>
+              </li>
+            </ul>
+          </div>
+
+          <div class="digest-side">
+            <div class="side-card nap-card">
+              <div class="side-head">
+                <p class="side-title">Naps this week</p>
+                <span class="side-sub">Mon to Fri</span>
+              </div>
+              <div class="bars" role="img" aria-label="Nap length this week. Monday 1 hour 35 minutes, Tuesday 1 hour 40 minutes, Wednesday 1 hour 45 minutes. Thursday and Friday are not recorded yet.">
+                <div class="bar-row" data-bar="mon">
+                  <span class="bar-day">Mon</span>
+                  <span class="bar-track"><span class="bar-fill" style="--s:.79"></span></span>
+                  <span class="bar-val">1 h 35 m</span>
+                </div>
+                <div class="bar-row" data-bar="tue">
+                  <span class="bar-day">Tue</span>
+                  <span class="bar-track"><span class="bar-fill" style="--s:.83"></span></span>
+                  <span class="bar-val">1 h 40 m</span>
+                </div>
+                <div class="bar-row is-on" data-bar="wed">
+                  <span class="bar-day">Wed</span>
+                  <span class="bar-track"><span class="bar-fill" style="--s:.87"></span></span>
+                  <span class="bar-val">1 h 45 m</span>
+                </div>
+                <div class="bar-row is-empty">
+                  <span class="bar-day">Thu</span>
+                  <span class="bar-track"><span class="bar-fill"></span></span>
+                  <span class="bar-val">—</span>
+                </div>
+                <div class="bar-row is-empty">
+                  <span class="bar-day">Fri</span>
+                  <span class="bar-track"><span class="bar-fill"></span></span>
+                  <span class="bar-val">—</span>
+                </div>
+              </div>
+              <p class="nap-note" id="napNote">Woke up smiling and asked for water.</p>
+            </div>
+
+            <div class="ack-card is-done" id="ackCard">
+              <p class="ack-title">Did today land well?</p>
+              <p class="ack-copy">One tap lets Ms. Priya know you have read Milo's day. She gets a quiet note, not a message to answer.</p>
+              <button class="ack-btn" type="button" id="ackBtn" aria-pressed="true">
+                <span class="ack-ic" aria-hidden="true">
+                  <svg viewBox="0 0 20 20"><circle class="ring" cx="10" cy="10" r="8.2"/><path class="tick" d="M5.6 10.4l2.8 2.8L14.5 7.2"/></svg>
+                </span>
+                <span id="ackLabel">Marked as seen</span>
+              </button>
+              <p class="ack-status" id="ackStatus" aria-live="polite">Sam and Jonah have seen Milo's Wednesday. Ms. Priya gets one quiet note, no reply needed.</p>
+            </div>
+
+            <div class="side-card side-week">
+              <div class="side-head">
+                <p class="side-title">This week</p>
+                <span class="side-sub">4:10 pm</span>
+              </div>
+              <ul class="week-list" aria-label="Digests this week">
+                <li class="week-row is-seen">
+                  <button class="week-btn" type="button" data-week="mon" aria-pressed="false">
+                    <span class="week-day">Mon 14</span>
+                    <span class="week-note">The sun print</span>
+                    <span class="week-state">Seen</span>
+                  </button>
+                </li>
+                <li class="week-row">
+                  <button class="week-btn" type="button" data-week="tue" aria-pressed="false">
+                    <span class="week-day">Tue 15</span>
+                    <span class="week-note">The block bridge</span>
+                    <span class="week-state">Ready</span>
+                  </button>
+                </li>
+                <li class="week-row is-on is-seen">
+                  <button class="week-btn" type="button" data-week="wed" aria-pressed="true">
+                    <span class="week-day">Wed 16</span>
+                    <span class="week-note">The leaf print</span>
+                    <span class="week-state">Seen</span>
+                  </button>
+                </li>
+                <li class="week-row is-empty">
+                  <div class="week-static">
+                    <span class="week-day">Thu 17</span>
+                    <span class="week-note">Digest lands at 4:10 pm</span>
+                    <span class="week-state">Not yet</span>
+                  </div>
+                </li>
+              </ul>
+            </div>
+
+            <div class="side-foot">
+              <span class="side-foot-ic" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 8v4.5l3 1.8"/></svg></span>
+              <p><b>One note at 4:10 pm.</b>Anything Ms. Priya adds after that waits for tomorrow's digest.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="rhythm" id="rhythm" aria-labelledby="rhythm-title">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <p class="kicker">
+            <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 8v4.5l3 1.8"/></svg>
+            The rhythm of a day
+          </p>
+          <h2 id="rhythm-title">One calm note, once the day is done.</h2>
+        </div>
+        <p class="lead">Teachers mark moments as they happen on the classroom tablet. Nest holds them quietly and sends a single digest as pickup begins, so you can read it at your own pace.</p>
+      </div>
+
+      <div class="dayline">
+        <div class="dayline-top">
+          <p class="dayline-label">
+            <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 4C11 4 5 8.5 5 15c0 2.4 1 4.2 2.4 5C8 15 12 11.5 17 9.5c-4 3.4-7 7-8 10.4"/></svg>
+            From drop-off to pickup, four quiet moments
+          </p>
+          <svg class="arc" viewBox="0 0 240 62" aria-hidden="true">
+            <path d="M10 50C58 10 168 6 228 34" fill="none" class="k-main" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="1 8"/>
+            <circle cx="10" cy="50" r="6" class="f-card"/>
+            <circle cx="10" cy="50" r="3" class="f-main"/>
+            <circle cx="118" cy="17" r="8" class="f-apr"/>
+            <g fill="none" class="k-aprdeep" stroke-width="2.4" stroke-linecap="round">
+              <path d="M118 2v4M106 6l2 3M130 6l-2 3M118 28v4M98 17h4M134 17h4"/>
+            </g>
+            <circle cx="228" cy="34" r="8" class="f-card"/>
+            <circle cx="228" cy="34" r="4" class="f-main"/>
+          </svg>
+        </div>
+        <ol class="stops">
+          <li class="stop">
+            <div class="stop-visual">
+              <span class="mini-card"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.2 4.2L19 6.8"/></svg>Arrived, settled</span>
+            </div>
+            <span class="stop-time">8:10 am</span>
+            <h3>Drop-off</h3>
+            <p>One tap on the classroom tablet. Milo settles in with two stories, and nothing buzzes on your phone while you work.</p>
+          </li>
+          <li class="stop">
+            <div class="stop-visual">
+              <span class="mini-card"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>Nap 1 h 45 m</span>
+            </div>
+            <span class="stop-time">12:40 pm</span>
+            <h3>Lunch and nap</h3>
+            <p>Meals, naps and mood are logged as they happen. Nest works out the nap length, so nobody does sums at pickup.</p>
+          </li>
+          <li class="stop">
+            <div class="stop-visual">
+              <span class="mini-thumb" aria-hidden="true">
+                <svg viewBox="0 0 100 68"><rect width="100" height="68" class="f-wash"/><circle cx="20" cy="16" r="9" class="f-apr"/><g transform="translate(54 38) rotate(-14)"><path d="M-26 0C-14-16 14-16 26 0C14 16-14 16-26 0Z" class="f-main"/><path d="M-18 0H20" fill="none" class="k-wash" stroke-width="2.6" stroke-linecap="round"/></g><circle cx="82" cy="52" r="6" class="f-aprdeep"/></svg>
+              </span>
+              <span class="mini-card"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="14" rx="3"/><circle cx="12" cy="13" r="3.2"/><path d="M8 6l1.4-2h5.2L16 6"/></svg>Photo added</span>
+            </div>
+            <span class="stop-time">2:25 pm</span>
+            <h3>A photo, if there is one</h3>
+            <p>Ms. Priya adds a picture and a line. It sits next to the story it belongs to, not in a chat thread.</p>
+          </li>
+          <li class="stop">
+            <div class="stop-visual">
+              <span class="mini-card"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 4C11 4 5 8.5 5 15c0 2.4 1 4.2 2.4 5C8 15 12 11.5 17 9.5c-4 3.4-7 7-8 10.4"/></svg>Digest ready</span>
+            </div>
+            <span class="stop-time">4:10 pm</span>
+            <h3>Digest lands</h3>
+            <p>One quiet notification as pickup begins. Photos, notes, naps and meals on a single screen, ready when you are.</p>
+          </li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <section class="teachers" id="teachers" aria-labelledby="teachers-title">
+    <div class="wrap teacher-grid">
+      <div class="teacher-copy">
+        <p class="kicker">
+          <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11.5 12 4l8 7.5"/><path d="M6.5 10.5V20h11v-9.5"/></svg>
+          For teachers
+        </p>
+        <h2 id="teachers-title">Logged while the children play.</h2>
+        <p class="lead">The classroom tablet is built for one thumb and a busy room. Add a nap, a meal, a photo or a note in seconds, without opening a chat.</p>
+        <ul class="t-list">
+          <li>
+            <span class="t-ic" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg></span>
+            <div>
+              <b>One tap for nap start and wake time.</b>
+              <span>Nest works out the length and adds it to the digest, so nobody does sums at pickup.</span>
+            </div>
+          </li>
+          <li>
+            <span class="t-ic" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="14" rx="3"/><circle cx="12" cy="13" r="3.2"/><path d="M8 6l1.4-2h5.2L16 6"/></svg></span>
+            <div>
+              <b>Photos sit next to the note.</b>
+              <span>A picture of the leaf prints stays with the story about the leaf prints.</span>
+            </div>
+          </li>
+          <li>
+            <span class="t-ic" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24"><path d="M20 15a2 2 0 0 1-2 2H8l-4 3V5a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2Z"/></svg></span>
+            <div>
+              <b>Replies stay small.</b>
+              <span>Parents mark a digest as seen. Teachers get one quiet note, never a thread to monitor.</span>
+            </div>
+          </li>
+        </ul>
+      </div>
+
+      <div class="composer" id="composer" aria-label="Classroom tablet composer preview">
+        <div class="comp-head">
+          <svg class="av" viewBox="0 0 40 40" aria-hidden="true"><use href="#pf-priya"/></svg>
+          <div class="comp-who">
+            <b>Ms. Priya</b>
+            <span>Sunflower room, classroom tablet</span>
+          </div>
+          <span class="pill pill--soft">Milo, Wed 16</span>
+        </div>
+        <div class="comp-body">
+          <div class="qrow" role="group" aria-label="Choose what to add to Milo's day">
+            <button class="qbtn" type="button" aria-pressed="true" data-part="nap">
+              <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+              Nap
+            </button>
+            <button class="qbtn" type="button" aria-pressed="false" data-part="meal">
+              <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16a8 8 0 0 1-16 0Z"/><path d="M9 7.5c0-1 .8-1.4.8-2.5M13 7.5c0-1 .8-1.4.8-2.5"/></svg>
+              Meal
+            </button>
+            <button class="qbtn" type="button" aria-pressed="false" data-part="photo">
+              <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="14" rx="3"/><circle cx="12" cy="13" r="3.2"/><path d="M8 6l1.4-2h5.2L16 6"/></svg>
+              Photo
+            </button>
+            <button class="qbtn" type="button" aria-pressed="false" data-part="note">
+              <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 15a2 2 0 0 1-2 2H8l-4 3V5a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2Z"/></svg>
+              Note
+            </button>
+          </div>
+
+          <div class="part-panels" id="partPanels">
+            <div class="ppanel" data-part="nap">
+              <div class="nap-log">
+                <div class="log-cell"><span class="micro">Fell asleep</span><b>12:40 pm</b></div>
+                <span class="log-link" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+                <div class="log-cell"><span class="micro">Woke up</span><b>2:25 pm</b></div>
+                <span class="pill pill--soft">1 h 45 m</span>
+              </div>
+              <p class="comp-hint">Nest works out the length and adds it to the digest. No sums at pickup.</p>
+            </div>
+
+            <div class="ppanel" data-part="meal" hidden>
+              <div>
+                <span class="micro">Offered today</span>
+                <b class="meal-name">Lentil soup, rice and pear</b>
+              </div>
+              <p class="field-label" id="mealLabel">How much was eaten</p>
+              <div class="chips" role="group" aria-labelledby="mealLabel">
+                <button class="chip" type="button" aria-pressed="true" data-meal="Ate most">Ate most</button>
+                <button class="chip" type="button" aria-pressed="false" data-meal="Ate half">Ate half</button>
+                <button class="chip" type="button" aria-pressed="false" data-meal="Tasted">Tasted</button>
+              </div>
+            </div>
+
+            <div class="ppanel" data-part="photo" hidden>
+              <div class="photo-add">
+                <figure class="thumb">
+                  <svg viewBox="0 0 160 120" aria-hidden="true">
+                    <rect width="160" height="120" class="f-wash"/>
+                    <circle cx="30" cy="26" r="14" class="f-apr" opacity=".85"/>
+                    <path d="M0 96c34-8 58 4 86-2 26-6 46-2 74-8v34H0Z" class="f-wash2" opacity=".6"/>
+                    <g transform="translate(76 60) rotate(-22)">
+                      <path d="M-36 0C-20-20 20-20 36 0C20 20-20 20-36 0Z" class="f-main"/>
+                      <path d="M-26 0H28" fill="none" class="k-wash" stroke-width="3.4" stroke-linecap="round"/>
+                    </g>
+                    <g transform="translate(122 78) rotate(22)">
+                      <path d="M-22 0C-12-12 12-12 22 0C12 12-12 12-22 0Z" class="f-aprdeep"/>
+                    </g>
+                  </svg>
+                </figure>
+                <div class="photo-fields">
+                  <label class="field-label" for="compPhotoCaption">Photo caption</label>
+                  <input class="field-input" id="compPhotoCaption" type="text" value="Pressed leaves into green paint." autocomplete="off">
+                  <p class="comp-hint">Sits next to the note, not in a chat.</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="ppanel" data-part="note" hidden>
+              <label class="field-label" for="quickNote">Short note for parents</label>
+              <textarea class="field-input" id="quickNote" rows="2">Milo spent the morning pressing leaves into green paint at the art table.</textarea>
+              <p class="comp-hint">One or two lines. Parents read it at pickup.</p>
+            </div>
+          </div>
+
+          <div class="comp-preview">
+            <div class="preview-head">
+              <span class="micro" id="compPreviewMeta" aria-live="polite">4 of 4 parts ready for Milo's Wed 16 digest at 4:10 pm.</span>
+              <span class="pill pill--soft" id="compPreviewState">Ready</span>
+            </div>
+            <ul class="preview-list" id="compPreviewList" aria-label="What will land in Milo's digest">
+              <li class="pv-item is-on" data-p="nap"><span class="pv-label">Nap</span><span class="pv-val">12:40 pm to 2:25 pm, 1 h 45 m</span></li>
+              <li class="pv-item" data-p="meal"><span class="pv-label">Lunch</span><span class="pv-val">Lentil soup, rice and pear, ate most</span></li>
+              <li class="pv-item" data-p="photo"><span class="pv-label">Photo</span><span class="pv-val">Pressed leaves into green paint</span></li>
+              <li class="pv-item" data-p="note"><span class="pv-label">Note</span><span class="pv-val">Milo spent the morning pressing leaves into green paint at the art table.</span></li>
+            </ul>
+          </div>
+        </div>
+        <div class="comp-foot">
+          <span>Held until 4:10 pm</span>
+          <span class="comp-foot-note">No thread to keep up with.</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="privacy" id="privacy" aria-labelledby="privacy-title">
+    <div class="wrap privacy-grid">
+      <div class="privacy-copy">
+        <p class="kicker">
+          <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10" width="14" height="10" rx="3"/><path d="M8.5 10V7.5a3.5 3.5 0 0 1 7 0V10"/></svg>
+          Privacy
+        </p>
+        <h2 id="privacy-title">Just the people you choose.</h2>
+        <p class="lead">No group chat, no public feed, no stranger comments. A digest goes only to the grown-ups you invite, and photos stay inside your child's circle.</p>
+        <ul class="p-list">
+          <li>
+            <span class="p-ic" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="10" rx="3"/><path d="M8.5 10V7.5a3.5 3.5 0 0 1 7 0V10"/></svg></span>
+            <div><b>Invite-only by design.</b><span>Only guardians and the teachers you add can open Milo's day.</span></div>
+          </li>
+          <li>
+            <span class="p-ic" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24"><path d="M12 3 5 6v5.5c0 4.4 3 7.6 7 9.5 4-1.9 7-5.1 7-9.5V6Z"/><path d="m9 12 2.2 2.2L15.2 10"/></svg></span>
+            <div><b>Share only what feels right.</b><span>Grandparents can see photos and the daily note, without nap times or meal portions.</span></div>
+          </li>
+          <li>
+            <span class="p-ic" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-9.5A4 4 0 0 1 12 7.7 4 4 0 0 1 19 10.5C19 15.6 12 20 12 20Z"/></svg></span>
+            <div><b>Yours to take with you.</b><span>Export photos and digests, or close the account, from the parent app.</span></div>
+          </li>
+        </ul>
+      </div>
+
+      <div class="access" id="access" aria-label="Who can see Milo's day">
+        <div class="access-head">
+          <div>
+            <p class="access-title">Milo's day, shared your way</p>
+            <p class="access-sub" id="viewLead" aria-live="polite">Sam and Jonah see everything Ms. Priya logs, from drop-off to the 4:10 digest.</p>
+          </div>
+          <span class="pill pill--soft">Invite-only</span>
+        </div>
+        <div class="seg seg--2 view-seg" id="viewSeg" role="group" aria-label="Choose who is viewing Milo's day" style="--i:0">
+          <span class="seg-ind" aria-hidden="true"></span>
+          <button class="seg-btn" type="button" aria-pressed="true" data-view="parent">Parent view</button>
+          <button class="seg-btn" type="button" aria-pressed="false" data-view="grand">Grandparent view</button>
+        </div>
+        <ul class="perm-list" aria-label="What is visible in this view">
+          <li class="perm" data-row="photo">
+            <span class="perm-ic" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="14" rx="3"/><circle cx="12" cy="13" r="3.2"/><path d="M8 6l1.4-2h5.2L16 6"/></svg></span>
+            <div class="perm-txt"><b>Photos and captions</b><span>Leaf prints, garden walks, the art table</span></div>
+            <span class="perm-state">Shared</span>
+          </li>
+          <li class="perm" data-row="note">
+            <span class="perm-ic" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24"><path d="M20 15a2 2 0 0 1-2 2H8l-4 3V5a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2Z"/></svg></span>
+            <div class="perm-txt"><b>Teacher notes</b><span>Ms. Priya's short note from the day</span></div>
+            <span class="perm-state">Shared</span>
+          </li>
+          <li class="perm" data-row="care">
+            <span class="perm-ic" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg></span>
+            <div class="perm-txt"><b>Nap and meal details</b><span>Times, portions and mood</span></div>
+            <span class="perm-state">Shared</span>
+          </li>
+          <li class="perm" data-row="ack">
+            <span class="perm-ic" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="m8.5 12.2 2.4 2.4 4.6-5"/></svg></span>
+            <div class="perm-txt"><b>Acknowledge today</b><span>One quiet tap back to the room</span></div>
+            <span class="perm-state">Shared</span>
+          </li>
+        </ul>
+        <div class="access-foot">
+          <div class="av-stack" aria-hidden="true">
+            <svg class="av av--xs" viewBox="0 0 40 40"><use href="#pf-priya"/></svg><svg class="av av--xs" viewBox="0 0 40 40"><use href="#pf-sam"/></svg><svg class="av av--xs" viewBox="0 0 40 40"><use href="#pf-jonah"/></svg><svg class="av av--xs" viewBox="0 0 40 40"><use href="#pf-ruth"/></svg>
+          </div>
+          <p><b>Ms. Priya, Sam, Jonah and Ruth can open Milo's day.</b> Only Milo's guardians can invite someone or change what they see.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="pricing" id="pricing" aria-labelledby="pricing-title">
+    <div class="wrap price-grid">
+      <div class="price-copy">
+        <p class="kicker">
+          <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 4C11 4 5 8.5 5 15c0 2.4 1 4.2 2.4 5C8 15 12 11.5 17 9.5c-4 3.4-7 7-8 10.4"/></svg>
+          Pricing
+        </p>
+        <h2 id="pricing-title">One price for the whole class.</h2>
+        <p class="lead">No per-child fee, no setup call. Start with one classroom and invite parents the same afternoon.</p>
+        <ul class="price-points">
+          <li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.2 4.2L19 6.8"/></svg>30 days free, no card needed to start</li>
+          <li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.2 4.2L19 6.8"/></svg>Parents join with one invite link</li>
+          <li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.2 4.2L19 6.8"/></svg>Photos and digests export whenever you like</li>
+        </ul>
+        <p class="price-note">
+          <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 8v4.5l3 1.8"/></svg>
+          Cancel any time. No setup call.
+        </p>
+      </div>
+
+      <div class="plan">
+        <div class="plan-top">
+          <div>
+            <span class="micro">Class plan</span>
+            <h3>For one classroom</h3>
+          </div>
+          <span class="pill pill--main">30 days free</span>
+        </div>
+        <div class="plan-price">
+          <span class="amount">$24</span>
+          <span class="per">per month, per classroom</span>
+        </div>
+        <p class="plan-desc">One price for the room and every family in it. Billed monthly, no card until day 31.</p>
+        <ul class="plan-list">
+          <li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.2 4.2L19 6.8"/></svg>Unlimited photos, notes and daily digests</li>
+          <li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.2 4.2L19 6.8"/></svg>Classroom tablet app for up to three teachers</li>
+          <li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.2 4.2L19 6.8"/></svg>Invite-only access for parents and family</li>
+          <li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.2 4.2L19 6.8"/></svg>Photo export and account deletion from the parent app</li>
+        </ul>
+        <button class="btn btn--main plan-btn" type="button" id="trialBtn" aria-controls="trialNote" aria-expanded="false">Start free trial</button>
+        <div class="plan-note-slot">
+          <div class="plan-note" id="trialNote" aria-live="polite" aria-hidden="true" inert>
+            <div class="plan-note-inner">
+              <p id="trialNoteText"><b>Nothing started yet.</b> Nest is an illustrative demo, so no trial or card is set up here. <a href="#day">See what parents would get</a>.</p>
+              <button class="note-dismiss" type="button" id="trialDismiss" aria-label="Dismiss trial note"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+            </div>
+          </div>
+        </div>
+        <p class="plan-alt"><b>More than one class?</b> The school plan is $18 per class each month, billed yearly.</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-in">
+    <div>
+      <a class="foot-brand" href="#top" aria-label="Nest home">
+        <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true">
+          <rect x="1" y="1" width="30" height="30" rx="11" class="bm-bg"/>
+          <circle cx="12.8" cy="16" r="2.6" class="bm-egg"/>
+          <circle cx="18.4" cy="16.2" r="2.3" class="bm-egg"/>
+          <path d="M7 17.2c1.2 6.4 4.8 8 9 8s7.8-1.6 9-8Z" class="bm-bowl"/>
+          <path d="M9.6 20.4c3.4 1.6 7.6 1.6 10.8 0" class="bm-weave"/>
+          <path d="M22.2 6.3c2.3-.9 4.3-.3 5.2 1.6-2.5.8-4.4.1-5.2-1.6Z" class="bm-leaf"/>
+        </svg>
+        Nest
+      </a>
+      <p class="foot-tag">Daily notes for preschool families.</p>
+    </div>
+    <nav class="foot-nav" aria-label="Footer">
+      <a href="#day">The digest</a>
+      <a href="#rhythm">A day at Nest</a>
+      <a href="#teachers">For teachers</a>
+      <a href="#privacy">Privacy</a>
+      <a href="#pricing">Pricing</a>
+    </nav>
+    <p class="demo-line">Nest is an illustrative demo. Milo, Little Ferns Preschool and the Sunflower room are made up.</p>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var days = {
+    mon: {
+      name: "Monday",
+      digestName: "Milo's Monday",
+      tag: "From the garden",
+      title: "A sun print for the window",
+      body: "A slow Monday. Milo helped water the herb pots and came home with a sun print for the kitchen window.",
+      by: "Ms. Priya, 1:55 pm",
+      caption: "Sun prints drying on the sill, 11:05 am",
+      motif: "sun",
+      napNote: "Fell asleep after two stories.",
+      rows: [
+        ["8:20 am", "Arrived", "A little quiet at drop-off, settled after a story.", "Settled"],
+        ["11:30 am", "Lunch", "Fish cakes, peas and melon. Ate most of it.", "Ate well"],
+        ["12:25 pm", "Nap", "Slept 1 h 35 m and woke at 2:00 pm.", "1 h 35 m"],
+        ["3:05 pm", "Afternoon", "Watered the herb pots and heard a story about seeds.", "Outdoors"]
+      ],
+      acked: true
+    },
+    tue: {
+      name: "Tuesday",
+      digestName: "Milo's Tuesday",
+      tag: "From the block corner",
+      title: "A bridge for the wooden animals",
+      body: "Milo and Aria built a bridge across the rug and tested it with every animal in the box. One small wobble, no tears.",
+      by: "Ms. Priya, 2:10 pm",
+      caption: "The finished bridge, 10:05 am",
+      motif: "blocks",
+      napNote: "Slept through the room's tidy-up.",
+      rows: [
+        ["8:15 am", "Arrived", "Walked in holding his library book, ready to show it.", "Arrived"],
+        ["11:30 am", "Lunch", "Pasta bake, cucumber and orange. Ate about half.", "Ate half"],
+        ["12:35 pm", "Nap", "Slept 1 h 40 m and woke at 2:15 pm.", "1 h 40 m"],
+        ["3:10 pm", "Afternoon", "Music with Mr. Tom, then puzzles with Aria.", "Music"]
+      ],
+      acked: false
+    },
+    wed: {
+      name: "Wednesday",
+      digestName: "Milo's Wednesday",
+      tag: "From the art table",
+      title: "Milo's leaf print",
+      body: "Milo spent the morning at the art table pressing leaves into green paint. A full lunch and no tears at drop-off.",
+      by: "Ms. Priya, 2:05 pm",
+      caption: "Leaf prints drying on the art table, 10:20 am",
+      motif: "leaves",
+      napNote: "Woke up smiling and asked for water.",
+      rows: [
+        ["8:10 am", "Arrived", "Settled in after two stories and waved you off.", "Settled"],
+        ["11:30 am", "Lunch", "Lentil soup, rice and pear. Ate most of it.", "Ate well"],
+        ["12:40 pm", "Nap", "Slept 1 h 45 m and woke at 2:25 pm.", "1 h 45 m"],
+        ["3:15 pm", "Afternoon", "Lantern walk in the garden with coats on.", "Outdoors"]
+      ],
+      acked: true
+    }
+  };
+
+  function store(key, val){ try{ window.localStorage.setItem('nest-demo:' + key, val); }catch(e){} }
+  function readStore(key){ try{ return window.localStorage.getItem('nest-demo:' + key); }catch(e){ return null; } }
+  Object.keys(days).forEach(function(k){
+    var saved = readStore('ack-' + k);
+    if (saved === 'seen') days[k].acked = true;
+    else if (saved === 'ready') days[k].acked = false;
+  });
+
+  var reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
+  var current = 'wed';
+  var daySeg = document.getElementById('daySeg');
+  var tabs = Array.prototype.slice.call(daySeg.querySelectorAll('[role="tab"]'));
+  var panel = document.getElementById('digestDay');
+  var digestName = document.getElementById('digestName');
+  var photo = document.getElementById('photo');
+  var photoCaption = document.getElementById('photoCaption');
+  var photoTitle = document.getElementById('photoTitle');
+  var noteTag = document.getElementById('noteTag');
+  var noteTitle = document.getElementById('noteTitle');
+  var noteBody = document.getElementById('noteBody');
+  var noteBy = document.getElementById('noteBy');
+  var napNote = document.getElementById('napNote');
+  var rows = Array.prototype.slice.call(document.querySelectorAll('.timeline .trow'));
+  var barRows = Array.prototype.slice.call(document.querySelectorAll('.bar-row'));
+  var weekBtns = Array.prototype.slice.call(document.querySelectorAll('.week-btn'));
+  var ackCard = document.getElementById('ackCard');
+  var ackBtn = document.getElementById('ackBtn');
+  var ackLabel = document.getElementById('ackLabel');
+  var ackStatus = document.getElementById('ackStatus');
+  var ackTimer = null;
+
+  function updateWeek() {
+    weekBtns.forEach(function(btn){
+      var key = btn.dataset.week;
+      var row = btn.closest('.week-row');
+      var seen = !!days[key].acked;
+      row.classList.toggle('is-on', key === current);
+      row.classList.toggle('is-seen', seen);
+      btn.setAttribute('aria-pressed', String(key === current));
+      btn.querySelector('.week-state').textContent = seen ? 'Seen' : 'Ready';
+    });
+  }
+
+  function paintAck(key, animate) {
+    var day = days[key];
+    var on = !!day.acked;
+    ackBtn.setAttribute('aria-pressed', String(on));
+    ackLabel.textContent = on ? 'Marked as seen' : (key === 'wed' ? 'Mark today as seen' : 'Mark ' + day.name + ' as seen');
+    ackCard.classList.toggle('is-done', on);
+    ackStatus.textContent = on
+      ? 'Sam and Jonah have seen Milo\'s ' + day.name + '. Ms. Priya gets one quiet note, no reply needed.'
+      : 'Only Ms. Priya, Sam and Jonah can see this. No message is sent.';
+    updateWeek();
+    if (animate && on) {
+      ackBtn.classList.remove('just-done');
+      void ackBtn.offsetWidth;
+      ackBtn.classList.add('just-done');
+      window.clearTimeout(ackTimer);
+      ackTimer = window.setTimeout(function(){ ackBtn.classList.remove('just-done'); }, 420);
+    }
+  }
+
+  function settleBar(key) {
+    if (reduced.matches) return;
+    var row = barRows.filter(function(r){ return r.dataset.bar === key; })[0];
+    if (!row) return;
+    var fill = row.querySelector('.bar-fill');
+    fill.style.transition = 'none';
+    fill.style.transform = 'scaleX(.02)';
+    void fill.offsetWidth;
+    fill.style.transition = '';
+    fill.style.transform = '';
+  }
+
+  function render(key, animateBar) {
+    current = key;
+    var day = days[key];
+    var idx = { mon: 0, tue: 1, wed: 2 }[key];
+
+    daySeg.style.setProperty('--i', idx);
+    tabs.forEach(function(tab){
+      var on = tab.dataset.day === key;
+      tab.setAttribute('aria-selected', String(on));
+      tab.tabIndex = on ? 0 : -1;
+    });
+    panel.setAttribute('aria-labelledby', 'tab-' + key);
+
+    digestName.textContent = day.digestName;
+    noteTag.textContent = day.tag;
+    noteTitle.textContent = day.title;
+    noteBody.textContent = day.body;
+    noteBy.textContent = day.by;
+    photo.dataset.motif = day.motif;
+    photoCaption.textContent = day.caption;
+    photoTitle.textContent = day.caption;
+    napNote.textContent = day.napNote;
+
+    rows.forEach(function(row, i){
+      var item = day.rows[i];
+      row.querySelector('[data-f="time"]').textContent = item[0];
+      row.querySelector('[data-f="label"]').textContent = item[1];
+      row.querySelector('[data-f="detail"]').textContent = item[2];
+      row.querySelector('[data-f="chip"]').textContent = item[3];
+    });
+
+    barRows.forEach(function(row){
+      row.classList.toggle('is-on', row.dataset.bar === key);
+    });
+
+    paintAck(key, false);
+    if (animateBar) settleBar(key);
+  }
+
+  tabs.forEach(function(tab){
+    tab.addEventListener('click', function(){
+      if (tab.dataset.day !== current) render(tab.dataset.day, true);
+    });
+  });
+
+  daySeg.addEventListener('keydown', function(e){
+    var i = tabs.indexOf(document.activeElement);
+    if (i < 0) return;
+    var next = -1;
+    if (e.key === 'ArrowRight' || e.key === 'ArrowDown') next = (i + 1) % tabs.length;
+    else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') next = (i + tabs.length - 1) % tabs.length;
+    else if (e.key === 'Home') next = 0;
+    else if (e.key === 'End') next = tabs.length - 1;
+    else return;
+    e.preventDefault();
+    tabs[next].focus();
+    if (tabs[next].dataset.day !== current) render(tabs[next].dataset.day, true);
+  });
+
+  weekBtns.forEach(function(btn){
+    btn.addEventListener('click', function(){
+      if (btn.dataset.week !== current) render(btn.dataset.week, true);
+    });
+  });
+
+  ackBtn.addEventListener('click', function(){
+    var day = days[current];
+    day.acked = !day.acked;
+    store('ack-' + current, day.acked ? 'seen' : 'ready');
+    paintAck(current, day.acked);
+  });
+
+  /* Teacher composer */
+  var qbtns = Array.prototype.slice.call(document.querySelectorAll('.qbtn'));
+  var pPanels = Array.prototype.slice.call(document.querySelectorAll('#partPanels .ppanel'));
+  var mealChips = Array.prototype.slice.call(document.querySelectorAll('.chip[data-meal]'));
+  var photoInput = document.getElementById('compPhotoCaption');
+  var noteInput = document.getElementById('quickNote');
+  var previewMeta = document.getElementById('compPreviewMeta');
+  var previewState = document.getElementById('compPreviewState');
+  var pvItems = Array.prototype.slice.call(document.querySelectorAll('.pv-item'));
+  var pvVals = {};
+  pvItems.forEach(function(li){ pvVals[li.dataset.p] = li.querySelector('.pv-val'); });
+  var activePart = 'nap';
+  var mealChoice = 'Ate most';
+
+  function setPv(part, value, emptyText) {
+    var el = pvVals[part];
+    var empty = !value;
+    el.textContent = empty ? emptyText : value;
+    el.classList.toggle('is-empty', empty);
+  }
+
+  function paintPreview() {
+    var photoVal = photoInput.value.trim();
+    var noteVal = noteInput.value.trim();
+    setPv('nap', '12:40 pm to 2:25 pm, 1 h 45 m', '');
+    setPv('meal', 'Lentil soup, rice and pear, ' + mealChoice.toLowerCase(), '');
+    setPv('photo', photoVal, 'No caption yet — add a few words.');
+    setPv('note', noteVal, 'No note yet — the log still goes out.');
+    var missing = [];
+    if (!photoVal) missing.push('a photo caption');
+    if (!noteVal) missing.push('a note');
+    var ready = 4 - missing.length;
+    var metaText;
+    if (!missing.length) metaText = "4 of 4 parts ready for Milo's Wed 16 digest at 4:10 pm.";
+    else if (missing.length === 1) metaText = ready + ' of 4 parts ready — add ' + missing[0] + ' before 4:10 pm.';
+    else metaText = ready + ' of 4 parts ready — add ' + missing.join(' and ') + ' before 4:10 pm.';
+    if (previewMeta.textContent !== metaText) previewMeta.textContent = metaText;
+    previewState.textContent = missing.length ? missing.length + ' to add' : 'Ready';
+    previewState.className = 'pill ' + (missing.length ? 'pill--warm' : 'pill--soft');
+  }
+
+  function selectPart(part) {
+    activePart = part;
+    qbtns.forEach(function(b){ b.setAttribute('aria-pressed', String(b.dataset.part === part)); });
+    pPanels.forEach(function(p){
+      var on = p.dataset.part === part;
+      p.hidden = !on;
+      p.inert = !on;
+    });
+    pvItems.forEach(function(li){ li.classList.toggle('is-on', li.dataset.p === part); });
+    paintPreview();
+  }
+
+  qbtns.forEach(function(btn){
+    btn.addEventListener('click', function(){ selectPart(btn.dataset.part); });
+  });
+  mealChips.forEach(function(chip){
+    chip.addEventListener('click', function(){
+      mealChoice = chip.dataset.meal;
+      mealChips.forEach(function(c){ c.setAttribute('aria-pressed', String(c === chip)); });
+      paintPreview();
+    });
+  });
+  photoInput.addEventListener('input', paintPreview);
+  noteInput.addEventListener('input', paintPreview);
+
+  /* Privacy view switch */
+  var viewSeg = document.getElementById('viewSeg');
+  var viewBtns = Array.prototype.slice.call(viewSeg.querySelectorAll('[data-view]'));
+  var viewLead = document.getElementById('viewLead');
+  var permRows = Array.prototype.slice.call(document.querySelectorAll('.perm'));
+  var views = {
+    parent: {
+      lead: 'Sam and Jonah see everything Ms. Priya logs, from drop-off to the 4:10 digest.',
+      state: { photo: 'Shared', note: 'Shared', care: 'Shared', ack: 'Shared' },
+      off: []
+    },
+    grand: {
+      lead: 'Ruth sees photos and the daily note. Nap and meal details stay with Milo\'s parents.',
+      state: { photo: 'Shared', note: 'Shared', care: 'Not shared', ack: 'Not shared' },
+      off: ['care', 'ack']
+    }
+  };
+
+  viewBtns.forEach(function(btn, i){
+    btn.addEventListener('click', function(){
+      var view = views[btn.dataset.view];
+      viewSeg.style.setProperty('--i', i);
+      viewBtns.forEach(function(b){ b.setAttribute('aria-pressed', String(b === btn)); });
+      store('view', btn.dataset.view);
+      viewLead.textContent = view.lead;
+      permRows.forEach(function(row){
+        var key = row.dataset.row;
+        var off = view.off.indexOf(key) !== -1;
+        row.classList.toggle('is-off', off);
+        row.querySelector('.perm-state').textContent = view.state[key];
+      });
+    });
+  });
+
+  /* Trial demo note */
+  var trialBtn = document.getElementById('trialBtn');
+  var trialNote = document.getElementById('trialNote');
+  var trialDismiss = document.getElementById('trialDismiss');
+  function setTrial(open){
+    trialNote.classList.toggle('is-open', open);
+    trialNote.inert = !open;
+    trialNote.setAttribute('aria-hidden', String(!open));
+    trialBtn.setAttribute('aria-expanded', String(open));
+  }
+  trialBtn.addEventListener('click', function(){ setTrial(true); });
+  trialDismiss.addEventListener('click', function(){ setTrial(false); trialBtn.focus(); });
+
+  selectPart('nap');
+  if (readStore('view') === 'grand') viewBtns[1].click();
+  render('wed', false);
+})();
+</script>
+</body>
+</html>

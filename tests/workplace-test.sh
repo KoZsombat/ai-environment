@@ -109,6 +109,8 @@ if [ -f "$LOOP" ]; then
     truth "loop skill mentions $needle" grep -q "$needle" "$LOOP"
   done
   truth "loop re-grills before a deferred task" grep -qE 'Re-grill.*grill-me|grill-me.*Re-grill' "$LOOP"
+  truth "loop mandates swarm for 2+ independent ready tasks" sh -c "grep -Fq '2+ independent ready tasks' '$LOOP' && grep -Fq 'is mandatory' '$LOOP' && grep -Fq 'concurrently' '$LOOP' && grep -Fq 'one worker per ready task' '$LOOP'"
+  truth "program.md carries one standalone brief per ready task" sh -c "grep -Fq 'one standalone brief per ready task' '$SKILLS/loop/references/program.md' && grep -Fq 'concurrently' '$SKILLS/loop/references/program.md'"
 fi
 
 GRILL="$SKILLS/grill-me/SKILL.md"
@@ -127,6 +129,7 @@ if [ -f "$SWARM" ]; then
   for needle in 'orchestrator' 'explicit out-of-scope' 'build/test lease'; do
     truth "swarm skill mentions $needle" grep -q "$needle" "$SWARM"
   done
+  truth "swarm confines subagents to concurrent tasks" sh -c "grep -Fq 'subagents only for concurrent' '$SWARM' && grep -Fq 'never for 1-1 tasks' '$SWARM'"
 fi
 
 # Exercise the program check on overlapping, separate-wave and draft fixtures.
@@ -171,6 +174,18 @@ EOF
     bad "program check accepted a draft spec"
   else
     ok "program check rejects a draft spec"
+  fi
+
+  cat > "$TMP/prog/two.md" <<'EOF'
+| feature | spec | wave | owned paths | status |
+| --- | --- | --- | --- | --- |
+| a | docs/specs/a.md | 1 | src/a.py | queued |
+| b | docs/specs/b.md | 1 | src/b.py | queued |
+EOF
+  if (cd "$TMP/prog" && sh "$PROGRAM_CHECK" two.md) > "$TMP/out" 2> "$TMP/err"; then
+    ok "program check accepts two independent same-wave tasks"
+  else
+    bad "program check rejected two independent same-wave tasks: $(cat "$TMP/err")"
   fi
 fi
 

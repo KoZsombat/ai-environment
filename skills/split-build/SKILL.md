@@ -35,7 +35,7 @@ Confirm the seam list with the user. No test at an unconfirmed seam. Add anythin
 
 ## 2. Brief the test author
 
-Spawn a fresh agent from the test-author family through the host's subagent facility; with no subagent facility, use two separate fresh sessions serially, test author first. Give it the spec path, the contract, the domain terms in `docs/CONTEXT.md`, and the repo's existing check commands.
+Run the test author in a separate fresh session, test author first; subagents only for concurrent independent tasks, never for 1-1 tasks one after another. Use two separate fresh sessions for the two roles. Give it the spec path, the contract, the domain terms in `docs/CONTEXT.md`, and the repo's existing check commands.
 
 Withhold the implementation: no diff, no implementer source, no summary from the implementer. If code already exists, author from the spec anyway; isolating the worktree is the runtime's job.
 
@@ -56,7 +56,7 @@ Frozen means the implementer does not edit these files for the rest of the ticke
 
 ## 4. Brief the implementer
 
-Spawn a different fresh agent from the implementer family through the host's subagent facility (or the second serial fresh session). Give it the same spec and contract, the frozen check list with hashes, and the commands. Withhold nothing about the checks: it must read and run them.
+Run the implementer in the second separate fresh session (different agent, different family, not a sequential subagent). Give it the same spec and contract, the frozen check list with hashes, and the commands. Withhold nothing about the checks: it must read and run them.
 
 Tell it:
 
@@ -83,7 +83,7 @@ Run the verification step from a clean state. Prove ownership in the report: re-
 
 ## Serial fallback
 
-No subagents: use two separate fresh sessions with the same two briefs, test author first, and say "serial" in the report. If only one model family is available, do not run this skill: build test-first and say the cross-family split was unavailable. A same-family split does not remove the shared blind spot. If one context must write both, do not run this skill. Say the split is unavailable and build test-first; a same-context pretend split is worse than no split because it looks independent.
+Use two separate fresh sessions with the same two briefs, test author first, and say "serial" in the report; subagents only for concurrent independent tasks, never for 1-1 tasks one after another. If only one model family is available, do not run this skill: build test-first and say the cross-family split was unavailable. A same-family split does not remove the shared blind spot. If one context must write both, do not run this skill. Say the split is unavailable and build test-first; a same-context pretend split is worse than no split because it looks independent.
 
 ## Output
 

@@ -1,0 +1,18 @@
+ok    product-ui exists
+ok    product-ui names its upstream draft
+ok    product-ui records screenshot and contrast proof
+ok    product-ui carries a runtime checklist
+ok    product-ui checklist requires screenshots and accessibility
+ok    product-ui composes with browser verification
+ok    design_lint passes the calibration page
+ok    design_lint reports zero failures
+ok    design_lint rejects a page with no lang, h1 or alt
+ok    palette derives tokens
+ok    palette reports zero low-contrast pairs
+ok    check.mjs renders the page
+ok    render check passes 1440x900
+ok    render check passes 390x844
+ok    desktop 1440x900 PNG exists
+ok    mobile 390x844 PNG exists
+
+16 passed, 0 failed

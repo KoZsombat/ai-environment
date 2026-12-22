@@ -15,8 +15,8 @@ cannot prompt, an `ask` degrades to a `deny` that prints the exact command.
 
 Always denied, in every profile:
 
-- secret paths: `.env*`, `*.pem`, `*.key`, `id_rsa*`, `.npmrc`, `.netrc`, `credentials*`
-- shell access to `.env`
+- secret paths: `.env*` (the only exception is the `.env.example` basename; every other `.env*` name stays denied), `*.pem`, `*.key`, `id_rsa*`, `.npmrc`, `.netrc`, `credentials*`
+- shell access to `.env*` except the `.env.example` basename
 
 In the `normal` profile, ask first (deny when headless):
 
@@ -73,7 +73,7 @@ The two approval profiles change permissions only; the shared `context.yml` over
 
 - `context` is loaded by both launchers and the same `compaction.experimentalContextManagement: true` is set in the global config (`~/.omp/agent/config.yml`), so plain `omp` also keeps a persistent context note and recent tool units instead of the whole transcript, with no threshold cap. The agent refreshes a few-line note after each result per `rules/global.md`.
 - `normal` is the global config plus the context overlay: `yolo` plus the existing `bash.patterns` and `restrictedFolders`. It asks before destructive and external commands, `eval`, and writes outside the project root.
-- `auto` sets `approvalMode: yolo`, empties `bash.patterns` except four env-dump denies, and empties `restrictedFolders`; it allows `eval` and subagents. It runs commits, deletes, installs, branch pushes and PR operations without asking. It loads on top of the context overlay. The guard blocks `.env` and key material, default-branch/history-rewrite pushes; writes outside the project root, destructive commands aimed outside and the remaining approval actions ask when a UI exists and block otherwise.
+- `auto` sets `approvalMode: yolo`, empties `bash.patterns` except four env-dump denies, and empties `restrictedFolders`; it allows `eval` and subagents. It runs commits, deletes, installs, branch pushes and PR operations without asking. It loads on top of the context overlay. The guard blocks `.env*` (only `.env.example` is allowed) and key material, default-branch/history-rewrite pushes; writes outside the project root, destructive commands aimed outside and the remaining approval actions ask when a UI exists and block otherwise.
 
 Arrays replace rather than append, so `auto.yml` replaces the global patterns and folder list instead of extending them.
 
@@ -95,4 +95,4 @@ sh install.sh ~/.omp/agent/skills --no-omp
 
 Launch `omp-normal` for ask-first and `omp-auto` for no prompts. A plain `omp` uses the global config, which also enables the notes-backed context; the launchers pass `--config` only for the kit's overlays, so they keep the installed skills and config instead of isolating a named profile.
 
-`omp-auto` exports `OMP_GUARD_PROFILE=auto`. The profile denies env dumps with four `bash.patterns`; the guard blocks `.env` reads, key material, default-branch/history-rewrite pushes and allows the task-safe actions above. In auto, writes outside the project root, destructive commands outside it and the remaining approval actions ask when a UI exists; without one they are blocked.
+`omp-auto` exports `OMP_GUARD_PROFILE=auto`. The profile denies env dumps with four `bash.patterns`; the guard blocks `.env*` reads except `.env.example`, key material, default-branch/history-rewrite pushes and allows the task-safe actions above. In auto, writes outside the project root, destructive commands outside it and the remaining approval actions ask when a UI exists; without one they are blocked.

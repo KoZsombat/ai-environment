@@ -1,0 +1,31 @@
+$ sh tests/workplace-test.sh
+ok    starter template has scripts/program-check.sh
+ok    starter template has tests/workplace-test.sh
+ok    starter verify runs check-mistakes.sh
+ok    starter verify runs program-check.sh
+ok    starter workplace test passes
+ok    README has plain-chat heading
+ok    README says no download or loader needed
+ok    README says working psychology
+
+93 passed, 0 failed
+exit=0
+
+$ sh eval/coverage-test.sh
+ok    12 tasks covered by 28 cases
+exit=0
+
+$ sh eval/selftest.sh
+28/28 passed
+ok: e5 ran both turns with the fixture overlay and the gh stub
+== red path
+ok: a no-op agent fails e1
+== red early writer
+ok: an early writer fails e5 on the turn-1 forbid
+== green e5 again
+ok: e5 passes again
+exit=0
+
+$ json-lines check
+eval/adherence.jsonl 12 valid json lines
+eval/cases.jsonl 28 valid json lines

@@ -1,0 +1,1632 @@
+<!doctype html>
+<html lang="en" id="top">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Kestrel — intraday cash and treasury terminal</title>
+<meta name="description" content="Kestrel puts cash balances, incoming and outgoing wires, and FX exposure in one live table. Filters, approvals and an audit trail for finance teams.">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#FBFBFB" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0D0F0F" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='3' fill='%230D7D7D'/%3E%3Cpath d='M9 7l7 9-7 9M17 7l7 9-7 9' fill='none' stroke='%23fff' stroke-width='2.6' stroke-linejoin='miter'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* EXEMPLAR: dense-instrument preset for product-ui. Kestrel, an intraday treasury terminal.
+   Signature move: one live cash table with a balance chart and a single golden-angle accent reserved
+   for the one held FX wire. Account tabs, status filters and row selection update the number, chart
+   and inline approval flow without leaving the view. Main #0B6E6E; tokens from scripts/palette.py. */
+:root{
+  color-scheme:light dark;
+  --bg:#FBFBFB; --bg-subtle:#F6F7F7; --surface:#FFFFFF; --surface-hover:#F3F4F4; --surface-active:#EBEDED;
+  --border-subtle:#ECEEEE; --border:#E3E6E6; --border-strong:#C9CFCF;
+  --text:#151919; --text-muted:#667070; --text-faint:#899494;
+  --main:#0D7D7D; --main-hover:#0A6161; --main-subtle:#ECF9F9; --on-main:#FFFFFF;
+  --accent:#8B670E; --accent-on:#FFFFFF; --accent-subtle:#F9F5EC;
+  --tone-light:#C5D8D8; --tone-dark:#042A2A;
+  --success:#1C8252; --warning:#A46404; --danger:#C7232E; --info:#1B60BB;
+  --font:"Geist",ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --mono:"Geist Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  --r:4px; --r-panel:4px;
+  --ease:cubic-bezier(.2,.7,.2,1);
+  --ease-in:cubic-bezier(.4,0,1,1);
+  --dur:150ms;
+  --shadow-1:0 0 0 1px var(--border),0 2px 4px rgba(4,20,20,.05),0 8px 18px rgba(4,20,20,.06);
+  --shadow-2:0 0 0 1px var(--border-strong),0 4px 10px rgba(4,20,20,.14),0 16px 34px rgba(4,20,20,.16);
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  color-scheme:dark;
+  --bg:#0D0F0F; --bg-subtle:#121414; --surface:#171919; --surface-hover:#1E2121; --surface-active:#262A2A;
+  --border-subtle:#1D2020; --border:#282C2C; --border-strong:#393F3F;
+  --text:#EFF0F0; --text-muted:#A4ADAD; --text-faint:#6F7B7B;
+  --main:#38E1E1; --main-hover:#53E5E5; --main-subtle:#143D3D; --on-main:#0D0F0F;
+  --accent:#E1AF38; --accent-on:#0D0F0F; --accent-subtle:#3D3115;
+  --tone-light:#C5D8D8; --tone-dark:#042A2A;
+  --success:#61D19D; --warning:#F0B44C; --danger:#F36871; --info:#68A4F3;
+}}
+:root[data-theme="dark"]{
+  color-scheme:dark;
+  --bg:#0D0F0F; --bg-subtle:#121414; --surface:#171919; --surface-hover:#1E2121; --surface-active:#262A2A;
+  --border-subtle:#1D2020; --border:#282C2C; --border-strong:#393F3F;
+  --text:#EFF0F0; --text-muted:#A4ADAD; --text-faint:#6F7B7B;
+  --main:#38E1E1; --main-hover:#53E5E5; --main-subtle:#143D3D; --on-main:#0D0F0F;
+  --accent:#E1AF38; --accent-on:#0D0F0F; --accent-subtle:#3D3115;
+  --tone-light:#C5D8D8; --tone-dark:#042A2A;
+  --success:#61D19D; --warning:#F0B44C; --danger:#F36871; --info:#68A4F3;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:var(--bg);color:var(--text);font:400 15px/1.55 var(--font);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;overflow-x:clip}
+svg{display:block;max-width:100%}
+a{color:inherit}
+button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--main);outline-offset:2px}
+.band :focus-visible{outline-color:var(--tone-light)}
+::selection{background:var(--main-subtle);color:var(--text)}
+.mono{font-family:var(--mono);font-variant-numeric:tabular-nums}
+.num{text-align:right;font-variant-numeric:tabular-nums}
+.sr-only{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+#chartTable table{table-layout:fixed;width:1px;border-collapse:collapse}
+#chartTable th,#chartTable td,#chartTable caption{width:1px;overflow:hidden;white-space:normal}
+.skip{position:absolute;left:-9999px;top:8px;padding:10px 14px;min-height:40px;display:inline-flex;align-items:center;background:var(--surface);color:var(--text);border:1px solid var(--border-strong);border-radius:var(--r);font-size:14px;text-decoration:none;z-index:30}
+.skip:focus{left:12px}
+.wrap{max-width:1200px;margin:0 auto;padding:0 32px}
+
+/* Buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:42px;padding:0 18px;border-radius:var(--r);border:1px solid transparent;font-size:15px;font-weight:500;line-height:1;text-decoration:none;white-space:nowrap;cursor:pointer;background:transparent;
+  transition:background-color var(--dur) var(--ease),border-color var(--dur) var(--ease),color var(--dur) var(--ease),transform 100ms var(--ease)}
+.btn:active{transform:translateY(1px)}
+.btn--main{background:var(--main);color:var(--on-main)}
+.btn--quiet{border-color:var(--border-strong);color:var(--text);background:var(--surface)}
+.btn--sm{height:36px;padding:0 14px;font-size:14px}
+.btn--xs{height:32px;padding:0 12px;font-size:13px}
+.btn--approve{min-width:154px}
+@media (hover:hover) and (pointer:fine){
+  .btn--main:hover{background:var(--main-hover)}
+  .btn--quiet:hover{background:var(--surface-hover);border-color:var(--text-faint)}
+}
+
+/* Nav: one thin row */
+.nav{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--border)}
+.nav-in{display:flex;align-items:center;gap:32px;height:62px}
+.brand{display:inline-flex;align-items:center;gap:9px;font-weight:600;font-size:17px;letter-spacing:-.02em;text-decoration:none;white-space:nowrap}
+.brand svg{width:22px;height:22px;color:var(--main);flex:none}
+.nav-links{display:flex;align-items:center;gap:24px}
+.nav-links a{font-size:14px;color:var(--text-muted);text-decoration:none;padding:6px 0;transition:color var(--dur) var(--ease)}
+.nav-actions{margin-left:auto;display:flex;align-items:center;gap:18px}
+.signin{font-size:14px;color:var(--text-muted);text-decoration:none;transition:color var(--dur) var(--ease)}
+@media (hover:hover) and (pointer:fine){
+  .nav-links a:hover,.signin:hover{color:var(--text)}
+  .term-sync:not([disabled]):hover{background:var(--surface-hover);color:var(--text)}
+}
+
+/* Hero: spacious, with the product beginning in the first viewport */
+.hero{padding:56px 0 96px}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1.18fr) minmax(0,.82fr);gap:64px;align-items:end;padding-bottom:40px}
+.hero-kicker{display:inline-flex;align-items:center;gap:10px;margin:0 0 20px;font-family:var(--mono);font-size:12px;line-height:1.5;color:var(--text-muted)}
+.hero-kicker::before{content:"";width:22px;height:1px;background:var(--border-strong)}
+h1{font-size:clamp(44px,5.4vw,74px);line-height:1.02;letter-spacing:-.03em;font-weight:600;margin:0;text-wrap:balance;max-width:11ch}
+.lead{font-size:18px;line-height:1.55;color:var(--text-muted);max-width:48ch;margin:22px 0 0;text-wrap:pretty}
+.hero-cta{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-top:28px}
+.hero-facts{border-top:1px solid var(--border-strong);margin:0;padding:0}
+.hero-facts div{display:grid;grid-template-columns:104px minmax(0,1fr);gap:18px;padding:16px 0;border-bottom:1px solid var(--border-subtle)}
+.hero-facts dt{margin:0;font-family:var(--mono);font-size:12px;line-height:1.6;color:var(--text-muted)}
+.hero-facts dd{margin:0;font-size:14px;line-height:1.55;color:var(--text)}
+
+/* Terminal workspace */
+.terminal{background:var(--surface);border:1px solid var(--border);border-radius:var(--r-panel);overflow:hidden}
+.term-bar{display:flex;align-items:center;gap:12px;min-height:46px;padding:0 32px;border-bottom:1px solid var(--border);font-size:14px;flex-wrap:wrap}
+.term-title{font-weight:600;font-size:14px;letter-spacing:-.01em}
+.term-date{font-family:var(--mono);font-size:12px;color:var(--text-muted)}
+.term-sync{appearance:none;margin-left:auto;margin-right:-8px;display:inline-flex;align-items:center;gap:7px;min-height:32px;padding:4px 8px;border:0;border-radius:var(--r);background:transparent;font-family:var(--mono);font-size:12px;line-height:1;color:var(--text-muted);white-space:nowrap;cursor:pointer;transition:background-color var(--dur) var(--ease),color var(--dur) var(--ease),transform 100ms var(--ease)}
+.term-sync #syncText{display:inline-block;min-width:23ch;text-align:left}
+.term-sync:active{transform:translateY(1px)}
+.term-sync[disabled]{cursor:progress;color:var(--text)}
+.term-sync svg{width:13px;height:13px;color:var(--success);flex:none}
+.term-summary{display:grid;grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr);gap:56px;padding:32px 32px 28px;border-bottom:1px solid var(--border);align-items:center}
+.summary-main{min-width:0}
+.cash-k{display:block;font-family:var(--mono);font-size:12px;line-height:1.5;color:var(--text-muted)}
+.cash-total{font-size:clamp(36px,4vw,52px);line-height:1.08;font-weight:600;letter-spacing:-.025em;font-variant-numeric:tabular-nums;margin:8px 0 6px;color:var(--text)}
+.cash-total.swap{animation:num-roll 180ms var(--ease)}
+.cash-sub{margin:0;font-family:var(--mono);font-size:12px;line-height:1.5;color:var(--text-muted)}
+.cash-read{margin:12px 0 0;font-size:14px;line-height:1.5;color:var(--text);max-width:46ch;min-height:calc(1.5em * 2);text-wrap:pretty}
+.held{appearance:none;display:inline-flex;align-items:flex-start;gap:9px;margin-top:18px;padding:8px 10px;min-height:56px;border:1px solid color-mix(in srgb,var(--accent) 38%,transparent);border-radius:var(--r);background:var(--accent-subtle);color:var(--text);font-size:13px;line-height:1.45;text-align:left;cursor:pointer;max-width:36ch;
+  transition:background-color var(--dur) var(--ease),border-color var(--dur) var(--ease),transform 100ms var(--ease)}
+.held:active{transform:translateY(1px)}
+.held-dot{width:7px;height:7px;flex:none;margin-top:5px;border-radius:1px;background:var(--accent);transform:rotate(45deg)}
+.held > svg{width:13px;height:13px;flex:none;margin-top:3px;color:var(--accent)}
+.held--clear{border-color:var(--border);background:var(--bg-subtle);color:var(--text-muted);cursor:default;align-items:center}
+.held--clear:active{transform:none}
+.held--clear .held-dot,.held--clear > svg{display:none}
+.held--clear{padding:8px 10px}
+@media (hover:hover) and (pointer:fine){
+  .held:not(.held--clear):hover{background:color-mix(in srgb,var(--accent-subtle),var(--text) 4%);border-color:color-mix(in srgb,var(--accent) 55%,transparent)}
+}
+.summary-side{min-width:0}
+.chart-head{display:flex;align-items:baseline;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:10px}
+.chart-head .mono{font-size:12px;color:var(--text-muted)}
+.chart-head .chart-read{color:var(--text);font-variant-numeric:tabular-nums;white-space:nowrap;min-width:21ch;text-align:right}
+.chart{width:100%;height:auto;cursor:crosshair;touch-action:pan-y}
+.chart:focus-visible{outline:2px solid var(--main);outline-offset:4px;border-radius:2px}
+.chart .grid{stroke:var(--border-subtle);stroke-width:1}
+.chart .base{stroke:var(--border-strong);stroke-width:1;stroke-dasharray:2 4}
+.chart .area{fill:var(--main);opacity:.08}
+.chart .line{fill:none;stroke:var(--main);stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+.chart .enddot{fill:var(--main);stroke:var(--surface);stroke-width:2}
+.chart .heldline{stroke:var(--accent);stroke-width:1.5;stroke-dasharray:2 3}
+.chart .helddot{fill:var(--accent);stroke:var(--surface);stroke-width:2}
+.chart .chart-hit{fill:transparent}
+.chart .cross{stroke:var(--text-faint);stroke-width:1;stroke-dasharray:2 3;pointer-events:none}
+.chart .scrubdot{fill:var(--main);stroke:var(--surface);stroke-width:2;pointer-events:none}
+.chart .tipbox{fill:var(--surface);stroke:var(--border-strong);stroke-width:1;filter:drop-shadow(0 6px 14px rgba(4,20,20,.18));pointer-events:none}
+.chart .tiptext{fill:var(--text);font-family:var(--mono);font-size:12px;pointer-events:none}
+.chart g[hidden]{display:none}
+.chart-axis{display:flex;justify-content:space-between;margin-top:6px;font-family:var(--mono);font-size:12px;color:var(--text-muted)}
+.chart-hint{margin:6px 0 0;font-family:var(--mono);font-size:12px;line-height:1.5;color:var(--text-muted)}
+.flows{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin:20px 0 0;padding-top:16px;border-top:1px solid var(--border-subtle)}
+.flows dt{margin:0 0 3px;font-family:var(--mono);font-size:12px;line-height:1.5;color:var(--text-muted)}
+.flows dd{margin:0;font-size:15px;font-weight:500;font-variant-numeric:tabular-nums;white-space:nowrap}
+.flows dd.flow-net--up{color:var(--success)}
+.flows dd.flow-net--down{color:var(--danger)}
+.controls{display:flex;align-items:center;gap:12px 16px;padding:12px 32px;border-bottom:1px solid var(--border);flex-wrap:wrap}
+.tab-scroll{max-width:100%;min-width:0;overflow-x:auto;scrollbar-width:none}
+.tab-scroll::-webkit-scrollbar{display:none}
+.seg{display:inline-flex;border:1px solid var(--border);border-radius:var(--r);padding:2px;gap:2px;background:var(--bg-subtle)}
+.seg [role=tab],.seg [aria-pressed]{appearance:none;display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 11px;border:0;border-radius:var(--r);background:transparent;font-size:13px;line-height:1;color:var(--text-muted);white-space:nowrap;cursor:pointer;
+  transition:background-color var(--dur) var(--ease),color var(--dur) var(--ease),box-shadow var(--dur) var(--ease),transform 100ms var(--ease)}
+.seg [role=tab]:active,.seg [aria-pressed]:active{transform:translateY(1px)}
+.seg [role=tab][aria-selected="true"],.seg [aria-pressed="true"]{background:var(--surface);color:var(--text);font-weight:500;box-shadow:0 0 0 1px var(--border)}
+.seg .n{font-family:var(--mono);font-size:12px;font-variant-numeric:tabular-nums;color:var(--text-muted)}
+@media (hover:hover) and (pointer:fine){
+  .seg [role=tab]:not([aria-selected="true"]):hover,.seg [aria-pressed]:not([aria-pressed="true"]):hover{background:var(--surface-hover);color:var(--text)}
+}
+.status-filter{margin-left:auto;display:flex;align-items:center;gap:8px;min-width:0}
+.flabel{font-family:var(--mono);font-size:12px;color:var(--text-muted);white-space:nowrap}
+.clear-all{margin-left:2px}
+
+/* Transactions table */
+.table-scroll{overflow-x:auto}
+table.tx{width:100%;border-collapse:collapse;table-layout:fixed;font-size:14px}
+.tx th{font-family:var(--mono);font-weight:400;font-size:12px;line-height:1.4;color:var(--text-muted);text-align:left;padding:14px 16px 12px;border-bottom:1px solid var(--border);white-space:nowrap}
+.tx th.num{text-align:right}
+.tx th.c-time{width:76px}
+.tx th.c-acct{width:148px}
+.tx th.c-status{width:164px}
+.tx th.c-amt{width:172px}
+.tx th.c-fx{width:220px}
+.tx th:first-child,.tx td:first-child{padding-left:32px}
+.tx th:last-child,.tx td:last-child{padding-right:32px}
+.tx td{padding:14px 16px;border-bottom:1px solid var(--border-subtle);vertical-align:middle;white-space:nowrap}
+.tx td.c-cp{white-space:normal}
+.tx td.c-time{font-size:13px;color:var(--text-muted)}
+.tx td.c-acct{font-size:14px;color:var(--text-muted)}
+.tx td.c-amt{font-size:15px;font-weight:500;font-variant-numeric:tabular-nums;color:var(--text)}
+.tx td.c-fx{font-size:13px;line-height:1.4;color:var(--text-muted)}
+.fx-orig{display:block;font-variant-numeric:tabular-nums;color:var(--text)}
+.fx-rate{display:block;font-family:var(--mono);font-size:12px;color:var(--text-muted)}
+.is-exception .fx-rate{color:var(--accent)}
+.tx tbody tr.tx-row{cursor:pointer;transition:background-color var(--dur) var(--ease)}
+.tx tr.is-exception{background:var(--accent-subtle)}
+.tx tr.is-exception td:first-child{box-shadow:inset 2px 0 0 var(--accent)}
+.tx tr.is-open{background:var(--bg-subtle)}
+.tx tr.is-exception.is-open{background:color-mix(in srgb,var(--accent-subtle),var(--text) 3%)}
+.tx tbody tr:last-child td{border-bottom:1px solid var(--border)}
+.tx tr.detail-row td.detail-cell{border-bottom:0;padding:0}
+@media (hover:hover) and (pointer:fine){
+  .tx tbody tr.tx-row:hover{background:var(--surface-hover)}
+  .tx tbody tr.tx-row.is-exception:hover{background:color-mix(in srgb,var(--accent-subtle),var(--text) 4%)}
+  .tx tbody tr.tx-row.is-open:hover{background:var(--bg-subtle)}
+  .row-toggle:hover .chev{color:var(--text)}
+}
+.row-toggle{appearance:none;display:flex;align-items:center;gap:12px;width:100%;margin:0;padding:4px 0;border:0;border-radius:var(--r);background:transparent;font:inherit;color:var(--text);text-align:left;cursor:pointer}
+.chev{width:14px;height:14px;flex:none;color:var(--text-faint);transition:transform 180ms var(--ease-in),color var(--dur) var(--ease)}
+.row-toggle[aria-expanded="true"] .chev{transform:rotate(90deg);color:var(--text-muted);transition:transform 220ms var(--ease),color var(--dur) var(--ease)}
+.row-toggle:active{transform:translateY(1px)}
+.cp-main{display:block;min-width:0}
+.cp-name{display:block;font-size:15px;font-weight:500;line-height:1.35;letter-spacing:-.005em;overflow-wrap:anywhere}
+.cp-sub{display:none}
+.st{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:500;line-height:1.25;white-space:nowrap}
+.st svg{width:13px;height:13px;flex:none}
+.st--settled{color:var(--success)}
+.st--scheduled{color:var(--text-muted)}
+.st--exception{color:var(--accent)}
+@media (hover:hover) and (pointer:fine){
+  .tx tbody tr.tx-row.is-exception:hover .st--exception{text-decoration:underline;text-underline-offset:2px}
+}
+
+/* Inline detail: disclosure animates height 0fr<->1fr on open (220ms) and close (180ms) */
+.detail-cell{white-space:normal;padding:0}
+.tx tbody tr.tx-row.tx-more{--row-pad:14px}
+.tx tbody tr.tx-row.tx-more td{padding-top:0;padding-bottom:0;border-bottom-width:0;transition:padding-top 180ms var(--ease-in),padding-bottom 180ms var(--ease-in),border-bottom-width 180ms var(--ease-in)}
+.tx tbody tr.tx-row.tx-more .cell-in{display:grid;grid-template-rows:0fr;visibility:hidden;transition:grid-template-rows 180ms var(--ease-in),visibility 0s linear 180ms}
+.tx tbody tr.tx-row.tx-more .cell-body{overflow:hidden;min-height:0}
+.tx.is-expanded tbody tr.tx-row.tx-more td{padding-top:var(--row-pad);padding-bottom:var(--row-pad);border-bottom-width:1px;transition:padding-top 220ms var(--ease),padding-bottom 220ms var(--ease),border-bottom-width 220ms var(--ease)}
+.tx.is-expanded tbody tr.tx-row.tx-more .cell-in{grid-template-rows:1fr;visibility:visible;transition:grid-template-rows 220ms var(--ease),visibility 0s}
+.detail-wrap{display:grid;grid-template-rows:0fr;opacity:0;visibility:hidden;transition:grid-template-rows 180ms var(--ease-in),opacity 180ms var(--ease-in),visibility 0s linear 180ms}
+.detail-row.is-open .detail-wrap{grid-template-rows:1fr;opacity:1;visibility:visible;transition:grid-template-rows 220ms var(--ease),opacity 220ms var(--ease),visibility 0s}
+.detail-inner{overflow:hidden;min-height:0}
+.detail-pad{padding:4px 32px 20px}
+.detail{display:grid;gap:18px;align-content:start;padding:20px 24px;background:var(--surface);border-radius:var(--r-panel);box-shadow:var(--shadow-1);white-space:normal}
+.detail-note{margin:0;padding-left:12px;border-left:2px solid var(--border-strong);font-size:14px;line-height:1.55;color:var(--text-muted);max-width:88ch;min-height:calc(1.55em * 2)}
+.is-exception .detail-note{border-left-color:var(--accent);color:var(--text)}
+.detail-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px 28px;margin:0}
+.detail-grid dt{margin:0 0 3px;font-family:var(--mono);font-size:12px;line-height:1.4;color:var(--text-muted)}
+.detail-grid dd{margin:0;font-size:13px;line-height:1.5;color:var(--text);overflow-wrap:anywhere}
+.detail-actions{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px}
+.detail-actions .hint{font-family:var(--mono);font-size:12px;line-height:1.5;color:var(--text-muted);max-width:54ch}
+.empty-row td{height:auto;padding:52px 32px;white-space:normal;text-align:center;border-bottom:1px solid var(--border)}
+.empty-k{display:block;font-size:12px;color:var(--text-muted);margin-bottom:10px}
+.empty-row p{margin:0 auto 16px;font-size:14px;line-height:1.55;color:var(--text-muted);max-width:48ch}
+.tx-foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 24px;padding:16px 32px;font-size:13px;color:var(--text-muted)}
+.tx-foot .mono{font-size:12px}
+.tx-foot-actions{display:flex;flex-wrap:wrap;align-items:center;gap:14px;min-height:32px}
+.tx-foot-net{display:inline-flex;align-items:center;gap:8px;font-size:13px;color:var(--text-muted);white-space:nowrap}
+.tx-foot-net b{font-family:var(--mono);font-weight:500;color:var(--text);font-variant-numeric:tabular-nums}
+@keyframes num-roll{from{opacity:.25;transform:translateY(6px)}to{opacity:1;transform:none}}
+
+/* Sections below the fold */
+.section{padding:96px 0;border-top:1px solid var(--border);scroll-margin-top:62px}
+.sec-head{display:flex;align-items:flex-end;justify-content:space-between;gap:32px 64px;margin-bottom:44px}
+h2{font-size:clamp(28px,3.2vw,42px);line-height:1.08;letter-spacing:-.025em;font-weight:600;margin:0;text-wrap:balance;max-width:16ch}
+.sec-head .lead{margin:0;font-size:16px;max-width:46ch}
+.split{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:64px;align-items:start}
+.split .lead{font-size:16px;line-height:1.55;margin-top:20px;max-width:46ch}
+.sec-note{margin:24px 0 0;font-family:var(--mono);font-size:12px;line-height:1.7;color:var(--text-muted);max-width:44ch}
+
+/* Reconciliation: mechanism diagram + match check */
+.flow-panel{background:var(--surface);border:1px solid var(--border);border-radius:var(--r-panel);padding:26px 32px 32px;margin-bottom:56px}
+.flow-head{display:flex;align-items:center;justify-content:space-between;gap:16px 24px;flex-wrap:wrap;margin-bottom:24px;font-family:var(--mono);font-size:12px;line-height:1.5;color:var(--text-muted)}
+.flow-head-main{display:grid;gap:4px;min-width:0;max-width:64ch}
+.flow-head b{font-weight:500;color:var(--text);font-family:var(--font);font-size:14px;letter-spacing:-.005em}
+.flow-ring{display:flex;align-items:center;gap:16px}
+.ring{width:76px;height:76px;flex:none}
+.ring circle{fill:none;stroke-width:7}
+.ring .ring-track{stroke:var(--border-subtle)}
+.ring .ring-settled{stroke:var(--success)}
+.ring .ring-scheduled{stroke:var(--text-faint)}
+.ring .ring-held{stroke:var(--accent)}
+.ring-legend{display:grid;gap:4px;margin:0;font-family:var(--mono);font-size:12px;line-height:1.5;color:var(--text-muted)}
+.ring-legend div{display:flex;align-items:center;gap:8px}
+.ring-legend b{font-weight:500;color:var(--text);font-variant-numeric:tabular-nums;min-width:12px}
+.ring-sw{width:8px;height:8px;border-radius:2px;flex:none}
+.ring-sw--settled{background:var(--success)}
+.ring-sw--scheduled{background:var(--text-faint)}
+.ring-sw--held{background:var(--accent)}
+.flow{display:grid;grid-template-columns:minmax(0,1fr) 40px minmax(0,1fr) 40px minmax(0,1.28fr);align-items:center}
+.flow-node{display:flex;flex-direction:column;gap:5px;padding:16px 18px;border:1px solid var(--border);border-radius:var(--r-panel);background:var(--bg-subtle);min-width:0}
+.flow-k{font-family:var(--mono);font-size:12px;line-height:1.4;color:var(--text-muted)}
+.flow-node b{font-size:15px;font-weight:500;line-height:1.3;letter-spacing:-.005em}
+.flow-node > span:last-child{font-size:13px;line-height:1.5;color:var(--text-muted)}
+.flow-arrow{display:grid;place-items:center;color:var(--border-strong)}
+.flow-arrow svg{width:18px;height:18px}
+.flow-outcomes{display:grid;grid-template-rows:auto auto;gap:12px;min-width:0}
+.flow-node--ok{border-color:color-mix(in srgb,var(--main) 42%,var(--border));background:var(--main-subtle)}
+.flow-node--hold{border-color:color-mix(in srgb,var(--accent) 48%,var(--border));background:var(--accent-subtle)}
+.defs{margin:28px 0 0;padding:0}
+.defs div{display:grid;grid-template-columns:132px minmax(0,1fr);gap:20px;padding:18px 0;border-top:1px solid var(--border-subtle)}
+.defs div:last-child{border-bottom:1px solid var(--border-subtle)}
+.defs dt{margin:0;font-family:var(--mono);font-size:12px;line-height:1.6;color:var(--text-muted)}
+.defs dd{margin:0;font-size:14px;line-height:1.55;color:var(--text)}
+.panel{background:var(--surface);border:1px solid var(--border);border-radius:var(--r-panel);overflow:hidden}
+.panel-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 24px;border-bottom:1px solid var(--border);font-family:var(--mono);font-size:12px;color:var(--text-muted);flex-wrap:wrap}
+.panel-bar b{font-weight:500;color:var(--text)}
+.check-row{display:grid;grid-template-columns:104px minmax(0,1fr) auto;gap:16px;align-items:baseline;padding:18px 24px;border-bottom:1px solid var(--border-subtle);font-size:14px}
+.check-row--hold{box-shadow:inset 2px 0 0 var(--accent)}
+.check-k{font-family:var(--mono);font-size:12px;line-height:1.6;color:var(--text-muted)}
+.check-v{min-width:0;line-height:1.55;color:var(--text)}
+.check-res{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:500;white-space:nowrap}
+.check-res svg{width:14px;height:14px;flex:none}
+.res--pass{color:var(--success)}
+.res--hold{color:var(--accent)}
+.panel-foot{margin:0;padding:18px 24px;background:var(--bg-subtle);font-size:14px;line-height:1.55;color:var(--text-muted)}
+.panel-foot b{font-weight:500;color:var(--text)}
+
+/* Controls band, committed dark surface */
+.band{background:var(--tone-dark);color:var(--tone-light)}
+.band .wrap{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:64px;padding-top:88px;padding-bottom:88px;align-items:start}
+.band h2{color:var(--tone-light)}
+.band .lead{color:color-mix(in srgb,var(--tone-light) 82%,transparent);font-size:16px;max-width:44ch;margin-top:20px}
+.band .note{margin:20px 0 0;font-size:13px;line-height:1.65;color:color-mix(in srgb,var(--tone-light) 78%,transparent);max-width:46ch}
+.perm-scroll{max-width:100%;overflow-x:auto}
+.perm{width:100%;border-collapse:collapse;font-size:14px;min-width:440px}
+.perm caption{text-align:left;font-family:var(--mono);font-size:12px;color:color-mix(in srgb,var(--tone-light) 74%,transparent);padding-bottom:14px}
+.perm th{font-family:var(--mono);font-weight:400;font-size:12px;text-align:left;padding:0 18px 12px 0;color:color-mix(in srgb,var(--tone-light) 74%,transparent);border-bottom:1px solid color-mix(in srgb,var(--tone-light) 30%,transparent);white-space:nowrap}
+.perm td{padding:18px 18px 18px 0;border-bottom:1px solid color-mix(in srgb,var(--tone-light) 14%,transparent);vertical-align:top;line-height:1.5}
+.perm td:first-child{font-weight:500;color:var(--tone-light)}
+.perm td:nth-child(2),.perm td:nth-child(3){font-family:var(--mono);font-size:13px;color:color-mix(in srgb,var(--tone-light) 86%,transparent);font-variant-numeric:tabular-nums}
+.perm tbody tr:last-child td{border-bottom:0}
+
+/* Integrations: ruled list */
+.int-list{list-style:none;margin:0;padding:0;border-top:1px solid var(--border-strong)}
+.int-item{display:grid;grid-template-columns:150px minmax(0,1fr) 190px;gap:24px;align-items:baseline;padding:22px 0;border-bottom:1px solid var(--border-subtle)}
+.int-k{font-family:var(--mono);font-size:12px;line-height:1.6;color:var(--text-muted)}
+.int-systems{font-size:15px;line-height:1.5;color:var(--text)}
+.int-cadence{font-family:var(--mono);font-size:12px;line-height:1.5;color:var(--text-muted);text-align:right}
+
+/* Pricing */
+.price-grid{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:64px;align-items:start;border-top:0;padding-top:0}
+.price-grid .lead{font-size:16px;margin-top:20px;max-width:46ch}
+.plans{border-top:1px solid var(--border-strong)}
+.plan{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 24px;padding:26px 0;border-bottom:1px solid var(--border)}
+.plan-name{margin:0;font-size:16px;font-weight:500;line-height:1.4}
+.plan-price{margin:0;font-size:28px;font-weight:600;letter-spacing:-.02em;line-height:1.2;font-variant-numeric:tabular-nums;white-space:nowrap}
+.plan-price span{font-family:var(--mono);font-size:12px;font-weight:400;letter-spacing:0;color:var(--text-muted)}
+.plan-desc{grid-column:1/-1;margin:0;font-size:14px;line-height:1.6;color:var(--text-muted);max-width:58ch}
+.price-cta{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-top:32px}
+.price-note{margin:18px 0 0;font-family:var(--mono);font-size:12px;line-height:1.6;color:var(--text-muted);max-width:48ch}
+
+/* Footer */
+footer{border-top:1px solid var(--border);padding:28px 0 40px}
+.foot{display:flex;flex-wrap:wrap;align-items:center;gap:12px 24px;font-size:13px;color:var(--text-muted)}
+.foot .brand{font-size:15px}
+.foot .brand svg{width:19px;height:19px}
+.foot p{margin:0;flex:1 1 280px;line-height:1.55}
+.foot nav{display:flex;flex-wrap:wrap;gap:18px}
+.foot nav a{font-size:13px;color:var(--text-muted);text-decoration:none;transition:color var(--dur) var(--ease)}
+@media (hover:hover) and (pointer:fine){
+  .foot nav a:hover{color:var(--text)}
+}
+
+/* Motion: one hero entrance, one product moment. No loops. */
+@keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.hero-kicker,.hero-copy h1,.hero-copy .lead,.hero-copy .hero-cta{animation:rise 460ms var(--ease) both}
+.hero-copy h1{animation-delay:50ms}
+.hero-copy .lead{animation-delay:110ms}
+.hero-copy .hero-cta{animation-delay:170ms}
+.hero-facts{animation:rise 500ms var(--ease) 200ms both}
+.terminal{animation:rise 520ms var(--ease) 140ms both}
+
+/* Responsive */
+@media (max-width:1020px){
+  .hero-grid{grid-template-columns:1fr;gap:36px;padding-bottom:32px}
+  .hero-facts{max-width:620px}
+  .term-summary{grid-template-columns:1fr;gap:28px}
+  .split,.band .wrap,.price-grid{grid-template-columns:1fr;gap:40px}
+  .sec-head{flex-direction:column;align-items:flex-start;gap:16px}
+  .flow{grid-template-columns:1fr}
+  .flow-arrow{padding:8px 0;transform:rotate(90deg)}
+  .flow-outcomes{gap:12px}
+  .detail-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .int-item{grid-template-columns:140px minmax(0,1fr) 160px;gap:20px}
+}
+@media (max-width:720px){
+  .detail-note{min-height:calc(1.55em * 3)}
+}
+@media (max-width:430px){
+  .detail-note{min-height:calc(1.55em * 4)}
+}
+@media (max-width:860px){
+  .hero-facts{display:none}
+  .hero-grid{padding-bottom:28px}
+}
+@media (max-width:720px){
+  .wrap{padding:0 20px}
+  .nav-in{height:56px;gap:12px}
+  .nav-links,.signin{display:none}
+  .brand{min-height:44px}
+  .btn{min-height:44px}
+  .btn--sm,.btn--xs{height:44px;min-height:44px}
+  .skip{display:inline-flex;align-items:center;min-height:44px}
+  .hero{padding:28px 0 64px}
+  h1{font-size:clamp(38px,11vw,48px)}
+  .hero-kicker{margin-bottom:16px}
+  .lead{font-size:16px;margin-top:16px}
+  .hero-cta{margin-top:22px;gap:10px}
+  .hero-cta .btn{padding:0 13px;font-size:14px}
+  .hero-facts div{grid-template-columns:1fr;gap:4px}
+  .terminal{margin-top:0}
+  .chart-head .mono:last-child{display:none}
+  .term-bar{padding:10px 18px;gap:6px 12px}
+  .term-date{display:none}
+  .term-sync{margin-left:auto;min-height:44px;padding:6px 10px;margin-right:-10px}
+  .term-summary{padding:22px 18px 20px;gap:24px}
+  .cash-read{margin-top:10px;min-height:calc(1.5em * 3)}
+  .cash-total{font-size:clamp(34px,9.5vw,44px)}
+  .held{max-width:none}
+  .flows{gap:12px;margin-top:16px}
+  .flows dd{font-size:13px}
+  .controls{padding:12px 18px;gap:10px}
+  .tab-scroll{width:100%}
+  .seg [role=tab],.seg [aria-pressed]{height:44px;padding:0 12px;min-width:44px;justify-content:center}
+  .status-filter{margin-left:0;width:100%}
+  .clear-all{width:100%;justify-content:center}
+  .flabel{display:none}
+  .seg .n{display:none}
+  .status-filter .seg .n{display:none}
+  .status-filter .seg{padding:2px}
+  table.tx{table-layout:fixed}
+  .tx .c-time,.tx .c-acct,.tx .c-status,.tx .c-fx{display:none}
+  .tx th.c-amt{width:128px}
+  .tx th,.tx td{padding:12px 10px}
+  .tx th{font-size:12px;padding-top:12px;padding-bottom:10px}
+  .tx th:first-child,.tx td:first-child{padding-left:18px}
+  .tx th:last-child,.tx td:last-child{padding-right:18px}
+  .tx td{white-space:normal}
+  .tx td.c-amt{white-space:nowrap;font-size:14px;padding-left:0}
+  .row-toggle{min-height:44px;padding:6px 0;align-items:center}
+  .cp-name{font-size:14px;white-space:normal;overflow:visible}
+  .cp-sub{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;margin-top:3px}
+  .m-ref{font-family:var(--mono);font-size:12px;line-height:1.4;color:var(--text-muted);white-space:nowrap}
+  .m-st{font-size:12px}
+  .detail-pad{padding:4px 18px 16px}
+  .detail{padding:16px;gap:14px}
+  .detail-grid{grid-template-columns:1fr;gap:12px}
+  .tx tbody tr.tx-row.tx-more{--row-pad:12px}
+  .empty-row td{padding:40px 18px}
+  .tx-foot{padding:14px 18px}
+  .tx-foot-actions{gap:10px;min-height:44px}
+  .section{padding:64px 0}
+  .sec-head{margin-bottom:30px}
+  .flow-panel{padding:20px 18px 22px;margin-bottom:36px}
+  .flow-node{padding:14px 16px}
+  .flow-ring{gap:12px}
+  .defs div{grid-template-columns:1fr;gap:4px;padding:14px 0}
+  .panel-bar{padding:14px 18px}
+  .check-row{grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;padding:16px 18px}
+  .check-k{grid-column:1/-1}
+  .check-v{grid-column:1}
+  .check-res{grid-column:2;align-self:start}
+  .panel-foot{padding:16px 18px}
+  .band .wrap{padding-top:56px;padding-bottom:56px;gap:32px}
+  .perm{min-width:0;font-size:14px;display:block}
+  .perm caption{display:block;width:100%;padding-bottom:8px}
+  .perm thead{display:none}
+  .perm,.perm tbody,.perm tr,.perm td{display:block;width:auto}
+  .perm tr{padding:16px 0;border-bottom:1px solid color-mix(in srgb,var(--tone-light) 14%,transparent)}
+  .perm tbody tr:last-child{border-bottom:0}
+  .perm td{padding:3px 0;border:0}
+  .perm td:first-child{font-size:15px;margin-bottom:4px}
+  .perm td:nth-child(2),.perm td:nth-child(3){font-size:13px}
+  .perm td[data-label]::before{content:attr(data-label);display:block;font-family:var(--mono);font-size:12px;font-weight:400;color:color-mix(in srgb,var(--tone-light) 68%,transparent);margin-bottom:1px}
+  .int-item{grid-template-columns:1fr;gap:4px;padding:18px 0}
+  .int-cadence{text-align:left}
+  .plan{padding:22px 0}
+  .plan-price{font-size:24px}
+  .price-cta{margin-top:24px}
+  .price-cta .btn{flex:1 1 auto}
+  .foot{align-items:flex-start}
+  .foot p{flex:1 1 100%}
+  .foot nav a{display:inline-flex;align-items:center;min-height:44px;min-width:44px;justify-content:flex-start}
+}
+@media (max-width:380px){
+  .flows{gap:8px}
+  .flows dt{font-size:12px}
+  .flows dd{font-size:12px}
+}
+@media (pointer:coarse){
+  .btn{min-height:44px}
+  .term-sync{min-height:44px}
+  .btn--sm,.btn--xs{height:44px}
+  .seg [role=tab],.seg [aria-pressed]{height:44px;padding:0 12px;min-width:44px;justify-content:center}
+  .row-toggle{min-height:44px}
+  .held{min-height:56px;align-items:center}
+  .held-dot,.held > svg{margin-top:0}
+  .brand,.foot nav a{display:inline-flex;align-items:center;min-height:44px}
+  .foot nav a{min-width:44px;justify-content:flex-start}
+}
+@media (pointer:coarse) and (min-width:721px){
+  .nav-links a,.signin{display:inline-flex;align-items:center;min-height:44px}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{transition:none;animation:none}
+  html{scroll-behavior:auto}
+  .row-toggle .chev,.row-toggle[aria-expanded="true"] .chev{transition:none}
+  .detail-wrap,.detail-row.is-open .detail-wrap{transition:none}
+  .tx tbody tr.tx-row.tx-more td,.tx.is-expanded tbody tr.tx-row.tx-more td{transition:none}
+  .tx tbody tr.tx-row.tx-more .cell-in,.tx.is-expanded tbody tr.tx-row.tx-more .cell-in{transition:none}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="nav">
+  <div class="wrap nav-in">
+    <a class="brand" href="#top" aria-label="Kestrel home">
+      <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="miter"><path d="M5 4l7 8-7 8"/><path d="M12 4l7 8-7 8"/></svg>
+      Kestrel
+    </a>
+    <nav class="nav-links" aria-label="Primary">
+      <a href="#reconcile">Reconciliation</a>
+      <a href="#controls">Controls</a>
+      <a href="#integrations">Integrations</a>
+      <a href="#pricing">Pricing</a>
+    </nav>
+    <div class="nav-actions">
+      <a class="signin" href="#pricing">Sign in</a>
+      <a class="btn btn--main btn--sm" href="#pricing">Start free trial</a>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <p class="hero-kicker mono">Intraday treasury, live workspace</p>
+        <h1 id="hero-title">Every dollar, in view.</h1>
+        <p class="lead">Kestrel puts balances, incoming and outgoing wires, and FX exposure in one live table, so your team sees the day's cash position as it moves instead of stitching four tabs together at close.</p>
+        <div class="hero-cta">
+          <a class="btn btn--main" href="#pricing">Start a 14-day trial</a>
+          <a class="btn btn--quiet" href="#reconcile">Book a walkthrough</a>
+        </div>
+      </div>
+      <dl class="hero-facts" aria-label="What the workspace ships with">
+        <div><dt>Bank feeds</dt><dd>MT940, BAI2 and CAMT.053 files or a direct host-to-host connection, checked every five minutes.</dd></div>
+        <div><dt>Approvals</dt><dd>Dual release above $1,000,000, with a stated ceiling for every role.</dd></div>
+        <div><dt>Audit</dt><dd>Every action kept for seven years and exportable with the statement line attached.</dd></div>
+      </dl>
+    </div>
+
+    <div class="wrap">
+      <section class="terminal" aria-label="Kestrel cash workspace, interactive demo">
+        <div class="term-bar">
+          <span class="term-title">Cash position</span>
+          <span class="term-date">Wed 16 Dec 2026</span>
+          <button class="term-sync" type="button" id="syncBtn" aria-busy="false"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg><span id="syncText">Synced 14:32 UTC</span></button>
+        </div>
+
+        <div class="term-summary">
+          <div class="summary-main">
+            <span class="cash-k" id="cashScope">Available cash, all accounts</span>
+            <p class="cash-total" id="cashTotal">$18,462,910.40</p>
+            <p class="cash-sub" id="cashSub">4 accounts, USD equivalent</p>
+            <p class="cash-read" id="cashRead">Cash is up $347,976.00 today across 4 accounts. One wire is waiting for approval before it can leave.</p>
+            <button class="held" type="button" id="heldBtn">
+              <span class="held-dot" aria-hidden="true"></span>
+              <span id="heldText">1 wire held for approval, FX rate 0.31% over tolerance</span>
+              <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>
+            </button>
+          </div>
+          <div class="summary-side">
+            <div class="chart-head">
+              <span class="mono" id="chartLabel">Intraday cash balance, 08:00 to 14:32 UTC</span>
+              <span class="mono chart-read" id="chartRead">14:32, $18,462,910.40</span>
+            </div>
+            <svg class="chart" id="chart" viewBox="0 0 600 124" role="img" tabindex="0" aria-labelledby="chartTitle" aria-describedby="chartHint">
+              <title id="chartTitle">Intraday cash balance for all accounts, 08:00 to 14:32 UTC, with one wire held for approval at 14:31</title>
+              <rect class="chart-hit" x="0" y="0" width="600" height="124"/>
+              <line class="grid" x1="0" y1="20" x2="600" y2="20"/>
+              <line class="grid" x1="0" y1="46" x2="600" y2="46"/>
+              <line class="grid" x1="0" y1="72" x2="600" y2="72"/>
+              <line class="base" x1="0" y1="108" x2="600" y2="108"/>
+              <path class="area" id="chartArea" d=""/>
+              <path class="line" id="chartLine" d=""/>
+              <circle class="enddot" id="chartEnd" cx="576" cy="60" r="4"/>
+              <g id="chartException">
+                <line class="heldline" x1="576" y1="16" x2="576" y2="108"/>
+                <circle class="helddot" id="chartHeld" cx="576" cy="60" r="5"/>
+              </g>
+              <g id="chartScrub" hidden>
+                <line class="cross" id="chartCross" x1="576" y1="12" x2="576" y2="108"/>
+                <circle class="scrubdot" id="chartDot" cx="576" cy="60" r="4"/>
+              </g>
+              <g id="chartTip" hidden>
+                <rect class="tipbox" id="tipBox" x="430" y="4" width="136" height="40" rx="3"/>
+                <text class="tiptext" id="tipTime" x="440" y="20">14:32 UTC</text>
+                <text class="tiptext" id="tipVal" x="440" y="36">$18,462,910.40</text>
+              </g>
+            </svg>
+            <div class="chart-axis" aria-hidden="true">
+              <span>08:00</span><span>10:00</span><span>12:00</span><span>14:32</span>
+            </div>
+            <p class="chart-hint" id="chartHint">Drag the chart or focus it and use the arrow keys to inspect each point.</p>
+            <div class="sr-only" id="chartTable"></div>
+            <dl class="flows">
+              <div><dt>Inflow today</dt><dd id="statIn">+$3,118,840.00</dd></div>
+              <div><dt>Outflow today</dt><dd id="statOut">−$2,770,864.00</dd></div>
+              <div><dt>Net flow</dt><dd id="statNet">+$347,976.00</dd></div>
+            </dl>
+          </div>
+        </div>
+
+        <div class="controls">
+          <div class="tab-scroll">
+            <div class="seg" role="tablist" aria-label="Account filter" id="accountTabs">
+              <button type="button" role="tab" id="tab-all" aria-selected="true" aria-controls="txPanel" tabindex="0" data-account="all">All accounts <span class="n" data-tab-count>11</span></button>
+              <button type="button" role="tab" id="tab-operating" aria-selected="false" aria-controls="txPanel" tabindex="-1" data-account="operating">Operating USD <span class="n" data-tab-count>6</span></button>
+              <button type="button" role="tab" id="tab-payroll" aria-selected="false" aria-controls="txPanel" tabindex="-1" data-account="payroll">Payroll USD <span class="n" data-tab-count>1</span></button>
+              <button type="button" role="tab" id="tab-eur" aria-selected="false" aria-controls="txPanel" tabindex="-1" data-account="eur">EUR collections <span class="n" data-tab-count>3</span></button>
+              <button type="button" role="tab" id="tab-mmf" aria-selected="false" aria-controls="txPanel" tabindex="-1" data-account="mmf">Treasury MMF <span class="n" data-tab-count>1</span></button>
+            </div>
+          </div>
+          <div class="status-filter">
+            <span class="flabel" aria-hidden="true">Status</span>
+            <div class="seg" role="group" aria-label="Filter movements by status" id="statusFilter">
+              <button type="button" aria-pressed="true" data-status="all">All <span class="n" data-count="all">11</span></button>
+              <button type="button" aria-pressed="false" data-status="approval">Needs approval <span class="n" data-count="approval">1</span></button>
+              <button type="button" aria-pressed="false" data-status="scheduled">Scheduled <span class="n" data-count="scheduled">2</span></button>
+              <button type="button" aria-pressed="false" data-status="settled">Settled <span class="n" data-count="settled">8</span></button>
+            </div>
+          </div>
+          <button class="btn btn--quiet btn--xs clear-all" type="button" id="clearAll" hidden>Clear all filters</button>
+        </div>
+
+        <div class="tx-panel" id="txPanel" role="tabpanel" aria-labelledby="tab-all">
+          <div class="table-scroll">
+            <table class="tx" id="tx-table">
+              <caption class="sr-only">Movements on 16 December 2026. Select a counterparty or row to expand the wire detail and approval flow inline.</caption>
+              <thead>
+                <tr>
+                  <th scope="col" class="c-time">Time</th>
+                  <th scope="col">Counterparty</th>
+                  <th scope="col" class="c-acct">Account</th>
+                  <th scope="col" class="c-status">Status</th>
+                  <th scope="col" class="num c-amt">Amount (USD)</th>
+                  <th scope="col" class="c-fx">FX</th>
+                </tr>
+              </thead>
+              <tbody id="txBody"></tbody>
+            </table>
+          </div>
+          <div class="tx-foot" id="txFoot">
+            <div class="tx-foot-actions">
+              <span id="txCount">Showing 6 of 11 movements</span>
+              <button class="btn btn--quiet btn--xs" type="button" id="expandBtn" aria-expanded="false">Show all 11</button>
+            </div>
+            <span class="tx-foot-net"><span>Net shown</span> <b id="txNet">+$347,976.00</b> <span class="mono">USD</span></span>
+          </div>
+        </div>
+      </section>
+    </div>
+  </section>
+
+  <section class="section" id="reconcile" aria-labelledby="reconcile-title">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 id="reconcile-title">Matched in seconds, or held for a person.</h2>
+        <p class="lead">Kestrel checks every bank debit against its wire instruction on amount, value date and beneficiary IBAN. Anything outside your tolerance lands in one exception queue with both sides attached.</p>
+      </div>
+
+      <div class="flow-panel" role="group" aria-label="How today's 11 movements were handled">
+        <div class="flow-head">
+          <div class="flow-head-main">
+            <b>How today's 11 movements were handled</b>
+            <span>Rule set: amount, value date, beneficiary IBAN, FX tolerance 0.25%</span>
+          </div>
+          <div class="flow-ring">
+            <svg class="ring" viewBox="0 0 72 72" role="img" aria-labelledby="ringTitle">
+              <title id="ringTitle">8 of 11 movements settled, 2 scheduled, 1 needs approval</title>
+              <circle class="ring-track" cx="36" cy="36" r="28"/>
+              <circle class="ring-seg ring-settled" id="ring-settled" cx="36" cy="36" r="28" transform="rotate(-90 36 36)"/>
+              <circle class="ring-seg ring-scheduled" id="ring-scheduled" cx="36" cy="36" r="28" transform="rotate(-90 36 36)"/>
+              <circle class="ring-seg ring-held" id="ring-held" cx="36" cy="36" r="28" transform="rotate(-90 36 36)"/>
+            </svg>
+            <div class="ring-legend" aria-hidden="true">
+              <div><span class="ring-sw ring-sw--settled"></span><span>Settled</span><b id="ringSettled">8</b></div>
+              <div><span class="ring-sw ring-sw--scheduled"></span><span>Scheduled</span><b id="ringScheduled">2</b></div>
+              <div><span class="ring-sw ring-sw--held"></span><span>Needs approval</span><b id="ringHeld">1</b></div>
+            </div>
+          </div>
+        </div>
+        <div class="flow">
+          <div class="flow-node">
+            <span class="flow-k">01, source</span>
+            <b>Bank statement line</b>
+            <span>MT940, BAI2 or CAMT.053, imported at 14:32 UTC with the file hash kept on record.</span>
+          </div>
+          <div class="flow-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15"/><path d="M13 6l6 6-6 6"/></svg></div>
+          <div class="flow-node">
+            <span class="flow-k">02, checks</span>
+            <b>Rule set</b>
+            <span>Amount, value date and beneficiary IBAN compared with the instruction. FX rate compared with the 14:30 reference.</span>
+          </div>
+          <div class="flow-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15"/><path d="M13 6l6 6-6 6"/></svg></div>
+          <div class="flow-outcomes">
+            <div class="flow-node flow-node--ok">
+              <span class="flow-k">03, matched</span>
+              <b>Auto-posted</b>
+              <span>8 movements matched inside tolerance and posted, 2 queued for the next cut-off.</span>
+            </div>
+            <div class="flow-node flow-node--hold">
+              <span class="flow-k">03, held</span>
+              <b>Exception queue</b>
+              <span>WR-4821 held for approval. Quoted EUR/USD 0.31% above the 0.25% tolerance.</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="split">
+        <div>
+          <h3 class="sr-only">Matching rules</h3>
+          <dl class="defs">
+            <div><dt>Auto-match</dt><dd>Exact amount, value date within one business day, and beneficiary IBAN matching the instruction.</dd></div>
+            <div><dt>FX tolerance</dt><dd>The quoted rate is checked against the 14:30 reference. The default tolerance is 0.25%, set per currency pair.</dd></div>
+            <div><dt>Exception queue</dt><dd>One row per break, with the bank statement line beside the instruction and the rule that held it.</dd></div>
+          </dl>
+          <p class="sec-note">Nothing leaves the queue without a second person. Releases are written to the audit trail with the statement line, the rule and the approver.</p>
+        </div>
+        <div class="panel" aria-label="Match check for wire WR-4821">
+          <div class="panel-bar"><span>Match check</span><b>WR-4821, Nordvik Maritime AS</b></div>
+          <div class="check-row">
+            <span class="check-k">Amount</span>
+            <span class="check-v">€1,240,000.00 equals the wire instruction</span>
+            <span class="check-res res--pass"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg>Pass</span>
+          </div>
+          <div class="check-row">
+            <span class="check-k">Value date</span>
+            <span class="check-v">16 Dec 2026, same day as the statement line</span>
+            <span class="check-res res--pass"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg>Pass</span>
+          </div>
+          <div class="check-row">
+            <span class="check-k">Beneficiary</span>
+            <span class="check-v">IBAN NO93 8601 1117 947 matches the instruction</span>
+            <span class="check-res res--pass"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg>Pass</span>
+          </div>
+          <div class="check-row check-row--hold">
+            <span class="check-k">FX rate</span>
+            <span class="check-v">Quoted 1.0875, reference 1.0841. That is 0.31% above the 0.25% tolerance.</span>
+            <span class="check-res res--hold"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4l9 16H3z"/><path d="M12 10v4"/><path d="M12 17h.01"/></svg>Exception</span>
+          </div>
+          <p class="panel-foot"><b>Result:</b> held for approval. Nothing has been sent to the bank, and the release stays blocked until a second person signs off.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="controls" aria-labelledby="controls-title">
+    <div class="wrap">
+      <div>
+        <h2 id="controls-title">Limits your approvers can read.</h2>
+        <p class="lead">Every role has a stated ceiling for initiating and releasing wires. Anything above a limit needs a second person, chosen from the workspace, not from a shared login.</p>
+        <p class="note">Only workspace admins edit limits. Each change is versioned with who made it and when. Read-only seats can see every account and export, but cannot move money.</p>
+      </div>
+      <div class="perm-scroll">
+        <table class="perm">
+          <caption>Default role limits, USD equivalent</caption>
+          <thead>
+            <tr><th scope="col">Role</th><th scope="col">Can initiate up to</th><th scope="col">Can release up to</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Cash operator</td><td data-label="Can initiate up to">$500,000</td><td data-label="Can release up to">None</td></tr>
+            <tr><td>Treasury manager</td><td data-label="Can initiate up to">$2,000,000</td><td data-label="Can release up to">$2,000,000</td></tr>
+            <tr><td>Controller</td><td data-label="Can initiate up to">None</td><td data-label="Can release up to">Second release above $1,000,000</td></tr>
+            <tr><td>Workspace admin</td><td data-label="Can initiate up to">None</td><td data-label="Can release up to">None, limits only</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="integrations" aria-labelledby="integrations-title">
+    <div class="wrap split">
+      <div>
+        <h2 id="integrations-title">Plugs into the books you already close.</h2>
+        <p class="lead">Feeds arrive in the format your banks send today. Kestrel writes only what you approve, and never edits a statement line it imported.</p>
+        <p class="sec-note">Bank files are parsed on arrival and kept exactly as received, with the original file hash on the audit record.</p>
+      </div>
+      <ul class="int-list">
+        <li class="int-item">
+          <span class="int-k">Bank feeds</span>
+          <span class="int-systems">MT940, BAI2, CAMT.053 files and direct host-to-host connections</span>
+          <span class="int-cadence">Every 5 minutes, intraday</span>
+        </li>
+        <li class="int-item">
+          <span class="int-k">ERP</span>
+          <span class="int-systems">NetSuite, Oracle Fusion, SAP S/4HANA, Microsoft Dynamics 365</span>
+          <span class="int-cadence">Journal push, two-way sync</span>
+        </li>
+        <li class="int-item">
+          <span class="int-k">Treasury</span>
+          <span class="int-systems">Kyriba, FIS Quantum, ION TMS</span>
+          <span class="int-cadence">Read balances, write wire status</span>
+        </li>
+        <li class="int-item">
+          <span class="int-k">Identity</span>
+          <span class="int-systems">SAML 2.0, OIDC and SCIM 2.0</span>
+          <span class="int-cadence">SSO and role provisioning</span>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section" id="pricing" aria-labelledby="pricing-title">
+    <div class="wrap price-grid">
+      <div>
+        <h2 id="pricing-title">One workspace price. Read-only seats are free.</h2>
+        <p class="lead">Start a 14-day trial with one account and one month of statements. We import them with you, check the first three matches against your rules, and leave the exceptions for your team to approve.</p>
+        <div class="price-cta">
+          <a class="btn btn--main" href="#top">Start a 14-day trial</a>
+          <a class="btn btn--quiet" href="#reconcile">Talk to the team</a>
+        </div>
+        <p class="price-note">Prices in USD, billed monthly. Cancel inside the trial and nothing is charged.</p>
+      </div>
+      <div class="plans">
+        <div class="plan">
+          <p class="plan-name">Operator</p>
+          <p class="plan-price">$480 <span>/ month</span></p>
+          <p class="plan-desc">Up to 4 accounts and 3 makers. Unlimited read-only seats, intraday bank feeds, role limits, dual release and audit export.</p>
+        </div>
+        <div class="plan">
+          <p class="plan-name">Treasury</p>
+          <p class="plan-price">$1,200 <span>/ month</span></p>
+          <p class="plan-desc">Unlimited accounts and entities. FX exposure by currency pair, tolerance rules per account, SCIM provisioning, and a guided import of one month of statements.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <a class="brand" href="#top" aria-label="Kestrel home">
+      <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="miter"><path d="M5 4l7 8-7 8"/><path d="M12 4l7 8-7 8"/></svg>
+      Kestrel
+    </a>
+    <p>Illustrative demo site for product-ui exemplar calibration. Counterparties, balances and prices are fictional sample data.</p>
+    <nav aria-label="Footer">
+      <a href="#reconcile">Reconciliation</a>
+      <a href="#controls">Controls</a>
+      <a href="#integrations">Integrations</a>
+      <a href="#pricing">Pricing</a>
+    </nav>
+  </div>
+</footer>
+
+<p class="sr-only" id="live" role="status" aria-live="polite"></p>
+<p class="sr-only" id="chartLive" role="status" aria-live="polite"></p>
+
+<script>
+(function(){
+  'use strict';
+
+  var ACCOUNTS = {
+    all:{name:'all accounts', short:'All accounts', avail:18462910.40, sub:'4 accounts, USD equivalent'},
+    operating:{name:'Operating USD', short:'Operating', avail:6842310.40, sub:'Operating USD, ending 4471'},
+    payroll:{name:'Payroll USD', short:'Payroll', avail:2120000.00, sub:'Payroll USD, ending 6610'},
+    eur:{name:'EUR collections', short:'EUR collections', avail:4300600.00, sub:'EUR collections, USD at 1.0841'},
+    mmf:{name:'Treasury MMF', short:'Treasury MMF', avail:5200000.00, sub:'Treasury MMF, same-day liquidity'}
+  };
+
+  var TIMES = ['08:00','08:36','09:12','09:48','10:24','11:00','11:36','12:12','12:48','13:24','14:00','14:32'];
+  var PATH = {
+    all:[0,.22,.30,.27,.52,.60,.72,.42,.64,.82,.94,1],
+    operating:[.05,.22,.30,.18,.40,.46,.58,.34,.52,.68,.80,1],
+    payroll:[0,.04,.08,.30,.42,.50,.62,.72,.78,.86,.92,1],
+    eur:[0,.10,.18,.14,.34,.42,.30,.46,.32,.52,.40,1],
+    mmf:[0,.10,.20,.28,.34,.42,.48,.54,.60,.68,.80,1]
+  };
+
+  var TX = [
+    {id:'WR-4821', time:'14:31', cp:'Nordvik Maritime AS', acct:'eur', status:'approval', usd:-1344284,
+     fx:{orig:'€1,240,000.00', rate:'ref 1.0841, quote 1.0875'},
+     note:'Held because the quoted EUR/USD rate is 0.31% above the 0.25% tolerance. Beneficiary, amount and value date match the instruction.',
+     det:[['Beneficiary','Nordvik Maritime AS, IBAN NO93 8601 1117 947'],['From account','EUR collections, ending 8802'],['Value date','16 Dec 2026'],['Rail','SEPA, host-to-host'],['Rate check','Reference 1.0841, quoted 1.0875, tolerance 0.25%'],['Timeline','Instruction 14:28, quote 14:30, held 14:31']]},
+    {id:'WR-4820', time:'14:12', cp:'Meridian Components Inc.', acct:'operating', status:'settled', usd:862400,
+     note:'Incoming customer receipt. Matched to open invoice INV-8814 on amount and remittance reference.',
+     det:[['Payer','Meridian Components Inc., account ending 1930'],['To account','Operating USD, ending 4471'],['Value date','16 Dec 2026'],['Rail','Fedwire'],['Match','Amount and remittance, auto-matched'],['Timeline','Imported 14:12:04, posted 14:12:09']]},
+    {id:'WR-4819', time:'13:48', cp:'Helena Logistics BV', acct:'eur', status:'settled', usd:444440,
+     fx:{orig:'€410,000.00', rate:'EUR/USD 1.0840'},
+     note:'Incoming SEPA receipt converted at the rate on the statement line. Matched on IBAN and amount.',
+     det:[['Payer','Helena Logistics BV, IBAN NL91 ABNA 0417 1643 00'],['To account','EUR collections, ending 8802'],['Value date','16 Dec 2026'],['Rail','SEPA, standard'],['Match','IBAN and amount, auto-matched'],['Timeline','Imported 13:48:11, posted 13:48:15']]},
+    {id:'WR-4818', time:'13:20', cp:'Brixton Retail Group', acct:'operating', status:'settled', usd:1250000,
+     note:'Incoming customer receipt from a single Fedwire credit. Matched to invoice INV-8790.',
+     det:[['Payer','Brixton Retail Group, account ending 7742'],['To account','Operating USD, ending 4471'],['Value date','16 Dec 2026'],['Rail','Fedwire'],['Match','Amount and remittance, auto-matched'],['Timeline','Imported 13:20:08, posted 13:20:12']]},
+    {id:'WR-4817', time:'12:04', cp:'Kessler & Sohn GmbH', acct:'eur', status:'scheduled', usd:-325230,
+     fx:{orig:'€300,000.00', rate:'EUR/USD 1.0841'},
+     note:'Scheduled for the 17:00 UTC SEPA cut-off. First payment to this IBAN; the beneficiary was confirmed by callback at 12:01.',
+     det:[['Beneficiary','Kessler & Sohn GmbH, IBAN DE89 3704 0044 0532 0130 00'],['From account','EUR collections, ending 8802'],['Value date','16 Dec 2026'],['Rail','SEPA, standard'],['Release','Scheduled for 17:00 UTC'],['Timeline','Created 11:58, scheduled 12:04']]},
+    {id:'WR-4816', time:'11:36', cp:'Payroll, 42 staff', acct:'payroll', status:'settled', usd:-418600,
+     note:'December payroll run for 42 employees. Batch total and file hash matched before release.',
+     det:[['Batch','PR-1216, 42 employees'],['From account','Payroll USD, ending 6610'],['Value date','16 Dec 2026'],['Rail','Book transfer'],['Match','Batch file hash and total'],['Timeline','Imported 11:36:02, posted 11:36:07']]},
+    {id:'WR-4815', time:'10:52', cp:'Riverstone Property Trust', acct:'operating', status:'settled', usd:-186000,
+     note:'Lease payment for December. Matched to the property ledger line on amount and reference.',
+     det:[['Beneficiary','Riverstone Property Trust, ABA 021000021, account ending 5520'],['From account','Operating USD, ending 4471'],['Value date','16 Dec 2026'],['Rail','Fedwire'],['Match','Amount and ledger reference, auto-matched'],['Timeline','Created 10:50, released 10:52']]},
+    {id:'WR-4814', time:'10:17', cp:'Atlas Freight Clearing', acct:'operating', status:'settled', usd:-94750,
+     note:'Freight settlement for the week ending 12 December. Matched to three open carrier invoices.',
+     det:[['Beneficiary','Atlas Freight Clearing, account ending 3018'],['From account','Operating USD, ending 4471'],['Value date','16 Dec 2026'],['Rail','Fedwire'],['Match','Amount and invoice group, auto-matched'],['Timeline','Created 10:15, released 10:17']]},
+    {id:'WR-4813', time:'09:05', cp:'Corporate tax, Q4 instalment', acct:'operating', status:'scheduled', usd:-402000,
+     note:'Scheduled for the 15:30 UTC Fedwire cut-off. Filing reference 2026-Q4-118 is attached to the instruction.',
+     det:[['Beneficiary','US Treasury, EFTPS, tax type 1120'],['From account','Operating USD, ending 4471'],['Value date','16 Dec 2026'],['Rail','Fedwire'],['Reference','2026-Q4-118, Q4 instalment'],['Timeline','Created 08:59, scheduled 09:05']]},
+    {id:'WR-4812', time:'08:40', cp:'Pinewood Labs Inc.', acct:'operating', status:'settled', usd:312000,
+     note:'Incoming customer receipt, matched to invoice INV-8771.',
+     det:[['Payer','Pinewood Labs Inc., account ending 0465'],['To account','Operating USD, ending 4471'],['Value date','16 Dec 2026'],['Rail','Fedwire'],['Match','Amount and remittance, auto-matched'],['Timeline','Imported 08:40:03, posted 08:40:09']]},
+    {id:'WR-4811', time:'08:15', cp:'Dover Cash Collateral', acct:'mmf', status:'settled', usd:250000,
+     note:'Collateral release from Dover returned to the treasury money market fund before the 09:00 sweep.',
+     det:[['Payer','Dover Cash Collateral, account ending 9903'],['To account','Treasury MMF, fund 4410'],['Value date','16 Dec 2026'],['Rail','Fedwire'],['Match','Amount and pledge release, auto-matched'],['Timeline','Imported 08:15:10, posted 08:15:16']]}
+  ];
+
+  var LIMIT = 6;
+  var state = {account:'all', status:'all', openId:null, expanded:false};
+  var approving = null, approvingStep = '', detailReserve = {};
+  var chart = {vals:[], xs:[], ys:[], idx:11};
+  var narrow = window.matchMedia('(max-width:720px)');
+  function cellSpan(){ return narrow.matches ? 2 : 6; }
+
+  var IC = {
+    check:'<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg>',
+    clock:'<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></svg>',
+    alert:'<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4l9 16H3z"/><path d="M12 10v4"/><path d="M12 17h.01"/></svg>',
+    chev:'<svg class="chev" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>'
+  };
+
+  var reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
+  function motion(){ return reduced.matches ? 'auto' : 'smooth'; }
+
+  function money(n){
+    return '$' + Math.abs(n).toLocaleString('en-US',{minimumFractionDigits:2, maximumFractionDigits:2});
+  }
+  function unsigned(n){ return money(n); }
+  function signed(n){ return (n < 0 ? '\u2212' : '+') + money(n); }
+  function esc(s){
+    return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+  }
+
+  var els = {
+    total: document.getElementById('cashTotal'),
+    scope: document.getElementById('cashScope'),
+    sub: document.getElementById('cashSub'),
+    statIn: document.getElementById('statIn'),
+    statOut: document.getElementById('statOut'),
+    statNet: document.getElementById('statNet'),
+    count: document.getElementById('txCount'),
+    net: document.getElementById('txNet'),
+    expand: document.getElementById('expandBtn'),
+    body: document.getElementById('txBody'),
+    table: document.getElementById('tx-table'),
+    tableScroll: document.querySelector('.table-scroll'),
+    tabs: document.getElementById('accountTabs'),
+    panel: document.getElementById('txPanel'),
+    status: document.getElementById('statusFilter'),
+    live: document.getElementById('live'),
+    heldBtn: document.getElementById('heldBtn'),
+    heldText: document.getElementById('heldText'),
+    chartLine: document.getElementById('chartLine'),
+    chartArea: document.getElementById('chartArea'),
+    chartEnd: document.getElementById('chartEnd'),
+    chartHeld: document.getElementById('chartHeld'),
+    chartException: document.getElementById('chartException'),
+    chartTitle: document.getElementById('chartTitle'),
+    chartLabel: document.getElementById('chartLabel'),
+    chartRead: document.getElementById('chartRead'),
+    chartSvg: document.getElementById('chart'),
+    chartScrub: document.getElementById('chartScrub'),
+    chartCross: document.getElementById('chartCross'),
+    chartDot: document.getElementById('chartDot'),
+    chartTip: document.getElementById('chartTip'),
+    tipBox: document.getElementById('tipBox'),
+    tipTime: document.getElementById('tipTime'),
+    tipVal: document.getElementById('tipVal'),
+    chartTable: document.getElementById('chartTable'),
+    chartLive: document.getElementById('chartLive'),
+    cashRead: document.getElementById('cashRead'),
+    clearAll: document.getElementById('clearAll'),
+    syncBtn: document.getElementById('syncBtn'),
+    syncText: document.getElementById('syncText'),
+    ringTitle: document.getElementById('ringTitle'),
+    ringSettled: document.getElementById('ringSettled'),
+    ringScheduled: document.getElementById('ringScheduled'),
+    ringHeld: document.getElementById('ringHeld'),
+    ringSegs: {
+      settled: document.getElementById('ring-settled'),
+      scheduled: document.getElementById('ring-scheduled'),
+      held: document.getElementById('ring-held')
+    }
+  };
+
+  function scopeRows(){
+    return TX.filter(function(t){ return state.account === 'all' || t.acct === state.account; });
+  }
+  function visibleRows(){
+    return scopeRows().filter(function(t){ return state.status === 'all' || t.status === state.status; });
+  }
+  function heldInScope(scope){
+    for (var i = 0; i < scope.length; i++) if (scope[i].status === 'approval') return scope[i];
+    return null;
+  }
+  function accountNet(key){
+    var n = 0;
+    TX.forEach(function(t){ if (key === 'all' || t.acct === key) n += t.usd; });
+    return n;
+  }
+  function hasFilters(){
+    return state.account !== 'all' || state.status !== 'all';
+  }
+
+  function statusMeta(st){
+    if (st === 'settled') return {cls:'settled', label:'Settled', icon:IC.check};
+    if (st === 'scheduled') return {cls:'scheduled', label:'Scheduled', icon:IC.clock};
+    return {cls:'exception', label:'Needs approval', icon:IC.alert};
+  }
+
+  function fxCell(t){
+    if (!t.fx) return '<span class="fx-orig">USD</span>';
+    return '<span class="fx-orig">' + esc(t.fx.orig) + '</span><span class="fx-rate">' + esc(t.fx.rate) + '</span>';
+  }
+
+  function detailHTML(t, open, exc){
+    var fields = t.det.map(function(pair){
+      return '<div><dt>' + esc(pair[0]) + '</dt><dd>' + esc(pair[1]) + '</dd></div>';
+    }).join('');
+    var reserve = detailReserve[t.id];
+    var actions = '';
+    if (t.status === 'approval' && approving === t.id){
+      actions = '<div class="detail-actions"><button class="btn btn--main btn--xs btn--approve" type="button" disabled aria-busy="true">Releasing…</button><span class="hint">' + esc(approvingStep) + '</span></div>';
+    } else if (t.status === 'approval'){
+      actions = '<div class="detail-actions"><button class="btn btn--main btn--xs btn--approve" type="button" data-approve="' + t.id + '">Approve and release</button><span class="hint">Releases wire ' + t.id + ' at the quoted rate, logged to the audit trail at 14:34 UTC. Nothing is sent until you press this.</span></div>';
+    } else if (t.status === 'scheduled'){
+      actions = '<div class="detail-actions"><span class="hint">Queued for the next cut-off. A change to the amount or beneficiary needs a new instruction.</span></div>';
+    } else {
+      actions = '<div class="detail-actions"><span class="hint">Posted to the ledger and kept on the audit trail with the statement line.</span></div>';
+    }
+    return '<tr class="detail-row' + (exc ? ' is-exception' : '') + (open ? ' is-open' : '') + '" id="d-' + t.id + '">' +
+      '<td colspan="' + cellSpan() + '" class="detail-cell"><div class="detail-wrap"><div class="detail-inner"><div class="detail-pad">' +
+      '<div class="detail"' + (reserve ? ' style="min-height:' + reserve + 'px"' : '') + '>' +
+      '<p class="detail-note">' + esc(t.note) + '</p>' +
+      '<dl class="detail-grid">' + fields + '</dl>' + actions +
+      '</div></div></div></div></td></tr>';
+  }
+
+  function cellHTML(cls, content){
+    return '<td' + (cls ? ' class="' + cls + '"' : '') + '><div class="cell-in"><div class="cell-body">' + content + '</div></div></td>';
+  }
+
+  function rowHTML(t, more, open){
+    var meta = statusMeta(t.status);
+    var exc = t.status === 'approval';
+    return '<tr class="tx-row' + (exc ? ' is-exception' : '') + (more ? ' tx-more' : '') + (open ? ' is-open' : '') + '" data-id="' + t.id + '">' +
+      cellHTML('mono c-time', esc(t.time)) +
+      cellHTML('c-cp', '<button class="row-toggle" type="button" data-toggle="' + t.id + '" aria-expanded="' + (open ? 'true' : 'false') + '" aria-controls="d-' + t.id + '">' + IC.chev +
+        '<span class="cp-main"><span class="cp-name">' + esc(t.cp) + '</span><span class="cp-sub"><span class="m-ref">' + t.id + '</span><span class="m-st st st--' + meta.cls + '">' + meta.icon + meta.label + '</span></span></span></button>') +
+      cellHTML('c-acct', esc(ACCOUNTS[t.acct].short)) +
+      cellHTML('c-status', '<span class="st st--' + meta.cls + '">' + meta.icon + meta.label + '</span>') +
+      cellHTML('num c-amt', signed(t.usd)) +
+      cellHTML('c-fx', fxCell(t)) +
+      '</tr>' + detailHTML(t, open, exc);
+  }
+
+  function lockDetail(id){
+    if (!id) return;
+    var row = document.getElementById('d-' + id);
+    if (!row) return;
+    var card = row.querySelector('.detail');
+    if (!card) return;
+    if (detailReserve[id]){
+      card.style.minHeight = detailReserve[id] + 'px';
+      return;
+    }
+    var h = Math.ceil(card.getBoundingClientRect().height);
+    if (h > 0){
+      detailReserve[id] = h;
+      card.style.minHeight = h + 'px';
+    }
+  }
+
+  function emptyHTML(){
+    var msg = state.account === 'all'
+      ? (state.status === 'approval' ? 'No movements need approval today.' : 'Nothing matches that status today.')
+      : 'Nothing on ' + ACCOUNTS[state.account].name + ' matches \u201C' + statusMeta(state.status).label + '\u201D today.';
+    return '<tr class="empty-row"><td colspan="' + cellSpan() + '"><span class="empty-k mono">No movements in view</span>' +
+      '<p>' + esc(msg) + ' Clear all filters to see every movement again.</p>' +
+      '<button class="btn btn--quiet btn--xs" type="button" data-clear-all>Clear all filters</button></td></tr>';
+  }
+
+  function updateSummary(scope){
+    var inflow = 0, outflow = 0;
+    scope.forEach(function(t){ if (t.usd > 0) inflow += t.usd; else outflow += t.usd; });
+    var totalText = unsigned(ACCOUNTS[state.account].avail);
+    if (els.total.textContent !== totalText){
+      els.total.textContent = totalText;
+      if (!reduced.matches){
+        els.total.classList.remove('swap');
+        void els.total.offsetWidth;
+        els.total.classList.add('swap');
+      }
+    }
+    els.scope.textContent = 'Available cash, ' + ACCOUNTS[state.account].name;
+    els.sub.textContent = ACCOUNTS[state.account].sub;
+    els.statIn.textContent = signed(inflow);
+    els.statOut.textContent = signed(outflow);
+    var net = inflow + outflow;
+    els.statNet.textContent = signed(net);
+    els.statNet.classList.toggle('flow-net--up', net > 0);
+    els.statNet.classList.toggle('flow-net--down', net < 0);
+    var read = net > 0 ? 'Cash is up ' + money(net) + ' today'
+      : net < 0 ? 'Cash is down ' + money(net) + ' today'
+      : 'Cash is flat today';
+    if (state.account === 'all') read += ' across ' + (Object.keys(ACCOUNTS).length - 1) + ' accounts';
+    read += heldInScope(scope)
+      ? '. One wire is waiting for approval before it can leave.'
+      : '. Nothing is waiting for approval.';
+    els.cashRead.textContent = read;
+  }
+
+  function hideScrub(){
+    els.chartScrub.setAttribute('hidden', '');
+    els.chartTip.setAttribute('hidden', '');
+    if (!chart.vals.length) return;
+    var last = chart.vals.length - 1;
+    chart.idx = last;
+    els.chartRead.textContent = TIMES[last] + ', ' + money(chart.vals[last]);
+    els.chartSvg.setAttribute('aria-label', 'Intraday cash balance for ' + ACCOUNTS[state.account].name + ', 08:00 to 14:32 UTC. At ' + TIMES[last] + ' UTC the balance is ' + money(chart.vals[last]) + ', ' + signed(chart.vals[last] - chart.vals[0]) + ' since 08:00.');
+  }
+
+  function showScrub(i, speak){
+    if (!chart.vals.length) return;
+    i = Math.max(0, Math.min(chart.vals.length - 1, i));
+    chart.idx = i;
+    var x = chart.xs[i], y = chart.ys[i];
+    els.chartCross.setAttribute('x1', x.toFixed(1));
+    els.chartCross.setAttribute('x2', x.toFixed(1));
+    els.chartDot.setAttribute('cx', x.toFixed(1));
+    els.chartDot.setAttribute('cy', y.toFixed(1));
+    els.chartScrub.removeAttribute('hidden');
+    els.chartTip.removeAttribute('hidden');
+    var tx = Math.max(8, Math.min(x - 68, 600 - 136 - 8));
+    els.tipBox.setAttribute('x', tx.toFixed(1));
+    els.tipTime.setAttribute('x', (tx + 10).toFixed(1));
+    els.tipVal.setAttribute('x', (tx + 10).toFixed(1));
+    els.tipTime.textContent = TIMES[i] + ' UTC';
+    els.tipVal.textContent = money(chart.vals[i]);
+    els.chartRead.textContent = TIMES[i] + ', ' + money(chart.vals[i]);
+    var delta = chart.vals[i] - chart.vals[0];
+    els.chartSvg.setAttribute('aria-label', 'Intraday cash balance for ' + ACCOUNTS[state.account].name + '. ' + TIMES[i] + ' UTC: ' + money(chart.vals[i]) + ', ' + signed(delta) + ' since 08:00.');
+    if (speak) els.chartLive.textContent = TIMES[i] + ' UTC, ' + money(chart.vals[i]) + ', ' + signed(delta) + ' since 08:00.';
+  }
+
+  function indexFromPointer(e){
+    var rect = els.chartSvg.getBoundingClientRect();
+    if (!rect.width) return chart.idx;
+    var x = (e.clientX - rect.left) / rect.width * 600;
+    var last = chart.vals.length - 1;
+    if (!last) return 0;
+    var i = Math.round((x - 8) / ((576 - 8) / last));
+    return Math.max(0, Math.min(last, i));
+  }
+
+  function renderChart(scope){
+    var path = PATH[state.account] || PATH.all;
+    var avail = ACCOUNTS[state.account].avail;
+    var start = avail - accountNet(state.account);
+    var vals = path.map(function(p){ return start + (avail - start) * p; });
+    var min = Math.min.apply(null, vals), max = Math.max.apply(null, vals);
+    if (max - min < 1) max = min + 1;
+    var x0 = 8, x1 = 576, yTop = 20, yBase = 108;
+    var step = (x1 - x0) / (vals.length - 1);
+    var xs = [], ys = [], d = '';
+    for (var i = 0; i < vals.length; i++){
+      var x = x0 + i * step;
+      var y = yBase - (vals[i] - min) / (max - min) * (yBase - yTop);
+      xs.push(x); ys.push(y);
+      d += i === 0 ? 'M ' + x.toFixed(1) + ' ' + y.toFixed(1) : ' H ' + x.toFixed(1) + ' V ' + y.toFixed(1);
+    }
+    els.chartLine.setAttribute('d', d);
+    els.chartArea.setAttribute('d', d + ' V ' + yBase + ' H ' + x0 + ' Z');
+    els.chartEnd.setAttribute('cx', x1);
+    els.chartEnd.setAttribute('cy', ys[ys.length - 1].toFixed(1));
+
+    var held = heldInScope(scope);
+    els.chartException.style.display = held ? '' : 'none';
+    if (held){
+      els.chartHeld.setAttribute('cx', x1);
+      els.chartHeld.setAttribute('cy', ys[ys.length - 1].toFixed(1));
+    }
+    chart.vals = vals; chart.xs = xs; chart.ys = ys; chart.idx = vals.length - 1;
+    var title = 'Intraday cash balance for ' + ACCOUNTS[state.account].name + ', 08:00 to 14:32 UTC';
+    title += held ? ', with one wire held for approval at 14:31' : ', with no wires held';
+    els.chartTitle.textContent = title;
+    els.chartLabel.textContent = 'Intraday cash balance, 08:00 to 14:32 UTC';
+    hideScrub();
+    var rows = vals.map(function(v, idx){
+      return '<tr><th scope="row">' + TIMES[idx] + ' UTC</th><td>' + money(v) + '</td><td>' + signed(v - vals[0]) + '</td></tr>';
+    }).join('');
+    els.chartTable.innerHTML = '<table><caption>Intraday cash balance for ' + esc(ACCOUNTS[state.account].name) + ', 08:00 to 14:32 UTC</caption><thead><tr><th scope="col">Time</th><th scope="col">Balance</th><th scope="col">Change since 08:00</th></tr></thead><tbody>' + rows + '</tbody></table>';
+  }
+
+  function updateRing(){
+    var counts = {settled:0, scheduled:0, held:0};
+    TX.forEach(function(t){
+      if (t.status === 'settled') counts.settled++;
+      else if (t.status === 'scheduled') counts.scheduled++;
+      else counts.held++;
+    });
+    var total = counts.settled + counts.scheduled + counts.held;
+    var C = 2 * Math.PI * 28;
+    var offset = 0;
+    [['settled', counts.settled], ['scheduled', counts.scheduled], ['held', counts.held]].forEach(function(pair){
+      var len = total ? C * pair[1] / total : 0;
+      var seg = els.ringSegs[pair[0]];
+      seg.setAttribute('stroke-dasharray', Math.max(0, len - (pair[1] ? 2 : 0)).toFixed(2) + ' ' + C.toFixed(2));
+      seg.setAttribute('stroke-dashoffset', (-offset).toFixed(2));
+      offset += len;
+    });
+    els.ringSettled.textContent = String(counts.settled);
+    els.ringScheduled.textContent = String(counts.scheduled);
+    els.ringHeld.textContent = String(counts.held);
+    els.ringTitle.textContent = counts.settled + ' of ' + total + ' movements settled, ' + counts.scheduled + ' scheduled, ' + counts.held + (counts.held === 1 ? ' needs approval' : ' need approval');
+  }
+
+  function renderHeld(scope){
+    var held = heldInScope(scope);
+    if (held){
+      els.heldBtn.disabled = false;
+      els.heldBtn.classList.remove('held--clear');
+      els.heldText.textContent = '1 wire held for approval, FX rate 0.31% over tolerance';
+    } else {
+      els.heldBtn.disabled = true;
+      els.heldBtn.classList.add('held--clear');
+      els.heldText.textContent = heldInScope(TX)
+        ? 'No wires held on this account today.'
+        : 'No wires held. Every movement matched its instruction today.';
+    }
+  }
+
+  function shownInView(){
+    var rows = visibleRows();
+    return state.expanded ? rows : rows.slice(0, LIMIT);
+  }
+
+  function updateFoot(rows, shown){
+    var net = 0;
+    shown.forEach(function(t){ net += t.usd; });
+    if (!rows.length) els.count.textContent = 'No movements in view';
+    else if (rows.length > shown.length) els.count.textContent = 'Showing ' + shown.length + ' of ' + rows.length + ' movements';
+    else if (rows.length === 1) els.count.textContent = 'Showing 1 movement';
+    else els.count.textContent = 'Showing all ' + rows.length + ' movements';
+    els.net.textContent = rows.length ? signed(net) : 'None';
+    els.expand.hidden = rows.length <= LIMIT;
+    els.expand.textContent = state.expanded ? 'Show fewer' : 'Show all ' + rows.length;
+    els.expand.setAttribute('aria-expanded', state.expanded ? 'true' : 'false');
+  }
+
+  function render(){
+    var scope = scopeRows();
+    var rows = visibleRows();
+    var shown = state.expanded ? rows : rows.slice(0, LIMIT);
+    if (state.openId && !shown.some(function(t){ return t.id === state.openId; })) state.openId = null;
+    els.clearAll.hidden = !hasFilters();
+
+    els.table.classList.toggle('is-expanded', state.expanded);
+    if (rows.length){
+      els.body.innerHTML = rows.map(function(t, idx){
+        return rowHTML(t, idx >= LIMIT, state.openId === t.id);
+      }).join('');
+    } else {
+      els.body.innerHTML = emptyHTML();
+    }
+
+    updateFoot(rows, shown);
+
+    Array.prototype.forEach.call(els.tabs.querySelectorAll('[role=tab]'), function(b){
+      var key = b.getAttribute('data-account');
+      var on = key === state.account;
+      b.setAttribute('aria-selected', on ? 'true' : 'false');
+      b.tabIndex = on ? 0 : -1;
+      var n = b.querySelector('[data-tab-count]');
+      if (n){
+        var count = 0;
+        TX.forEach(function(t){ if (key === 'all' || t.acct === key) count++; });
+        n.textContent = String(count);
+      }
+    });
+    els.panel.setAttribute('aria-labelledby', 'tab-' + state.account);
+
+    var counts = {all: scope.length, approval: 0, scheduled: 0, settled: 0};
+    scope.forEach(function(t){ counts[t.status]++; });
+    Array.prototype.forEach.call(els.status.querySelectorAll('[data-status]'), function(b){
+      var key = b.getAttribute('data-status');
+      b.setAttribute('aria-pressed', key === state.status ? 'true' : 'false');
+      var n = b.querySelector('[data-count]');
+      if (n) n.textContent = String(counts[key]);
+    });
+
+    updateSummary(scope);
+    updateRing();
+    renderChart(scope);
+    renderHeld(scope);
+  }
+
+  function announce(){
+    var rows = visibleRows();
+    var shown = state.expanded ? rows : rows.slice(0, LIMIT);
+    var net = 0;
+    shown.forEach(function(t){ net += t.usd; });
+    els.live.textContent = rows.length
+      ? 'Showing ' + shown.length + ' of ' + rows.length + ' movements. Net shown ' + signed(net) + '.'
+      : 'No movements match this filter.';
+  }
+
+  function toggleExpand(){
+    if (els.expand.hidden) return;
+    state.expanded = !state.expanded;
+    if (!state.expanded && state.openId){
+      var list = visibleRows();
+      var at = -1;
+      list.forEach(function(t, i){ if (t.id === state.openId) at = i; });
+      if (at >= LIMIT){
+        setRowOpen(state.openId, false);
+        state.openId = null;
+      }
+    }
+    els.table.classList.toggle('is-expanded', state.expanded);
+    updateFoot(visibleRows(), shownInView());
+    announce();
+    els.expand.focus({preventScroll:true});
+  }
+
+  function measureReserve(){
+    var holder = document.createElement('div');
+    holder.className = 'table-scroll';
+    holder.setAttribute('aria-hidden', 'true');
+    holder.style.cssText = 'position:absolute;left:-9999px;top:0;visibility:hidden;pointer-events:none';
+    holder.style.width = els.tableScroll.clientWidth + 'px';
+    var table = document.createElement('table');
+    table.className = 'tx';
+    var thead = els.table.querySelector('thead');
+    if (thead) table.appendChild(thead.cloneNode(true));
+    var tbody = document.createElement('tbody');
+    table.appendChild(tbody);
+    holder.appendChild(table);
+    els.panel.appendChild(holder);
+    var max = 0;
+    Object.keys(ACCOUNTS).forEach(function(key){
+      var scope = TX.filter(function(t){ return key === 'all' || t.acct === key; });
+      var shown = scope.slice(0, LIMIT);
+      tbody.innerHTML = shown.length ? shown.map(function(t, i){ return rowHTML(t, false, false); }).join('') : emptyHTML();
+      var h = table.getBoundingClientRect().height;
+      if (h > max) max = h;
+    });
+    els.panel.removeChild(holder);
+    if (max) els.tableScroll.style.minHeight = Math.ceil(max) + 'px';
+    detailReserve = {};
+    Array.prototype.forEach.call(els.body.querySelectorAll('.detail'), function(card){ card.style.minHeight = ''; });
+    if (state.openId) lockDetail(state.openId);
+  }
+
+  function setAccount(value){
+    if (state.account === value) return;
+    state.account = value;
+    state.expanded = false;
+    render();
+    announce();
+  }
+
+  function setStatus(value){
+    if (state.status === value) return;
+    state.status = value;
+    state.expanded = false;
+    render();
+    announce();
+  }
+
+  function setRowOpen(id, open){
+    var btn = els.body.querySelector('[data-toggle="' + id + '"]');
+    if (btn){
+      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      var row = btn.closest('tr.tx-row');
+      if (row) row.classList.toggle('is-open', open);
+    }
+    var detail = document.getElementById('d-' + id);
+    if (detail) detail.classList.toggle('is-open', open);
+  }
+
+  function toggleRow(id){
+    var opening = state.openId !== id;
+    if (state.openId) setRowOpen(state.openId, false);
+    state.openId = opening ? id : null;
+    if (opening){
+      setRowOpen(id, true);
+      lockDetail(id);
+    }
+    var btn = els.body.querySelector('[data-toggle="' + id + '"]');
+    if (btn) btn.focus({preventScroll:true});
+    if (opening){
+      var detail = document.getElementById('d-' + id);
+      var card = detail && detail.querySelector('.detail');
+      if (card){
+        var rect = card.getBoundingClientRect();
+        if (rect.bottom > window.innerHeight) detail.scrollIntoView({block:'nearest', behavior:motion()});
+      }
+    }
+    var t = null;
+    TX.forEach(function(x){ if (x.id === id) t = x; });
+    els.live.textContent = opening
+      ? 'Expanded ' + id + (t ? ', ' + ACCOUNTS[t.acct].name + '.' : '.')
+      : 'Collapsed ' + id + '.';
+  }
+
+  function openException(){
+    var held = null;
+    TX.forEach(function(x){ if (x.status === 'approval') held = x; });
+    if (!held) return;
+    if (state.account !== 'all' && state.account !== held.acct) return;
+    state.status = 'all';
+    state.expanded = false;
+    state.openId = held.id;
+    render();
+    lockDetail(held.id);
+    var btn = els.body.querySelector('[data-toggle="' + held.id + '"]');
+    if (btn){
+      btn.focus({preventScroll:true});
+      var row = btn.closest('tr');
+      if (row && row.getBoundingClientRect().top < 80) row.scrollIntoView({block:'start', behavior:motion()});
+    }
+    els.live.textContent = 'Opened ' + held.id + ', held for FX approval.';
+  }
+
+  function clearAllFilters(){
+    var had = hasFilters();
+    state.account = 'all';
+    state.status = 'all';
+    state.expanded = false;
+    state.openId = null;
+    render();
+    els.live.textContent = had ? 'All filters cleared. Showing every movement on all accounts.' : 'No filters were set.';
+    var tab = els.tabs.querySelector('[data-account="all"]');
+    if (tab) tab.focus({preventScroll:true});
+  }
+
+  function approve(id){
+    var t = null;
+    TX.forEach(function(x){ if (x.id === id) t = x; });
+    if (!t || t.status !== 'approval' || approving) return;
+    approving = id;
+    approvingStep = 'Step 1 of 2: sending the release to the bank and writing it to the audit trail.';
+    var btn = els.body.querySelector('[data-approve="' + id + '"]');
+    if (btn){
+      btn.disabled = true;
+      btn.setAttribute('aria-busy', 'true');
+      btn.textContent = 'Releasing…';
+      var hint = btn.parentNode.querySelector('.hint');
+      if (hint) hint.textContent = approvingStep;
+    }
+    els.live.textContent = 'Releasing wire ' + id + '. Step 1 of 2: sending the release to the bank.';
+    setTimeout(function(){
+      approvingStep = 'Step 2 of 2: waiting for the bank to acknowledge wire ' + id + '.';
+      Array.prototype.forEach.call(els.body.querySelectorAll('.detail-actions .hint'), function(h){
+        if (h.parentNode.querySelector('.btn--approve[disabled]')) h.textContent = approvingStep;
+      });
+      els.live.textContent = 'Releasing wire ' + id + '. Step 2 of 2: waiting for the bank to acknowledge.';
+      setTimeout(function(){
+        t.status = 'settled';
+        t.note = 'Released by you at 14:34 UTC. The bank acknowledged the wire; confirmation MT-9931 is attached to the audit trail.';
+        t.det = t.det.map(function(pair){
+          if (pair[0] === 'Timeline') return ['Timeline','Quote 14:30, held 14:31, released 14:34'];
+          if (pair[0] === 'Rate check') return ['Rate check','Reference 1.0841, quoted 1.0875, approved at 14:34'];
+          return pair;
+        });
+        approving = null;
+        render();
+        els.live.textContent = 'Wire ' + id + ' released and settled. The bank acknowledged it. No wires are held for approval.';
+        var target = els.body.querySelector('[data-toggle="' + id + '"]');
+        if (target){
+          target.focus({preventScroll:true});
+        } else {
+          var fallback = els.status.querySelector('[data-status="all"]');
+          if (fallback) fallback.focus();
+        }
+      }, 500);
+    }, 500);
+  }
+
+  els.tabs.addEventListener('click', function(e){
+    var b = e.target.closest('[role=tab]');
+    if (b) setAccount(b.getAttribute('data-account'));
+  });
+  els.tabs.addEventListener('keydown', function(e){
+    var list = Array.prototype.slice.call(els.tabs.querySelectorAll('[role=tab]'));
+    var i = list.indexOf(document.activeElement);
+    if (i < 0) return;
+    var next = -1;
+    if (e.key === 'ArrowRight') next = (i + 1) % list.length;
+    else if (e.key === 'ArrowLeft') next = (i - 1 + list.length) % list.length;
+    else if (e.key === 'Home') next = 0;
+    else if (e.key === 'End') next = list.length - 1;
+    if (next < 0) return;
+    e.preventDefault();
+    list[next].focus();
+    setAccount(list[next].getAttribute('data-account'));
+  });
+
+  els.status.addEventListener('click', function(e){
+    var b = e.target.closest('[data-status]');
+    if (b) setStatus(b.getAttribute('data-status'));
+  });
+  els.status.addEventListener('keydown', function(e){
+    var list = Array.prototype.slice.call(els.status.querySelectorAll('[data-status]'));
+    var i = list.indexOf(document.activeElement);
+    if (i < 0) return;
+    var next = -1;
+    if (e.key === 'ArrowRight') next = (i + 1) % list.length;
+    else if (e.key === 'ArrowLeft') next = (i - 1 + list.length) % list.length;
+    else if (e.key === 'Home') next = 0;
+    else if (e.key === 'End') next = list.length - 1;
+    if (next < 0) return;
+    e.preventDefault();
+    list[next].focus();
+    setStatus(list[next].getAttribute('data-status'));
+  });
+
+  els.body.addEventListener('click', function(e){
+    var clearAll = e.target.closest('[data-clear-all]');
+    if (clearAll){ clearAllFilters(); return; }
+    var ap = e.target.closest('[data-approve]');
+    if (ap){ approve(ap.getAttribute('data-approve')); return; }
+    var tgl = e.target.closest('[data-toggle]');
+    if (tgl){ toggleRow(tgl.getAttribute('data-toggle')); return; }
+    var row = e.target.closest('tr.tx-row');
+    if (row) toggleRow(row.getAttribute('data-id'));
+  });
+
+  els.expand.addEventListener('click', toggleExpand);
+
+  els.heldBtn.addEventListener('click', openException);
+
+  els.clearAll.addEventListener('click', clearAllFilters);
+
+  els.chartSvg.addEventListener('pointerdown', function(e){
+    showScrub(indexFromPointer(e), false);
+  });
+  els.chartSvg.addEventListener('pointermove', function(e){
+    if (e.pointerType === 'mouse' || e.buttons) showScrub(indexFromPointer(e), false);
+  });
+  els.chartSvg.addEventListener('pointerleave', function(e){
+    if (e.pointerType === 'mouse' && document.activeElement !== els.chartSvg) hideScrub();
+  });
+  els.chartSvg.addEventListener('pointerup', function(e){
+    if (e.pointerType !== 'mouse' && document.activeElement !== els.chartSvg) hideScrub();
+  });
+  els.chartSvg.addEventListener('pointercancel', hideScrub);
+  els.chartSvg.addEventListener('focus', function(){ showScrub(chart.idx, false); });
+  els.chartSvg.addEventListener('blur', hideScrub);
+  els.chartSvg.addEventListener('keydown', function(e){
+    if (!chart.vals.length) return;
+    var next = chart.idx;
+    if (e.key === 'ArrowLeft') next = chart.idx - 1;
+    else if (e.key === 'ArrowRight') next = chart.idx + 1;
+    else if (e.key === 'Home') next = 0;
+    else if (e.key === 'End') next = chart.vals.length - 1;
+    else return;
+    e.preventDefault();
+    showScrub(next, true);
+  });
+
+  var syncBusy = false;
+  els.syncBtn.addEventListener('click', function(){
+    if (syncBusy) return;
+    syncBusy = true;
+    els.syncBtn.disabled = true;
+    els.syncBtn.setAttribute('aria-busy', 'true');
+    var step = 1;
+    function tick(){
+      if (step <= 4){
+        els.syncText.textContent = 'Checking feeds ' + step + ' of 4…';
+        if (step === 1) els.live.textContent = 'Checking bank feeds, 1 of 4. Cached positions stay on screen.';
+        step++;
+        setTimeout(tick, 180);
+      } else {
+        els.syncText.textContent = 'Synced 14:32 UTC';
+        els.syncBtn.disabled = false;
+        els.syncBtn.setAttribute('aria-busy', 'false');
+        syncBusy = false;
+        els.live.textContent = 'Bank feeds checked. All 4 feeds synced at 14:32 UTC.';
+      }
+    }
+    tick();
+  });
+
+  function onNarrowChange(){ render(); measureReserve(); }
+  if (narrow.addEventListener) narrow.addEventListener('change', onNarrowChange);
+  else if (narrow.addListener) narrow.addListener(onNarrowChange);
+
+  var lastWidth = window.innerWidth, resizeTimer;
+  window.addEventListener('resize', function(){
+    if (window.innerWidth === lastWidth) return;
+    clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(function(){
+      lastWidth = window.innerWidth;
+      measureReserve();
+    }, 140);
+  });
+
+  render();
+  measureReserve();
+  if (document.fonts && document.fonts.ready){
+    document.fonts.ready.then(function(){ measureReserve(); });
+  }
+})();
+</script>
+</body>
+</html>

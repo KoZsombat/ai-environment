@@ -1,0 +1,1952 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Marginalia, a research notebook that keeps claims with their sources</title>
+<meta name="description" content="Marginalia is a research notebook for policy researchers and analysts. Annotate PDFs and interview transcripts, link every claim to the passage behind it, and share reading notes that stay beside the evidence.">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#FAF7F1" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#13110E" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23FAF7F1'/%3E%3Crect x='7' y='4' width='18' height='24' fill='none' stroke='%23234B76' stroke-width='2'/%3E%3Cpath d='M11 4v24M14 11h7M14 16h7M14 21h4' fill='none' stroke='%23234B76' stroke-width='2'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&display=swap" rel="stylesheet">
+<script>document.documentElement.classList.add('js');</script>
+<style>
+/* EXEMPLAR: editorial preset for product-ui.
+   Tokens: ink blue main chosen by the brief; main, accent and tone values come from
+   scripts/palette.py --main (contrast-tuned); the neutral scale is warmed to a paper ground.
+   Preset intent: radius 2-4px, hairline rules instead of cards, serif display with sans body,
+   60-70ch measure, asymmetric magazine grid, paper ground, sparing olive accent.
+   Composition: a broadsheet cover (issue dateline, three-line serif headline, layered
+   specimen sheet with an engraved unit-chart plate), a working desk with linked text markers,
+   margin notes, source filters and roving keyboard focus, a dark ink spread for the method and
+   worked citation, a ruled subscription ledger with a billing toggle, and an ink-blue closing
+   spread with an engraved bookplate.
+   Motion: one hero entrance, one linked-highlight product moment in the desk, one scroll reveal
+   on the worked citation plate, a sticky hairline when the header leaves the top. Reduced motion removes transforms.
+   Authored defaults (product stance): every claim mounts on a source; unlinking a source flags its claim
+   unsupported instead of hiding it, and the export always carries all four records. */
+:root{
+  color-scheme: light dark;
+  --bg:#FAF7F1;
+  --bg-subtle:#F2ECDF;
+  --surface:#FFFDF8;
+  --surface-hover:#F4EEE2;
+  --surface-active:#EAE2D2;
+  --border-subtle:#E9E2D4;
+  --border:#D8CFBE;
+  --border-strong:#A99E89;
+  --text:#1B1914;
+  --text-muted:#5F594E;
+  --text-faint:#6E675A;
+  --main:#234B76;
+  --main-hover:#1C3C5E;
+  --main-subtle:#EAF0F6;
+  --on-main:#FFFFFF;
+  --accent:#637623;
+  --accent-on:#FFFFFF;
+  --accent-subtle:#F1F4E7;
+  --tone-light:#CFCFCF;
+  --tone-dark:#0A1623;
+  --success:#1C8252;
+  --warning:#A46404;
+  --danger:#C7232E;
+  --info:#1B60BB;
+  --ink:#0C1B2A;
+  --ink-2:#12273B;
+  --ink-ink:#F3EEE3;
+  --ink-muted:#BEC6CE;
+  --ink-faint:#94A3B0;
+  --ink-line:rgba(243,238,227,.16);
+  --ink-line-strong:rgba(243,238,227,.34);
+  --ink-accent:#DCCBA8;
+  --close-bg:#234B76;
+  --close-ink:#F5F1E7;
+  --close-muted:#CBD7E3;
+  --close-faint:#B6C6D5;
+  --close-line:rgba(245,241,231,.22);
+  --close-line-strong:rgba(245,241,231,.4);
+  --close-accent:#E0D2B4;
+  --close-btn:#F5F1E7;
+  --close-btn-hover:#E7DDCA;
+  --close-btn-ink:#16283A;
+  --close-error:#FFE0B8;
+  --close-placeholder:#566472;
+  --border-input:#8A806C;
+  --chip-bg:#EAF0F6;
+  --chip-line:#B7C7DA;
+  --chip-ink:#234B76;
+  --shadow-raised:0 1px 2px rgba(27,25,20,.06),0 4px 10px rgba(27,25,20,.06);
+  --shadow-float:0 2px 4px rgba(27,25,20,.08),0 12px 28px rgba(27,25,20,.14);
+  --pt-paper:#E9E0CF;
+  --pt-paper-2:#DCD0BB;
+  --pt-ink:#221B15;
+  --pt-skin-a:#C58B62;
+  --pt-skin-b:#8E5A3C;
+  --pt-skin-c:#E5B48E;
+  --pt-hair-a:#231D18;
+  --pt-hair-b:#5A3A24;
+  --pt-hair-c:#8A4B2F;
+  --pt-coat-a:#234B76;
+  --pt-coat-b:#637623;
+  --pt-coat-c:#7A3B2E;
+  --serif:"Newsreader",Georgia,"Times New Roman",serif;
+  --sans:"Inter",ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  --r-ctl:4px;
+  --r-panel:4px;
+  --ease:cubic-bezier(.2,.7,.2,1);
+  --fs-2xs:12px;
+  --fs-xs:13px;
+  --fs-ui:14px;
+  --fs-sm:15px;
+  --fs-body:18px;
+  --fs-lead:19px;
+  --fs-h3:22px;
+  --fs-h4:26px;
+  --fs-drop:52px;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    color-scheme: dark;
+    --bg:#12100D;
+    --bg-subtle:#191713;
+    --surface:#1D1B16;
+    --surface-hover:#26231D;
+    --surface-active:#302C24;
+    --border-subtle:#28241E;
+    --border:#3A342B;
+    --border-strong:#5A5143;
+    --text:#ECE6D9;
+    --text-muted:#B3AB9C;
+    --text-faint:#9A9181;
+    --main:#8FB4DF;
+    --main-hover:#A6C5E7;
+    --main-subtle:#1B2A3A;
+    --on-main:#0D131A;
+    --accent:#B3C767;
+    --accent-on:#13110E;
+    --accent-subtle:#2A2F1C;
+    --success:#61D19D;
+    --warning:#F0B44C;
+    --danger:#F36871;
+    --info:#68A4F3;
+    --ink:#07111C;
+    --ink-2:#0D1F30;
+    --ink-ink:#F3EEE3;
+    --ink-muted:#BEC6CE;
+    --ink-faint:#94A3B0;
+    --ink-line:rgba(243,238,227,.16);
+    --ink-line-strong:rgba(243,238,227,.32);
+    --ink-accent:#DCCBA8;
+    --close-bg:#142B40;
+    --close-ink:#F3EEE3;
+    --close-muted:#C0CEDB;
+    --close-faint:#9BAEBD;
+    --close-line:rgba(243,238,227,.2);
+    --close-line-strong:rgba(243,238,227,.36);
+    --close-accent:#D8C6A2;
+    --close-btn:#F3EEE3;
+    --close-btn-hover:#E4DAC8;
+    --close-btn-ink:#10202F;
+  }
+}
+:root[data-theme="dark"]{
+  color-scheme: dark;
+  --bg:#12100D;
+  --bg-subtle:#191713;
+  --surface:#1D1B16;
+  --surface-hover:#26231D;
+  --surface-active:#302C24;
+  --border-subtle:#28241E;
+  --border:#3A342B;
+  --border-strong:#5A5143;
+  --text:#ECE6D9;
+  --text-muted:#B3AB9C;
+  --text-faint:#9A9181;
+  --main:#8FB4DF;
+  --main-hover:#A6C5E7;
+  --main-subtle:#1B2A3A;
+  --on-main:#0D131A;
+  --accent:#B3C767;
+  --accent-on:#13110E;
+  --accent-subtle:#2A2F1C;
+  --ink:#07111C;
+  --ink-2:#0D1F30;
+  --ink-line:rgba(243,238,227,.16);
+  --ink-line-strong:rgba(243,238,227,.32);
+  --close-bg:#142B40;
+  --close-ink:#F3EEE3;
+  --close-muted:#C0CEDB;
+  --close-faint:#9BAEBD;
+  --close-line:rgba(243,238,227,.2);
+  --close-line-strong:rgba(243,238,227,.36);
+  --close-accent:#D8C6A2;
+  --close-btn:#F3EEE3;
+  --close-btn-hover:#E4DAC8;
+  --close-btn-ink:#10202F;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --border-input:#6A6050;
+    --chip-bg:#1E2A33;
+    --chip-line:#33475A;
+    --chip-ink:#B9D0E8;
+    --shadow-raised:0 1px 2px rgba(0,0,0,.35),0 4px 10px rgba(0,0,0,.3),inset 0 1px 0 rgba(255,255,255,.05);
+    --shadow-float:0 2px 4px rgba(0,0,0,.45),0 12px 28px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.06);
+  }
+}
+:root[data-theme="dark"]{
+  --border-input:#6A6050;
+  --chip-bg:#1E2A33;
+  --chip-line:#33475A;
+  --chip-ink:#B9D0E8;
+  --shadow-raised:0 1px 2px rgba(0,0,0,.35),0 4px 10px rgba(0,0,0,.3),inset 0 1px 0 rgba(255,255,255,.05);
+  --shadow-float:0 2px 4px rgba(0,0,0,.45),0 12px 28px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.06);
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:84px;scrollbar-gutter:stable}
+body{margin:0;background:var(--bg);color:var(--text);font:400 var(--fs-body)/1.6 var(--sans);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;font-optical-sizing:auto}
+img,svg{display:block;max-width:100%}
+a{color:inherit}
+button{font:inherit;color:inherit}
+h1,h2,h3,p,dl,dd,dt,figure,blockquote,ol,ul{margin:0}
+::selection{background:var(--main-subtle);color:var(--text)}
+:focus-visible{outline:2px solid var(--main);outline-offset:3px;border-radius:var(--r-ctl)}
+[hidden]{display:none}
+.wrap{width:100%;max-width:1240px;margin:0 auto;padding:0 clamp(20px,4vw,48px)}
+.sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap;border:0}
+.skip{position:fixed;left:16px;top:-80px;z-index:50;display:inline-flex;align-items:center;min-height:44px;padding:8px 16px;background:var(--surface);color:var(--text);border:1px solid var(--border-strong);border-radius:var(--r-ctl);font-family:var(--sans);font-size:var(--fs-ui);font-weight:500;text-decoration:none;transition:top 120ms var(--ease)}
+.skip:focus{top:12px}
+
+/* Header: hairline appears only when stuck */
+.site-head{position:sticky;top:0;z-index:30;background:var(--bg);border-bottom:1px solid transparent;transition:border-color 140ms var(--ease)}
+.site-head.is-stuck{border-bottom-color:var(--border-subtle)}
+.head-in{display:flex;align-items:center;gap:22px;min-height:68px}
+.brand{display:inline-flex;align-items:center;gap:9px;min-height:44px;font-family:var(--serif);font-size:var(--fs-h3);font-weight:600;line-height:1;letter-spacing:-.01em;color:var(--text);text-decoration:none}
+.brand svg{width:20px;height:20px;flex:none;color:var(--main)}
+.brand-tag{font-family:var(--serif);font-style:italic;font-weight:400;font-size:var(--fs-xs);line-height:1.1;color:var(--text-muted);padding-left:11px;margin-left:2px;border-left:1px solid var(--border)}
+.nav{display:flex;align-items:center;gap:28px;margin-left:auto}
+.nav a{position:relative;display:inline-flex;align-items:center;min-height:44px;font-family:var(--sans);font-size:var(--fs-ui);font-weight:500;line-height:1;color:var(--text-muted);text-decoration:none;transition:color 120ms var(--ease)}
+.nav a::after{content:"";position:absolute;left:0;right:0;bottom:10px;height:1px;background:currentColor;transform:scaleX(0);transform-origin:left;transition:transform 180ms var(--ease)}
+.head-cta{margin-left:2px}
+
+/* Buttons and links */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:0 24px;border:1px solid var(--main);border-radius:var(--r-ctl);background:var(--main);color:var(--on-main);font-family:var(--sans);font-size:var(--fs-sm);font-weight:500;line-height:1;letter-spacing:0;text-decoration:none;cursor:pointer;touch-action:manipulation;transition:background-color 120ms var(--ease),border-color 120ms var(--ease),color 120ms var(--ease),transform 90ms var(--ease)}
+.btn:active{transform:translateY(1px)}
+.btn--sm{min-height:44px;padding:0 18px;font-size:var(--fs-ui)}
+.quiet-link{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0;font-family:var(--sans);font-size:var(--fs-sm);font-weight:500;line-height:1.2;color:var(--main);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.28em;text-decoration-color:color-mix(in srgb,var(--main) 42%,transparent);transition:color 120ms var(--ease),text-decoration-color 120ms var(--ease),transform 90ms var(--ease)}
+.quiet-link svg{width:16px;height:16px;flex:none;transition:transform 140ms var(--ease)}
+.quiet-link:active{transform:translateY(1px)}
+
+/* Hero: broadsheet cover */
+.hero{padding:18px 0 0}
+.dateline{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:16px;padding:10px 0 9px;border-top:2px solid var(--text);border-bottom:1px solid var(--border);font-family:var(--serif);font-size:var(--fs-xs);font-variant-caps:small-caps;letter-spacing:.06em;line-height:1.3;color:var(--text-muted)}
+.dl-left{white-space:nowrap}
+.dl-mid{font-style:italic;font-variant-caps:normal;letter-spacing:.01em;color:var(--main);font-size:var(--fs-ui);text-align:center}
+.dl-right{text-align:right;white-space:nowrap}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1.02fr) minmax(0,.98fr);gap:clamp(28px,4.4vw,64px);align-items:start;padding:clamp(24px,3.2vw,42px) 0 clamp(30px,3.4vw,44px)}
+.hero-copy{min-width:0}
+.hero-kicker{font-family:var(--serif);font-style:italic;font-size:var(--fs-sm);line-height:1.3;color:var(--main);margin:0 0 16px}
+.hero h1{font-family:var(--serif);font-weight:500;font-size:clamp(46px,5.6vw,86px);line-height:.98;letter-spacing:-.022em;color:var(--text);text-wrap:balance;margin:0}
+.hero-deck{font-family:var(--serif);font-size:clamp(19px,1.6vw,22px);line-height:1.45;color:var(--text-muted);max-width:43ch;margin:22px 0 0;text-wrap:pretty}
+.hero-actions{display:flex;flex-wrap:wrap;align-items:center;gap:10px 26px;margin-top:28px}
+.hero-credits{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 24px;margin:34px 0 0;padding:16px 0 0;border-top:1px solid var(--border)}
+.hero-credits dt{font-family:var(--serif);font-style:italic;font-size:var(--fs-ui);line-height:1.3;color:var(--main);margin:0 0 4px}
+.hero-credits dd{margin:0;font-family:var(--sans);font-size:var(--fs-xs);line-height:1.5;color:var(--text-muted);text-wrap:pretty}
+
+/* Hero plate: layered specimen sheet, engraved seal, unit chart */
+.plate{margin:0;min-width:0;position:relative}
+.sheet-wrap{position:relative;padding:0 12px 34px 0}
+.sheet-back{position:absolute;top:12px;left:12px;right:0;bottom:20px;background:var(--bg-subtle);border:1px solid var(--border)}
+.sheet{position:relative;background:var(--surface);border:1px solid var(--border);border-top:2px solid var(--text);padding:16px clamp(18px,2.2vw,26px) 26px;min-width:0}
+.sheet-run{display:flex;justify-content:space-between;gap:12px;padding-bottom:9px;border-bottom:1px solid var(--border-subtle);font-family:var(--serif);font-style:italic;font-size:var(--fs-xs);line-height:1.3;color:var(--text-muted)}
+.sheet-title{font-family:var(--serif);font-weight:500;font-size:clamp(21px,2.1vw,27px);line-height:1.14;letter-spacing:-.01em;color:var(--text);margin:12px 0;max-width:21ch;text-wrap:balance}
+.sheet-by{display:inline-flex;align-items:center;gap:8px;margin:0 0 14px;font-family:var(--serif);font-style:italic;font-size:var(--fs-xs);line-height:1.3;color:var(--text-muted)}
+.pfp{display:inline-grid;place-items:center;width:30px;height:30px;padding:0;margin:0;line-height:1;border-radius:50%;overflow:hidden;flex:none;background:var(--pt-paper);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--text) 14%,transparent)}
+.pfp svg{display:block;width:100%;height:100%}
+.pfp--sm{width:24px;height:24px}
+.pt-bg{fill:var(--pt-paper)}
+.pt-skin-a{fill:var(--pt-skin-a)}
+.pt-skin-b{fill:var(--pt-skin-b)}
+.pt-skin-c{fill:var(--pt-skin-c)}
+.pt-hair-a{fill:var(--pt-hair-a)}
+.pt-hair-b{fill:var(--pt-hair-b)}
+.pt-hair-c{fill:var(--pt-hair-c)}
+.pt-coat-a{fill:var(--pt-coat-a)}
+.pt-coat-b{fill:var(--pt-coat-b)}
+.pt-coat-c{fill:var(--pt-coat-c)}
+.pt-dot{fill:var(--pt-ink)}
+.pt-line,.pt-brow{fill:none;stroke:var(--pt-ink);stroke-width:1;stroke-linecap:round}
+.pt-brow{stroke-width:1.2}
+.sheet-cols{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,.9fr);gap:clamp(14px,2vw,22px);align-items:start}
+.sheet-text{min-width:0}
+.sheet-text p{font-family:var(--serif);font-size:var(--fs-sm);line-height:1.55;color:var(--text);margin:0 0 9px;text-wrap:pretty}
+.sheet-text p:last-child{margin-bottom:0}
+.hl{background:var(--main-subtle);box-shadow:inset 0 -1px 0 color-mix(in srgb,var(--main) 52%,transparent);padding:1px 2px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.sheet-mark{display:inline-grid;place-items:center;width:18px;height:18px;margin-left:4px;border:1px solid var(--main);border-radius:var(--r-ctl);background:var(--surface);color:var(--main);font-family:var(--sans);font-size:var(--fs-2xs);font-weight:500;line-height:1;vertical-align:1px}
+.sheet-notes{list-style:none;margin:0;padding:0 0 0 12px;border-left:1px solid var(--border);display:flex;flex-direction:column;gap:12px;min-width:0}
+.sheet-notes li{display:grid;grid-template-columns:18px minmax(0,1fr);gap:6px;font-family:var(--serif);font-size:var(--fs-xs);line-height:1.38;color:var(--text-muted);text-wrap:pretty}
+.sn-num{display:inline-grid;place-items:center;width:18px;height:18px;margin-top:1px;border:1px solid var(--border-strong);border-radius:var(--r-ctl);font-family:var(--sans);font-size:var(--fs-2xs);font-weight:500;line-height:1;color:var(--text-muted)}
+.stamp{position:absolute;right:4px;bottom:0;z-index:2;display:grid;justify-items:center;gap:2px;padding:7px 13px;border:0;box-shadow:0 0 0 1.5px var(--main),var(--shadow-raised);border-radius:var(--r-ctl);background:var(--surface);color:var(--main);text-align:center;transform:rotate(-4deg)}
+.stamp::before{content:"";position:absolute;inset:3px;border:1px solid color-mix(in srgb,var(--main) 58%,transparent);border-radius:1px;pointer-events:none}
+.stamp-top{font-family:var(--serif);font-style:italic;font-weight:500;font-size:var(--fs-ui);line-height:1.15}
+.stamp-date{font-family:var(--sans);font-size:var(--fs-2xs);line-height:1.15;letter-spacing:.03em}
+.unit-chart{margin-top:18px;padding-top:12px;border-top:1px solid var(--border);min-width:0}
+.uc-head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:9px}
+.uc-title{font-family:var(--serif);font-style:italic;font-size:var(--fs-ui);line-height:1.3;color:var(--text)}
+.uc-sub{font-family:var(--sans);font-size:var(--fs-2xs);line-height:1.3;color:var(--text-muted);white-space:nowrap}
+.uc-svg{width:100%;height:auto}
+.uc-axis{stroke:var(--border-strong);stroke-width:1}
+.uc-num{font-family:var(--sans);font-size:var(--fs-2xs);font-weight:500}
+.uc-n{fill:var(--text)}
+.uc-n-on{fill:var(--on-main)}
+.uc-n-main{fill:var(--main)}
+.cell-1{fill:var(--main)}
+.cell-2{fill:url(#uc-hatch);stroke:var(--main);stroke-width:1}
+.cell-3{fill:url(#uc-dots);stroke:var(--main);stroke-width:1}
+.cell-4{fill:var(--surface);stroke:var(--main);stroke-width:1}
+.cell-stroke{stroke:var(--main);stroke-width:1.2}
+.pat-surface{fill:var(--surface)}
+.pat-subtle{fill:var(--main-subtle)}
+.pat-ink{stroke:var(--main);stroke-width:1.2}
+.pat-thin{stroke-width:1}
+.pat-dot{fill:var(--main)}
+.uc-legend{list-style:none;margin:10px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:6px 18px;font-family:var(--sans);font-size:var(--fs-2xs);line-height:1.4;color:var(--text-muted)}
+.uc-legend li{display:inline-flex;align-items:center;gap:6px}
+.uc-legend b{font-weight:500;color:var(--text);font-variant-numeric:tabular-nums}
+.uc-key{display:inline-flex;width:13px;height:13px;flex:none}
+.uc-key svg{width:13px;height:13px}
+.plate figcaption{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px;margin-top:14px;padding-top:10px;border-top:1px solid var(--border-subtle);font-family:var(--serif);font-size:var(--fs-xs);line-height:1.5;color:var(--text-muted);text-wrap:pretty}
+.cap-no{font-style:italic;color:var(--main);white-space:nowrap}
+
+/* Department openeers */
+.dept-rule{display:flex;align-items:baseline;gap:14px;border-top:2px solid var(--text);padding-top:11px;margin-bottom:clamp(20px,2.8vw,34px);font-family:var(--serif);font-size:var(--fs-xs);line-height:1.3;color:var(--text-muted)}
+.dept-no{font-style:italic;color:var(--main)}
+.dept-name{font-variant-caps:small-caps;letter-spacing:.06em;font-weight:500;font-size:var(--fs-ui);color:var(--text)}
+.dept-meta{margin-left:auto;font-style:italic}
+.dept-grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:14px 64px;align-items:end;margin-bottom:clamp(24px,3.2vw,42px)}
+.display{font-family:var(--serif);font-weight:500;font-size:clamp(34px,4.2vw,56px);line-height:1.04;letter-spacing:-.018em;color:var(--text);text-wrap:balance}
+.dept-lead{font-family:var(--serif);font-size:var(--fs-lead);line-height:1.5;color:var(--text-muted);max-width:44ch;justify-self:end;text-wrap:pretty}
+
+/* Desk: the working annotation demo */
+.desk{padding:clamp(36px,4vw,56px) 0 clamp(48px,5.4vw,80px)}
+.desk-panel{display:grid;grid-template-columns:minmax(0,1.72fr) minmax(0,.88fr);border-top:2px solid var(--text);border-bottom:2px solid var(--text);background:var(--surface)}
+.doc{min-width:0;padding:clamp(16px,2.2vw,24px) clamp(20px,2.6vw,34px) clamp(24px,2.8vw,36px)}
+.doc-run{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 18px;padding-bottom:11px;border-bottom:1px solid var(--border-subtle);font-family:var(--serif);font-style:italic;font-size:var(--fs-xs);line-height:1.35;color:var(--text-muted)}
+.doc-title{font-family:var(--serif);font-weight:500;font-size:clamp(26px,2.6vw,36px);line-height:1.12;letter-spacing:-.012em;color:var(--text);margin:16px 0 8px;text-wrap:balance}
+.doc-stand{font-family:var(--serif);font-style:italic;font-size:var(--fs-sm);line-height:1.5;color:var(--text-muted);margin:0 0 20px;max-width:56ch}
+.doc-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(176px,.38fr);gap:clamp(18px,2.4vw,30px);align-items:start}
+.doc-body{min-width:0}
+.doc-body p{font-family:var(--serif);font-size:var(--fs-body);line-height:1.62;color:var(--text);margin:0 0 14px;max-width:60ch;text-wrap:pretty}
+.doc-body p:last-child{margin-bottom:0}
+.doc-body p:first-of-type::first-letter{float:left;font-family:var(--serif);font-weight:500;font-size:var(--fs-drop);line-height:.84;color:var(--main);padding:5px 8px 0 0}
+.doc-body strong{font-weight:600;color:var(--text)}
+.cited{box-decoration-break:clone;-webkit-box-decoration-break:clone;padding:2px 3px;margin:0 -3px;transition:background-color 160ms var(--ease),box-shadow 160ms var(--ease)}
+.cited.is-cited{background:var(--main-subtle);box-shadow:inset 0 -1px 0 color-mix(in srgb,var(--main) 55%,transparent)}
+.cited.is-unsupported{background:color-mix(in srgb,var(--danger) 9%,transparent);box-shadow:inset 0 -1px 0 color-mix(in srgb,var(--danger) 55%,transparent)}
+.claim-flag{display:inline-flex;align-items:center;min-height:20px;margin-left:5px;padding:0 6px;border:1px solid color-mix(in srgb,var(--danger) 42%,transparent);border-radius:var(--r-ctl);background:color-mix(in srgb,var(--danger) 9%,transparent);color:var(--danger);font-family:var(--sans);font-size:var(--fs-2xs);font-weight:500;line-height:1;white-space:nowrap}
+.marker{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;margin:-15px -11px -15px -3px;padding:0;border:0;background:transparent;vertical-align:middle;cursor:pointer;touch-action:manipulation;line-height:1}
+.marker span{display:inline-grid;place-items:center;width:22px;height:22px;border:1px solid var(--main);border-radius:var(--r-ctl);background:var(--surface);color:var(--main);font-family:var(--sans);font-size:var(--fs-2xs);font-weight:500;line-height:1;transition:background-color 100ms var(--ease),color 100ms var(--ease),border-color 100ms var(--ease),transform 90ms var(--ease)}
+.marker:active span{transform:scale(.93)}
+.marker[aria-pressed="true"] span{background:var(--main);border-color:var(--main);color:var(--on-main)}
+.margin-rail{min-width:0;border-left:1px solid var(--border);padding-left:14px}
+.rail-head{font-family:var(--serif);font-style:italic;font-size:var(--fs-xs);line-height:1.4;color:var(--text-muted);padding-bottom:8px;margin-bottom:2px;border-bottom:1px solid var(--border-subtle)}
+.rail-list{display:flex;flex-direction:column}
+.mnote{display:grid;grid-template-columns:20px minmax(0,1fr);gap:8px;width:100%;padding:10px 6px 10px 4px;border:0;border-bottom:1px solid var(--border-subtle);border-left:2px solid transparent;background:transparent;text-align:left;color:var(--text);cursor:pointer;touch-action:manipulation;transition:background-color 120ms var(--ease),border-color 120ms var(--ease)}
+.mnote:last-child{border-bottom:0}
+.mnote[aria-pressed="true"]{background:var(--main-subtle);border-left-color:var(--main)}
+.mnote.is-off{visibility:hidden;pointer-events:none}
+.mnote:active{background:var(--surface-active)}
+.mnote-num{display:inline-grid;place-items:center;width:20px;height:20px;margin-top:1px;border:1px solid var(--border-strong);border-radius:var(--r-ctl);font-family:var(--sans);font-size:var(--fs-2xs);font-weight:500;line-height:1;color:var(--text-muted);transition:background-color 120ms var(--ease),color 120ms var(--ease),border-color 120ms var(--ease)}
+.mnote[aria-pressed="true"] .mnote-num{background:var(--main);border-color:var(--main);color:var(--on-main)}
+.mnote-title{display:block;font-family:var(--serif);font-size:var(--fs-xs);font-weight:500;line-height:1.35;color:var(--text);text-wrap:pretty}
+.mnote-meta{display:block;font-family:var(--sans);font-size:var(--fs-2xs);line-height:1.4;color:var(--text-muted);margin-top:2px}
+.rail-hint{font-family:var(--serif);font-style:italic;font-size:var(--fs-xs);line-height:1.45;color:var(--text-muted);margin-top:10px;padding-top:10px;border-top:1px solid var(--border-subtle)}
+.co-readers{margin-top:10px;padding-top:9px;border-top:1px solid var(--border-subtle)}
+.co-head{font-family:var(--serif);font-style:italic;font-size:var(--fs-2xs);line-height:1.3;color:var(--text-muted);margin:0 0 7px}
+.co-list{display:flex;flex-wrap:wrap;gap:6px 12px}
+.co-person{display:inline-flex;align-items:center;gap:6px;font-family:var(--sans);font-size:var(--fs-2xs);font-weight:500;line-height:1.2;color:var(--text)}
+.sources{min-width:0;display:flex;flex-direction:column;border-left:1px solid var(--border);background:var(--surface)}
+.sources-head{padding:18px 24px 0}
+.sources-title-row{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:2px}
+.sources-title{font-family:var(--serif);font-weight:500;font-size:var(--fs-h3);line-height:1.15;color:var(--text)}
+.sources-count{font-family:var(--sans);font-size:var(--fs-2xs);line-height:1.4;color:var(--text-muted);font-variant-numeric:tabular-nums}
+.filters{display:flex;flex-wrap:wrap;gap:0 2px;border-bottom:1px solid var(--border)}
+.search-row{display:grid;gap:6px;padding:12px 24px 0}
+.search-label{font-family:var(--sans);font-size:var(--fs-2xs);font-weight:500;line-height:1.2;color:var(--text-muted)}
+.search-input{width:100%;min-height:44px;padding:0 12px;border:1px solid var(--border-input);border-radius:var(--r-ctl);background:var(--bg);color:var(--text);font:400 var(--fs-ui)/1.2 var(--sans);-webkit-appearance:none;appearance:none;transition:border-color 110ms var(--ease),background-color 110ms var(--ease)}
+.search-input::placeholder{color:var(--text-faint);opacity:1}
+.clear-slot{display:flex;align-items:flex-start;min-height:46px}
+.clear-all{align-self:start;display:inline-flex;align-items:center;justify-content:center;min-height:44px;margin:2px 24px 0;padding:0;border:0;background:transparent;color:var(--main);font-family:var(--sans);font-size:var(--fs-2xs);font-weight:500;line-height:1.2;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.25em;text-decoration-color:color-mix(in srgb,var(--main) 42%,transparent);cursor:pointer;touch-action:manipulation}
+.clear-all:active{transform:translateY(1px)}
+.filter{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 10px;border:0;border-bottom:2px solid transparent;margin-bottom:-1px;background:transparent;color:var(--text-muted);font-family:var(--sans);font-size:var(--fs-xs);font-weight:500;line-height:1;cursor:pointer;touch-action:manipulation;transition:color 110ms var(--ease),border-color 110ms var(--ease),background-color 110ms var(--ease)}
+.filter[aria-pressed="true"]{color:var(--text);border-bottom-color:var(--main)}
+.filter:active{background:var(--surface-hover)}
+.fcount{font-size:var(--fs-2xs);color:var(--text-faint);font-variant-numeric:tabular-nums}
+.filter[aria-pressed="true"] .fcount{color:var(--main)}
+.note-list{list-style:none;margin:0;padding:0;min-height:310px}
+.source-empty{padding:20px 24px 22px;min-height:834px;border-bottom:1px solid var(--border-subtle)}
+.empty-title{font-family:var(--serif);font-weight:500;font-size:var(--fs-body);line-height:1.25;color:var(--text);margin:0 0 5px;text-wrap:pretty}
+.empty-text{font-family:var(--sans);font-size:var(--fs-xs);line-height:1.55;color:var(--text-muted);margin:0 0 12px;max-width:36ch;text-wrap:pretty}
+.note-list li{border-bottom:1px solid var(--border-subtle)}
+.note-list li:last-child{border-bottom:0}
+.note-btn{display:grid;grid-template-columns:24px minmax(0,1fr) 16px;gap:10px;align-items:start;width:100%;padding:12px 24px;border:0;border-left:2px solid transparent;background:transparent;text-align:left;color:var(--text);cursor:pointer;touch-action:manipulation;transition:background-color 110ms var(--ease),border-color 110ms var(--ease)}
+.note-btn[aria-pressed="true"]{background:var(--main-subtle);border-left-color:var(--main)}
+.note-btn:active{background:var(--surface-active)}
+.note-num{display:inline-grid;place-items:center;width:24px;height:24px;margin-top:1px;border:1px solid var(--border-strong);border-radius:var(--r-ctl);background:var(--surface);color:var(--text-muted);font-family:var(--sans);font-size:var(--fs-2xs);font-weight:500;line-height:1;transition:background-color 110ms var(--ease),color 110ms var(--ease),border-color 110ms var(--ease)}
+.note-btn[aria-pressed="true"] .note-num{background:var(--main);border-color:var(--main);color:var(--on-main)}
+.note-src-title{display:block;font-family:var(--serif);font-size:var(--fs-ui);font-weight:500;line-height:1.35;color:var(--text);text-wrap:pretty}
+.note-meta{display:block;font-family:var(--sans);font-size:var(--fs-2xs);line-height:1.45;color:var(--text-muted);margin-top:2px}
+.note-arrow{width:16px;height:16px;margin-top:4px;color:var(--main);opacity:0;transition:opacity 120ms var(--ease),transform 120ms var(--ease)}
+.note-btn[aria-pressed="true"] .note-arrow{opacity:1}
+.note-detail{border-top:1px solid var(--border);background:var(--bg-subtle);padding:18px 24px 22px;flex:none;height:524px;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:var(--border-strong) transparent}
+.export{padding:16px 24px 20px;border-top:1px solid var(--border);background:var(--bg-subtle)}
+.export-title{font-family:var(--serif);font-style:italic;font-size:var(--fs-sm);line-height:1.3;color:var(--text);margin:0 0 10px}
+.export-row{display:flex;flex-wrap:wrap;gap:8px;align-items:stretch}
+.select-wrap{position:relative;flex:1 1 160px;min-width:0}
+.select{appearance:none;-webkit-appearance:none;width:100%;min-height:44px;padding:0 40px 0 12px;border:1px solid var(--border-input);border-radius:var(--r-ctl);background:var(--surface);color:var(--text);font:500 var(--fs-xs)/1.2 var(--sans);cursor:pointer}
+.select-chevron{position:absolute;right:14px;top:50%;width:16px;height:16px;transform:translateY(-50%);color:var(--text-muted);pointer-events:none}
+.export-btn{flex:none;min-height:44px;padding:0 14px;font-size:var(--fs-xs)}
+.export-help{font-family:var(--sans);font-size:var(--fs-2xs);line-height:1.5;color:var(--text-muted);margin:8px 0 0;max-width:42ch;text-wrap:pretty}
+.export-stage{display:flow-root;min-height:276px}
+.export-progress{margin-top:10px}
+.export-step{font-family:var(--sans);font-size:var(--fs-2xs);font-weight:500;line-height:1.4;color:var(--text);margin:0 0 6px}
+.export-bar{height:2px;background:var(--border);overflow:hidden}
+.export-bar span{display:block;width:100%;height:100%;background:var(--main);transform:scaleX(0);transform-origin:0 50%;transition:transform 180ms var(--ease)}
+.export-out{margin-top:14px;padding-top:12px;border-top:1px solid var(--border)}
+.export-out-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin-bottom:8px}
+.export-out-head>span{font-family:var(--sans);font-size:var(--fs-2xs);font-weight:500;line-height:1.3;color:var(--text-muted)}
+.export-pre{margin:0;padding:10px 12px;max-height:220px;overflow:auto;border:1px solid var(--border-subtle);border-radius:var(--r-ctl);background:var(--surface);color:var(--text);font-family:var(--mono);font-size:var(--fs-2xs);line-height:1.55;white-space:pre;overscroll-behavior:contain}
+.detail-top{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+.detail-tag{display:inline-flex;align-items:center;min-height:24px;padding:0 8px;border:1px solid var(--chip-line);border-radius:var(--r-ctl);background:var(--chip-bg);color:var(--chip-ink);font-family:var(--sans);font-size:var(--fs-2xs);font-weight:500;line-height:1}
+.detail-cite{margin-left:auto;font-family:var(--serif);font-style:italic;font-size:var(--fs-xs);line-height:1.3;color:var(--text-muted)}
+.detail-title{font-family:var(--serif);font-weight:500;font-size:var(--fs-h4);line-height:1.2;letter-spacing:-.006em;color:var(--text);margin:0 0 3px;text-wrap:pretty}
+.detail-loc{font-family:var(--sans);font-size:var(--fs-xs);line-height:1.45;color:var(--text-muted);margin:0 0 12px}
+.detail-quote{font-family:var(--serif);font-size:var(--fs-lead);line-height:1.52;color:var(--text);margin:0 0 14px;padding-left:14px;border-left:2px solid var(--main);text-wrap:pretty}
+.detail-foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 12px}
+.detail-check{display:inline-flex;align-items:flex-start;gap:6px;font-family:var(--sans);font-size:var(--fs-2xs);font-weight:500;line-height:1.4;color:var(--accent);max-width:24ch}
+.detail-check svg{width:14px;height:14px;flex:none;margin-top:1px}
+.detail-actions{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.copy-btn,.link-btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;min-width:112px;padding:0 12px;border:1px solid var(--border-strong);border-radius:var(--r-ctl);background:var(--surface);color:var(--text);font-family:var(--sans);font-size:var(--fs-2xs);font-weight:500;line-height:1;cursor:pointer;touch-action:manipulation;transition:background-color 110ms var(--ease),border-color 110ms var(--ease),color 110ms var(--ease),transform 90ms var(--ease)}
+.link-btn{min-width:128px}
+.copy-btn:active,.link-btn:active{transform:translateY(1px)}
+.copy-btn:disabled,.link-btn:disabled,.export-btn:disabled{opacity:.55;cursor:not-allowed}
+.copy-btn[data-copied="true"]{border-color:var(--accent);color:var(--accent)}
+.detail-status{margin:0 0 12px;padding:9px 12px;border:1px solid color-mix(in srgb,var(--danger) 38%,transparent);border-left:2px solid var(--danger);border-radius:var(--r-ctl);background:color-mix(in srgb,var(--danger) 8%,var(--surface));font-family:var(--sans);font-size:var(--fs-2xs);line-height:1.5;color:var(--text)}
+
+/* Method: dark ink spread with worked citation */
+.method{background:var(--ink);color:var(--ink-ink);padding:clamp(48px,6vw,88px) 0 clamp(52px,6vw,90px)}
+.ink-band :focus-visible{outline-color:var(--ink-accent)}
+.dept--ink .dept-rule{border-top-color:var(--ink-ink);color:var(--ink-muted)}
+.dept--ink .dept-no{color:var(--ink-accent)}
+.dept--ink .dept-name{color:var(--ink-ink)}
+.dept--ink .dept-meta{color:var(--ink-muted)}
+.display--ink{color:var(--ink-ink)}
+.display--ink em{color:var(--ink-accent)}
+.method-lead{font-family:var(--serif);font-size:var(--fs-lead);line-height:1.5;color:var(--ink-muted);max-width:40ch;justify-self:end;text-wrap:pretty}
+.method-grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(30px,5vw,72px);align-items:start}
+.steps{list-style:none;padding:0;border-top:1px solid var(--ink-line-strong)}
+.steps li{display:grid;grid-template-columns:50px minmax(0,1fr);gap:16px;padding:22px 0;border-bottom:1px solid var(--ink-line)}
+.step-no{font-family:var(--serif);font-style:italic;font-size:var(--fs-h4);line-height:1;color:var(--ink-accent)}
+.steps h3{font-family:var(--serif);font-weight:500;font-size:var(--fs-h3);line-height:1.22;letter-spacing:-.006em;color:var(--ink-ink);margin:0 0 7px;text-wrap:balance}
+.steps p{font-family:var(--sans);font-size:var(--fs-sm);line-height:1.62;color:var(--ink-muted);max-width:56ch;text-wrap:pretty}
+.worked{min-width:0;background:var(--ink-2);border-top:2px solid var(--ink-accent);border-bottom:1px solid var(--ink-line);padding:22px clamp(20px,2.6vw,32px) 24px}
+.worked-label{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 12px;font-family:var(--serif);font-style:italic;font-size:var(--fs-xs);line-height:1.3;color:var(--ink-accent);padding-bottom:10px;margin-bottom:16px;border-bottom:1px solid var(--ink-line)}
+.worked-quote{padding-top:4px}
+.wq-mark{display:block;height:22px;margin-left:-4px;font-family:var(--serif);font-size:var(--fs-drop);line-height:.6;color:var(--ink-accent)}
+.worked-quote blockquote{font-family:var(--serif);font-size:clamp(21px,2.1vw,27px);line-height:1.42;color:var(--ink-ink);text-wrap:pretty}
+.worked-quote sup{font-family:var(--sans);font-size:var(--fs-2xs);font-weight:500;line-height:1;color:var(--ink-accent);vertical-align:super;margin-left:2px}
+.worked-foot{display:grid;grid-template-columns:22px minmax(0,1fr);gap:10px;align-items:start;margin-top:18px;padding-top:14px;border-top:1px solid var(--ink-line);font-family:var(--sans);font-size:var(--fs-2xs);line-height:1.55;color:var(--ink-muted);max-width:58ch}
+.fn-num{display:inline-grid;place-items:center;width:20px;height:20px;border:1px solid var(--ink-accent);border-radius:var(--r-ctl);color:var(--ink-accent);font-family:var(--sans);font-size:var(--fs-2xs);font-weight:500;line-height:1}
+.trail{list-style:none;margin:22px 0 0;padding:16px 0 0;border-top:1px solid var(--ink-line);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.trail li{position:relative;padding-left:16px;font-family:var(--sans);font-size:var(--fs-xs);line-height:1.4;color:var(--ink-muted)}
+.trail li::before{content:"";position:absolute;left:1px;top:5px;width:7px;height:7px;border-radius:50%;background:var(--ink-accent)}
+
+/* Ledger: subscription as a ruled accounts book */
+.ledger{background:var(--bg-subtle);border-top:1px solid var(--border-subtle);border-bottom:1px solid var(--border-subtle);padding:clamp(44px,5.4vw,76px) 0 clamp(48px,5.8vw,84px)}
+.ledger-side{justify-self:end;max-width:44ch}
+.ledger-side .dept-lead{justify-self:start;max-width:none}
+.billing{display:inline-flex;flex-wrap:wrap;gap:2px;margin-top:20px;border:1px solid var(--border-strong);border-radius:var(--r-panel);background:var(--surface);padding:2px}
+.bill-opt{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 16px;border:0;border-radius:var(--r-ctl);background:transparent;color:var(--text-muted);font-family:var(--sans);font-size:var(--fs-xs);font-weight:500;line-height:1.2;cursor:pointer;touch-action:manipulation;transition:background-color 120ms var(--ease),color 120ms var(--ease),transform 90ms var(--ease)}
+.bill-opt[aria-pressed="true"]{background:var(--main);color:var(--on-main)}
+.bill-opt:active{transform:translateY(1px)}
+.ledger-book{border-top:2px solid var(--text);border-bottom:2px solid var(--text)}
+.ledger-head,.lrow{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1fr) minmax(0,1.55fr) minmax(0,.8fr);gap:14px 36px;align-items:start}
+.ledger-head{padding:10px 0;border-bottom:1px solid var(--border);font-family:var(--serif);font-style:italic;font-size:var(--fs-xs);line-height:1.3;color:var(--text-muted)}
+.ledger-rows{list-style:none;padding:0}
+.lrow{padding:26px 0;border-bottom:1px solid var(--border)}
+.lrow:last-child{border-bottom:0}
+.l-entry{display:grid;grid-template-columns:24px minmax(0,1fr);gap:8px;min-width:0}
+.l-no{font-family:var(--serif);font-style:italic;font-size:var(--fs-xs);line-height:1;color:var(--main);padding-top:8px}
+.l-entry h3{font-family:var(--serif);font-weight:500;font-size:var(--fs-h4);line-height:1.12;letter-spacing:-.01em;color:var(--text)}
+.l-ref{font-family:var(--sans);font-size:var(--fs-2xs);line-height:1.4;color:var(--text-muted);margin-top:5px;font-variant-numeric:tabular-nums}
+.l-for{font-family:var(--serif);font-size:var(--fs-body);line-height:1.42;color:var(--text);text-wrap:pretty;max-width:24ch}
+.l-inc{font-family:var(--sans);font-size:var(--fs-ui);line-height:1.62;color:var(--text-muted);text-wrap:pretty;max-width:46ch}
+.l-terms{min-width:0}
+.l-price{font-family:var(--serif);font-weight:500;font-size:var(--fs-h4);line-height:1.1;color:var(--text);font-variant-numeric:tabular-nums;white-space:nowrap}
+.l-per{font-family:var(--sans);font-size:var(--fs-2xs);line-height:1.45;color:var(--text-muted);margin-top:4px;max-width:19ch}
+.ledger-note{margin-top:16px;font-family:var(--sans);font-size:var(--fs-2xs);line-height:1.55;color:var(--text-muted);max-width:86ch;text-wrap:pretty}
+
+/* Closing spread */
+.closing{background:var(--close-bg);color:var(--close-ink);padding:clamp(48px,6vw,84px) 0 clamp(52px,6vw,86px);position:relative;overflow:hidden}
+.closing :focus-visible{outline-color:var(--close-ink)}
+.closing-grid{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:clamp(30px,5vw,72px);align-items:center}
+.closing-copy{min-width:0}
+.closing-kicker{font-family:var(--serif);font-style:italic;font-size:var(--fs-sm);line-height:1.3;color:var(--close-accent);margin:0 0 14px}
+.closing h2{font-family:var(--serif);font-weight:500;font-size:clamp(36px,4.6vw,64px);line-height:1.02;letter-spacing:-.018em;color:var(--close-ink);max-width:14ch;text-wrap:balance}
+.closing-lead{font-family:var(--serif);font-size:var(--fs-lead);line-height:1.55;color:var(--close-muted);max-width:42ch;margin:20px 0 28px;text-wrap:pretty}
+.start-form{margin:22px 0 0;max-width:520px;min-height:168px}
+.start-label{display:block;font-family:var(--sans);font-size:var(--fs-2xs);font-weight:500;line-height:1.2;color:var(--close-ink);margin:0 0 6px}
+.start-row{display:flex;flex-wrap:wrap;gap:8px;align-items:stretch}
+.start-input{flex:1 1 220px;min-width:0;min-height:48px;padding:0 14px;border:1px solid transparent;border-radius:var(--r-ctl);background:var(--close-btn);color:var(--close-btn-ink);font:400 var(--fs-sm)/1.2 var(--sans);-webkit-appearance:none;appearance:none}
+.start-input::placeholder{color:var(--close-placeholder);opacity:1}
+.start-input.is-invalid{box-shadow:inset 0 0 0 2px var(--danger)}
+.start-input:focus-visible{outline:2px solid var(--close-btn);outline-offset:3px}
+.start-btn{flex:none;min-height:48px;padding:0 22px}
+.start-help{font-family:var(--sans);font-size:var(--fs-2xs);line-height:1.55;color:var(--close-muted);margin:9px 0 0;max-width:54ch;text-wrap:pretty}
+.start-consent{font-family:var(--sans);font-size:var(--fs-2xs);line-height:1.55;color:var(--close-muted);margin:6px 0 0}
+.start-consent a{color:var(--close-ink);text-decoration-thickness:1px;text-underline-offset:.22em}
+.start-error{font-family:var(--sans);font-size:var(--fs-2xs);font-weight:500;line-height:1.5;color:var(--close-error);margin:8px 0 0}
+.start-done{margin:12px 0 0;padding:12px 14px;border:1px solid var(--close-line-strong);border-radius:var(--r-ctl);background:color-mix(in srgb,var(--close-ink) 8%,transparent)}
+.start-done p{font-family:var(--sans);font-size:var(--fs-xs);line-height:1.5;color:var(--close-ink);margin:0 0 4px;overflow-wrap:anywhere;text-wrap:pretty}
+.start-done .closing-link{margin-top:2px}
+.closing-actions{display:flex;flex-wrap:wrap;align-items:center;gap:10px 28px;margin-top:18px}
+.btn--paper{background:var(--close-btn);border-color:var(--close-btn);color:var(--close-btn-ink)}
+.closing-link{position:relative;display:inline-flex;align-items:center;min-height:44px;font-family:var(--sans);font-size:var(--fs-sm);font-weight:500;line-height:1.2;color:var(--close-muted);text-decoration:none;transition:color 120ms var(--ease),transform 90ms var(--ease)}
+.closing-link::after{content:"";position:absolute;left:0;right:0;bottom:9px;height:1px;background:currentColor;transform:scaleX(.35);transform-origin:left;transition:transform 180ms var(--ease)}
+.closing-link:active{transform:translateY(1px)}
+.bookplate{justify-self:end;width:min(100%,360px);margin:0}
+.bp-svg{width:100%;height:auto}
+.bp-line{fill:none;stroke:var(--close-ink);stroke-width:1.5}
+.bp-thin{fill:none;stroke:var(--close-muted);stroke-width:1}
+.bp-rule{fill:none;stroke:var(--close-muted);stroke-width:1}
+.bp-soft{fill:none;stroke:var(--close-muted);stroke-width:1;stroke-opacity:.72}
+.bp-accent{fill:none;stroke:var(--close-accent);stroke-width:2.2}
+.bp-diamond{fill:var(--close-accent)}
+.bp-circle{fill:none;stroke:var(--close-ink);stroke-width:1.2}
+.bp-cap{font-family:var(--sans);font-size:var(--fs-2xs);letter-spacing:.08em;font-variant-caps:small-caps;fill:var(--close-muted)}
+.bp-name{font-family:var(--serif);font-size:44px;font-weight:500;letter-spacing:-.01em;fill:var(--close-ink)}
+.bp-sub{font-family:var(--serif);font-style:italic;font-size:var(--fs-ui);fill:var(--close-muted)}
+.bp-num{font-family:var(--sans);font-size:var(--fs-2xs);font-weight:500;fill:var(--close-ink)}
+
+/* Undo toast and native dialog */
+.toast{position:fixed;left:50%;bottom:24px;z-index:40;transform:translateX(-50%);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 16px;width:max-content;max-width:min(92vw,540px);padding:10px 12px 10px 18px;background:var(--ink);color:var(--ink-ink);border-radius:var(--r-panel);box-shadow:var(--shadow-float)}
+.toast[hidden]{display:none}
+.toast-text{margin:0;font-family:var(--sans);font-size:var(--fs-xs);line-height:1.45;text-wrap:pretty}
+.toast-undo{display:inline-flex;align-items:center;justify-content:center;min-height:44px;min-width:64px;padding:0 14px;border:0;border-radius:var(--r-ctl);background:transparent;color:var(--ink-ink);font-family:var(--sans);font-size:var(--fs-xs);font-weight:600;line-height:1;text-decoration:underline;text-underline-offset:.22em;cursor:pointer;touch-action:manipulation;transition:background-color 110ms var(--ease),transform 90ms var(--ease)}
+.toast-undo:active{transform:translateY(1px)}
+.toast :focus-visible{outline-color:var(--ink-ink)}
+.legal-dialog{width:min(520px,calc(100vw - 32px));max-height:min(80dvh,560px);padding:0;border:0;border-radius:var(--r-panel);background:var(--surface);color:var(--text);box-shadow:0 0 0 1px var(--border-strong),var(--shadow-float);overflow:auto;overscroll-behavior:contain}
+.legal-dialog::backdrop{background:rgba(12,27,42,.58)}
+.legal-head{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:16px 20px;border-bottom:1px solid var(--border-subtle)}
+.legal-head h2{font-family:var(--serif);font-weight:500;font-size:var(--fs-h3);line-height:1.15;letter-spacing:-.006em;color:var(--text)}
+.legal-close{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 14px;border:1px solid var(--border-strong);border-radius:var(--r-ctl);background:var(--surface);color:var(--text);font-family:var(--sans);font-size:var(--fs-2xs);font-weight:500;line-height:1;cursor:pointer;touch-action:manipulation;transition:background-color 110ms var(--ease),transform 90ms var(--ease)}
+.legal-close:active{transform:translateY(1px)}
+.legal-body{padding:14px 20px 22px}
+.legal-body h3{font-family:var(--serif);font-weight:500;font-size:var(--fs-ui);line-height:1.25;color:var(--text);margin:12px 0 4px}
+.legal-body h3:first-child{margin-top:0}
+.legal-body p{font-family:var(--sans);font-size:var(--fs-xs);line-height:1.62;color:var(--text-muted);margin:0;text-wrap:pretty}
+
+/* Footer */
+.site-foot{padding:24px 0 30px;background:var(--bg)}
+.foot-top{display:flex;flex-wrap:wrap;align-items:flex-start;gap:12px 40px;padding-top:20px;border-top:2px solid var(--text)}
+.foot-brand{display:inline-flex;align-items:center;gap:8px;min-height:44px;font-family:var(--serif);font-size:var(--fs-h3);font-weight:600;line-height:1;letter-spacing:-.01em;color:var(--text);text-decoration:none}
+.foot-brand svg{width:18px;height:18px;flex:none;color:var(--main)}
+.foot-note{flex:1 1 300px;max-width:58ch;font-family:var(--sans);font-size:var(--fs-2xs);line-height:1.55;color:var(--text-muted);text-wrap:pretty}
+.foot-links{display:flex;flex-wrap:wrap;gap:0 22px;margin-left:auto}
+.foot-links a{display:inline-flex;align-items:center;min-height:44px;font-family:var(--sans);font-size:var(--fs-xs);font-weight:500;line-height:1.2;color:var(--text-muted);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.28em;text-decoration-color:transparent;transition:color 120ms var(--ease),text-decoration-color 120ms var(--ease)}
+.foot-colophon{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:8px 18px;margin-top:18px;padding-top:14px;border-top:1px solid var(--border-subtle);font-family:var(--serif);font-style:italic;font-size:var(--fs-xs);line-height:1.3;color:var(--text-muted)}
+.orn{width:64px;height:11px;flex:none}
+.orn-line{fill:none;stroke:var(--border-strong);stroke-width:1}
+.orn-fill{fill:var(--main)}
+
+/* Motion: one entrance, one reveal, one reading progress */
+@keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+@keyframes toast-in{from{opacity:0;translate:0 12px}to{opacity:1;translate:0 0}}
+.toast:not([hidden]){animation:toast-in 200ms var(--ease) both}
+.hero-copy > *{animation:rise 420ms var(--ease) both}
+.hero-copy > *:nth-child(2){animation-delay:50ms}
+.hero-copy > *:nth-child(3){animation-delay:100ms}
+.hero-copy > *:nth-child(4){animation-delay:150ms}
+.hero-copy > *:nth-child(5){animation-delay:200ms}
+.plate{animation:rise 480ms var(--ease) 170ms both}
+.js [data-reveal]{opacity:0;transform:translateY(10px);transition:opacity 420ms var(--ease),transform 420ms var(--ease)}
+.js [data-reveal].is-in{opacity:1;transform:none}
+
+/* Hover states: only on devices that hover */
+@media (hover:hover) and (pointer:fine){
+  .nav a:hover{color:var(--text)}
+  .nav a:hover::after{transform:scaleX(1)}
+  .btn:hover{background:var(--main-hover);border-color:var(--main-hover)}
+  .quiet-link:hover{color:var(--main-hover);text-decoration-color:currentColor}
+  .quiet-link:hover svg{transform:translateX(2px)}
+  .marker:hover span{background:var(--main-subtle)}
+  .marker[aria-pressed="true"]:hover span{background:var(--main-hover);border-color:var(--main-hover)}
+  .mnote:hover{background:var(--surface-hover)}
+  .mnote[aria-pressed="true"]:hover{background:color-mix(in srgb,var(--main) 12%,var(--surface))}
+  .note-btn:hover{background:var(--surface-hover)}
+  .note-btn[aria-pressed="true"]:hover{background:color-mix(in srgb,var(--main) 12%,var(--surface))}
+  .note-btn:hover .note-arrow,.note-btn[aria-pressed="true"]:hover .note-arrow{transform:translateX(2px)}
+  .filter:hover{color:var(--text)}
+  .copy-btn:not(:disabled):hover,.link-btn:not(:disabled):hover,.legal-close:hover{background:var(--surface-hover);border-color:var(--border-strong)}
+  .clear-all:hover{color:var(--main-hover);text-decoration-color:currentColor}
+  .select:hover{border-color:var(--border-strong)}
+  .search-input:hover{border-color:var(--border-strong)}
+  .toast-undo:hover{background:color-mix(in srgb,var(--ink-ink) 12%,transparent)}
+  .start-consent a:hover{color:var(--close-btn);text-decoration-color:currentColor}
+  .copy-btn[data-copied="true"]:hover{background:var(--accent-subtle);border-color:var(--accent)}
+  .bill-opt:hover{color:var(--text)}
+  .bill-opt[aria-pressed="true"]:hover{background:var(--main-hover);color:var(--on-main)}
+  .btn--paper:hover{background:var(--close-btn-hover);border-color:var(--close-btn-hover)}
+  .closing-link:hover{color:var(--close-ink)}
+  .closing-link:hover::after{transform:scaleX(1)}
+  .foot-links a:hover{color:var(--text);text-decoration-color:currentColor}
+  .note-btn.is-hov:not([aria-pressed="true"]){background:var(--surface-hover)}
+  .mnote.is-hov:not([aria-pressed="true"]){background:var(--surface-hover)}
+  .marker.is-hov span{background:var(--main-subtle)}
+  .marker[aria-pressed="true"].is-hov span{background:var(--main-hover);border-color:var(--main-hover)}
+  .cited.is-hov:not(.is-cited){background:color-mix(in srgb,var(--main) 8%,var(--surface))}
+}
+
+/* [hidden] wins over component display rules */
+.mnote[hidden],.detail[hidden],.note-list[hidden],.note-detail[hidden],.source-empty[hidden],.clear-all[hidden],.export-progress[hidden],.export-out[hidden],.toast[hidden],.start-row[hidden],.start-help[hidden],.start-error[hidden],.start-done[hidden],.claim-flag[hidden],.detail-status[hidden]{display:none}
+
+/* Responsive */
+@media (max-width:1020px){
+  .desk-panel{grid-template-columns:minmax(0,1fr)}
+  .sources{border-left:0;border-top:1px solid var(--border)}
+}
+@media (max-width:960px){
+  .hero-grid{grid-template-columns:minmax(0,1fr);gap:36px}
+  .plate{max-width:680px}
+  .dept-grid{grid-template-columns:minmax(0,1fr);gap:12px;align-items:start}
+  .dept-lead,.method-lead{justify-self:start;max-width:56ch}
+  .method-lead{max-width:48ch}
+  .method-grid{grid-template-columns:minmax(0,1fr);gap:32px}
+  .ledger-side{justify-self:start;max-width:56ch}
+  .closing-grid{grid-template-columns:minmax(0,1fr);gap:36px}
+  .bookplate{justify-self:start;max-width:330px}
+}
+@media (max-width:880px){
+  .ledger-head{display:none}
+  .lrow{grid-template-columns:minmax(0,1fr);gap:12px;padding:22px 0}
+  .l-for,.l-inc,.l-terms{padding-left:0;border-left:0}
+  .l-for::before,.l-inc::before,.l-terms::before{display:block;font-family:var(--serif);font-style:italic;font-size:var(--fs-xs);line-height:1.3;color:var(--text-muted);margin-bottom:3px}
+  .l-for::before{content:"Who it is for"}
+  .l-inc::before{content:"What the notebook keeps"}
+  .l-terms::before{content:"Terms"}
+  .l-for{max-width:36ch;font-size:var(--fs-lead)}
+  .l-inc{max-width:56ch}
+  .l-per{max-width:28ch}
+  .steps li{grid-template-columns:40px minmax(0,1fr);gap:12px;padding:18px 0}
+  .step-no{font-size:var(--fs-h3)}
+}
+@media (max-width:760px){
+  .wrap{padding:0 20px}
+  .head-in{min-height:60px;gap:16px}
+  .nav{display:none}
+  .head-cta{margin-left:auto;padding:0 15px;font-size:var(--fs-xs)}
+  .brand-tag{display:none}
+  html{scroll-padding-top:72px}
+  .hero{padding-top:12px}
+  .dateline{padding:8px 0;gap:10px;font-size:var(--fs-2xs)}
+  .dl-mid{font-size:var(--fs-xs)}
+  .hero-grid{padding:22px 0 46px;gap:30px}
+  .hero-kicker{margin-bottom:12px;font-size:var(--fs-ui)}
+  .hero-deck{margin-top:16px;font-size:var(--fs-lead);max-width:42ch}
+  .hero-actions{margin-top:16px;gap:8px 20px}
+  .hero-actions .btn{padding:0 18px}
+  .hero-credits{grid-template-columns:minmax(0,1fr);gap:0;margin-top:26px;padding-top:6px}
+  .hero-credits > div{display:grid;grid-template-columns:104px minmax(0,1fr);gap:10px;align-items:baseline;padding:8px 0;border-top:1px solid var(--border-subtle)}
+  .hero-credits > div:first-child{border-top:0}
+  .hero-credits dt{margin:0}
+  .sheet-wrap{padding:0 8px 30px 0}
+  .sheet-back{top:10px;left:10px;bottom:18px}
+  .sheet{padding:14px 16px 24px}
+  .sheet-title{font-size:var(--fs-h3);margin:10px 0}
+  .sheet-cols{grid-template-columns:minmax(0,1fr);gap:12px}
+  .sheet-notes{border-left:0;border-top:1px solid var(--border-subtle);padding:11px 0 0;gap:9px}
+  .stamp{padding:6px 10px;right:2px}
+  .unit-chart{margin-top:14px}
+  .dept-rule{gap:10px;font-size:var(--fs-2xs)}
+  .dept-name{font-size:var(--fs-xs)}
+  .dept-grid{margin-bottom:24px}
+  .desk{padding:38px 0 46px}
+  .doc{padding:16px 18px 22px}
+  .doc-title{margin-top:14px}
+  .doc-stand{margin-bottom:16px}
+  .doc-grid{grid-template-columns:minmax(0,1fr);gap:18px}
+  .doc-body p{font-size:var(--fs-body);line-height:1.6;margin-bottom:13px}
+  .doc-body p:first-of-type::first-letter{font-size:var(--fs-drop)}
+  .marker{margin:-15px -9px -15px -2px}
+  .margin-rail{border-left:0;border-top:1px solid var(--border);padding-left:0;padding-top:13px}
+  .rail-list{display:grid;grid-template-columns:minmax(0,1fr)}
+  .mnote{padding:11px 4px}
+  .rail-hint{margin-top:8px;padding-top:8px}
+  .sources-head{padding:16px 18px 0}
+  .sheet-by{font-size:var(--fs-2xs);margin-bottom:10px}
+  .search-row{padding:12px 18px 0}
+  .search-input,.select,.start-input{font-size:16px}
+  .clear-all{margin:2px 18px 0}
+  .source-empty{padding:18px 18px 20px}
+  .export{padding:14px 18px 18px}
+  .select-wrap{flex-basis:100%}
+  .export-btn{width:100%}
+  .export-out-head{align-items:flex-start}
+  .detail-actions{width:100%}
+  .copy-btn,.link-btn{flex:1 1 120px}
+  .toast{left:16px;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));transform:none;width:auto;max-width:none;padding:10px 10px 10px 14px}
+  .start-form{margin-top:20px;min-height:240px}
+  .start-row{flex-direction:column}
+  .start-input,.start-btn{width:100%;flex:1 1 auto}
+  .closing-actions{margin-top:16px}
+  .legal-head{padding:14px 16px}
+  .legal-body{padding:12px 16px 18px}
+  .filter{padding:0 9px;gap:5px}
+  .note-btn{padding:12px 18px}
+  .note-detail{padding:16px 18px 20px}
+  .detail-title{font-size:var(--fs-h3)}
+  .detail-quote{font-size:var(--fs-body)}
+  .method{padding:44px 0 50px}
+  .steps li{padding:16px 0}
+  .steps h3{font-size:var(--fs-h3)}
+  .worked{padding:18px 16px 20px}
+  .worked-quote blockquote{font-size:21px}
+  .trail{gap:8px}
+  .trail li{font-size:var(--fs-2xs);padding-left:14px}
+  .ledger{padding:42px 0 48px}
+  .billing{margin-top:16px}
+  .bill-opt{padding:0 12px;font-size:var(--fs-2xs)}
+  .lrow{padding:20px 0;gap:11px}
+  .l-entry h3{font-size:var(--fs-h3)}
+  .l-for{font-size:var(--fs-body)}
+  .closing{padding:46px 0 52px}
+  .closing-lead{font-size:var(--fs-body);margin:16px 0 22px}
+  .bookplate{max-width:290px}
+  .site-foot{padding:20px 0 26px}
+  .foot-top{gap:8px 20px;padding-top:16px}
+  .foot-links{margin-left:0;gap:0 18px}
+  .foot-colophon{margin-top:14px;padding-top:12px}
+}
+@media (max-width:480px){
+  .doc-run span:nth-child(3){display:none}
+}
+@media (max-width:420px){
+  .sheet-title{font-size:21px}
+  .hero h1{letter-spacing:-.018em}
+  .stamp{display:none}
+  .bill-opt{padding:0 10px}
+}
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{animation:none !important;transition:none !important;scroll-behavior:auto !important}
+  .js [data-reveal]{opacity:1;transform:none}
+  .btn:active,.quiet-link:active,.closing-link:active,.bill-opt:active,.copy-btn:active,.link-btn:active,.clear-all:active,.toast-undo:active,.legal-close:active,.export-btn:active{transform:none}
+  .quiet-link:hover svg,.note-btn:hover .note-arrow{transform:none}
+}
+</style>
+</head>
+<body id="top">
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-head">
+  <div class="wrap head-in">
+    <a class="brand" href="#top" aria-label="Marginalia, home">
+      <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="2.5" y="1.5" width="15" height="17" rx="1"/><path d="M6.5 1.5v17M9.5 6h5M9.5 10h5M9.5 14h3.5"/></svg>
+      Marginalia
+      <span class="brand-tag" aria-hidden="true">Vol. IV</span>
+    </a>
+    <nav class="nav" aria-label="Primary">
+      <a href="#desk">The desk</a>
+      <a href="#method">Method</a>
+      <a href="#ledger">Ledger</a>
+    </nav>
+    <a class="btn btn--sm head-cta" href="#start">Start a notebook</a>
+  </div>
+</header>
+
+<main id="main">
+
+  <!-- Cover: issue dateline, headline, and a layered specimen plate -->
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="wrap">
+      <div class="dateline" role="group" aria-label="Issue details">
+        <span class="dl-left">Vol. IV, No. 14</span>
+        <span class="dl-mid">The sourcing issue</span>
+        <span class="dl-right">December 2026</span>
+      </div>
+
+      <div class="hero-grid">
+        <div class="hero-copy">
+          <p class="hero-kicker">A research notebook for policy analysts</p>
+          <h1 id="hero-title">Every claim keeps its sources.</h1>
+          <p class="hero-deck">Mark the passage in a PDF or a transcript, tie each claim to the record behind it, and share reading notes that stay beside the evidence.</p>
+          <div class="hero-actions">
+            <a class="btn" href="#start">Start a notebook</a>
+            <a class="quiet-link" href="#desk">Read the sample memo
+              <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 8h10M9 4.5 12.5 8 9 11.5"/></svg>
+            </a>
+          </div>
+          <dl class="hero-credits">
+            <div>
+              <dt>Read in place</dt>
+              <dd>PDFs, transcripts and datasets open in the same notebook.</dd>
+            </div>
+            <div>
+              <dt>Link the claim</dt>
+              <dd>A marker carries author, date, locator and quoted passage.</dd>
+            </div>
+            <div>
+              <dt>Export the trail</dt>
+              <dd>Chicago, APA, BibTeX or RIS, with the source list attached.</dd>
+            </div>
+          </dl>
+        </div>
+
+        <figure class="plate" aria-labelledby="plate-cap">
+          <div class="sheet-wrap">
+            <div class="sheet-back" aria-hidden="true"></div>
+            <div class="sheet">
+              <div class="sheet-run"><span>Briefing note 14</span><span>Working draft, fol. 3</span></div>
+              <p class="sheet-title">Short-term lets and the local housing supply</p>
+              <p class="sheet-by"><span class="pfp" aria-hidden="true"><svg viewBox="0 0 48 48" focusable="false"><rect width="48" height="48" class="pt-bg"/><path d="M7 48c1-9 7-14 17-14s16 5 17 14z" class="pt-coat-a"/><path d="M20 28h8v8h-8z" class="pt-skin-a"/><path d="M14.5 21c0-7.5 4-12.5 9.5-12.5s9.5 5 9.5 12.5c0 6.5-4 10.5-9.5 10.5S14.5 27.5 14.5 21z" class="pt-skin-a"/><path d="M14 20.5c0-8 4-12.5 10-12.5s10 4.5 10 12.5c-1.6-3.8-4.6-5.8-10-5.8s-8.4 2-10 5.8z" class="pt-hair-a"/><path d="M19 20.5h4M25 20.5h4" class="pt-brow"/><circle cx="21" cy="23" r="1" class="pt-dot"/><circle cx="27" cy="23" r="1" class="pt-dot"/><path d="M24 23.5v3M21.6 29.4c1.4.9 3.4.9 4.8 0" class="pt-line"/></svg></span><span>Prepared by A. Mensah, policy analyst</span></p>
+              <div class="sheet-cols">
+                <div class="sheet-text">
+                  <p>The board asked for a short account of how short-term letting has changed housing supply in the ward since 2022.</p>
+                  <p><span class="hl">Short-term let registrations in the ward rose by 214 between 2022 and 2025, while long-term lets fell.</span><span class="sheet-mark" aria-hidden="true">1</span><span class="sheet-mark" aria-hidden="true">2</span></p>
+                  <p>Each decision turns on the evidence for the individual property.</p>
+                </div>
+                <ol class="sheet-notes">
+                  <li><span class="sn-num" aria-hidden="true">1</span><span>Council Housing Committee, Agenda paper 4 (2025), p. 3, §2.1</span></li>
+                  <li><span class="sn-num" aria-hidden="true">2</span><span>Valuation Office Agency, Council Tax stock data, 2024–25, table 3.3</span></li>
+                </ol>
+              </div>
+              <div class="stamp" aria-hidden="true"><span class="stamp-top">Checked</span><span class="stamp-date">12 February 2026</span></div>
+            </div>
+          </div>
+
+          <div class="unit-chart">
+            <div class="uc-head"><span class="uc-title">Twelve claims, by the source that carries them</span><span class="uc-sub">Briefing note 14</span></div>
+            <svg class="uc-svg" viewBox="0 0 358 38" role="img" aria-label="Unit chart of twelve claims in Briefing note 14: five rest on primary documents, three on datasets, two on interviews and two on prior drafts.">
+              <defs>
+                <pattern id="uc-hatch" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+                  <rect width="5" height="5" class="pat-surface"/>
+                  <line x1="0" y1="0" x2="0" y2="5" class="pat-ink"/>
+                </pattern>
+                <pattern id="uc-dots" width="5" height="5" patternUnits="userSpaceOnUse">
+                  <rect width="5" height="5" class="pat-subtle"/>
+                  <circle cx="1.8" cy="1.8" r="1" class="pat-dot"/>
+                </pattern>
+              </defs>
+              <g>
+                <rect x="0" y="6" width="24" height="24" rx="1" class="cell-1"/><text x="12" y="22.5" text-anchor="middle" class="uc-num uc-n-on">1</text>
+                <rect x="30" y="6" width="24" height="24" rx="1" class="cell-1"/><text x="42" y="22.5" text-anchor="middle" class="uc-num uc-n-on">2</text>
+                <rect x="60" y="6" width="24" height="24" rx="1" class="cell-1"/><text x="72" y="22.5" text-anchor="middle" class="uc-num uc-n-on">3</text>
+                <rect x="90" y="6" width="24" height="24" rx="1" class="cell-1"/><text x="102" y="22.5" text-anchor="middle" class="uc-num uc-n-on">4</text>
+                <rect x="120" y="6" width="24" height="24" rx="1" class="cell-1"/><text x="132" y="22.5" text-anchor="middle" class="uc-num uc-n-on">5</text>
+                <rect x="150" y="6" width="24" height="24" rx="1" class="cell-2"/><text x="162" y="22.5" text-anchor="middle" class="uc-num uc-n-main">6</text>
+                <rect x="180" y="6" width="24" height="24" rx="1" class="cell-2"/><text x="192" y="22.5" text-anchor="middle" class="uc-num uc-n-main">7</text>
+                <rect x="210" y="6" width="24" height="24" rx="1" class="cell-2"/><text x="222" y="22.5" text-anchor="middle" class="uc-num uc-n-main">8</text>
+                <rect x="240" y="6" width="24" height="24" rx="1" class="cell-3"/><text x="252" y="22.5" text-anchor="middle" class="uc-num uc-n">9</text>
+                <rect x="270" y="6" width="24" height="24" rx="1" class="cell-3"/><text x="282" y="22.5" text-anchor="middle" class="uc-num uc-n">10</text>
+                <rect x="300" y="6" width="24" height="24" rx="1" class="cell-4"/><text x="312" y="22.5" text-anchor="middle" class="uc-num uc-n-main">11</text>
+                <rect x="330" y="6" width="24" height="24" rx="1" class="cell-4"/><text x="342" y="22.5" text-anchor="middle" class="uc-num uc-n-main">12</text>
+              </g>
+              <line x1="0" y1="36" x2="354" y2="36" class="uc-axis"/>
+            </svg>
+            <ul class="uc-legend">
+              <li><span class="uc-key"><svg viewBox="0 0 16 16" aria-hidden="true"><rect width="16" height="16" rx="1" class="cell-1"/></svg></span>Primary documents <b>5</b></li>
+              <li><span class="uc-key"><svg viewBox="0 0 16 16" aria-hidden="true"><defs><pattern id="lg-hatch" width="4" height="4" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="4" height="4" class="pat-surface"/><line x1="0" y1="0" x2="0" y2="4" class="pat-ink pat-thin"/></pattern></defs><rect width="16" height="16" rx="1" fill="url(#lg-hatch)" class="cell-stroke"/></svg></span>Datasets <b>3</b></li>
+              <li><span class="uc-key"><svg viewBox="0 0 16 16" aria-hidden="true"><defs><pattern id="lg-dots" width="4" height="4" patternUnits="userSpaceOnUse"><rect width="4" height="4" class="pat-subtle"/><circle cx="1.6" cy="1.6" r=".9" class="pat-dot"/></pattern></defs><rect width="16" height="16" rx="1" fill="url(#lg-dots)" class="cell-stroke"/></svg></span>Interviews <b>2</b></li>
+              <li><span class="uc-key"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x=".6" y=".6" width="14.8" height="14.8" rx="1" class="cell-4"/></svg></span>Prior drafts <b>2</b></li>
+            </ul>
+          </div>
+
+          <figcaption id="plate-cap"><span class="cap-no">Plate I</span><span>A page from Briefing note 14 as it sits on the desk: the marked sentence, the two records in its margin, and the twelve claims of the note grouped by the kind of source that carries them.</span></figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- The desk: a working memo with linked markers, margin notes, sources and filters -->
+  <section class="desk" id="desk" aria-labelledby="desk-title">
+    <div class="wrap">
+      <header class="dept">
+        <div class="dept-rule"><span class="dept-no">01</span><span class="dept-name">The desk</span><span class="dept-meta">A working notebook</span></div>
+        <div class="dept-grid">
+          <h2 class="display" id="desk-title">Read the memo, open its sources.</h2>
+          <p class="dept-lead">Pick a marker in the text, a note in the margin, or a record in the source list. All three stay in step by mouse, touch or arrow keys. Unlink a source and its claim is flagged until you link it again.</p>
+        </div>
+      </header>
+
+      <div class="desk-panel">
+        <article class="doc" aria-labelledby="doc-title">
+          <div class="doc-run">
+            <span>Briefing note 14</span>
+            <span>Working draft, 12 February 2026</span>
+            <span>Fol. 1</span>
+          </div>
+          <h3 class="doc-title" id="doc-title">Short-term lets and the local housing supply</h3>
+          <p class="doc-stand">Prepared for the Housing and Planning Board. Working draft, not for circulation.</p>
+          <div class="doc-grid">
+            <div class="doc-body">
+              <p>The board asked for a short account of how short-term letting has changed housing supply in the ward since 2022, using documents already published and interviews gathered over the autumn.</p>
+              <p><strong>Registrations.</strong> <span class="cited" data-cite="1">Short-term let registrations in the ward rose by 214 between 2022 and 2025, while the number of homes available for long-term letting fell over the same period.<button class="marker" type="button" data-note="1" aria-pressed="true" tabindex="0" aria-label="Annotation 1: Council Housing Committee, Agenda paper 4 (2025)"><span>1</span></button></span><span class="claim-flag" data-flag="1" hidden>No source linked</span> <span class="cited" data-cite="2">The register counts lets advertised for 90 nights or more in a calendar year, so shorter stays sit outside the ward totals.<button class="marker" type="button" data-note="2" aria-pressed="false" tabindex="-1" aria-label="Annotation 2: Valuation Office Agency, Council Tax stock data, 2024–25"><span>2</span></button></span><span class="claim-flag" data-flag="2" hidden>No source linked</span></p>
+              <p><strong>Tenants.</strong> <span class="cited" data-cite="3">Advice services report that tenants often learn a flat is being let nightly from a neighbour rather than the landlord, which makes formal complaints rare.<button class="marker" type="button" data-note="3" aria-pressed="false" tabindex="-1" aria-label="Annotation 3: Interview H-04, housing advice officer"><span>3</span></button></span><span class="claim-flag" data-flag="3" hidden>No source linked</span></p>
+              <p><strong>Planning.</strong> <span class="cited" data-cite="4">The Planning Inspectorate has refused a change of use where it would materially reduce the homes available for long-term letting in the area.<button class="marker" type="button" data-note="4" aria-pressed="false" tabindex="-1" aria-label="Annotation 4: Planning Inspectorate, appeal decision, 2025"><span>4</span></button></span><span class="claim-flag" data-flag="4" hidden>No source linked</span> Each decision turns on the evidence for the individual property.</p>
+              <p><strong>Next step.</strong> The board is asked to note the figures and agree a short list of streets for a wider survey, to be reported in June.</p>
+            </div>
+
+            <aside class="margin-rail" aria-label="Margin notes for this memo">
+              <p class="rail-head">In the margin</p>
+              <div class="rail-list">
+                <button class="mnote" type="button" data-note="1" data-type="primary" aria-pressed="true" tabindex="0">
+                  <span class="mnote-num" aria-hidden="true">1</span>
+                  <span><span class="mnote-title">Council Housing Committee, Agenda paper 4 (2025)</span><span class="mnote-meta">Primary document, p. 3, §2.1</span></span>
+                </button>
+                <button class="mnote" type="button" data-note="2" data-type="dataset" aria-pressed="false" tabindex="-1">
+                  <span class="mnote-num" aria-hidden="true">2</span>
+                  <span><span class="mnote-title">Valuation Office Agency, Council Tax stock data, 2024–25</span><span class="mnote-meta">Dataset, table 3.3</span></span>
+                </button>
+                <button class="mnote" type="button" data-note="3" data-type="interview" aria-pressed="false" tabindex="-1">
+                  <span class="mnote-num" aria-hidden="true">3</span>
+                  <span><span class="mnote-title">Interview H-04, housing advice officer</span><span class="mnote-meta">Interview, transcript p. 6</span></span>
+                </button>
+                <button class="mnote" type="button" data-note="4" data-type="primary" aria-pressed="false" tabindex="-1">
+                  <span class="mnote-num" aria-hidden="true">4</span>
+                  <span><span class="mnote-title">Planning Inspectorate, appeal decision (2025)</span><span class="mnote-meta">Primary document, para 18</span></span>
+                </button>
+              </div>
+              <p class="rail-hint">Each note is bound to its sentence. Choose one to open the full record.</p>
+              <div class="co-readers">
+                <p class="co-head">Co-readers on this draft</p>
+                <div class="co-list">
+                  <span class="co-person"><span class="pfp pfp--sm" aria-hidden="true"><svg viewBox="0 0 48 48" focusable="false"><rect width="48" height="48" class="pt-bg"/><path d="M7 48c1-9 7-14 17-14s16 5 17 14z" class="pt-coat-b"/><path d="M20 28h8v8h-8z" class="pt-skin-c"/><path d="M13 23c0-9 4-14.5 11-14.5S35 14 35 23c0 4-1 7-3 10l-2.6-9c-1.2 1.6-3 2.6-5.4 2.6s-4.2-1-5.4-2.6L16 33c-2-3-3-6-3-10z" class="pt-hair-b"/><path d="M16.5 22.5c0-6 3.4-10 7.5-10s7.5 4 7.5 10c0 5.4-3.2 9-7.5 9s-7.5-3.6-7.5-9z" class="pt-skin-c"/><path d="M18 22c0-6.5 3-11 6-11s6 4.5 6 11c-1.4-3.2-3.4-5-6-5s-4.6 1.8-6 5z" class="pt-hair-b"/><path d="M19.5 21.5h3.4M25.1 21.5h3.4" class="pt-brow"/><circle cx="21.2" cy="23.6" r=".9" class="pt-dot"/><circle cx="26.8" cy="23.6" r=".9" class="pt-dot"/><path d="M24 24v2.6M22 29c1.2.8 2.8.8 4 0" class="pt-line"/></svg></span>L. Ferreira</span>
+                  <span class="co-person"><span class="pfp pfp--sm" aria-hidden="true"><svg viewBox="0 0 48 48" focusable="false"><rect width="48" height="48" class="pt-bg"/><path d="M7 48c1-9 7-14 17-14s16 5 17 14z" class="pt-coat-c"/><path d="M20 28h8v8h-8z" class="pt-skin-b"/><path d="M14.5 21c0-7.5 4-12 10.5-12 5.5 0 9.5 4.5 9.5 12 0 6.5-4.2 10.5-9.5 10.5S14.5 27.5 14.5 21z" class="pt-skin-b"/><path d="M14.5 20.5c0-7.5 4.2-12 9.5-12s9.5 4.5 9.5 12c-1.4-3.4-4.2-5.2-9.5-5.2s-8.1 1.8-9.5 5.2z" class="pt-hair-a"/><path d="M19 20.5h4M25 20.5h4" class="pt-brow"/><circle cx="21" cy="23" r="1" class="pt-dot"/><circle cx="27" cy="23" r="1" class="pt-dot"/><path d="M24 23.5v3M21.6 29.4c1.4.9 3.4.9 4.8 0" class="pt-line"/></svg></span>T. Okafor</span>
+                </div>
+              </div>
+            </aside>
+          </div>
+        </article>
+
+        <div class="sources" role="group" aria-label="Sources for the sample memo">
+          <div class="sources-head">
+            <div class="sources-title-row"><h3 class="sources-title">Sources</h3><span class="sources-count" id="source-count">4 entries</span></div>
+            <div class="filters" role="group" aria-label="Filter sources by type">
+              <button class="filter" type="button" data-filter="all" aria-pressed="true" tabindex="0">All <span class="fcount">4</span></button>
+              <button class="filter" type="button" data-filter="primary" aria-pressed="false" tabindex="-1">Primary <span class="fcount">2</span></button>
+              <button class="filter" type="button" data-filter="dataset" aria-pressed="false" tabindex="-1">Dataset <span class="fcount">1</span></button>
+              <button class="filter" type="button" data-filter="interview" aria-pressed="false" tabindex="-1">Interview <span class="fcount">1</span></button>
+            </div>
+            <div class="search-row">
+              <label class="search-label" for="source-search">Find a source</label>
+              <input class="search-input" id="source-search" type="search" inputmode="search" autocomplete="off" spellcheck="false" placeholder="Title, author or locator">
+            </div>
+            <div class="clear-slot"><button class="clear-all" id="clear-all" type="button" hidden>Clear all filters</button></div>
+          </div>
+
+          <ul class="note-list">
+            <li data-note="1" data-type="primary">
+              <button class="note-btn" type="button" data-note="1" aria-pressed="true" tabindex="0">
+                <span class="note-num" aria-hidden="true">1</span>
+                <span><span class="note-src-title">Council Housing Committee, Agenda paper 4 (2025)</span><span class="note-meta">Primary document, p. 3, §2.1</span></span>
+                <svg class="note-arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5"/></svg>
+              </button>
+            </li>
+            <li data-note="2" data-type="dataset">
+              <button class="note-btn" type="button" data-note="2" aria-pressed="false" tabindex="-1">
+                <span class="note-num" aria-hidden="true">2</span>
+                <span><span class="note-src-title">Valuation Office Agency, Council Tax stock data, 2024–25</span><span class="note-meta">Dataset, table 3.3</span></span>
+                <svg class="note-arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5"/></svg>
+              </button>
+            </li>
+            <li data-note="3" data-type="interview">
+              <button class="note-btn" type="button" data-note="3" aria-pressed="false" tabindex="-1">
+                <span class="note-num" aria-hidden="true">3</span>
+                <span><span class="note-src-title">Interview H-04, housing advice officer</span><span class="note-meta">Interview, transcript p. 6</span></span>
+                <svg class="note-arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5"/></svg>
+              </button>
+            </li>
+            <li data-note="4" data-type="primary">
+              <button class="note-btn" type="button" data-note="4" aria-pressed="false" tabindex="-1">
+                <span class="note-num" aria-hidden="true">4</span>
+                <span><span class="note-src-title">Planning Inspectorate, appeal decision (2025)</span><span class="note-meta">Primary document, para 18</span></span>
+                <svg class="note-arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5"/></svg>
+              </button>
+            </li>
+          </ul>
+
+          <div class="source-empty" id="source-empty" hidden>
+            <p class="empty-title">No sources match.</p>
+            <p class="empty-text" id="empty-text">Try a shorter word, or clear all filters to see all 4 entries.</p>
+            <button class="copy-btn" id="empty-clear" type="button">Clear all filters</button>
+          </div>
+
+          <div class="note-detail">
+            <p class="detail-status" id="detail-status" role="status" hidden></p>
+            <div class="detail" data-detail="1">
+              <div class="detail-top"><span class="detail-tag">Primary document</span><span class="detail-cite">Cited at 1</span></div>
+              <p class="detail-title">Council Housing Committee, Agenda paper 4 (2025)</p>
+              <p class="detail-loc">p. 3, §2.1, “Short-term lets and the ward register”</p>
+              <blockquote class="detail-quote">“The public register recorded 214 new short-term let entries in the ward between 1 April 2022 and 31 March 2025.”</blockquote>
+              <div class="detail-foot">
+                <p class="detail-check"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8.5 6.5 12 13 4.5"/></svg>Quotation checked against this passage, 12 February 2026.</p>
+                <div class="detail-actions">
+                  <button class="copy-btn" type="button">Copy citation</button>
+                  <button class="link-btn" type="button" data-link="1">Unlink source</button>
+                </div>
+              </div>
+              <p class="sr detail-src">Council Housing Committee. “Agenda paper 4 (2025).” Housing and Planning Board, p. 3, §2.1.</p>
+            </div>
+            <div class="detail" data-detail="2" hidden>
+              <div class="detail-top"><span class="detail-tag">Dataset</span><span class="detail-cite">Cited at 2</span></div>
+              <p class="detail-title">Valuation Office Agency, Council Tax stock data, 2024–25</p>
+              <p class="detail-loc">Table 3.3, notes to the ward totals</p>
+              <blockquote class="detail-quote">“Counts cover dwellings let for 90 nights or more in the financial year. Stays of one or two nights are outside the ward totals.”</blockquote>
+              <div class="detail-foot">
+                <p class="detail-check"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8.5 6.5 12 13 4.5"/></svg>Quotation checked against this passage, 12 February 2026.</p>
+                <div class="detail-actions">
+                  <button class="copy-btn" type="button">Copy citation</button>
+                  <button class="link-btn" type="button" data-link="2">Unlink source</button>
+                </div>
+              </div>
+              <p class="sr detail-src">Valuation Office Agency. Council Tax stock data, 2024–25. Table 3.3, notes to the ward totals.</p>
+            </div>
+            <div class="detail" data-detail="3" hidden>
+              <div class="detail-top"><span class="detail-tag">Interview</span><span class="detail-cite">Cited at 3</span></div>
+              <p class="detail-title">Interview H-04, housing advice officer</p>
+              <p class="detail-loc">Recorded 11 November 2025; transcript p. 6, lines 14–19</p>
+              <blockquote class="detail-quote">“Tenants usually find out from a neighbour that the flat is being let nightly. By then they are reluctant to complain, because they fear they will not be believed.”</blockquote>
+              <div class="detail-foot">
+                <p class="detail-check"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8.5 6.5 12 13 4.5"/></svg>Quotation checked against this passage, 12 February 2026.</p>
+                <div class="detail-actions">
+                  <button class="copy-btn" type="button">Copy citation</button>
+                  <button class="link-btn" type="button" data-link="3">Unlink source</button>
+                </div>
+              </div>
+              <p class="sr detail-src">Interview H-04, housing advice officer. Recorded 11 November 2025. Transcript p. 6, lines 14–19.</p>
+            </div>
+            <div class="detail" data-detail="4" hidden>
+              <div class="detail-top"><span class="detail-tag">Primary document</span><span class="detail-cite">Cited at 4</span></div>
+              <p class="detail-title">Planning Inspectorate, appeal decision (2025)</p>
+              <p class="detail-loc">Para 18, change of use, short-term letting</p>
+              <blockquote class="detail-quote">“A change of use may be refused where it would materially reduce the stock of homes available for letting on long-term tenancies in the area.”</blockquote>
+              <div class="detail-foot">
+                <p class="detail-check"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8.5 6.5 12 13 4.5"/></svg>Quotation checked against this passage, 12 February 2026.</p>
+                <div class="detail-actions">
+                  <button class="copy-btn" type="button">Copy citation</button>
+                  <button class="link-btn" type="button" data-link="4">Unlink source</button>
+                </div>
+              </div>
+              <p class="sr detail-src">Planning Inspectorate. Appeal decision (2025). Para 18, change of use, short-term letting.</p>
+            </div>
+          </div>
+          <div class="export" aria-labelledby="export-title">
+            <p class="export-title" id="export-title">Export the source trail</p>
+            <div class="export-row">
+              <div class="select-wrap">
+                <label class="sr" for="cite-style">Citation style</label>
+                <select class="select" id="cite-style">
+                  <option value="apa" selected>APA 7</option>
+                  <option value="chicago">Chicago 17</option>
+                  <option value="bibtex">BibTeX</option>
+                  <option value="ris">RIS</option>
+                </select>
+                <svg class="select-chevron" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6.5 8 10.5l4-4"/></svg>
+              </div>
+              <button class="btn btn--sm export-btn" id="export-btn" type="button">Build export</button>
+            </div>
+            <p class="export-help">Builds all 4 sources with their locators and quoted passages. Filters do not change the export.</p>
+            <div class="export-stage">
+              <div class="export-progress" id="export-progress" hidden>
+                <p class="export-step" id="export-step">Step 1 of 3: Collecting 4 source records</p>
+                <div class="export-bar" aria-hidden="true"><span id="export-bar-fill"></span></div>
+              </div>
+              <div class="export-out" id="export-out" hidden>
+                <div class="export-out-head"><span id="export-out-label">APA 7, 4 sources</span><button class="copy-btn" id="copy-export" type="button">Copy all</button></div>
+                <pre class="export-pre" id="export-pre" tabindex="0" aria-label="Citation export preview"></pre>
+                <p class="export-help" id="export-next">Next step: paste the list into the draft’s references section, or change the style and build again.</p>
+              </div>
+            </div>
+            <p class="sr" id="export-status" role="status" aria-live="polite"></p>
+          </div>
+          <p class="sr" id="desk-status" role="status" aria-live="polite"></p>
+          <p class="sr" id="copy-status" role="status" aria-live="polite"></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Method: dark ink spread with worked citation -->
+  <section class="method ink-band" id="method" aria-labelledby="method-title">
+    <div class="wrap">
+      <header class="dept dept--ink">
+        <div class="dept-rule"><span class="dept-no">02</span><span class="dept-name">Method</span><span class="dept-meta">From margin to citation</span></div>
+        <div class="dept-grid">
+          <h2 class="display display--ink" id="method-title">From a margin note to a citation.</h2>
+          <p class="method-lead">Three habits turn a marked-up PDF into a draft that can be checked line by line.</p>
+        </div>
+      </header>
+
+      <div class="method-grid">
+        <ol class="steps">
+          <li>
+            <span class="step-no" aria-hidden="true">01</span>
+            <div>
+              <h3>Annotate the passage, not the page.</h3>
+              <p>Mark a sentence in a PDF or a run of lines in a transcript. Every annotation keeps its locator, such as page 3, §2.1 or lines 14–19, so a reader can find the same words again.</p>
+            </div>
+          </li>
+          <li>
+            <span class="step-no" aria-hidden="true">02</span>
+            <div>
+              <h3>Link the claim before it leaves the draft.</h3>
+              <p>Place a marker after a claim and choose a source record. The marker carries the author, date, locator and quoted passage. Remove a source and its claims are flagged as unsupported.</p>
+            </div>
+          </li>
+          <li>
+            <span class="step-no" aria-hidden="true">03</span>
+            <div>
+              <h3>Share the reading, keep the trail.</h3>
+              <p>Invite co-readers to a notebook. Margin comments sit beside the claim they discuss, and an exported draft arrives with its source list already attached.</p>
+            </div>
+          </li>
+        </ol>
+
+        <figure class="worked" data-reveal>
+          <p class="worked-label"><span>Worked example</span><span>Briefing note 14, marker 1</span></p>
+          <div class="worked-quote">
+            <span class="wq-mark" aria-hidden="true">“</span>
+            <blockquote>Short-term let registrations in the ward rose by 214 between 2022 and 2025, while the number of homes available for long-term letting fell over the same period.<sup>1</sup></blockquote>
+          </div>
+          <div class="worked-foot">
+            <span class="fn-num" aria-hidden="true">1</span>
+            <p>Council Housing Committee, Agenda paper 4 (2025), p. 3, §2.1. Primary document; register total at 31 March 2025.</p>
+          </div>
+          <ol class="trail" aria-label="The trail from passage to citation: passage marked, claim linked, citation set">
+            <li>Passage marked</li>
+            <li>Claim linked</li>
+            <li>Citation set</li>
+          </ol>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- Ledger: subscription as a ruled accounts book -->
+  <section class="ledger" id="ledger" aria-labelledby="ledger-title">
+    <div class="wrap">
+      <header class="dept">
+        <div class="dept-rule"><span class="dept-no">03</span><span class="dept-name">The ledger</span><span class="dept-meta">Readings and terms</span></div>
+        <div class="dept-grid">
+          <h2 class="display" id="ledger-title">Plans kept like a ledger.</h2>
+          <div class="ledger-side">
+            <p class="dept-lead">Start free with a private notebook. Move to a shared reading list when a colleague needs to follow the same sources. Every entry is billed plainly, and the source trail leaves with the notebook if you do.</p>
+            <div class="billing" role="group" aria-label="Billing period">
+              <button class="bill-opt" type="button" data-bill="monthly" aria-pressed="true" tabindex="0">Monthly</button>
+              <button class="bill-opt" type="button" data-bill="yearly" aria-pressed="false" tabindex="-1">Yearly, two months free</button>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <div class="ledger-book">
+        <div class="ledger-head" aria-hidden="true"><span>Entry</span><span>Who it is for</span><span>What the notebook keeps</span><span>Terms</span></div>
+        <ul class="ledger-rows">
+          <li class="lrow">
+            <div class="l-entry">
+              <span class="l-no" aria-hidden="true">01</span>
+              <div><h3>Reader</h3><p class="l-ref">Ref. M-001</p></div>
+            </div>
+            <p class="l-for">One researcher keeping a private notebook.</p>
+            <p class="l-inc">Three active notebooks, unlimited annotations, PDF and transcript import, and citation export in four styles.</p>
+            <div class="l-terms">
+              <p class="l-price">Free</p>
+              <p class="l-per">No card, no expiry.</p>
+            </div>
+          </li>
+          <li class="lrow">
+            <div class="l-entry">
+              <span class="l-no" aria-hidden="true">02</span>
+              <div><h3>Research group</h3><p class="l-ref">Ref. M-002</p></div>
+            </div>
+            <p class="l-for">A small team sharing one reading list.</p>
+            <p class="l-inc">Everything in Reader, shared notebooks, margin comments, claim-to-source links across members, and 30&nbsp;GB of source files.</p>
+            <div class="l-terms">
+              <p class="l-price"><span class="price-num" data-monthly="$12" data-yearly="$10">$12</span></p>
+              <p class="l-per price-per" data-monthly="per member, billed monthly" data-yearly="per member, billed yearly">per member, billed monthly</p>
+            </div>
+          </li>
+          <li class="lrow">
+            <div class="l-entry">
+              <span class="l-no" aria-hidden="true">03</span>
+              <div><h3>Archive</h3><p class="l-ref">Ref. M-003</p></div>
+            </div>
+            <p class="l-for">Libraries, departments and review teams.</p>
+            <p class="l-inc">Everything in Research group, read-only archive seats, custom citation styles, and a signed export of the full source trail.</p>
+            <div class="l-terms">
+              <p class="l-price"><span class="price-num" data-monthly="$24" data-yearly="$20">$24</span></p>
+              <p class="l-per price-per" data-monthly="per member, billed monthly" data-yearly="per member, billed yearly">per member, billed monthly</p>
+            </div>
+          </li>
+        </ul>
+      </div>
+
+      <p class="ledger-note">Every plan keeps the source trail with the notebook and exports citations in Chicago, APA, BibTeX or RIS. Prices shown are illustrative for this demo.</p>
+      <p class="sr" id="ledger-status" role="status" aria-live="polite"></p>
+    </div>
+  </section>
+
+  <!-- Closing spread -->
+  <section class="closing" id="start" aria-labelledby="closing-title">
+    <div class="wrap closing-grid">
+      <div class="closing-copy">
+        <p class="closing-kicker">Marginalia, Vol. IV</p>
+        <h2 id="closing-title">Keep the source beside the sentence.</h2>
+        <p class="closing-lead">Bring one draft and its sources into a notebook. Annotations, links and reading notes stay attached from the first read to the final citation.</p>
+        <form class="start-form" id="start-form" novalidate>
+          <label class="start-label" for="start-email">Work email</label>
+          <div class="start-row">
+            <input class="start-input" id="start-email" name="email" type="email" inputmode="email" autocomplete="email" enterkeyhint="send" required placeholder="name@organisation.org" aria-describedby="start-help start-consent start-error">
+            <button class="btn btn--paper start-btn" type="submit">Start a notebook</button>
+          </div>
+          <p class="start-help" id="start-help">We’ll send a one-time sign-in link to this address. No card, and no one else can open the notebook until you invite them.</p>
+          <p class="start-consent" id="start-consent">By continuing you agree to our <a href="#legal" data-legal="terms">Terms</a> and <a href="#legal" data-legal="privacy">Privacy Policy</a>.</p>
+          <p class="start-error" id="start-error" role="alert" hidden></p>
+          <div class="start-done" id="start-done" role="status" hidden>
+            <p>Check your inbox. We sent a sign-in link to <strong id="start-sent"></strong>; it expires in 15 minutes.</p>
+            <button class="closing-link" id="start-reset" type="button">Use a different address</button>
+          </div>
+        </form>
+        <div class="closing-actions">
+          <a class="closing-link" href="#ledger">Compare the plans</a>
+          <a class="closing-link" href="#method">Re-read the method</a>
+        </div>
+      </div>
+
+      <figure class="bookplate">
+        <svg class="bp-svg" viewBox="0 0 360 296" role="img" aria-labelledby="bp-title">
+          <title id="bp-title">Marginalia bookplate: an open folio with a numbered margin note and its leader line.</title>
+          <rect x="10" y="10" width="340" height="276" class="bp-line"/>
+          <rect x="19" y="19" width="322" height="258" class="bp-thin"/>
+          <text x="180" y="52" text-anchor="middle" class="bp-cap">Ex Libris</text>
+          <text x="180" y="94" text-anchor="middle" class="bp-name">Marginalia</text>
+          <text x="180" y="116" text-anchor="middle" class="bp-sub">Research notebooks, kept in order</text>
+          <path d="M114 130h54M192 130h54" class="bp-rule"/>
+          <path d="M180 124l6 6-6 6-6-6z" class="bp-diamond"/>
+          <path d="M180 148C160 139 130 137 100 141v63c30-4 60-2 80 7z" class="bp-line"/>
+          <path d="M180 148c20-9 50-11 80-7v63c-30-4-60-2-80 7z" class="bp-line"/>
+          <path d="M180 148v63" class="bp-line"/>
+          <path d="M112 159h52M112 168h52M112 177h38M112 186h52M112 195h46M112 204h30" class="bp-soft"/>
+          <path d="M196 159h52M196 168h26M196 177h52M196 186h52M196 195h44M196 204h34" class="bp-soft"/>
+          <path d="M196 168h26" class="bp-accent"/>
+          <path d="M228 168h9" class="bp-rule"/>
+          <circle cx="244" cy="168" r="7" class="bp-circle"/>
+          <text x="244" y="172" text-anchor="middle" class="bp-num">1</text>
+          <path d="M140 246h32M188 246h32" class="bp-rule"/>
+          <path d="M180 240l6 6-6 6-6-6z" class="bp-diamond"/>
+          <text x="180" y="268" text-anchor="middle" class="bp-sub">Claims keep their sources.</text>
+        </svg>
+      </figure>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <div class="foot-top">
+      <a class="foot-brand" href="#top" aria-label="Marginalia, back to top">
+        <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="2.5" y="1.5" width="15" height="17" rx="1"/><path d="M6.5 1.5v17M9.5 6h5M9.5 10h5M9.5 14h3.5"/></svg>
+        Marginalia
+      </a>
+      <p class="foot-note">Illustrative demo for the product-ui design exemplar. Marginalia and its sample briefing note, sources, interviews, people and prices are invented.</p>
+      <nav class="foot-links" aria-label="Footer">
+        <a href="#method">Method</a>
+        <a href="#desk">The desk</a>
+        <a href="#ledger">Ledger</a>
+        <a href="#top">Back to top</a>
+      </nav>
+    </div>
+    <div class="foot-colophon">
+      <span>Vol. IV, No. 14</span>
+      <svg class="orn" viewBox="0 0 72 12" aria-hidden="true"><path d="M0 6h28M44 6h28" class="orn-line"/><path d="M36 1.5 40.5 6 36 10.5 31.5 6Z" class="orn-fill"/></svg>
+      <span>End of issue</span>
+    </div>
+  </div>
+</footer>
+
+<div class="toast" id="undo-toast" role="status" aria-live="polite" hidden>
+  <p class="toast-text" id="toast-text"></p>
+  <button class="toast-undo" id="toast-undo" type="button">Undo</button>
+</div>
+
+<dialog class="legal-dialog" id="legal" aria-labelledby="legal-title">
+  <div class="legal-head">
+    <h2 id="legal-title">Terms and privacy</h2>
+    <button class="legal-close" type="button" data-close-legal>Close</button>
+  </div>
+  <div class="legal-body">
+    <h3>Terms, demo only</h3>
+    <p>Marginalia on this page is an illustrative demo. Starting a notebook here sends no email, creates no account and charges no card. In the product, these terms would cover your notebook, its sources and the shared reading list.</p>
+    <h3>Privacy, demo only</h3>
+    <p>The address you enter stays in this browser tab. This page makes no request with it and stores nothing after you close the tab.</p>
+  </div>
+</dialog>
+
+<script>
+(function () {
+  var d = document;
+
+  /* Sticky header: a hairline appears only once the page has scrolled */
+  var head = d.querySelector('.site-head');
+  var headTick = false;
+  function paintHead() {
+    headTick = false;
+    if (!head) return;
+    var y = window.pageYOffset || d.documentElement.scrollTop || 0;
+    head.classList.toggle('is-stuck', y > 3);
+  }
+  function onHeadScroll() {
+    if (!headTick) { headTick = true; window.requestAnimationFrame(paintHead); }
+  }
+  window.addEventListener('scroll', onHeadScroll, {passive: true});
+  window.addEventListener('resize', onHeadScroll);
+  paintHead();
+
+  /* One scroll reveal: the worked citation plate */
+  var reveals = Array.prototype.slice.call(d.querySelectorAll('[data-reveal]'));
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (reveals.length && 'IntersectionObserver' in window && !reduce) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (en.isIntersecting) { en.target.classList.add('is-in'); io.unobserve(en.target); }
+      });
+    }, {threshold: 0.18});
+    reveals.forEach(function (el) { io.observe(el); });
+  } else {
+    reveals.forEach(function (el) { el.classList.add('is-in'); });
+  }
+
+  /* The desk: linked markers, margin notes, sources, filters, search, export and unlink with undo */
+  var desk = d.getElementById('desk');
+  if (desk) {
+    var markers = Array.prototype.slice.call(desk.querySelectorAll('.marker'));
+    var mnotes = Array.prototype.slice.call(desk.querySelectorAll('.mnote'));
+    var noteBtns = Array.prototype.slice.call(desk.querySelectorAll('.note-btn'));
+    var filters = Array.prototype.slice.call(desk.querySelectorAll('.filter'));
+    var details = Array.prototype.slice.call(desk.querySelectorAll('.detail'));
+    var cites = Array.prototype.slice.call(desk.querySelectorAll('.cited'));
+    var flags = Array.prototype.slice.call(desk.querySelectorAll('.claim-flag'));
+    var linkBtns = Array.prototype.slice.call(desk.querySelectorAll('.link-btn'));
+    var status = d.getElementById('desk-status');
+    var copyStatus = d.getElementById('copy-status');
+    var countEl = d.getElementById('source-count');
+    var searchInput = d.getElementById('source-search');
+    var clearAllBtn = d.getElementById('clear-all');
+    var emptyClearBtn = d.getElementById('empty-clear');
+    var sourceEmpty = d.getElementById('source-empty');
+    var emptyText = d.getElementById('empty-text');
+    var noteList = desk.querySelector('.note-list');
+    var noteDetail = desk.querySelector('.note-detail');
+    var detailStatus = d.getElementById('detail-status');
+    var detailCites = Array.prototype.slice.call(desk.querySelectorAll('.detail-cite'));
+    var exportBtn = d.getElementById('export-btn');
+    var exportStyle = d.getElementById('cite-style');
+    var exportProgress = d.getElementById('export-progress');
+    var exportStep = d.getElementById('export-step');
+    var exportBarFill = d.getElementById('export-bar-fill');
+    var exportOut = d.getElementById('export-out');
+    var exportOutLabel = d.getElementById('export-out-label');
+    var exportPre = d.getElementById('export-pre');
+    var exportStatus = d.getElementById('export-status');
+    var copyExportBtn = d.getElementById('copy-export');
+    var toast = d.getElementById('undo-toast');
+    var toastText = d.getElementById('toast-text');
+    var toastUndo = d.getElementById('toast-undo');
+    var current = '1';
+    var currentFilter = 'all';
+    var query = '';
+    var unlinked = {};
+    var unlinkStack = [];
+    var toastTimer = null;
+    var buildingExport = false;
+
+    function rowFor(id) {
+      for (var i = 0; i < noteBtns.length; i++) {
+        if (noteBtns[i].getAttribute('data-note') === id) return noteBtns[i].parentNode;
+      }
+      return null;
+    }
+    function btnFor(id) {
+      for (var i = 0; i < noteBtns.length; i++) {
+        if (noteBtns[i].getAttribute('data-note') === id) return noteBtns[i];
+      }
+      return null;
+    }
+    function announce(msg) { if (status) status.textContent = msg; }
+    function isUnlinked(id) { return unlinked[id] === true; }
+    function rowMatches(b) {
+      var row = b.parentNode;
+      var okType = currentFilter === 'all' || row.getAttribute('data-type') === currentFilter;
+      if (!okType) return false;
+      if (!query) return true;
+      return b.textContent.toLowerCase().indexOf(query) > -1;
+    }
+    function visibleBtns() { return noteBtns.filter(rowMatches); }
+
+    function paint() {
+      var visible = visibleBtns();
+      var visIds = visible.map(function (b) { return b.getAttribute('data-note'); });
+      var hasVisible = visible.length > 0;
+      if (hasVisible && visIds.indexOf(current) < 0) current = visIds[0];
+
+      markers.forEach(function (m) {
+        var id = m.getAttribute('data-note');
+        var off = isUnlinked(id);
+        m.hidden = off;
+        var on = hasVisible && id === current && !off;
+        m.setAttribute('aria-pressed', on ? 'true' : 'false');
+        m.tabIndex = on ? 0 : -1;
+      });
+      cites.forEach(function (c) {
+        var id = c.getAttribute('data-cite');
+        c.classList.toggle('is-cited', hasVisible && id === current && !isUnlinked(id));
+        c.classList.toggle('is-unsupported', isUnlinked(id));
+      });
+      flags.forEach(function (f) {
+        f.hidden = !isUnlinked(f.getAttribute('data-flag'));
+      });
+      mnotes.forEach(function (n) {
+        var id = n.getAttribute('data-note');
+        var same = currentFilter === 'all' || n.getAttribute('data-type') === currentFilter;
+        var match = !query || n.textContent.toLowerCase().indexOf(query) > -1;
+        var keep = same && match;
+        n.hidden = false;
+        n.classList.toggle('is-off', !keep);
+        var on = hasVisible && keep && id === current;
+        n.setAttribute('aria-pressed', on ? 'true' : 'false');
+        n.tabIndex = on ? 0 : -1;
+      });
+      noteBtns.forEach(function (b) {
+        var li = b.parentNode;
+        var show = rowMatches(b);
+        li.hidden = !show;
+        var on = hasVisible && b.getAttribute('data-note') === current;
+        b.setAttribute('aria-pressed', on ? 'true' : 'false');
+        b.tabIndex = on && show ? 0 : -1;
+      });
+      details.forEach(function (p) {
+        p.hidden = !hasVisible || p.getAttribute('data-detail') !== current;
+      });
+      filters.forEach(function (f) {
+        var on = f.getAttribute('data-filter') === currentFilter;
+        f.setAttribute('aria-pressed', on ? 'true' : 'false');
+        f.tabIndex = on ? 0 : -1;
+      });
+      if (noteList) noteList.hidden = !hasVisible;
+      if (noteDetail) noteDetail.hidden = !hasVisible;
+      if (sourceEmpty) sourceEmpty.hidden = hasVisible;
+      if (emptyText) {
+        var lead = query ? 'No sources match “' + query + '”. ' : 'No sources fit these filters. ';
+        emptyText.textContent = lead + 'Try a shorter word, or clear all filters to see all 4 entries.';
+      }
+      var active = currentFilter !== 'all' || query !== '';
+      if (clearAllBtn) clearAllBtn.hidden = !active || !hasVisible;
+      if (countEl) {
+        countEl.textContent = hasVisible ? (visible.length === 4 ? '4 entries' : visible.length + ' of 4 entries') : 'No entries';
+      }
+      var curUnlinked = isUnlinked(current);
+      if (detailStatus) {
+        detailStatus.hidden = !curUnlinked || !hasVisible;
+        if (curUnlinked && hasVisible) {
+          detailStatus.textContent = 'Source ' + current + ' is not linked to claim ' + current + '. That claim is flagged unsupported until you link it again.';
+        }
+      }
+      linkBtns.forEach(function (b) {
+        var id = b.getAttribute('data-link');
+        b.textContent = isUnlinked(id) ? 'Link to claim ' + id : 'Unlink source';
+      });
+      detailCites.forEach(function (c) {
+        var id = c.closest('.detail').getAttribute('data-detail');
+        c.textContent = isUnlinked(id) ? 'Not linked' : 'Cited at ' + id;
+      });
+    }
+
+    function clearAll(speak, focusTarget) {
+      currentFilter = 'all';
+      query = '';
+      if (searchInput) searchInput.value = '';
+      paint();
+      if (speak) announce('Showing all 4 sources.');
+      if (focusTarget) focusTarget.focus();
+    }
+
+    function select(id, speak) {
+      var row = rowFor(id);
+      if (!row) return;
+      var b0 = btnFor(id);
+      if (b0 && !rowMatches(b0)) {
+        currentFilter = 'all';
+        query = '';
+        if (searchInput) searchInput.value = '';
+      }
+      current = id;
+      paint();
+      if (speak) {
+        var b = btnFor(id);
+        var title = b ? b.querySelector('.note-src-title').textContent : '';
+        announce('Source ' + id + ' selected: ' + title + '.');
+      }
+    }
+
+    function setFilter(type, speak) {
+      currentFilter = type;
+      var visible = visibleBtns();
+      if (visible.length && !rowMatches(btnFor(current))) {
+        current = visible[0].getAttribute('data-note');
+      }
+      paint();
+      if (speak) {
+        var n = visibleBtns().length;
+        announce(type === 'all' ? 'Showing ' + n + ' of 4 sources.' : 'Showing ' + n + ' of 4 sources: ' + type + '.');
+      }
+    }
+
+    function onSearch() {
+      query = searchInput ? searchInput.value.trim().toLowerCase() : '';
+      paint();
+      var n = visibleBtns().length;
+      if (query && n === 0) announce('No sources match ' + query + '. Use Clear all filters to see all 4 entries.');
+      else if (query) announce(n + ' of 4 sources match ' + query + '.');
+    }
+
+    markers.forEach(function (m) {
+      m.addEventListener('click', function () { select(m.getAttribute('data-note'), true); });
+    });
+    mnotes.forEach(function (n) {
+      n.addEventListener('click', function () { select(n.getAttribute('data-note'), true); });
+    });
+    noteBtns.forEach(function (b) {
+      b.addEventListener('click', function () { select(b.getAttribute('data-note'), true); });
+    });
+    filters.forEach(function (f) {
+      f.addEventListener('click', function () { setFilter(f.getAttribute('data-filter'), true); });
+    });
+    if (searchInput) searchInput.addEventListener('input', onSearch);
+    if (clearAllBtn) clearAllBtn.addEventListener('click', function () { clearAll(true, filters[0] || searchInput); });
+    if (emptyClearBtn) emptyClearBtn.addEventListener('click', function () { clearAll(true, searchInput); });
+
+    /* Hover linking (fine pointers only) */
+    function hoverable() {
+      return !!window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+    }
+    function hoverLink(id, on) {
+      markers.forEach(function (m) { m.classList.toggle('is-hov', on && m.getAttribute('data-note') === id); });
+      mnotes.forEach(function (n) { n.classList.toggle('is-hov', on && n.getAttribute('data-note') === id); });
+      noteBtns.forEach(function (b) { b.classList.toggle('is-hov', on && b.getAttribute('data-note') === id); });
+      cites.forEach(function (c) { c.classList.toggle('is-hov', on && c.getAttribute('data-cite') === id); });
+    }
+    function bindHover(list) {
+      list.forEach(function (el) {
+        el.addEventListener('mouseenter', function () {
+          if (hoverable()) hoverLink(el.getAttribute('data-note'), true);
+        });
+        el.addEventListener('mouseleave', function () {
+          if (hoverable()) hoverLink(el.getAttribute('data-note'), false);
+        });
+      });
+    }
+    bindHover(markers);
+    bindHover(mnotes);
+    bindHover(noteBtns);
+
+    /* Roving keyboard focus within each linked group */
+    desk.addEventListener('keydown', function (e) {
+      var a = d.activeElement;
+      if (!a) return;
+      var list = null;
+      var kind = 'note';
+      if (markers.indexOf(a) > -1) {
+        list = markers.filter(function (m) { return !m.hidden; });
+      } else if (mnotes.indexOf(a) > -1) {
+        list = mnotes.filter(function (n) { return !n.hidden && !n.classList.contains('is-off'); });
+      } else if (noteBtns.indexOf(a) > -1) {
+        list = noteBtns.filter(function (b) { return !b.parentNode.hidden; });
+      } else if (filters.indexOf(a) > -1) {
+        list = filters;
+        kind = 'filter';
+      }
+      if (!list || !list.length) return;
+      var i = list.indexOf(a);
+      if (i < 0) return;
+      var n = i;
+      if (e.key === 'ArrowRight' || e.key === 'ArrowDown') n = (i + 1) % list.length;
+      else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') n = (i - 1 + list.length) % list.length;
+      else if (e.key === 'Home') n = 0;
+      else if (e.key === 'End') n = list.length - 1;
+      else return;
+      e.preventDefault();
+      var target = list[n];
+      target.focus();
+      if (kind === 'filter') setFilter(target.getAttribute('data-filter'), true);
+      else select(target.getAttribute('data-note'), true);
+    });
+
+    /* Copy citation for the open record */
+    var copyTimer = null;
+    var lastCopyBtn = null;
+    function currentCitation() {
+      var cur = desk.querySelector('.detail:not([hidden]) .detail-src');
+      return cur ? cur.textContent.trim() : '';
+    }
+    function resetCopy() {
+      if (lastCopyBtn) {
+        lastCopyBtn.textContent = 'Copy citation';
+        lastCopyBtn.removeAttribute('data-copied');
+        lastCopyBtn = null;
+      }
+      clearTimeout(copyTimer);
+      copyTimer = null;
+    }
+    function copied(btn) {
+      resetCopy();
+      lastCopyBtn = btn;
+      btn.textContent = 'Copied';
+      btn.setAttribute('data-copied', 'true');
+      if (copyStatus) copyStatus.textContent = 'Citation copied to the clipboard. Paste it after the claim in your draft.';
+      copyTimer = setTimeout(resetCopy, 1500);
+    }
+    function fallbackCopy(text, btn) {
+      try {
+        var ta = d.createElement('textarea');
+        ta.value = text;
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed';
+        ta.style.left = '-9999px';
+        d.body.appendChild(ta);
+        ta.select();
+        var ok = d.execCommand('copy');
+        d.body.removeChild(ta);
+        if (ok) copied(btn);
+      } catch (err) { /* leave the label unchanged */ }
+    }
+    function copyText(text, btn) {
+      function fail() { fallbackCopy(text, btn); }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(function () { copied(btn); }, fail);
+      } else {
+        fail();
+      }
+    }
+
+    /* Unlink a source from its claim: visible flag, local next step, undo toast */
+    function updateToast() {
+      if (!toast || !toastText) return;
+      clearTimeout(toastTimer);
+      toastTimer = null;
+      if (!unlinkStack.length) { toast.hidden = true; return; }
+      var id = unlinkStack[unlinkStack.length - 1];
+      toastText.textContent = 'Source ' + id + ' unlinked. Claim ' + id + ' is flagged unsupported until you link it again.';
+      toast.hidden = false;
+      toastTimer = setTimeout(function () {
+        unlinkStack = [];
+        toast.hidden = true;
+      }, 6000);
+    }
+    function toggleLink(id) {
+      unlinked[id] = !unlinked[id];
+      if (unlinked[id]) {
+        unlinkStack = unlinkStack.filter(function (x) { return x !== id; });
+        unlinkStack.push(id);
+        announce('Source ' + id + ' unlinked from claim ' + id + '. Use Undo in the notice or Link to claim ' + id + ' in the source record.');
+      } else {
+        unlinkStack = unlinkStack.filter(function (x) { return x !== id; });
+        announce('Source ' + id + ' linked to claim ' + id + ' again.');
+      }
+      paint();
+      updateToast();
+    }
+    function undoUnlink() {
+      if (!unlinkStack.length) return;
+      var id = unlinkStack.pop();
+      unlinked[id] = false;
+      paint();
+      updateToast();
+      announce('Undo: source ' + id + ' linked to claim ' + id + ' again.');
+      var target = (current === id) ? desk.querySelector('.detail[data-detail="' + id + '"] .link-btn') : null;
+      if (!target || target.offsetParent === null) target = btnFor(id);
+      if (target && target.offsetParent !== null) target.focus();
+      else if (searchInput) searchInput.focus();
+    }
+    if (toastUndo) toastUndo.addEventListener('click', undoUnlink);
+    if (toast) {
+      toast.addEventListener('mouseenter', function () { clearTimeout(toastTimer); toastTimer = null; });
+      toast.addEventListener('mouseleave', function () {
+        if (!toast.hidden && unlinkStack.length) {
+          clearTimeout(toastTimer);
+          toastTimer = setTimeout(function () { unlinkStack = []; toast.hidden = true; }, 6000);
+        }
+      });
+      toast.addEventListener('focusin', function () { clearTimeout(toastTimer); toastTimer = null; });
+      toast.addEventListener('focusout', function () {
+        if (!toast.hidden && unlinkStack.length && !toast.contains(d.activeElement)) {
+          clearTimeout(toastTimer);
+          toastTimer = setTimeout(function () { unlinkStack = []; toast.hidden = true; }, 6000);
+        }
+      });
+    }
+
+    desk.addEventListener('click', function (e) {
+      var t = e.target;
+      var copyBtn = t.closest ? t.closest('.copy-btn') : null;
+      if (copyBtn && copyBtn.id !== 'copy-export') {
+        var text = currentCitation();
+        if (text) copyText(text, copyBtn);
+        return;
+      }
+      var linkBtn = t.closest ? t.closest('.link-btn') : null;
+      if (linkBtn) toggleLink(linkBtn.getAttribute('data-link'));
+    });
+
+    /* Export: named progress steps, then a real preview of the four citations */
+    var sourceMeta = {
+      '1': { author: 'Council Housing Committee', year: '2025', title: 'Agenda paper 4', locator: 'p. 3, section 2.1', container: 'Housing and Planning Board' },
+      '2': { author: 'Valuation Office Agency', year: '2024–25', title: 'Council Tax stock data', locator: 'table 3.3', container: '' },
+      '3': { author: 'Interview H-04', year: '2025', title: 'Housing advice officer interview transcript', locator: 'p. 6, lines 14–19', container: 'Housing and Planning Board' },
+      '4': { author: 'Planning Inspectorate', year: '2025', title: 'Appeal decision: change of use, short-term letting', locator: 'para 18', container: '' }
+    };
+    var styleLabels = { apa: 'APA 7', chicago: 'Chicago 17', bibtex: 'BibTeX', ris: 'RIS' };
+    function formatSource(key, mode) {
+      var s = sourceMeta[key];
+      if (mode === 'chicago') {
+        return s.author + '. “' + s.title + '.” ' + (s.container ? s.container + ', ' : '') + s.year + '. ' + s.locator + '.';
+      }
+      if (mode === 'bibtex') {
+        return '@misc{marginalia' + key + ',\n  author = {' + s.author + '},\n  title = {' + s.title + '},\n  year = {' + s.year + '},\n  note = {' + s.locator + '}\n}';
+      }
+      if (mode === 'ris') {
+        return 'TY  - GEN\nAU  - ' + s.author + '\nTI  - ' + s.title + '\nPY  - ' + s.year + '\nSP  - ' + s.locator + '\nER  -';
+      }
+      return s.author + '. (' + s.year + '). ' + s.title + ' (' + s.locator + ').' + (s.container ? ' ' + s.container + '.' : '');
+    }
+    function buildExportText(mode) {
+      return ['1', '2', '3', '4'].map(function (k) { return formatSource(k, mode); }).join('\n\n');
+    }
+    function finishExport() {
+      buildingExport = false;
+      if (exportBtn) { exportBtn.disabled = false; exportBtn.textContent = 'Build export'; }
+      if (exportStyle) exportStyle.disabled = false;
+      if (exportProgress) exportProgress.hidden = true;
+      if (!exportStyle || !exportPre || !exportOut) return;
+      var mode = exportStyle.value;
+      var label = styleLabels[mode] || 'APA 7';
+      exportPre.textContent = buildExportText(mode);
+      if (exportOutLabel) exportOutLabel.textContent = label + ', 4 sources';
+      exportOut.hidden = false;
+      if (exportStatus) exportStatus.textContent = 'Export ready: 4 sources in ' + label + '.';
+      if (copyExportBtn) { copyExportBtn.textContent = 'Copy all'; copyExportBtn.removeAttribute('data-copied'); }
+    }
+    function runExportStep(index, total, modeLabel) {
+      var steps = ['Collecting 4 source records', 'Formatting ' + modeLabel + ' citations', 'Writing the source trail file'];
+      if (index >= steps.length) { finishExport(); return; }
+      if (exportStep) exportStep.textContent = 'Step ' + (index + 1) + ' of ' + total + ': ' + steps[index];
+      if (exportBarFill) exportBarFill.style.transform = 'scaleX(' + ((index + 1) / total).toFixed(3) + ')';
+      if (exportStatus) exportStatus.textContent = 'Building export. Step ' + (index + 1) + ' of ' + total + ': ' + steps[index] + '.';
+      setTimeout(function () { runExportStep(index + 1, total, modeLabel); }, 380);
+    }
+    if (exportBtn && exportStyle && exportProgress && exportBarFill) {
+      exportBtn.addEventListener('click', function () {
+        if (buildingExport) return;
+        buildingExport = true;
+        exportBtn.disabled = true;
+        exportBtn.textContent = 'Building…';
+        exportStyle.disabled = true;
+        if (exportOut) exportOut.hidden = true;
+        exportProgress.hidden = false;
+        exportBarFill.style.transform = 'scaleX(0)';
+        var modeLabel = styleLabels[exportStyle.value] || 'APA 7';
+        runExportStep(0, 3, modeLabel);
+      });
+    }
+    if (copyExportBtn) {
+      copyExportBtn.addEventListener('click', function () {
+        if (!exportPre) return;
+        var text = exportPre.textContent;
+        function done() {
+          copyExportBtn.textContent = 'Copied';
+          copyExportBtn.setAttribute('data-copied', 'true');
+          if (exportStatus) exportStatus.textContent = 'All 4 citations copied to the clipboard.';
+          setTimeout(function () {
+            copyExportBtn.textContent = 'Copy all';
+            copyExportBtn.removeAttribute('data-copied');
+          }, 1500);
+        }
+        function fail() {
+          try {
+            var ta = d.createElement('textarea');
+            ta.value = text;
+            ta.setAttribute('readonly', '');
+            ta.style.position = 'fixed';
+            ta.style.left = '-9999px';
+            d.body.appendChild(ta);
+            ta.select();
+            var ok = d.execCommand('copy');
+            d.body.removeChild(ta);
+            if (ok) done();
+          } catch (err) { /* leave the label unchanged */ }
+        }
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(done, fail);
+        } else {
+          fail();
+        }
+      });
+    }
+
+    select('1', false);
+  }
+
+  /* Ledger billing toggle */
+  var ledger = d.getElementById('ledger');
+  if (ledger) {
+    var billBtns = Array.prototype.slice.call(ledger.querySelectorAll('.bill-opt'));
+    var priceNums = Array.prototype.slice.call(ledger.querySelectorAll('.price-num'));
+    var pricePers = Array.prototype.slice.call(ledger.querySelectorAll('.price-per'));
+    var billStatus = d.getElementById('ledger-status');
+
+    function setBilling(mode, speak) {
+      billBtns.forEach(function (b) {
+        var on = b.getAttribute('data-bill') === mode;
+        b.setAttribute('aria-pressed', on ? 'true' : 'false');
+        b.tabIndex = on ? 0 : -1;
+      });
+      priceNums.forEach(function (p) {
+        var v = p.getAttribute('data-' + mode);
+        if (v) p.textContent = v;
+      });
+      pricePers.forEach(function (p) {
+        var v = p.getAttribute('data-' + mode);
+        if (v) p.textContent = v;
+      });
+      if (speak && billStatus) {
+        var parts = [];
+        priceNums.forEach(function (p) {
+          var m = p.getAttribute('data-monthly');
+          var y = p.getAttribute('data-yearly');
+          if (m && y && m !== y) {
+            var row = p.closest('.lrow');
+            var name = row ? row.querySelector('h3').textContent : '';
+            parts.push(name + ' ' + (mode === 'yearly' ? y : m));
+          }
+        });
+        billStatus.textContent = (mode === 'yearly' ? 'Yearly billing: ' : 'Monthly billing: ') + (parts.length ? parts.join(', ') + ' per member.' : 'prices unchanged.');
+      }
+    }
+
+    billBtns.forEach(function (b) {
+      b.addEventListener('click', function () { setBilling(b.getAttribute('data-bill'), true); });
+    });
+    ledger.addEventListener('keydown', function (e) {
+      var a = d.activeElement;
+      if (billBtns.indexOf(a) < 0) return;
+      if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight' && e.key !== 'ArrowUp' && e.key !== 'ArrowDown') return;
+      e.preventDefault();
+      var i = billBtns.indexOf(a);
+      var n = (e.key === 'ArrowLeft' || e.key === 'ArrowUp') ? (i - 1 + billBtns.length) % billBtns.length : (i + 1) % billBtns.length;
+      var target = billBtns[n];
+      target.focus();
+      setBilling(target.getAttribute('data-bill'), true);
+    });
+
+    setBilling('monthly', false);
+  }
+
+  /* Start form: consent microcopy, inline validation, visible next step */
+  var startForm = d.getElementById('start-form');
+  if (startForm) {
+    var emailInput = d.getElementById('start-email');
+    var emailError = d.getElementById('start-error');
+    var emailDone = d.getElementById('start-done');
+    var emailSent = d.getElementById('start-sent');
+    var startRow = startForm.querySelector('.start-row');
+    var startHelp = d.getElementById('start-help');
+    var startReset = d.getElementById('start-reset');
+    function showEmailError(msg) {
+      if (!emailError || !emailInput) return;
+      emailError.textContent = msg;
+      emailError.hidden = false;
+      emailInput.setAttribute('aria-invalid', 'true');
+      emailInput.classList.add('is-invalid');
+      emailInput.focus();
+    }
+    function clearEmailError() {
+      if (!emailError || !emailInput) return;
+      emailError.hidden = true;
+      emailError.textContent = '';
+      emailInput.removeAttribute('aria-invalid');
+      emailInput.classList.remove('is-invalid');
+    }
+    if (emailInput) {
+      emailInput.addEventListener('input', function () {
+        if (emailError && !emailError.hidden) clearEmailError();
+      });
+    }
+    startForm.addEventListener('submit', function (e) {
+      e.preventDefault();
+      if (!emailInput) return;
+      var value = emailInput.value.trim();
+      if (!value) {
+        showEmailError('Enter an email address so we can send the sign-in link.');
+        return;
+      }
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(value)) {
+        showEmailError('That address needs an @ and a domain, like name@organisation.org.');
+        return;
+      }
+      clearEmailError();
+      if (emailSent) emailSent.textContent = value;
+      if (startRow) startRow.hidden = true;
+      if (startHelp) startHelp.hidden = true;
+      if (emailDone) emailDone.hidden = false;
+      if (startReset) startReset.focus();
+    });
+    if (startReset) {
+      startReset.addEventListener('click', function () {
+        if (emailDone) emailDone.hidden = true;
+        if (startRow) startRow.hidden = false;
+        if (startHelp) startHelp.hidden = false;
+        if (emailInput) { emailInput.value = ''; emailInput.focus(); }
+        clearEmailError();
+      });
+    }
+  }
+
+  /* Legal dialog: native <dialog> keeps focus inside and returns it on close */
+  var legal = d.getElementById('legal');
+  if (legal) {
+    d.addEventListener('click', function (e) {
+      var openLink = e.target.closest ? e.target.closest('[data-legal]') : null;
+      if (openLink) {
+        e.preventDefault();
+        if (typeof legal.showModal === 'function') { if (!legal.open) legal.showModal(); }
+        else legal.setAttribute('open', '');
+        return;
+      }
+      if (e.target.closest && e.target.closest('[data-close-legal]')) {
+        if (typeof legal.close === 'function') legal.close();
+        else legal.removeAttribute('open');
+        return;
+      }
+      if (e.target === legal) {
+        if (typeof legal.close === 'function') legal.close();
+        else legal.removeAttribute('open');
+      }
+    });
+  }
+})();
+</script>
+</body>
+</html>

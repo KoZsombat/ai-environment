@@ -1,0 +1,71 @@
+$ sh tests/loop-trust-test.sh
+ok    grill-me requires the structured question form every round
+ok    grill-me forbids mixing the numbered block with a structured form
+ok    grill-me first grill asks the model roles
+ok    grill-me asks model for implementer
+ok    grill-me asks model for test-author
+ok    grill-me asks model for reviewer-a
+ok    grill-me asks model for reviewer-b
+ok    grill-me records Models in Decided
+ok    grill-me records Cleanup consent in Decided
+ok    grill-me re-grills reuse the recorded models
+ok    split-build forbids sequential host subagents
+ok    split-build keeps the one-family refusal fallback
+ok    loop uses subagents only for concurrent independent tasks
+ok    loop does not default split-build per task
+ok    loop builds a single task test-first in the main thread
+ok    loop drops the non-trivial split gate
+ok    loop prints resolution and fallback reason
+ok    loop keeps swarm only for independent tasks
+ok    loop output has full Evidence block
+ok    loop shows full Evidence before every commit, per-task commits included
+ok    loop closeout: evidence, then PR body from spec, then cleanup before final commit
+ok    loop deletes spec after PR creation only when the body needs spec content
+ok    loop has one explicit good gate
+ok    loop waits for explicit good before PR
+ok    loop defaults low budget for single-file/typo tasks
+ok    loop records cleanup consent and local-only docs
+ok    loop keeps evidence as the PR-proof exception
+ok    loop removes worktrees, merged branches and evidence post-merge
+ok    loop keeps context lean via note and subagents
+ok    loop reads references on demand
+ok    pr.md records cleanup consent
+ok    pr.md keeps evidence committed until post-merge
+ok    pr.md shows Evidence before every commit
+ok    pr.md composes the PR body and says when spec deletion waits
+ok    docs/specs README describes local-only loop docs and evidence exception
+ok    docs/specs README shows Evidence before every commit
+ok    CONTEXT defines first grill, local workflow docs and evidence exception
+ok    CONTEXT shows Evidence before every commit
+ok    AGENTS carries local workflow state and evidence exception
+ok    AGENTS shows Evidence before every commit
+ok    rules shows Evidence before every commit
+ok    rules restrict subagents to concurrent tasks
+ok    decisions record the cleanup, model and context choices
+ok    decisions record the subagent concurrency rule
+ok    extras README says global config enables notes for plain omp
+ok    models.md snapshot lists live roles
+ok    models.md mentions host aliases
+ok    models.md sets budget defaults: low single-file/typo, standard multi-file, high one-way
+ok    context overlay still has no threshold cap
+ok    rules stay at 20 lines or fewer and name context note
+ok    verify.sh runs the loop trust test
+
+51 passed, 0 failed
+exit=0
+
+$ sh tests/split-build-test.sh
+split-build-test: ok
+exit=0
+
+$ sh tests/models-test.sh
+ok    check fails when the README claim drifts
+
+20 passed, 0 failed
+exit=0
+
+$ sh tests/skills-test.sh
+ok    self-test: a Related clause without a fallback is caught
+
+333 passed, 0 failed
+exit=0

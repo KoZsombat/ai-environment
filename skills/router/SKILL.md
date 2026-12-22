@@ -30,6 +30,7 @@ Name the user's goal, not the tool. Pick the one row whose trigger matches. If t
 | Prove a change works before saying done | `verify` |
 | A repo has no scripted way to drive the real app | `create-verification-skill` |
 | A UI or logic direction is unclear | `prototype` |
+| A page or app screen needs design, tokens and rendered proof | `product-ui` |
 | A docs or API fact needs primary sources | `research` |
 | Learn a topic over sessions | `teach` |
 | Be quizzed or drilled to mastery | `socratic-tutor` |

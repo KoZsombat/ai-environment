@@ -1,0 +1,1244 @@
+<!doctype html>
+<html lang="en" id="top">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Vellum, a review room for film and video teams</title>
+<meta name="description" content="Vellum is a review room for film and video teams: frame-accurate comments, stacked versions and share links that stay tied to the cut.">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#0D0E0F">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%230B2235'/%3E%3Cpath d='M13 10.5v11l9-5.5z' fill='%234A94CF'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* EXEMPLAR: glass-depth preset. Vellum, a review room for film and video teams.
+   Signature move: review-room panels layered on one cinematic still; picking a note
+   moves the active marker on the frame without any parallax.
+   Main #1E5A8A. Dark committed ground, tokens from scripts/palette.py --main "#1E5A8A" (dark block). */
+:root{
+  color-scheme:dark;
+  --bg:#0D0E0F; --bg-subtle:#121314; --surface:#171819; --surface-hover:#1E2021; --surface-active:#26282A;
+  --border-subtle:#1D1F20; --border:#282A2C; --border-strong:#393C3F;
+  --text:#EFF0F0; --text-muted:#A4A9AD; --text-faint:#6F767B;
+  --main:#4A94CF; --main-hover:#62A2D5; --main-subtle:#162B3B; --on-main:#0D0E0F;
+  --accent:#BACF4A; --accent-on:#0D0E0F; --accent-subtle:#343919;
+  --tone-light:#CDCFD0; --tone-dark:#0B2235;
+  --success:#61D19D; --warning:#F0B44C; --danger:#F36871; --info:#68A4F3;
+  --font:"Instrument Sans",ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  --r-sm:20px; --r-ctl:20px; --r-panel:20px; --r-pill:20px;
+  --ease:cubic-bezier(.2,.7,.2,1);
+  --glass-border:rgba(226,238,250,.2);
+  --glass-top:rgba(232,242,252,.16);
+  /* cinematic still palette: deep-blue shadows, warm cream light, one sun direction */
+  --still-sky-0:#06121E; --still-sky-1:#153A56; --still-sky-2:#547C95; --still-sky-3:#D9B37E;
+  --still-sea-0:#2B627E; --still-sea-1:#143B53; --still-sea-2:#071B2B;
+  --still-sun:#FFEBC4; --still-glow:#F4C583; --still-mist:#A9C6D8; --still-rim:#F0D3A0;
+  --still-far:#1B4563; --still-mid:#0F2E46; --still-near:#071D2E; --still-fg:#04121D;
+  /* portraits: flat inline SVG people, one light direction */
+  --pf-eye:#1A1512; --pf-mouth:#7A3D3D;
+  --pf-mara-bg:#2E5266; --pf-mara-skin:#8D5B3F; --pf-mara-hair:#191412; --pf-mara-top:#D08A4E; --pf-mara-shade:#744729;
+  --pf-theo-bg:#3B5568; --pf-theo-skin:#E3BFA3; --pf-theo-hair:#C9B48F; --pf-theo-top:#22384B; --pf-theo-shade:#C79C7E;
+  --pf-priya-bg:#3E5A4B; --pf-priya-skin:#B47D57; --pf-priya-hair:#181211; --pf-priya-top:#2E6F78; --pf-priya-shade:#93603F;
+  /* elevation tiers: 1 raised control, 2 solid panel, 3 layered glass */
+  --sh-1:0 4px 12px rgba(2,8,14,.32);
+  --sh-2:0 2px 4px rgba(2,8,14,.24),0 18px 36px rgba(2,8,14,.26);
+  --sh-3:0 2px 4px rgba(2,8,14,.3),0 18px 40px rgba(2,8,14,.36),0 40px 72px rgba(2,8,14,.22);
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:84px}
+body{margin:0;background:var(--bg);color:var(--text);font:400 16px/1.6 var(--font);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;overflow-x:clip}
+img,svg{display:block;max-width:100%}
+a{color:inherit}
+button{font:inherit;color:inherit}
+button,a,select,summary{touch-action:manipulation}
+:focus-visible{outline:2px solid var(--main);outline-offset:3px}
+::selection{background:var(--main-subtle);color:var(--text)}
+.mono{font-family:var(--mono);font-variant-numeric:tabular-nums}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.skip{position:absolute;left:-9999px;top:8px;padding:10px 16px;background:var(--surface);color:var(--text);border-radius:var(--r-ctl);z-index:60;text-decoration:none;box-shadow:0 0 0 1px var(--border-strong)}
+.skip:focus{left:12px}
+.defs{position:absolute;width:0;height:0;overflow:hidden}
+.wrap{max-width:1200px;margin:0 auto;padding:0 32px}
+
+/* ---- Glass: one shared surface recipe, used only for layering product UI over imagery ---- */
+/* glass-depth preset: layered translucent product surfaces, not page decoration */
+.glass{
+  position:relative;
+  background-color:rgba(8,19,30,.62);
+  /* design-allow: slop/gradient glass-depth preset: glass highlight edge */
+  background-image:linear-gradient(158deg,var(--glass-top),rgba(140,176,204,.06) 46%,rgba(176,208,232,.1));
+  -webkit-backdrop-filter:blur(22px) saturate(135%); /* design-allow: slop/glass glass-depth preset */
+  backdrop-filter:blur(22px) saturate(135%); /* design-allow: slop/glass glass-depth preset */
+  box-shadow:0 0 0 1px var(--glass-border),inset 0 1px 0 rgba(255,255,255,.16),var(--sh-3);
+}
+/* design-allow: slop/glass glass-depth preset: opaque fallback when blur is unavailable */
+@supports not ((backdrop-filter:blur(2px)) or (-webkit-backdrop-filter:blur(2px))){.glass{background-color:rgba(12,25,38,.94)}}
+.sr-only-live{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* ---- Nav ---- */
+.nav{position:sticky;top:0;z-index:30;border-radius:0;background-color:rgba(6,14,22,.55);background-image:none;box-shadow:none;transition:background-color .2s var(--ease)}
+.nav::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:var(--glass-border);opacity:0;transition:opacity .2s var(--ease)}
+.nav.is-scrolled{background-color:rgba(6,14,22,.82)}
+.nav.is-scrolled::after{opacity:1}
+.nav-in{display:flex;align-items:center;gap:24px;height:64px}
+.brand{display:inline-flex;align-items:center;gap:9px;font-weight:600;font-size:20px;letter-spacing:-.02em;text-decoration:none}
+.brand svg{width:26px;height:26px;color:var(--main-hover);flex:none}
+.nav-links{display:flex;gap:22px;margin-left:12px}
+.nav-links a,.nav-signin{font-size:14px;color:var(--text-muted);text-decoration:none;padding:8px 2px;transition:color .12s var(--ease)}
+.nav-actions{margin-left:auto;display:flex;align-items:center;gap:18px}
+
+/* ---- Buttons ---- */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:48px;padding:0 22px;border-radius:var(--r-pill);border:1px solid transparent;font-size:16px;font-weight:500;line-height:1;text-decoration:none;white-space:nowrap;cursor:pointer;transition:background-color .12s var(--ease),color .12s var(--ease),border-color .12s var(--ease),transform .08s var(--ease)}
+.btn:active{transform:scale(.98)}
+.btn-main{background:var(--main);color:var(--on-main)}
+.btn-quiet{background:rgba(226,238,250,.08);border-color:var(--glass-border);color:var(--text)}
+.btn-sm{height:38px;padding:0 16px;font-size:14px}
+
+/* ---- Hero ---- */
+.hero{position:relative;overflow:hidden;isolation:isolate;padding:32px 0 64px}
+.hero-still{position:absolute;inset:0;width:100%;height:100%;z-index:-3}
+/* design-allow: slop/gradient cinematic scrim so hero copy holds contrast over the still */
+.hero-scrim{position:absolute;inset:0;z-index:-2;background:linear-gradient(92deg,rgba(5,13,20,.94) 0%,rgba(5,13,20,.86) 36%,rgba(5,13,20,.4) 64%,rgba(5,13,20,.1) 100%)}
+/* design-allow: slop/gradient masked fade from the still into the page ground */
+.hero-fade{position:absolute;left:0;right:0;bottom:0;height:180px;z-index:-1;background:linear-gradient(180deg,rgba(13,14,15,0),var(--bg) 92%)}
+.hero-grid{position:relative;display:grid;grid-template-columns:minmax(0,420px) minmax(0,1fr);gap:40px;align-items:center;min-height:820px}
+.hero-copy{min-width:0}
+.hero-copy h1{font-size:clamp(44px,5.4vw,76px);line-height:1;letter-spacing:-.03em;font-weight:600;margin:0 0 20px;text-wrap:balance}
+.hero-lead{font-size:18px;line-height:1.55;color:var(--tone-light);max-width:42ch;margin:0 0 28px;text-wrap:pretty}
+.hero-cta{display:flex;flex-wrap:wrap;gap:12px}
+.hero-meta{display:flex;align-items:center;gap:8px;margin:20px 0 0;font-size:13px;line-height:1.4;color:var(--text-muted)}
+.hero-meta svg{width:16px;height:16px;color:var(--main-hover);flex:none}
+
+/* ---- Layered review-room scene: fixed compact stage, frame left and notes panel right ---- */
+.scene{position:relative;display:grid;grid-template-columns:minmax(0,1fr) 268px;grid-template-rows:auto minmax(0,1fr) auto;gap:10px 14px;height:544px;margin-top:0;min-width:0;align-self:center}
+.vt{grid-column:1/-1;grid-row:1}
+.frame{grid-column:1;grid-row:2;align-self:center}
+.notes{grid-column:2;grid-row:2;min-height:0;overflow:hidden;display:flex;flex-direction:column}
+.scene-tip{grid-column:1/-1;grid-row:3}
+
+/* version timeline strip */
+.vt{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:24px;border-radius:var(--r-panel);padding:10px 18px;background-color:rgba(8,19,30,.5)}
+.vt-title{display:flex;flex-direction:column;line-height:1.3}
+.vt-name{font-size:14px;font-weight:600;letter-spacing:-.01em}
+.vt-sub{font-size:12px;color:var(--text-muted)}
+.vt-steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));list-style:none;margin:0;padding:0}
+.vt-steps li{position:relative;display:flex;flex-direction:column;gap:1px;padding:2px 0 0 16px;font-size:12px;line-height:1.35;color:var(--text-muted);min-width:0}
+.vt-steps li b{font-weight:500;color:var(--tone-light);font-family:var(--mono);font-size:12px}
+.vt-steps li::before{content:"";position:absolute;left:0;top:7px;width:8px;height:8px;border-radius:var(--r-pill);background:rgba(226,238,250,.34);box-shadow:0 0 0 2px rgba(6,16,25,.55)}
+.vt-steps li:not(:last-child)::after{content:"";position:absolute;left:8px;right:-4px;top:11px;height:1px;background:rgba(226,238,250,.2)}
+.vt-steps li[aria-current="step"] b{color:var(--main-hover)}
+.vt-steps li[aria-current="step"]::before{background:var(--main);box-shadow:0 0 0 2px rgba(6,16,25,.55),0 0 0 4px rgba(74,148,207,.24)}
+.vt-steps li[aria-current="step"] span{color:var(--text);font-weight:500}
+
+/* frame card */
+.frame{border-radius:var(--r-panel);overflow:hidden;background-color:rgba(8,18,28,.44);min-width:0;display:flex;flex-direction:column}
+.frame-view{position:relative;aspect-ratio:16/10;overflow:hidden;flex:none}
+.frame-view > svg{width:100%;height:100%}
+.frame-top{position:absolute;left:12px;right:12px;top:12px;display:flex;align-items:center;justify-content:space-between;gap:10px;pointer-events:none}
+.frame-stack{display:flex;flex-direction:column;align-items:flex-start;gap:6px}
+.frame-label,.frame-tc,.frame-approval{font-size:12px;line-height:1.2;color:var(--text);background:rgba(4,12,19,.62);padding:7px 12px;border-radius:var(--r-pill);white-space:nowrap}
+.frame-label{font-weight:400}
+.frame-label b{font-weight:600}
+.frame-approval{display:inline-flex;align-items:center;gap:4px;padding:6px 10px}
+.frame-approval svg{width:12px;height:12px;flex:none;color:var(--success)}
+.frame-tc{font-family:var(--mono);font-variant-numeric:tabular-nums}
+  .pin{position:absolute;display:grid;place-items:center;width:34px;height:34px;padding:0;border:0;border-radius:var(--r-pill);background:rgba(5,15,24,.74);color:var(--text);font-size:13px;font-weight:600;font-variant-numeric:tabular-nums;cursor:pointer;box-shadow:0 0 0 1px rgba(235,244,252,.42),var(--sh-1);transition:transform .2s var(--ease),background-color .14s var(--ease),box-shadow .14s var(--ease),color .14s var(--ease)}
+.pin::after{content:"";position:absolute;inset:-6px}
+.pin svg{width:15px;height:15px;display:none}
+  .pin.is-resolved{background:rgba(5,22,18,.82);color:var(--success);box-shadow:0 0 0 1px color-mix(in srgb,var(--success) 70%,transparent),var(--sh-1)}
+.pin.is-resolved .pin-n{display:none}
+.pin.is-resolved svg{display:block}
+  .pin[aria-current="true"]{background:var(--accent);color:var(--accent-on);transform:scale(1.12);box-shadow:0 0 0 1px var(--accent),0 0 0 6px color-mix(in srgb,var(--accent) 24%,transparent),var(--sh-1)}
+.pin.is-resolved[aria-current="true"]{color:var(--accent-on)}
+.pin-1{left:29%;top:44%}
+.pin-2{left:55%;top:30%}
+.pin-3{left:73%;top:56%}
+.frame-ctl{display:grid;gap:8px;padding:12px 16px 14px}
+.scrub{position:relative;height:18px}
+.scrub-track{position:absolute;left:0;right:0;top:7px;height:4px;border-radius:var(--r-pill);background:rgba(226,238,250,.22)}
+.scrub-fill{position:absolute;left:0;top:7px;height:4px;width:33.6%;border-radius:var(--r-pill);background:var(--main)}
+.scrub-head{position:absolute;left:33.6%;top:3px;width:12px;height:12px;border-radius:var(--r-pill);background:var(--text);transform:translateX(-6px);box-shadow:0 0 0 3px rgba(7,16,25,.55)}
+.scrub-tick{position:absolute;top:4px;width:3px;height:10px;border-radius:var(--r-pill);background:rgba(236,244,251,.7);transform:translateX(-1.5px);transition:background-color .16s var(--ease),height .16s var(--ease),top .16s var(--ease)}
+.scrub-tick.is-active{background:var(--accent);height:14px;top:2px}
+.ctl-row{display:flex;align-items:center;justify-content:flex-start;flex-wrap:wrap;gap:4px 14px;font-size:12px;line-height:1.4}
+  .ctl-status{color:var(--tone-light)}
+  .notes-outcome{flex:none;margin:0 4px 8px;padding:8px 9px;border-radius:var(--r-ctl);font-size:12px;line-height:1.5;min-height:70px;color:var(--text-muted);background:rgba(226,238,250,.05);box-shadow:inset 0 0 0 1px rgba(226,238,250,.08);text-wrap:pretty}
+.ctl-tc{color:var(--text-muted);white-space:nowrap}
+.ctl-tc span{color:var(--text-muted)}
+
+/* annotation thread panel */
+.notes{width:auto;margin:0;border-radius:var(--r-panel);padding:14px 12px 12px;background-color:rgba(8,19,30,.74);min-height:0;overflow:hidden;display:flex;flex-direction:column}
+.notes-head{flex:none;display:flex;align-items:baseline;justify-content:space-between;gap:10px;padding:0 6px 8px}
+.notes-head h3{font-size:16px;font-weight:600;letter-spacing:-.01em;line-height:1.2;margin:0}
+.notes-count{font-size:12px;color:var(--text-muted);white-space:nowrap;font-variant-numeric:tabular-nums}
+.notes-list{display:flex;flex-direction:column;gap:3px;flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:rgba(226,238,250,.3) transparent;padding-right:2px}
+.notes-list::-webkit-scrollbar{width:6px}
+.notes-list::-webkit-scrollbar-thumb{background:rgba(226,238,250,.26);border-radius:var(--r-pill)}
+.notes-list::-webkit-scrollbar-track{background:transparent}
+.note{flex:none;display:block;width:100%;text-align:left;padding:9px 9px 10px;border:0;border-radius:var(--r-ctl);background:transparent;color:var(--text);cursor:pointer;transition:background-color .16s var(--ease),box-shadow .16s var(--ease),transform .16s var(--ease)}
+.note + .note{box-shadow:inset 0 1px 0 rgba(226,238,250,.1)}
+.note[aria-current="true"]{background:rgba(74,148,207,.16);box-shadow:inset 0 1px 0 rgba(255,255,255,.1),inset 0 0 0 1px rgba(130,185,230,.34);transform:translateX(-2px)}
+.note-top{display:flex;align-items:center;gap:7px;min-width:0}
+  .av{flex:none;width:24px;height:24px;border-radius:var(--r-pill);overflow:hidden;background:var(--surface-active);box-shadow:0 0 0 1px rgba(226,238,250,.25)}
+.who{display:flex;align-items:baseline;flex-wrap:wrap;gap:0 6px;min-width:0}
+.who b{font-size:13px;font-weight:500;white-space:normal;overflow-wrap:anywhere}
+.who span{font-size:12px;color:var(--text-muted);white-space:normal}
+.note .tc{margin-left:auto;font-size:12px;color:var(--text-muted);white-space:nowrap}
+.note-text{display:block;margin-top:5px;font-size:13px;line-height:1.45;color:var(--tone-light);text-wrap:pretty}
+.note.is-resolved .note-text{color:var(--text-muted)}
+.note-foot{display:flex;align-items:center;gap:5px;margin-top:5px;font-size:12px;font-weight:500;line-height:1.3;color:var(--success)}
+.note-foot svg{width:13px;height:13px;flex:none}
+.note-foot[hidden]{display:flex;visibility:hidden}
+  .notes-act{flex:none;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 4px 0}
+  .scene-tip{margin:0;font-size:12px;line-height:1.5;color:var(--text-muted);text-align:right;padding-right:4px}
+.notes-tip{font-size:12px;color:var(--text-muted)}
+.btn-resolve{display:inline-flex;align-items:center;gap:7px;height:36px;padding:0 14px;border-radius:var(--r-pill);border:1px solid rgba(130,185,230,.34);background:rgba(74,148,207,.16);color:var(--text);font-size:13px;font-weight:500;line-height:1;white-space:nowrap;cursor:pointer;transition:background-color .12s var(--ease),border-color .12s var(--ease),transform .08s var(--ease)}
+.btn-resolve:active{transform:scale(.97)}
+.btn-resolve svg{width:14px;height:14px;flex:none}
+
+/* ---- Sections ---- */
+.section{padding:96px 0 0}
+.sec-head{max-width:740px;margin-bottom:48px}
+h2{font-size:clamp(32px,3.6vw,46px);line-height:1.08;letter-spacing:-.025em;font-weight:600;margin:0 0 16px;text-wrap:balance}
+.sec-lead{font-size:18px;line-height:1.6;color:var(--text-muted);max-width:62ch;margin:0;text-wrap:pretty}
+
+/* workflow */
+.steps{list-style:none;margin:0;padding:0;border-top:1px solid var(--border)}
+.step{display:grid;grid-template-columns:56px minmax(0,1fr) 320px;gap:32px;align-items:start;padding:32px 0;border-bottom:1px solid var(--border)}
+.step-no{font-family:var(--mono);font-size:13px;font-variant-numeric:tabular-nums;color:var(--main-hover);padding-top:5px}
+.step-copy h3{font-size:clamp(20px,2.2vw,24px);line-height:1.2;letter-spacing:-.02em;font-weight:600;margin:0 0 8px;text-wrap:balance}
+.step-copy p{margin:0;font-size:16px;line-height:1.6;color:var(--text-muted);max-width:54ch;text-wrap:pretty}
+.receipt{background:var(--surface);border-radius:var(--r-ctl);padding:8px 14px;box-shadow:0 0 0 1px var(--border-subtle),inset 0 1px 0 rgba(255,255,255,.04)}
+.rc-row{display:flex;align-items:center;gap:10px;padding:9px 0;font-size:13px;line-height:1.4;color:var(--text-muted)}
+.rc-row + .rc-row{box-shadow:inset 0 1px 0 var(--border-subtle)}
+.rc-row > span:nth-child(2){flex:1;min-width:0;color:var(--text)}
+.rc-tag{font-family:var(--mono);font-size:12px;color:var(--text-muted);width:22px;flex:none}
+.rc-chip{display:inline-flex;align-items:center;gap:4px;height:22px;padding:0 8px;border-radius:var(--r-pill);font-size:12px;font-weight:500;line-height:1;white-space:nowrap}
+.rc-chip svg{width:12px;height:12px;flex:none}
+.rc-chip-main{background:var(--main-subtle);color:var(--main-hover)}
+  .rc-chip-ok{background:rgba(97,209,157,.12);color:var(--success)}
+  .rc-chip-wait{background:rgba(240,180,76,.14);color:var(--warning)}
+  .rc-foot{margin:0;padding:10px 0 2px;box-shadow:inset 0 1px 0 var(--border-subtle);font-size:12px;line-height:1.5;color:var(--text-muted)}
+.rc-when{font-size:12px;color:var(--text-muted);white-space:nowrap}
+.rc-quote{margin:0;padding:9px 2px 10px 0}
+.rc-quote .rc-tc{font-size:12px;color:var(--main-hover)}
+.rc-quote p{margin:5px 0 8px;font-size:14px;line-height:1.5;color:var(--text);text-wrap:pretty}
+  .rc-quote footer{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--text-muted)}
+  .rc-av{flex:none;width:22px;height:22px;border-radius:var(--r-pill);overflow:hidden;background:var(--surface-active);box-shadow:0 0 0 1px rgba(226,238,250,.25)}
+  /* upload progress inside the example receipt */
+  .upload{padding:10px 0 2px;box-shadow:inset 0 1px 0 var(--border-subtle)}
+  .upload-head{display:flex;align-items:baseline;justify-content:space-between;gap:10px;font-size:12px;line-height:1.4;color:var(--text)}
+  .upload-head span:last-child{color:var(--text-muted);white-space:nowrap}
+  .bar{height:6px;margin:8px 0 6px;border-radius:var(--r-pill);background:rgba(226,238,250,.14);overflow:hidden}
+  .bar span{display:block;height:100%;border-radius:var(--r-pill);background:var(--main)}
+  .upload-note{margin:0;font-size:12px;line-height:1.5;color:var(--text-muted)}
+
+/* split sections */
+.split{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:64px;align-items:center}
+.split-rev{grid-template-columns:minmax(0,6fr) minmax(0,6fr);gap:56px}
+.copy{min-width:0}
+.facts{list-style:none;margin:28px 0 0;padding:0;display:grid;gap:16px}
+.facts li{display:flex;gap:10px;font-size:16px;line-height:1.6;color:var(--text-muted)}
+.facts li b{color:var(--text);font-weight:600}
+.facts .fact-ic{flex:none;width:18px;height:18px;margin-top:4px;color:var(--main-hover)}
+
+/* panels (solid, not glass) */
+  .panel{background:var(--surface);border-radius:var(--r-panel);padding:14px 20px 18px;box-shadow:0 0 0 1px var(--border-subtle),var(--sh-2);min-width:0}
+.panel-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:6px 0 12px}
+.panel-head h3{font-size:16px;font-weight:600;letter-spacing:-.01em;line-height:1.2;margin:0}
+.trail{width:100%;border-collapse:collapse;font-size:13px}
+.trail th{text-align:left;font-weight:500;font-size:12px;color:var(--text-muted);padding:6px 12px 8px 0;border-bottom:1px solid var(--border);white-space:nowrap}
+.trail td{padding:12px 12px 12px 0;border-bottom:1px solid var(--border-subtle);color:var(--text);line-height:1.45;vertical-align:top}
+.trail tbody tr:last-child td{border-bottom:0}
+.trail td:first-child{white-space:nowrap;font-size:12px;color:var(--main-hover);padding-top:13px;font-family:var(--mono);font-variant-numeric:tabular-nums}
+.trail th:last-child,.trail td:last-child{padding-right:0;white-space:nowrap}
+.st{display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:500;line-height:1.4;color:var(--text-muted);white-space:nowrap}
+.st svg{width:12px;height:12px;flex:none}
+.st-ok{color:var(--success)}
+.st-open{color:var(--main-hover)}
+.st-carry{color:var(--tone-light)}
+.panel-note{margin:12px 0 0;font-size:12px;line-height:1.5;color:var(--text-muted)}
+
+/* share card */
+.share-card{max-width:540px;padding:14px 20px 18px}
+.link-row{display:flex;align-items:center;gap:8px;padding:7px 7px 7px 14px;border-radius:var(--r-ctl);background:var(--bg-subtle);box-shadow:inset 0 0 0 1px var(--border-subtle);margin:2px 0 14px}
+.link-row .btn-copy{border-radius:calc(var(--r-ctl) - 7px)}
+  .link-url{flex:1;min-width:0;font-size:12px;line-height:1.45;color:var(--tone-light);overflow-wrap:anywhere}
+  .copy-status{margin:-6px 0 12px;min-height:36px;font-size:12px;line-height:1.5;color:var(--text-muted)}
+  .copy-status.is-error{color:var(--warning)}
+  .copy-status[hidden]{display:block;visibility:hidden}
+.btn-copy{flex:none;display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 13px;border-radius:var(--r-pill);border:1px solid var(--border);background:var(--surface-hover);color:var(--text);font-size:13px;font-weight:500;line-height:1;white-space:nowrap;cursor:pointer;transition:background-color .12s var(--ease),border-color .12s var(--ease),color .12s var(--ease),transform .08s var(--ease)}
+.btn-copy:active{transform:scale(.97)}
+.btn-copy svg{width:14px;height:14px;flex:none}
+.btn-copy.is-copied{border-color:color-mix(in srgb,var(--success) 55%,transparent);color:var(--success)}
+.share-fields{margin:0;display:grid}
+.share-fields > div{display:grid;grid-template-columns:132px minmax(0,1fr);gap:16px;padding:10px 0;font-size:13px;line-height:1.45}
+.share-fields > div + div{box-shadow:inset 0 1px 0 var(--border-subtle)}
+.share-fields dt{color:var(--text-muted)}
+  .share-fields dd{margin:0;color:var(--text)}
+  /* note trail filters + empty state */
+  .filters{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:0 0 12px}
+  .select-wrap{position:relative;flex:none}
+  .select-wrap select{appearance:none;-webkit-appearance:none;height:36px;min-width:124px;padding:0 40px 0 14px;border:0;border-radius:var(--r-pill);background:var(--surface-hover);color:var(--text);font-family:var(--font);font-size:13px;font-weight:500;cursor:pointer;box-shadow:inset 0 0 0 1px var(--border)}
+  .select-chevron{position:absolute;right:14px;top:50%;width:16px;height:16px;transform:translateY(-50%);pointer-events:none;color:var(--text-muted)}
+  .state-chips{display:flex;flex-wrap:wrap;gap:6px}
+  .chip-filter{display:inline-flex;align-items:center;justify-content:center;height:36px;padding:0 12px;border:0;border-radius:var(--r-pill);background:var(--surface-hover);color:var(--text-muted);font-family:var(--font);font-size:13px;font-weight:500;line-height:1;white-space:nowrap;cursor:pointer;box-shadow:inset 0 0 0 1px var(--border);transition:background-color .12s var(--ease),color .12s var(--ease),transform .08s var(--ease)}
+  .chip-filter[aria-pressed="true"]{background:var(--main-subtle);color:var(--main-hover);box-shadow:inset 0 0 0 1px rgba(130,185,230,.34)}
+  .chip-filter:active{transform:scale(.97)}
+  .clear-filters{display:inline-flex;align-items:center;justify-content:center;height:36px;padding:0 8px;border:0;border-radius:var(--r-sm);background:transparent;color:var(--main-hover);font-family:var(--font);font-size:13px;font-weight:500;line-height:1;text-decoration:underline;text-underline-offset:.2em;cursor:pointer}
+  .clear-filters[hidden]{display:inline-flex;visibility:hidden;pointer-events:none}
+  .trail-frame{position:relative;display:grid;min-height:272px}
+  .trail-frame > *{grid-area:1/1}
+  .trail-frame .trail{align-self:start}
+  .trail[hidden]{display:none}
+  .table-empty{margin:0;padding:0;font-size:13px;line-height:1.55;color:var(--text-muted);display:flex;flex-wrap:wrap;align-items:center;gap:8px;align-self:center;justify-self:start}
+  .table-empty[hidden]{display:none}
+  /* expired link state + recovery, one status pattern shared with the trail */
+  .fail-demo{margin-top:14px;padding-top:14px;box-shadow:inset 0 1px 0 var(--border-subtle);display:grid;gap:10px}
+  .fail-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+  .fail-when{font-size:12px;line-height:1.4;color:var(--text-muted);white-space:nowrap}
+  .fail-text{margin:0;min-height:calc(13px * 1.55 * 3);font-size:13px;line-height:1.55;color:var(--text-muted);max-width:52ch;text-wrap:pretty}
+  .fail-text b{color:var(--text);font-weight:600}
+  .fail-demo .btn-copy{justify-self:start}
+  .st-warn{color:var(--warning)}
+
+/* CTA band over the still, masked */
+.cta{position:relative;overflow:hidden;isolation:isolate;padding:88px 0;margin-top:96px}
+.cta-still{position:absolute;inset:0;width:100%;height:100%;z-index:-2;opacity:.72}
+/* design-allow: slop/gradient masked fade that keeps the CTA copy left-aligned and legible over the still */
+.cta::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(13,14,15,.96) 0%,rgba(13,14,15,.88) 40%,rgba(13,14,15,.3) 100%),linear-gradient(180deg,var(--bg) 0%,rgba(13,14,15,0) 20%,rgba(13,14,15,0) 80%,var(--bg) 100%)}
+.cta-in{position:relative}
+.cta-lead{font-size:18px;line-height:1.6;color:var(--tone-light);max-width:46ch;margin:0 0 26px;text-wrap:pretty}
+  .cta-note{font-size:13px;line-height:1.5;color:var(--text-muted);margin:18px 0 0}
+  /* requirements disclosure: compact, readable over the still */
+  .req{max-width:600px;margin:22px 0 0;background:var(--surface);border-radius:var(--r-ctl);box-shadow:0 0 0 1px var(--border-subtle),var(--sh-2)}
+  .req-btn{display:flex;width:100%;align-items:center;justify-content:space-between;gap:12px;min-height:48px;padding:0 16px;font:inherit;font-size:14px;font-weight:500;line-height:1.3;text-align:left;color:inherit;background:transparent;border:0;border-radius:var(--r-ctl);cursor:pointer}
+  .req-btn svg{flex:none;width:16px;height:16px;color:var(--main-hover);transition:transform .18s cubic-bezier(.4,0,1,1)}
+  .req-panel{display:grid;grid-template-rows:0fr;opacity:0;visibility:hidden;transition:grid-template-rows .18s cubic-bezier(.4,0,1,1),opacity .18s cubic-bezier(.4,0,1,1),visibility 0s linear .18s}
+  .req-inner{overflow:hidden;min-height:0}
+  .req.is-open .req-btn svg{transform:rotate(180deg);transition:transform .22s var(--ease)}
+  .req.is-open .req-panel{grid-template-rows:1fr;opacity:1;visibility:visible;transition:grid-template-rows .22s var(--ease),opacity .22s var(--ease),visibility 0s}
+  .req-list{list-style:none;margin:0;padding:2px 16px 16px;display:grid;gap:10px}
+  .req-list li{font-size:13px;line-height:1.55;color:var(--text-muted);max-width:60ch;text-wrap:pretty}
+  .req-list b{color:var(--text);font-weight:600}
+
+/* footer */
+.site-footer{padding:40px 0 48px;border-top:1px solid var(--border)}
+.foot{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px 48px;align-items:start}
+.foot-brand{max-width:440px}
+.foot-brand .brand{font-size:18px}
+.foot-brand p{margin:12px 0 0;font-size:13px;line-height:1.6;color:var(--text-muted)}
+.foot-nav{display:flex;flex-wrap:wrap;gap:8px 22px;justify-content:flex-end;font-size:14px}
+.foot-nav a{color:var(--text-muted);text-decoration:none;padding:4px 0;transition:color .12s var(--ease)}
+.foot-legal{grid-column:1/-1;margin:0;padding-top:20px;border-top:1px solid var(--border-subtle);font-size:12px;color:var(--text-muted)}
+
+/* ---- Hover: tone steps only, fine pointers only ---- */
+@media (hover:hover) and (pointer:fine){
+  .btn-main:hover{background:var(--main-hover)}
+  .chip-filter:not([aria-pressed="true"]):hover{background:var(--surface-active);color:var(--text)}
+  .clear-filters:hover{color:var(--main)}
+  .req-btn:hover{background:var(--surface-hover)}
+  .select-wrap select:hover{background:var(--surface-active)}
+  .btn-quiet:hover{background:rgba(226,238,250,.14);border-color:rgba(226,238,250,.32)}
+  .nav-links a:hover,.nav-signin:hover{color:var(--text)}
+  .note:not([aria-current="true"]):hover{background:rgba(226,238,250,.07)}
+  .pin:not([aria-current="true"]):hover{background:rgba(16,38,58,.92);box-shadow:0 0 0 1px rgba(235,244,252,.8),0 6px 16px rgba(2,8,14,.45)}
+  .btn-resolve:hover{background:rgba(74,148,207,.28);border-color:rgba(130,185,230,.5)}
+  .btn-copy:hover{background:var(--surface-active);border-color:var(--border-strong)}
+  .foot-nav a:hover{color:var(--text)}
+}
+
+/* ---- Motion: one hero entrance, one panel/marker depth shift. No loops, no parallax. ---- */
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.hero-copy > *{animation:rise .55s var(--ease) both}
+.hero-copy > *:nth-child(1){animation-delay:.05s}
+.hero-copy > *:nth-child(2){animation-delay:.12s}
+.hero-copy > *:nth-child(3){animation-delay:.19s}
+.hero-copy > *:nth-child(4){animation-delay:.24s}
+.scene .vt{animation:rise .55s var(--ease) both;animation-delay:.18s}
+.scene .frame{animation:rise .6s var(--ease) both;animation-delay:.24s}
+.scene .notes{animation:rise .6s var(--ease) both;animation-delay:.34s}
+
+/* ---- Responsive ---- */
+@media (max-width:1040px){
+  .hero-grid{grid-template-columns:minmax(0,1fr);gap:40px;min-height:0}
+  .hero-copy{max-width:620px}
+  .scene{max-width:680px;width:100%;margin-top:0}
+  /* design-allow: slop/gradient stronger vertical scrim on stacked hero so copy holds contrast over the still */
+  .hero-scrim{background:linear-gradient(180deg,rgba(5,13,20,.93) 0%,rgba(5,13,20,.88) 46%,rgba(5,13,20,.72) 100%)}
+  .split,.split-rev{grid-template-columns:minmax(0,1fr);gap:36px}
+  .split-rev .copy{order:-1}
+  .share-card{max-width:640px}
+}
+@media (max-width:960px){
+  .section{padding:80px 0 0}
+  .step{grid-template-columns:44px minmax(0,1fr);gap:16px 20px}
+  .receipt{grid-column:2}
+  .cta{margin-top:80px}
+}
+@media (max-width:760px){
+.share-card #renewBtn{border-radius:calc(var(--r-panel) - 18px)}
+  html{scroll-padding-top:74px}
+  .brand{min-height:44px}
+  .foot-nav a{display:inline-flex;align-items:center;min-height:44px;padding:0}
+  .scene-tip{text-align:left;padding:0}
+  .pin{width:44px;height:44px}
+  .btn-sm,.btn-resolve,.btn-copy,.chip-filter,.clear-filters{min-height:44px}
+  .select-wrap select{height:44px}
+  .trail th,.trail td{padding-right:8px}
+  .fail-when{white-space:normal}
+  .wrap{padding:0 20px}
+  .nav-in{height:60px;gap:12px}
+  .nav-links,.nav-signin{display:none}
+  .nav-actions{gap:10px}
+  .hero{padding:24px 0 48px}
+  .hero-lead{font-size:18px}
+  .sec-head{margin-bottom:32px}
+  .step{padding:24px 0}
+  .receipt{grid-column:1/-1}
+  .foot{grid-template-columns:minmax(0,1fr)}
+  .foot-nav{justify-content:flex-start}
+  .cta{padding:64px 0}
+  .col-cut{display:none}
+  .notes-tip{display:none}
+  .notes-act{justify-content:flex-end}
+}
+@media (max-width:640px){
+  /* mobile review-room stage: fixed compact frame with scrollable notes list */
+  .scene{grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto minmax(0,1fr);height:492px;gap:8px;margin-top:0}
+  .vt{grid-column:1;grid-row:1;display:flex;align-items:center;gap:8px;padding:5px 12px;overflow:hidden}
+  .vt-title{flex:none;flex-direction:row;align-items:baseline;gap:6px;white-space:nowrap}
+  .vt-steps{flex:1 1 auto;display:flex;justify-content:flex-end;gap:4px;min-width:0}
+  .vt-steps li{flex-direction:row;align-items:center;gap:3px;padding:0 0 0 10px;white-space:nowrap}
+  .vt-steps li span{display:none}
+  .vt-steps li::before{top:50%;transform:translateY(-50%);width:7px;height:7px}
+  .vt-steps li:not(:last-child)::after{display:none}
+  .frame{grid-column:1;grid-row:2;align-self:stretch}
+  .frame-ctl{gap:2px;padding:6px 12px 7px}
+  .notes{grid-column:1;grid-row:3;width:auto;margin:0;padding:10px 12px}
+  .notes-head{padding:0 4px 6px}
+  .notes-list{padding-right:0}
+  .notes-outcome{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+  .notes-act{justify-content:space-between;padding-top:8px}
+  .notes-tip{display:none}
+  .scene-tip{display:none}
+  .note{padding:6px 8px 7px}
+  .note-foot[hidden]{display:none}
+  .share-fields > div{grid-template-columns:minmax(0,1fr);gap:2px}
+  .frame-top{left:10px;right:10px;top:10px}
+  .frame-label,.frame-tc{padding:6px 10px}
+}
+@media (max-width:480px){
+  .hero{padding:14px 0 0}
+  .hero-grid{gap:16px}
+  .hero-copy h1{font-size:38px;line-height:1.02;margin-bottom:10px}
+  .hero-lead{font-size:16px;line-height:1.5;margin-bottom:14px}
+  .hero-cta{flex-direction:row;align-items:center;gap:8px}
+  .hero-cta .btn{width:auto;flex:1 1 auto;height:44px;padding:0 14px;font-size:14px}
+  .hero-meta{margin-top:10px;font-size:12px}
+  .brand{font-size:18px}
+  .btn-sm{height:40px}
+}
+@media (max-width:430px){
+  /* stable frames: tall state texts keep their reserved height at narrow widths */
+  .fail-text{min-height:calc(13px * 1.55 * 4)}
+}
+@media (max-width:360px){
+  .copy-status{min-height:54px}
+  .fail-text{min-height:calc(13px * 1.55 * 5)}
+  .fail-head{min-height:45.6px}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  html{scroll-behavior:auto}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<!-- Icons and the one cinematic still, defined once and reused -->
+<svg class="defs" aria-hidden="true" focusable="false">
+  <defs>
+    <symbol id="ic-vellum" viewBox="0 0 24 24">
+      <rect x="3" y="4" width="18" height="16" rx="4" fill="none" stroke="currentColor" stroke-width="2"/>
+      <path d="M10 9.1v5.8l4.8-2.9z" fill="currentColor"/>
+    </symbol>
+    <symbol id="ic-check" viewBox="0 0 24 24">
+      <path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="ic-copy" viewBox="0 0 24 24">
+      <rect x="9" y="9" width="11" height="11" rx="2.5" fill="none" stroke="currentColor" stroke-width="2"/>
+      <path d="M5 15V6.5A2.5 2.5 0 0 1 7.5 4H15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+    </symbol>
+
+    <!-- Cinematic still: Salt Flats. One light source, low sun at upper right. -->
+    <linearGradient id="sky" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="500">
+      <stop offset="0" style="stop-color:var(--still-sky-0)"/>
+      <stop offset=".45" style="stop-color:var(--still-sky-1)"/>
+      <stop offset=".8" style="stop-color:var(--still-sky-2)"/>
+      <stop offset="1" style="stop-color:var(--still-sky-3)"/>
+    </linearGradient>
+    <linearGradient id="sea" gradientUnits="userSpaceOnUse" x1="0" y1="500" x2="0" y2="900">
+      <stop offset="0" style="stop-color:var(--still-sea-0)"/>
+      <stop offset=".38" style="stop-color:var(--still-sea-1)"/>
+      <stop offset="1" style="stop-color:var(--still-sea-2)"/>
+    </linearGradient>
+    <radialGradient id="glow" gradientUnits="userSpaceOnUse" cx="1040" cy="445" r="470">
+      <stop offset="0" style="stop-color:var(--still-glow);stop-opacity:.85"/>
+      <stop offset=".28" style="stop-color:var(--still-glow);stop-opacity:.36"/>
+      <stop offset="1" style="stop-color:var(--still-glow);stop-opacity:0"/>
+    </radialGradient>
+    <radialGradient id="vignette" cx=".56" cy=".46" r=".74">
+      <stop offset=".52" style="stop-color:var(--still-fg);stop-opacity:0"/>
+      <stop offset="1" style="stop-color:var(--still-fg);stop-opacity:.64"/>
+    </radialGradient>
+    <filter id="grain" x="0" y="0" width="1600" height="900" filterUnits="userSpaceOnUse">
+      <feTurbulence type="fractalNoise" baseFrequency="0.82" numOctaves="2" stitchTiles="stitch" result="noise"/>
+      <feColorMatrix in="noise" type="saturate" values="0"/>
+    </filter>
+
+    <symbol id="still">
+      <rect width="1600" height="500" fill="url(#sky)"/>
+      <rect y="500" width="1600" height="400" fill="url(#sea)"/>
+      <ellipse cx="1040" cy="445" rx="470" ry="330" fill="url(#glow)"/>
+
+      <!-- thin cloud bands -->
+      <ellipse cx="410" cy="312" rx="330" ry="9" fill="var(--still-mist)" opacity=".16"/>
+      <ellipse cx="650" cy="350" rx="240" ry="6" fill="var(--still-mist)" opacity=".18"/>
+      <ellipse cx="1330" cy="268" rx="310" ry="8" fill="var(--still-mist)" opacity=".14"/>
+      <ellipse cx="880" cy="404" rx="300" ry="5" fill="var(--still-glow)" opacity=".3"/>
+      <ellipse cx="1230" cy="418" rx="260" ry="4" fill="var(--still-glow)" opacity=".24"/>
+
+      <!-- sun and lens streak -->
+      <circle cx="1040" cy="424" r="86" fill="var(--still-sun)" opacity=".14"/>
+      <circle cx="1040" cy="424" r="46" fill="var(--still-sun)"/>
+      <ellipse cx="1040" cy="424" rx="236" ry="2.4" fill="var(--still-sun)" opacity=".55"/>
+
+      <!-- birds, small in the sky -->
+      <g fill="none" stroke="var(--still-fg)" stroke-width="2.4" stroke-linecap="round" opacity=".5">
+        <path d="M816 322q7-7 13 0q6-7 13 0"/>
+        <path d="M862 346q6-6 11 0q5-6 11 0"/>
+        <path d="M772 298q5-5 9 0q4-5 9 0"/>
+      </g>
+
+      <!-- distant headlands -->
+      <path d="M0 500L0 470C90 462 160 440 250 428C320 420 380 436 430 456C500 482 560 492 640 496L640 500Z" fill="var(--still-far)" opacity=".85"/>
+      <path d="M1600 500L1600 418C1520 424 1450 438 1380 452C1310 466 1240 482 1180 500Z" fill="var(--still-mid)"/>
+      <path d="M1600 500L1600 456C1540 462 1480 478 1420 500Z" fill="var(--still-near)"/>
+      <rect y="494" width="1600" height="10" fill="var(--still-mist)" opacity=".22"/>
+
+      <!-- sun path on the water -->
+      <ellipse cx="1040" cy="516" rx="96" ry="3" fill="var(--still-glow)" opacity=".62"/>
+      <ellipse cx="1032" cy="534" rx="74" ry="3" fill="var(--still-glow)" opacity=".5"/>
+      <ellipse cx="1050" cy="552" rx="96" ry="3.5" fill="var(--still-glow)" opacity=".4"/>
+      <ellipse cx="1036" cy="574" rx="62" ry="3" fill="var(--still-glow)" opacity=".34"/>
+      <ellipse cx="1062" cy="598" rx="88" ry="3.5" fill="var(--still-glow)" opacity=".26"/>
+      <ellipse cx="1048" cy="626" rx="52" ry="3" fill="var(--still-glow)" opacity=".22"/>
+      <ellipse cx="1070" cy="664" rx="108" ry="4" fill="var(--still-glow)" opacity=".15"/>
+      <ellipse cx="1040" cy="706" rx="66" ry="4" fill="var(--still-glow)" opacity=".12"/>
+      <ellipse cx="1088" cy="754" rx="132" ry="5" fill="var(--still-glow)" opacity=".08"/>
+
+      <!-- wave strokes -->
+      <g fill="none" stroke="var(--still-mist)" stroke-width="2.5" stroke-linecap="round">
+        <path d="M118 560h70" opacity=".26"/><path d="M226 588h44" opacity=".2"/><path d="M330 612h86" opacity=".22"/>
+        <path d="M148 642h60" opacity=".18"/><path d="M420 668h92" opacity=".24"/><path d="M238 704h120" opacity=".16"/>
+        <path d="M64 742h68" opacity=".2"/><path d="M510 738h74" opacity=".18"/><path d="M642 612h52" opacity=".24"/>
+        <path d="M700 664h66" opacity=".2"/><path d="M596 574h40" opacity=".22"/><path d="M1280 560h84" opacity=".24"/>
+        <path d="M1400 590h54" opacity=".2"/><path d="M1340 632h92" opacity=".22"/><path d="M1478 668h60" opacity=".18"/>
+        <path d="M1258 710h100" opacity=".16"/><path d="M1418 760h84" opacity=".14"/><path d="M1538 806h42" opacity=".14"/>
+        <path d="M800 790h130" opacity=".13"/><path d="M960 820h96" opacity=".12"/><path d="M690 842h70" opacity=".12"/>
+      </g>
+
+      <!-- sea stacks -->
+      <path d="M632 690C640 630 654 578 676 552C694 576 706 626 716 690Z" fill="var(--still-near)"/>
+      <path d="M676 552C694 576 706 626 716 690" fill="none" stroke="var(--still-rim)" stroke-width="3" opacity=".42"/>
+      <path d="M742 700C748 668 758 648 770 638C782 652 790 674 796 700Z" fill="var(--still-near)" opacity=".9"/>
+
+      <!-- foreground cliffs, rim-lit from the sun -->
+      <path d="M0 900V558C86 548 156 566 214 604C286 652 330 756 366 900Z" fill="var(--still-fg)"/>
+      <path d="M0 640C70 630 130 646 176 676C110 662 52 662 0 676Z" fill="var(--still-near)" opacity=".55"/>
+      <path d="M0 558C86 548 156 566 214 604C286 652 330 756 366 900" fill="none" stroke="var(--still-rim)" stroke-width="3.5" opacity=".38"/>
+      <path d="M1600 900V622C1540 632 1492 664 1456 712C1416 764 1392 828 1374 900Z" fill="var(--still-fg)"/>
+      <path d="M1560 700C1520 720 1490 756 1470 800C1500 764 1530 736 1560 720Z" fill="var(--still-near)" opacity=".6"/>
+      <path d="M1600 622C1540 632 1492 664 1456 712C1416 764 1392 828 1374 900" fill="none" stroke="var(--still-rim)" stroke-width="4" opacity=".5"/>
+
+      <!-- film grain and vignette -->
+      <rect width="1600" height="900" filter="url(#grain)" opacity=".16" style="mix-blend-mode:overlay"/>
+      <rect width="1600" height="900" fill="url(#vignette)"/>
+    </symbol>
+
+    <!-- Inline SVG portraits: the three reviewers, one crop and radius -->
+    <clipPath id="pf-clip"><circle cx="24" cy="24" r="24"/></clipPath>
+    <symbol id="pf-mara" viewBox="0 0 48 48">
+      <g clip-path="url(#pf-clip)">
+        <rect width="48" height="48" fill="var(--pf-mara-bg)"/>
+        <rect x="20" y="26" width="8" height="10" rx="3.5" fill="var(--pf-mara-shade)"/>
+        <path d="M3 48c1-9 9-13 21-13s20 4 21 13z" fill="var(--pf-mara-top)"/>
+        <ellipse cx="24" cy="21" rx="9" ry="10.5" fill="var(--pf-mara-skin)"/>
+        <path d="M14.5 21c-1-8 3.5-13.5 9.5-13.5S34.5 13 33.5 21c-2-4.5-5-6.5-9.5-6.5S16.5 16.5 14.5 21z" fill="var(--pf-mara-hair)"/>
+        <circle cx="20.3" cy="21.4" r="1" fill="var(--pf-eye)"/>
+        <circle cx="27.7" cy="21.4" r="1" fill="var(--pf-eye)"/>
+        <path d="M20.8 26c2 1.4 4.4 1.4 6.4 0" fill="none" stroke="var(--pf-mouth)" stroke-width="1.2" stroke-linecap="round"/>
+      </g>
+    </symbol>
+    <symbol id="pf-theo" viewBox="0 0 48 48">
+      <g clip-path="url(#pf-clip)">
+        <rect width="48" height="48" fill="var(--pf-theo-bg)"/>
+        <rect x="20" y="26" width="8" height="10" rx="3.5" fill="var(--pf-theo-shade)"/>
+        <path d="M3 48c1-9 9-13 21-13s20 4 21 13z" fill="var(--pf-theo-top)"/>
+        <ellipse cx="24" cy="21" rx="9" ry="10.5" fill="var(--pf-theo-skin)"/>
+        <path d="M14.5 22c-1.5-8 3-14.5 9.5-14.5 6 0 10.5 5 10 10.5-.5-3-2-5.5-5-7-3.5 3-9 3.5-12 5-1.2 1.5-2 3.5-2.5 6z" fill="var(--pf-theo-hair)"/>
+        <circle cx="20.3" cy="21.4" r="1" fill="var(--pf-eye)"/>
+        <circle cx="27.7" cy="21.4" r="1" fill="var(--pf-eye)"/>
+        <path d="M21 26.4c1.8 1.2 4.2 1.2 6 0" fill="none" stroke="var(--pf-mouth)" stroke-width="1.2" stroke-linecap="round"/>
+      </g>
+    </symbol>
+    <symbol id="pf-priya" viewBox="0 0 48 48">
+      <g clip-path="url(#pf-clip)">
+        <rect width="48" height="48" fill="var(--pf-priya-bg)"/>
+        <rect x="20" y="26" width="8" height="10" rx="3.5" fill="var(--pf-priya-shade)"/>
+        <path d="M3 48c1-9 9-13 21-13s20 4 21 13z" fill="var(--pf-priya-top)"/>
+        <ellipse cx="24" cy="21" rx="8.6" ry="10.2" fill="var(--pf-priya-skin)"/>
+        <path d="M15 19c-2 7-2 15 1 22-4-2-6-7-6-14 0-4 2-7 5-8z" fill="var(--pf-priya-hair)"/>
+        <path d="M33 19c2 7 2 15-1 22 4-2 6-7 6-14 0-4-2-7-5-8z" fill="var(--pf-priya-hair)"/>
+        <path d="M15 21c0-7.5 4-12.5 9-12.5s9 5 9 12.5c-2.5-4-5-5.5-9-5.5s-6.5 1.5-9 5.5z" fill="var(--pf-priya-hair)"/>
+        <circle cx="20.4" cy="21.5" r="1" fill="var(--pf-eye)"/>
+        <circle cx="27.6" cy="21.5" r="1" fill="var(--pf-eye)"/>
+        <path d="M21 26.2c1.8 1.2 4.2 1.2 6 0" fill="none" stroke="var(--pf-mouth)" stroke-width="1.2" stroke-linecap="round"/>
+      </g>
+    </symbol>
+    <symbol id="ic-alert" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/>
+      <path d="M12 7.5v5.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+      <circle cx="12" cy="16.6" r="1.1" fill="currentColor"/>
+    </symbol>
+    <symbol id="ic-chevron" viewBox="0 0 24 24">
+      <path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+  </defs>
+</svg>
+
+<header class="nav glass" id="siteNav">
+  <div class="wrap nav-in">
+    <a class="brand" href="#top" aria-label="Vellum home">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-vellum"/></svg>
+      Vellum
+    </a>
+    <nav class="nav-links" aria-label="Primary">
+      <a href="#workflow">Workflow</a>
+      <a href="#notes">Notes and versions</a>
+      <a href="#share">Share links</a>
+    </nav>
+    <div class="nav-actions">
+      <a class="nav-signin" href="#start">Sign in</a>
+      <a class="btn btn-main btn-sm" href="#start">Start a review</a>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero" aria-labelledby="hero-title">
+    <svg class="hero-still" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#still" width="1600" height="900"/></svg>
+    <div class="hero-scrim" aria-hidden="true"></div>
+    <div class="hero-fade" aria-hidden="true"></div>
+
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <h1 id="hero-title">Review cuts together.</h1>
+        <p class="hero-lead">Vellum is a review room for film and video teams: frame-accurate notes, stacked versions and share links that stay tied to the cut.</p>
+        <div class="hero-cta">
+          <a class="btn btn-main" href="#start">Start a review room</a>
+          <a class="btn btn-quiet" href="#notes">See how notes work</a>
+        </div>
+        <p class="hero-meta">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-check"/></svg>
+          Guests join in a browser. No install, no account.
+        </p>
+      </div>
+
+      <div class="scene" aria-label="Vellum review room preview">
+        <!-- version timeline, a translucent surface above the frame -->
+        <div class="glass vt" role="group" aria-label="Version timeline for Salt Flats">
+          <div class="vt-title">
+            <span class="vt-name">Salt Flats</span>
+            <span class="vt-sub">4 versions, one room</span>
+          </div>
+          <ol class="vt-steps">
+            <li><b>v1</b><span>Assembly</span></li>
+            <li><b>v2</b><span>Scene 12</span></li>
+            <li><b>v3</b><span>Grade pass</span></li>
+            <li aria-current="step"><b>v4</b><span>Current</span></li>
+          </ol>
+        </div>
+
+        <!-- video frame card -->
+        <div class="glass frame" role="group" aria-labelledby="frameLabel">
+          <div class="frame-view">
+            <svg viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Film still from Salt Flats, Cut 4: a low sun over a blue coastal bay, headlands in silhouette and grain across the frame."><use href="#still" width="1600" height="900"/></svg>
+            <div class="frame-top">
+              <div class="frame-stack">
+                <span class="frame-label" id="frameLabel"><b>Salt Flats</b>, Cut 4</span>
+                <span class="frame-approval"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-check"/></svg>Approvals 2 of 3</span>
+              </div>
+              <span class="frame-tc">00:01:14:08</span>
+            </div>
+            <button class="pin pin-1" type="button" data-note="0" aria-label="Show note 1 by Mara Okafor at 00:01:14:08"><span class="pin-n">1</span><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-check"/></svg></button>
+            <button class="pin pin-2" type="button" data-note="1" aria-current="true" aria-label="Show note 2 by Theo Lindqvist at 00:01:15:02"><span class="pin-n">2</span><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-check"/></svg></button>
+            <button class="pin pin-3 is-resolved" type="button" data-note="2" aria-label="Show note 3 by Priya Raman at 00:01:16:00, resolved"><span class="pin-n">3</span><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-check"/></svg></button>
+          </div>
+          <div class="frame-ctl">
+            <div class="scrub" aria-hidden="true">
+              <span class="scrub-track"></span>
+              <span class="scrub-fill"></span>
+              <span class="scrub-tick" style="left:31.8%"></span>
+              <span class="scrub-tick is-active" style="left:33.6%"></span>
+              <span class="scrub-tick" style="left:35.6%"></span>
+              <span class="scrub-head"></span>
+            </div>
+            <div class="ctl-row">
+              <span class="ctl-status">Cut 4, graded</span>
+              <span class="ctl-tc mono">00:01:14:08 <span>of 00:03:42:00</span></span>
+            </div>
+          </div>
+        </div>
+
+        <!-- annotation thread, a translucent surface layered over the frame's bottom edge -->
+        <div class="glass notes" role="group" aria-labelledby="notesTitle">
+          <div class="notes-head">
+            <h3 id="notesTitle">Notes on Cut 4</h3>
+            <span class="notes-count" id="notesCount">2 open, 1 resolved</span>
+          </div>
+          <div class="notes-list">
+            <button class="note" type="button" data-note="0" aria-pressed="false">
+              <span class="note-top">
+                <svg class="av" viewBox="0 0 48 48" aria-hidden="true"><use href="#pf-mara"/></svg>
+                <span class="who"><b>Mara Okafor</b><span>Director</span></span>
+                <span class="tc mono">00:01:14:08</span>
+              </span>
+              <span class="note-text">Cut the wide two frames earlier. The wave breaks before her line lands.</span>
+              <span class="note-foot" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-check"/></svg>Resolved</span>
+            </button>
+            <button class="note" type="button" data-note="1" aria-current="true">
+              <span class="note-top">
+                <svg class="av" viewBox="0 0 48 48" aria-hidden="true"><use href="#pf-theo"/></svg>
+                <span class="who"><b>Theo Lindqvist</b><span>Colorist</span></span>
+                <span class="tc mono">00:01:15:02</span>
+              </span>
+              <span class="note-text">The horizon dips at the cut. Match the Cut 3 grade at the horizon.</span>
+              <span class="note-foot" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-check"/></svg>Resolved</span>
+            </button>
+            <button class="note is-resolved" type="button" data-note="2">
+              <span class="note-top">
+                <svg class="av" viewBox="0 0 48 48" aria-hidden="true"><use href="#pf-priya"/></svg>
+                <span class="who"><b>Priya Raman</b><span>Editor</span></span>
+                <span class="tc mono">00:01:16:00</span>
+              </span>
+              <span class="note-text">Title sits over this frame.</span>
+              <span class="note-foot"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-check"/></svg>Resolved</span>
+            </button>
+          </div>
+          <p class="notes-outcome" id="notesOutcome" aria-live="polite">Cut 4 has 2 open, 1 resolved. Next: Priya Raman signs off on Cut 4.</p>
+          <div class="notes-act">
+            <span class="notes-tip">Arrow keys navigate</span>
+            <button class="btn-resolve" type="button" id="resolveBtn">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-check"/></svg>
+              <span id="resolveLabel">Mark resolved</span>
+            </button>
+          </div>
+        </div>
+        <p class="scene-tip">Live preview: select a note, mark it resolved, then reopen it to undo.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="workflow" aria-labelledby="workflow-title">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 id="workflow-title">One room, from assembly to lock.</h2>
+        <p class="sec-lead">Vellum sits between the edit and the sign-off: a player for the cut, a thread pinned to frames and one place where every version keeps its notes.</p>
+      </div>
+      <ol class="steps">
+        <li class="step">
+          <span class="step-no" aria-hidden="true">01</span>
+          <div class="step-copy">
+            <h3>Drop a cut, keep every version</h3>
+            <p>Upload an edit from the browser or from Resolve, Premiere or Final Cut. Each upload becomes the next version in the same room, with its own frame count and a side-by-side compare.</p>
+          </div>
+          <div class="receipt" aria-label="Example version stack with upload progress">
+            <div class="rc-row"><span class="rc-tag">v4</span><span>Salt Flats, graded</span><span class="rc-chip rc-chip-main">Current</span></div>
+            <div class="rc-row"><span class="rc-tag">v3</span><span>Scene 12 reframed</span><span class="rc-when">15 Dec</span></div>
+            <div class="rc-row"><span class="rc-tag">v2</span><span>First assembly</span><span class="rc-when">12 Dec</span></div>
+            <div class="upload" role="group" aria-label="Example upload and proxy render progress">
+              <div class="upload-head"><span>Uploading salt-flats-v4.mov</span><span class="mono">1.2 of 3.4 GB</span></div>
+              <div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="35" aria-label="Uploading salt-flats-v4.mov"><span style="width:35%"></span></div>
+              <p class="upload-note">35% sent, about 6 min left. Next it renders a 1080p proxy for 12 scenes, about 4 min.</p>
+            </div>
+          </div>
+        </li>
+        <li class="step">
+          <span class="step-no" aria-hidden="true">02</span>
+          <div class="step-copy">
+            <h3>Pin a note to an exact frame</h3>
+            <p>Pause, click the frame and type. A note carries its timecode, its author and the version it was written on, so nobody has to guess where in the timeline it belongs.</p>
+          </div>
+          <div class="receipt" aria-label="Example note">
+            <blockquote class="rc-quote">
+              <span class="rc-tc mono">00:01:14:08</span>
+              <p>“Cut the wide two frames earlier. The wave breaks before her line lands.”</p>
+              <footer><svg class="rc-av" viewBox="0 0 48 48" aria-hidden="true"><use href="#pf-mara"/></svg><span>Mara Okafor, Director</span></footer>
+            </blockquote>
+          </div>
+        </li>
+        <li class="step">
+          <span class="step-no" aria-hidden="true">03</span>
+          <div class="step-copy">
+            <h3>Lock the cut when approvals land</h3>
+            <p>Approvers sign off on a note or on the whole cut. Resolved notes stay searchable, and once the cut is locked the room stays readable while uploads close.</p>
+          </div>
+          <div class="receipt" aria-label="Example approvals for Cut 4">
+            <div class="rc-row"><span class="rc-tag">Cut 4</span><span>Approval, 2 of 3 signed off</span><span class="rc-chip rc-chip-wait">Awaiting Priya</span></div>
+            <div class="rc-row"><svg class="rc-av" viewBox="0 0 48 48" aria-hidden="true"><use href="#pf-mara"/></svg><span>Mara Okafor</span><span class="rc-chip rc-chip-ok"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-check"/></svg>Approved</span></div>
+            <div class="rc-row"><svg class="rc-av" viewBox="0 0 48 48" aria-hidden="true"><use href="#pf-theo"/></svg><span>Theo Lindqvist</span><span class="rc-chip rc-chip-ok"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-check"/></svg>Approved</span></div>
+            <div class="rc-row"><svg class="rc-av" viewBox="0 0 48 48" aria-hidden="true"><use href="#pf-priya"/></svg><span>Priya Raman</span><span class="rc-chip rc-chip-wait">Pending</span></div>
+            <p class="rc-foot">2 notes still open on Cut 4. They stay readable after the cut locks.</p>
+          </div>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="section" id="notes" aria-labelledby="notes-title-2">
+    <div class="wrap split">
+      <div class="copy">
+        <h2 id="notes-title-2">Notes stay on the frame.</h2>
+        <p class="sec-lead">A note is a pin at one frame, not a message in a thread you have to reconstruct later. Reopen it and the cut jumps to that frame, even when the frame lives in an earlier version.</p>
+        <ul class="facts">
+          <li><svg class="fact-ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-check"/></svg><span><b>Carried forward.</b> When Cut 4 arrives, open notes from Cut 3 land on the matching frame and stay marked as carried.</span></li>
+          <li><svg class="fact-ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-check"/></svg><span><b>Resolved, not deleted.</b> Resolving records who closed the note and when. It leaves the open count and stays in the trail.</span></li>
+          <li><svg class="fact-ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-check"/></svg><span><b>Compare the change.</b> Open two versions side by side, frame-matched, with the notes for both cuts pinned in place.</span></li>
+        </ul>
+      </div>
+
+      <div class="panel" aria-label="Example note trail for Salt Flats">
+        <div class="panel-head">
+          <h3>Note trail, Salt Flats</h3>
+          <span class="rc-chip rc-chip-main">Cut 4</span>
+        </div>
+        <div class="filters" role="group" aria-label="Filter notes">
+          <div class="select-wrap">
+            <label class="sr-only" for="cutFilter">Filter by cut</label>
+            <select id="cutFilter">
+              <option value="all">All cuts</option>
+              <option value="v4">Cut 4</option>
+              <option value="v3">Cut 3</option>
+              <option value="v2">Cut 2</option>
+            </select>
+            <svg class="select-chevron" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-chevron"/></svg>
+          </div>
+          <div class="state-chips" role="group" aria-label="Filter by state">
+            <button class="chip-filter" type="button" data-state="all" aria-pressed="true">All states</button>
+            <button class="chip-filter" type="button" data-state="open" aria-pressed="false">Open</button>
+            <button class="chip-filter" type="button" data-state="carried" aria-pressed="false">Carried</button>
+            <button class="chip-filter" type="button" data-state="resolved" aria-pressed="false">Resolved</button>
+          </div>
+          <button class="clear-filters" type="button" hidden>Clear all filters</button>
+        </div>
+        <div class="trail-frame" id="trailFrame">
+          <table class="trail" id="trailTable">
+            <caption class="sr-only">Notes for Salt Flats with timecode, cut and state</caption>
+            <thead>
+              <tr><th scope="col">Timecode</th><th scope="col">Note</th><th scope="col" class="col-cut">Cut</th><th scope="col">State</th></tr>
+            </thead>
+            <tbody id="trailBody"></tbody>
+          </table>
+          <p class="table-empty" id="trailEmpty" hidden><span>No notes match this cut and state.</span><button class="clear-filters" type="button">Clear all filters</button></p>
+        </div>
+        <p class="panel-note">Sample trail from the room above. Cut 4 rows follow the notes on Cut 4 as you resolve or reopen them.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="share" aria-labelledby="share-title">
+    <div class="wrap split split-rev">
+      <div class="panel share-card" aria-label="Example share link settings">
+        <div class="panel-head">
+          <h3>Share link</h3>
+          <span class="st st-ok"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-check"/></svg>Active</span>
+        </div>
+        <div class="link-row">
+          <span class="link-url mono" id="shareUrl">https://vellum.app/r/salt-flats-4b7c</span>
+          <button class="btn-copy" id="copyBtn" type="button">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-copy"/></svg>
+            <span id="copyLabel">Copy link</span>
+          </button>
+        </div>
+        <p class="copy-status" id="copyStatus" hidden></p>
+        <dl class="share-fields">
+          <div><dt>Who can open it</dt><dd>Anyone with the link and the password</dd></div>
+          <div><dt>Password</dt><dd>Sent separately, checked on every open</dd></div>
+          <div><dt>Expires</dt><dd>20 December 2026 at 18:00</dd></div>
+          <div><dt>Download</dt><dd>Off</dd></div>
+          <div><dt>Watermark</dt><dd>Viewer email on every frame</dd></div>
+          <div><dt>Last opened</dt><dd>Today at 09:42</dd></div>
+        </dl>
+        <p class="panel-note">Revoking the link closes every open tab, not only new visits.</p>
+        <div class="fail-demo" role="group" aria-label="Example expired link and recovery">
+          <div class="fail-head">
+            <span class="st st-warn" id="linkDemoState"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-alert"/></svg><span id="linkDemoLabel">Expired link</span></span>
+            <span class="fail-when" id="linkDemoWhen">Expired 20 Dec, 18:00</span>
+          </div>
+          <p class="fail-text" id="linkDemoText"><b>The guest sees this when the link has expired.</b> Playback is closed, their notes are kept and nothing reopens on its own. Send a new link to let them back into Cut 4.</p>
+          <button class="btn-copy" type="button" id="renewBtn">Send a new link</button>
+        </div>
+      </div>
+
+      <div class="copy">
+        <h2 id="share-title">Share the cut, not the drive.</h2>
+        <p class="sec-lead">Send one link to a client, a colourist or a festival programmer. They open the current cut in the browser, see the notes addressed to them, and find nothing to download or forward.</p>
+        <ul class="facts">
+          <li><svg class="fact-ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-check"/></svg><span><b>Per-link rules.</b> Password, expiry and download are set on the link, so a client copy and an internal copy can follow different rules.</span></li>
+          <li><svg class="fact-ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-check"/></svg><span><b>Marked on every frame.</b> A watermark carries the viewer's email and open time, which ties a screenshot back to the link that let it out.</span></li>
+          <li><svg class="fact-ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-check"/></svg><span><b>Revoke once, close everywhere.</b> Removing a link ends playback in tabs that are already open, on the next request to the room.</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta" id="start" aria-labelledby="cta-title">
+    <svg class="cta-still" viewBox="0 0 1600 900" preserveAspectRatio="xMaxYMid slice" aria-hidden="true"><use href="#still" width="1600" height="900"/></svg>
+    <div class="wrap cta-in">
+      <h2 id="cta-title">Open a review room.</h2>
+      <p class="cta-lead">Upload a cut, invite the people who need to see it and send one link. Guests join from the browser, so there is nothing to install on their side.</p>
+      <div class="hero-cta">
+        <a class="btn btn-main" href="#top">Start a review room</a>
+        <a class="btn btn-quiet" href="#share">Read how share links work</a>
+      </div>
+      <p class="cta-note">Guests open the cut in any browser. No account, no download.</p>
+      <div class="req" id="reqBox">
+        <button class="req-btn" type="button" id="reqToggle" aria-expanded="false" aria-controls="reqPanel">
+          <span>Requirements and availability</span>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-chevron"/></svg>
+        </button>
+        <div class="req-panel" id="reqPanel" role="region" aria-labelledby="reqToggle" aria-hidden="true">
+          <div class="req-inner">
+            <ul class="req-list">
+              <li><b>Rooms and uploads:</b> Chrome, Edge, Safari 17+ or Firefox on a desktop running macOS 13+, Windows 11 or a current Linux desktop.</li>
+              <li><b>Guests and approvals:</b> any current browser on desktop or phone (iOS 16+, Android 10+). Uploading is desktop only.</li>
+              <li><b>Install:</b> none for your team or your guests. Share links open without an account.</li>
+              <li><b>Playback:</b> 1080p proxies everywhere; 4K review needs a desktop with hardware decoding.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap foot">
+    <div class="foot-brand">
+      <a class="brand" href="#top" aria-label="Vellum home">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-vellum"/></svg>
+        Vellum
+      </a>
+      <p>Illustrative demo site for the product-ui glass-depth exemplar. Vellum is a fictional product; every room, cut and name here is sample data.</p>
+    </div>
+    <nav class="foot-nav" aria-label="Footer">
+      <a href="#workflow">Workflow</a>
+      <a href="#notes">Notes and versions</a>
+      <a href="#share">Share links</a>
+      <a href="#start">Start a room</a>
+    </nav>
+    <p class="foot-legal">© 2026 Vellum, illustrative demo.</p>
+  </div>
+</footer>
+
+<p class="sr-only-live" id="live" aria-live="polite"></p>
+
+<script>
+(function(){
+  var noteBtns = Array.prototype.slice.call(document.querySelectorAll('.note'));
+  var pins = Array.prototype.slice.call(document.querySelectorAll('.pin'));
+  var ticks = Array.prototype.slice.call(document.querySelectorAll('.scrub-tick'));
+  var total = noteBtns.length;
+  var resolved = [false, false, true];
+  var selected = 1;
+  var countEl = document.getElementById('notesCount');
+  var resolveBtn = document.getElementById('resolveBtn');
+  var resolveLabel = document.getElementById('resolveLabel');
+  var live = document.getElementById('live');
+  var nav = document.getElementById('siteNav');
+  var outcomeEl = document.getElementById('notesOutcome');
+  var people = ['Mara Okafor', 'Theo Lindqvist', 'Priya Raman'];
+  var trailBody = document.getElementById('trailBody');
+  var trailTable = document.getElementById('trailTable');
+  var trailEmpty = document.getElementById('trailEmpty');
+  var cutFilter = document.getElementById('cutFilter');
+  var stateChips = Array.prototype.slice.call(document.querySelectorAll('.chip-filter'));
+  var clearBtns = Array.prototype.slice.call(document.querySelectorAll('.clear-filters'));
+  var trailRows = [
+    {tc:'00:00:58:04', text:'Open on the first close-up of the boat.', cut:'v2', state:'resolved'},
+    {tc:'00:01:15:02', text:'The horizon dips at the cut. Match the Cut 3 grade at the horizon.', cut:'v3', state:'carried'},
+    {tc:'00:01:14:08', text:'Cut the wide two frames earlier. The wave breaks before her line lands.', cut:'v4', state:'open', note:0},
+    {tc:'00:01:15:02', text:'The horizon dips at the cut. Match the Cut 3 grade at the horizon.', cut:'v4', state:'open', note:1},
+    {tc:'00:01:16:00', text:'Title sits over this frame.', cut:'v4', state:'resolved', note:2}
+  ];
+  var stateFilter = 'all';
+
+  function countText(){
+    var open = resolved.filter(function(r){ return !r; }).length;
+    return open + ' open, ' + (total - open) + ' resolved';
+  }
+
+  function render(action){
+    noteBtns.forEach(function(btn, i){
+      if(i === selected){ btn.setAttribute('aria-current', 'true'); } else { btn.removeAttribute('aria-current'); }
+      btn.setAttribute('aria-pressed', i === selected ? 'true' : 'false');
+      btn.classList.toggle('is-resolved', resolved[i]);
+      var foot = btn.querySelector('.note-foot');
+      if(foot){ foot.hidden = !resolved[i]; }
+    });
+    pins.forEach(function(pin, i){
+      if(i === selected){ pin.setAttribute('aria-current', 'true'); } else { pin.removeAttribute('aria-current'); }
+      pin.classList.toggle('is-resolved', resolved[i]);
+    });
+    ticks.forEach(function(tick, i){ tick.classList.toggle('is-active', i === selected); });
+    countEl.textContent = countText();
+    resolveLabel.textContent = resolved[selected] ? 'Reopen note' : 'Mark resolved';
+    ensureActiveNoteVisible();
+    if(action){
+      outcomeEl.textContent = 'Note ' + (selected + 1) + ' by ' + people[selected] + (resolved[selected] ? ' marked resolved. Reopen to undo. ' : ' reopened. ') + 'Next: Priya Raman signs off on Cut 4.';
+    } else {
+      outcomeEl.textContent = 'Cut 4 has ' + countText() + '. Next: Priya Raman signs off on Cut 4.';
+    }
+    renderTrail();
+  }
+
+  function ensureActiveNoteVisible(){
+    var activeNote = noteBtns[selected];
+    if(!activeNote){ return; }
+    var list = activeNote.parentElement;
+    var lr = list.getBoundingClientRect();
+    var nr = activeNote.getBoundingClientRect();
+    if(!lr.height || !nr.height){ return; }
+    if(nr.top < lr.top){ list.scrollTop -= (lr.top - nr.top); }
+    else if(nr.bottom > lr.bottom){ list.scrollTop += (nr.bottom - lr.bottom); }
+  }
+
+  function select(i){
+    selected = (i + total) % total;
+    render();
+  }
+
+  function bindList(list){
+    list.forEach(function(el, idx){
+      el.addEventListener('click', function(){ select(Number(el.getAttribute('data-note'))); });
+      el.addEventListener('keydown', function(e){
+        var next = -1;
+        if(e.key === 'ArrowDown' || e.key === 'ArrowRight'){ next = (idx + 1) % list.length; }
+        else if(e.key === 'ArrowUp' || e.key === 'ArrowLeft'){ next = (idx - 1 + list.length) % list.length; }
+        else if(e.key === 'Home'){ next = 0; }
+        else if(e.key === 'End'){ next = list.length - 1; }
+        if(next >= 0){
+          e.preventDefault();
+          select(Number(list[next].getAttribute('data-note')));
+          list[next].focus();
+        }
+      });
+    });
+  }
+
+  bindList(noteBtns);
+  bindList(pins);
+
+  resolveBtn.addEventListener('click', function(){
+    resolved[selected] = !resolved[selected];
+    render(true);
+    live.textContent = outcomeEl.textContent;
+  });
+
+  render();
+  if(document.fonts && document.fonts.ready){ document.fonts.ready.then(ensureActiveNoteVisible); }
+
+  // note trail: filters stay put while rows re-render from the live note state
+  function rowState(row){
+    if(typeof row.note === 'number'){ return resolved[row.note] ? 'resolved' : 'open'; }
+    return row.state;
+  }
+  function stateMarkup(state){
+    if(state === 'resolved'){ return '<span class="st st-ok"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-check"/></svg>Resolved</span>'; }
+    if(state === 'carried'){ return '<span class="st st-carry">Carried</span>'; }
+    return '<span class="st st-open">Open</span>';
+  }
+  function rowMarkup(r){
+    return '<tr><td>' + r.tc + '</td><td>' + r.text + '</td><td class="col-cut">' + r.cut + '</td><td>' + stateMarkup(rowState(r)) + '</td></tr>';
+  }
+  function renderTrail(){
+    var cut = cutFilter.value;
+    var filtered = cut !== 'all' || stateFilter !== 'all';
+    var rows = trailRows.filter(function(r){
+      return (cut === 'all' || r.cut === cut) && (stateFilter === 'all' || rowState(r) === stateFilter);
+    });
+    trailBody.innerHTML = rows.map(rowMarkup).join('');
+    trailTable.hidden = rows.length === 0;
+    trailEmpty.hidden = rows.length !== 0;
+    clearBtns.forEach(function(btn){ btn.hidden = !filtered; });
+  }
+  // reserve the trail frame at the height of the full (unfiltered) table so filters and the empty state never change the panel height
+  var trailFrame = document.getElementById('trailFrame');
+  function measureTrailFrame(){
+    if(!trailFrame || !trailTable){ return; }
+    var wasTableHidden = trailTable.hidden;
+    var prevBody = trailBody.innerHTML;
+    trailTable.hidden = false;
+    trailBody.innerHTML = trailRows.map(rowMarkup).join('');
+    var fullHeight = trailTable.getBoundingClientRect().height;
+    trailFrame.style.minHeight = Math.ceil(fullHeight) + 'px';
+    trailBody.innerHTML = prevBody;
+    trailTable.hidden = wasTableHidden;
+  }
+  var trailMeasureQueued = false;
+  window.addEventListener('resize', function(){
+    if(trailMeasureQueued){ return; }
+    trailMeasureQueued = true;
+    requestAnimationFrame(function(){ trailMeasureQueued = false; measureTrailFrame(); });
+  });
+  if(document.fonts && document.fonts.ready){ document.fonts.ready.then(measureTrailFrame); }
+  function announce(text){ live.textContent = text; }
+  function filterLabel(){
+    var cutLabel = cutFilter.value === 'all' ? 'all cuts' : 'Cut ' + cutFilter.value.slice(1);
+    return cutLabel + ', ' + (stateFilter === 'all' ? 'all states' : stateFilter + ' notes');
+  }
+  cutFilter.addEventListener('change', function(){ renderTrail(); announce('Showing ' + filterLabel() + '.'); });
+  stateChips.forEach(function(chip){
+    chip.addEventListener('click', function(){
+      stateFilter = chip.getAttribute('data-state');
+      stateChips.forEach(function(c){ c.setAttribute('aria-pressed', c === chip ? 'true' : 'false'); });
+      renderTrail();
+      announce('Showing ' + filterLabel() + '.');
+    });
+  });
+  clearBtns.forEach(function(btn){
+    btn.addEventListener('click', function(){
+      cutFilter.value = 'all';
+      stateFilter = 'all';
+      stateChips.forEach(function(c){ c.setAttribute('aria-pressed', c.getAttribute('data-state') === 'all' ? 'true' : 'false'); });
+      renderTrail();
+      announce('Filters cleared. Showing all ' + trailRows.length + ' notes.');
+    });
+  });
+
+  // share link copy, with a plain fallback when the clipboard API is unavailable
+  var copyBtn = document.getElementById('copyBtn');
+  var copyLabel = document.getElementById('copyLabel');
+  var copyStatus = document.getElementById('copyStatus');
+  var shareUrl = document.getElementById('shareUrl');
+  var copyTimer;
+  var url = 'https://vellum.app/r/salt-flats-4b7c';
+
+  function setCopyStatus(text, isError){
+    copyStatus.hidden = !text;
+    copyStatus.textContent = text || '';
+    copyStatus.classList.toggle('is-error', !!isError);
+    if(text){ live.textContent = text; }
+  }
+
+  function copyText(text){
+    if(navigator.clipboard && window.isSecureContext){ return navigator.clipboard.writeText(text); }
+    return new Promise(function(resolve, reject){
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'absolute';
+      ta.style.left = '-9999px';
+      document.body.appendChild(ta);
+      ta.select();
+      var ok = false;
+      try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+      document.body.removeChild(ta);
+      if(ok){ resolve(); } else { reject(new Error('copy unavailable')); }
+    });
+  }
+
+  copyBtn.addEventListener('click', function(){
+    copyText(url).then(function(){
+      copyBtn.classList.add('is-copied');
+      copyLabel.textContent = 'Copied';
+      setCopyStatus('Link copied. It opens Cut 4 for anyone with the password.', false);
+      window.clearTimeout(copyTimer);
+      copyTimer = window.setTimeout(function(){
+        copyBtn.classList.remove('is-copied');
+        copyLabel.textContent = 'Copy link';
+        setCopyStatus('', false);
+      }, 4000);
+    }, function(){
+      try {
+        var range = document.createRange();
+        range.selectNodeContents(shareUrl);
+        var sel = window.getSelection();
+        sel.removeAllRanges();
+        sel.addRange(range);
+      } catch(e){}
+      setCopyStatus('Copy was blocked by the browser. The link is shown in full above and selected; copy it from there.', true);
+    });
+  });
+
+  // expired-link recovery demo: failure keeps the cut and notes, one action restores access
+  var renewBtn = document.getElementById('renewBtn');
+  var linkDemoState = document.getElementById('linkDemoState');
+  var linkDemoLabel = document.getElementById('linkDemoLabel');
+  var linkDemoWhen = document.getElementById('linkDemoWhen');
+  var linkDemoText = document.getElementById('linkDemoText');
+  var renewed = false;
+
+  function renderLinkDemo(announceIt){
+    var use = linkDemoState.querySelector('use');
+    if(renewed){
+      linkDemoState.className = 'st st-ok';
+      use.setAttribute('href', '#ic-check');
+      linkDemoLabel.textContent = 'New link active';
+      linkDemoWhen.textContent = 'Sent just now, expires 27 Dec, 18:00';
+      linkDemoText.innerHTML = '<b>The guest\'s new link is active.</b> It opens Cut 4 with the same notes; the expired link stays closed.';
+      renewBtn.textContent = 'Reset demo';
+      if(announceIt){ announce('New link sent to the guest. It expires on 27 December at 18:00.'); }
+    } else {
+      linkDemoState.className = 'st st-warn';
+      use.setAttribute('href', '#ic-alert');
+      linkDemoLabel.textContent = 'Expired link';
+      linkDemoWhen.textContent = 'Expired 20 Dec, 18:00';
+      linkDemoText.innerHTML = '<b>The guest sees this when the link has expired.</b> Playback is closed, their notes are kept and nothing reopens on its own. Send a new link to let them back into Cut 4.';
+      renewBtn.textContent = 'Send a new link';
+      if(announceIt){ announce('Demo reset to the expired link state.'); }
+    }
+  }
+  renewBtn.addEventListener('click', function(){ renewed = !renewed; renderLinkDemo(true); });
+  renderLinkDemo(false);
+
+  measureTrailFrame();
+
+  // requirements disclosure: animated open and close, aria-expanded state, keyboard via native button
+  var reqBox = document.getElementById('reqBox');
+  var reqToggle = document.getElementById('reqToggle');
+  var reqPanel = document.getElementById('reqPanel');
+  function setReqOpen(open){
+    reqBox.classList.toggle('is-open', open);
+    reqToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    reqPanel.setAttribute('aria-hidden', open ? 'false' : 'true');
+  }
+  if(reqToggle){
+    reqToggle.addEventListener('click', function(){
+      setReqOpen(reqToggle.getAttribute('aria-expanded') !== 'true');
+    });
+  }
+
+  // nav hairline appears once the page moves
+  function onScroll(){ nav.classList.toggle('is-scrolled', window.scrollY > 8); }
+  window.addEventListener('scroll', onScroll, {passive:true});
+  onScroll();
+})();
+</script>
+</body>
+</html>

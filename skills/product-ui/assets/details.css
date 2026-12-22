@@ -1,0 +1,192 @@
+/* product-ui micro-detail snippets. Pair with tokens.css. Copy only what the UI needs. */
+
+/* Hover only where hover exists */
+@media (hover: hover) and (pointer: fine) {
+  .btn:hover { background: var(--surface-hover); }
+  .row:hover { background: var(--surface-hover); }
+  .row:hover .row-actions { opacity: 1; }
+}
+.row-actions { opacity: 0; transition: opacity var(--dur-fast) var(--ease-out); }
+.row:focus-within .row-actions { opacity: 1; }
+@media (hover: none) { .row-actions { opacity: 1; } }
+
+/* Targeted transitions, never "all". Hover-out slightly slower than hover-in */
+.interactive {
+  transition:
+    background-color 160ms var(--ease-out),
+    color 160ms var(--ease-out),
+    border-color 160ms var(--ease-out),
+    box-shadow 160ms var(--ease-out),
+    transform 120ms var(--ease-out);
+}
+.interactive:hover { transition-duration: 90ms; }
+
+/* Press feedback */
+.pressable:active { transform: scale(0.97); transition-duration: 80ms; }
+.pressable--sm:active { transform: scale(0.93); }
+.pressable--lg:active { transform: scale(0.99); }
+
+/* Extended hit area without changing visual size */
+.hit-area { position: relative; }
+.hit-area::after { content: ""; position: absolute; inset: -6px; }
+
+/* Hairline border adapts to any surface */
+.hairline { border: 1px solid color-mix(in srgb, var(--text) 10%, transparent); }
+
+/* Image edge so light images don't bleed into the background */
+.img-edge { outline: 1px solid rgb(0 0 0 / 0.08); outline-offset: -1px; }
+@media (prefers-color-scheme: dark) { .img-edge { outline-color: rgb(255 255 255 / 0.1); } }
+
+/* Raised surface edge on dark themes */
+.raised { box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.05); }
+
+/* Layered floating shadow with defining ring */
+.floating {
+  box-shadow:
+    0 0 0 1px color-mix(in srgb, var(--text) 8%, transparent),
+    0 1px 2px rgb(0 0 0 / .06),
+    0 4px 8px rgb(0 0 0 / .06),
+    0 16px 32px rgb(0 0 0 / .08);
+}
+
+/* Concentric radius helper: set --outer and --pad on the parent */
+.concentric { border-radius: var(--outer, 12px); padding: var(--pad, 8px); }
+.concentric > .inner { border-radius: max(calc(var(--outer, 12px) - var(--pad, 8px)), 2px); }
+
+/* Origin-aware popover */
+.popover {
+  transform-origin: var(--origin, top left);
+  opacity: 0; transform: scale(0.96);
+  transition: opacity 120ms var(--ease-out), transform 120ms var(--ease-out);
+}
+.popover[data-open="true"] { opacity: 1; transform: scale(1); }
+.popover[data-open="false"] { transition-duration: 90ms; transition-timing-function: var(--ease-in); }
+
+/* Height animation without animating height */
+.collapsible { display: grid; grid-template-rows: 0fr; transition: grid-template-rows 200ms var(--ease-out); }
+.collapsible[data-open="true"] { grid-template-rows: 1fr; }
+.collapsible > .collapsible-inner { overflow: hidden; min-height: 0; }
+
+/* Sliding tab indicator: set --x and --w from JS */
+.tab-indicator {
+  position: absolute; bottom: 0; left: 0; height: 2px; background: var(--accent);
+  width: var(--w, 0); transform: translateX(var(--x, 0));
+  transition: transform 200ms cubic-bezier(0.65, 0, 0.35, 1), width 200ms cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+/* Icon swap crossfade */
+.icon-swap > * { transition: opacity 160ms var(--ease-out), transform 160ms var(--ease-out), filter 160ms var(--ease-out); }
+.icon-swap > [data-hidden="true"] { opacity: 0; transform: scale(0.85); filter: blur(2px); position: absolute; }
+
+/* Sticky header border only after scroll (toggle data-stuck with IntersectionObserver) */
+.sticky-header { position: sticky; top: 0; border-bottom: 1px solid transparent; transition: border-color 120ms; }
+.sticky-header[data-stuck="true"] { border-bottom-color: var(--border); }
+
+/* Thin scrollbars */
+.scroll { scrollbar-width: thin; scrollbar-color: var(--border-strong) transparent; overscroll-behavior: contain; scrollbar-gutter: stable; }
+
+/* Selection, caret, native controls, tap behavior */
+::selection { background: color-mix(in srgb, var(--accent) 28%, transparent); }
+input, textarea { caret-color: var(--accent); }
+input[type="checkbox"], input[type="radio"] { accent-color: var(--accent); }
+button, a, [role="button"] { touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+button, .no-select { user-select: none; }
+
+/* Autofill matching theme */
+input:-webkit-autofill { -webkit-text-fill-color: var(--text); box-shadow: 0 0 0 100px var(--bg) inset; }
+
+/* Skeleton */
+/* design-allow: slop/gradient loading shimmer is state, not decoration */
+.skeleton { background: linear-gradient(90deg, var(--surface-hover), var(--surface-active), var(--surface-hover)); background-size: 200% 100%; border-radius: var(--radius-sm); animation: shimmer 1.4s linear infinite; }
+@keyframes shimmer { to { background-position: -200% 0; } }
+@media (prefers-reduced-motion: reduce) { .skeleton { animation: none; } }
+
+/* Underlined prose links */
+.prose a { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.2em; text-decoration-color: color-mix(in srgb, currentColor 35%, transparent); transition: text-decoration-color 120ms; }
+.prose a:hover { text-decoration-color: currentColor; }
+
+/* Truncation safety in flex rows */
+.truncate { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; }
+
+
+/* ---------- Instant feedback + icon micro-interactions ---------- */
+
+/* Async button: size stays locked, content crossfades */
+.btn[data-state] { position: relative; }
+.btn .btn-label, .btn .btn-icon { transition: opacity 160ms var(--ease-out), transform 160ms var(--ease-out); }
+.btn[data-state="pending"] { pointer-events: none; }
+.btn[data-state="pending"] .btn-label { opacity: .0; transform: translateY(-4px); }
+.btn .btn-spinner, .btn .btn-check {
+  position: absolute; inset: 0; display: grid; place-items: center;
+  opacity: 0; transform: translateY(4px);
+  transition: opacity 160ms var(--ease-out), transform 160ms var(--ease-out);
+}
+.btn[data-state="pending"] .btn-spinner,
+.btn[data-state="success"] .btn-check { opacity: 1; transform: none; }
+.btn[data-state="success"] .btn-label { opacity: 0; transform: translateY(-4px); }
+.btn-spinner::before {
+  content: ""; width: 16px; height: 16px; border-radius: 50%;
+  border: 2px solid color-mix(in srgb, currentColor 25%, transparent); border-top-color: currentColor;
+  animation: spin 700ms linear infinite;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* Error shake (apply class for ~250ms, then remove) */
+.shake { animation: shake 250ms var(--ease-out); }
+@keyframes shake { 20% { transform: translateX(-3px); } 40% { transform: translateX(3px); } 60% { transform: translateX(-2px); } 80% { transform: translateX(2px); } }
+
+/* New-row highlight that fades out */
+.row-new { animation: row-new 1s var(--ease-out); }
+@keyframes row-new { from { background: var(--accent-subtle); } to { background: transparent; } }
+
+/* Icon micro-interactions: trigger from the whole control */
+.icon { display: inline-block; transition: transform 160ms var(--ease-out); }
+.icon-arrow-r { }
+.icon-arrow-ne { }
+@media (hover: hover) and (pointer: fine) {
+  .btn:hover .icon-arrow-r, a:hover .icon-arrow-r { transform: translateX(3px); }
+  .btn:hover .icon-arrow-ne, a:hover .icon-arrow-ne { transform: translate(2px, -2px); }
+  .btn:hover .icon-gear { transform: rotate(45deg); }
+  .btn:hover .icon-x { transform: rotate(90deg); }
+  .btn:hover .icon-download { transform: translateY(2px); }
+  .btn:hover .icon-upload { transform: translateY(-2px); }
+}
+.btn:active .icon-x { transform: rotate(90deg) scale(.9); }
+.icon-plus { transition: transform 200ms var(--ease-out); }
+.btn:active .icon-plus, [aria-expanded="true"] .icon-plus { transform: rotate(90deg); }
+.icon-chevron { transition: transform 200ms var(--ease-out); }
+[aria-expanded="true"] .icon-chevron { transform: rotate(180deg); }
+.icon-chevron-r { transition: transform 200ms var(--ease-out); }
+[aria-expanded="true"] .icon-chevron-r { transform: rotate(90deg); }
+
+/* Send: fly out, then reset */
+.icon-send.is-sent { animation: send-fly 320ms var(--ease-in) forwards; }
+@keyframes send-fly { to { transform: translate(6px, -6px); opacity: 0; } }
+
+/* Like / save pop */
+.icon-pop.is-on { animation: pop 280ms cubic-bezier(0.3, 1.6, 0.5, 1); color: var(--accent); }
+@keyframes pop { 0% { transform: scale(1); } 45% { transform: scale(1.25); } 100% { transform: scale(1); } }
+
+/* Refresh: spin once on click, continuous while pending */
+.icon-refresh.is-spinning { animation: spin 600ms var(--ease-out); }
+.is-pending .icon-refresh { animation: spin 800ms linear infinite; }
+
+/* Bell: one swing when new notification arrives */
+.icon-bell.is-ringing { transform-origin: 50% 10%; animation: swing 500ms var(--ease-out); }
+@keyframes swing { 20% { transform: rotate(14deg); } 40% { transform: rotate(-10deg); } 60% { transform: rotate(6deg); } 80% { transform: rotate(-3deg); } }
+
+/* Check mark draw (SVG path with pathLength="1") */
+.check-draw path { stroke-dasharray: 1; stroke-dashoffset: 1; animation: draw 220ms var(--ease-out) forwards; }
+@keyframes draw { to { stroke-dashoffset: 0; } }
+
+/* Badge pop-in */
+.badge-pop { animation: pop 260ms cubic-bezier(0.3, 1.6, 0.5, 1); }
+
+/* Reduced motion: keep state changes, drop movement */
+@media (prefers-reduced-motion: reduce) {
+  .icon, .icon-plus, .icon-chevron, .icon-chevron-r { transition: none; }
+  .shake, .row-new, .icon-send.is-sent, .icon-pop.is-on, .icon-refresh.is-spinning,
+  .icon-bell.is-ringing, .badge-pop { animation: none; }
+  .btn:hover .icon-arrow-r, .btn:hover .icon-arrow-ne, .btn:hover .icon-gear, .btn:hover .icon-x,
+  .btn:hover .icon-download, .btn:hover .icon-upload { transform: none; }
+}

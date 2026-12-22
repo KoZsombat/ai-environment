@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Task setup — flow fixture</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='4' fill='%231B6254'/%3E%3C/svg%3E">
+<style>
+:root {
+  --bg: #F4F5F3; --surface: #FFFFFF; --text: #18201D; --muted: #5A6561;
+  --border: #D8DED9; --border-strong: #B4BEB8;
+  --main: #1B6254; --main-ink: #FFFFFF; --main-subtle: #E8F1EE;
+  --danger: #A63028; --r: 12px;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--text); font: 16px/1.5 ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif; }
+h1, h2, p { margin: 0; }
+.page { max-width: 720px; margin: 0 auto; padding: 32px 20px 56px; }
+h1 { font-size: 32px; font-weight: 650; letter-spacing: -0.02em; line-height: 1.15; }
+.lede { margin-top: 8px; max-width: 60ch; color: var(--muted); }
+form { margin-top: 24px; padding: 24px; border: 1px solid var(--border); border-radius: var(--r); background: var(--surface); display: flex; flex-direction: column; gap: 16px; }
+.field { display: flex; flex-direction: column; gap: 8px; }
+label { font-size: 14px; font-weight: 550; }
+input[type="text"], select { width: 100%; min-height: 44px; padding: 10px 14px; border: 1px solid var(--border-strong); border-radius: var(--r); background: var(--surface); color: var(--text); font: inherit; }
+input[type="text"]:focus-visible, select:focus-visible, .btn:focus-visible, .check-row input:focus-visible { outline: 2px solid var(--main); outline-offset: 2px; }
+.select-wrap { position: relative; display: block; }
+.select-wrap select { padding: 10px 40px 10px 14px; appearance: none; -webkit-appearance: none; }
+.chev { position: absolute; top: 50%; right: 14px; width: 16px; height: 16px; transform: translateY(-50%); pointer-events: none; color: var(--muted); }
+.check-row { display: inline-flex; align-items: center; gap: 12px; min-height: 44px; font-size: 15px; font-weight: 500; }
+.check-row input { width: 24px; height: 24px; margin: 0; accent-color: var(--main); }
+.row { display: flex; flex-wrap: wrap; gap: 8px; }
+.btn { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 10px 16px; border: 1px solid var(--border-strong); border-radius: var(--r); background: var(--surface); color: var(--text); font: inherit; font-weight: 600; font-size: 14px; cursor: pointer; transition: background-color 140ms ease, border-color 140ms ease, color 140ms ease; }
+.btn:hover { background: var(--main-subtle); }
+.btn:active { transform: scale(0.98); }
+.btn.primary { background: var(--main); border-color: var(--main); color: var(--main-ink); }
+.btn.primary:hover { background: #145046; }
+.status { min-height: 24px; margin-top: 4px; font-size: 14px; color: var(--muted); }
+#dialog-status { margin-top: 16px; }
+.motion-demo { margin-top: 24px; padding: 24px; border: 1px solid var(--border); border-radius: var(--r); background: var(--surface); animation: settle 600ms ease both; transition: background-color 180ms ease; }
+.motion-demo:hover { background: var(--main-subtle); }
+.motion-demo h2 { font-size: 18px; font-weight: 600; }
+.motion-demo p { margin-top: 6px; color: var(--muted); }
+@keyframes settle { from { opacity: 0.4; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+dialog { width: min(440px, calc(100% - 32px)); max-height: calc(100vh - 32px); overflow: auto; padding: 24px; border: 0; border-radius: var(--r); background: var(--surface); color: var(--text); box-shadow: 0 16px 44px rgba(15, 20, 18, 0.22); }
+dialog::backdrop { background: rgba(15, 20, 18, 0.45); }
+.dialog-head { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 16px; }
+.dialog-head h2 { font-size: 20px; font-weight: 650; }
+dialog label { display: block; margin-bottom: 8px; }
+dialog input { margin-bottom: 16px; }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+}
+</style>
+</head>
+<body>
+<main id="main" class="page">
+  <h1>Task setup</h1>
+  <p class="lede">A small form, a native dialog, a keyboard-reachable toggle and a motion sample for check.mjs flow fixtures.</p>
+  <form id="task-form" novalidate>
+    <div class="field">
+      <label for="name">Your name</label>
+      <input id="name" name="name" type="text" autocomplete="off">
+    </div>
+    <div class="field">
+      <label for="plan">Plan</label>
+      <div class="select-wrap">
+        <select id="plan" name="plan">
+          <option value="standard">Standard</option>
+          <option value="pro">Pro</option>
+          <option value="team">Team</option>
+        </select>
+        <svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 6l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </div>
+    </div>
+    <label class="check-row"><input id="updates" type="checkbox" checked><span>Send weekly updates</span></label>
+    <div class="row">
+      <button id="submit" class="btn primary" type="submit">Save task</button>
+      <button id="pin" class="btn" type="button" aria-pressed="false">Pin task</button>
+      <button id="open-dialog" class="btn" type="button">Open note</button>
+    </div>
+    <p id="status" class="status" role="status" data-submitted="false"></p>
+  </form>
+  <div id="motion-demo" class="motion-demo">
+    <h2>Motion sample</h2>
+    <p>Settles in once on load and changes background on hover.</p>
+  </div>
+  <p id="dialog-status" class="status" role="status"></p>
+</main>
+<dialog id="note-dialog" aria-labelledby="note-title">
+  <div class="dialog-head">
+    <h2 id="note-title">Task note</h2>
+    <button id="close-dialog" class="btn" type="button">Close</button>
+  </div>
+  <label for="note">Note</label>
+  <input id="note" type="text">
+  <div class="row">
+    <button id="confirm-dialog" class="btn primary" type="button">Confirm note</button>
+  </div>
+</dialog>
+<script>
+(function () {
+  "use strict";
+  var form = document.getElementById("task-form");
+  var name = document.getElementById("name");
+  var plan = document.getElementById("plan");
+  var updates = document.getElementById("updates");
+  var status = document.getElementById("status");
+  var pin = document.getElementById("pin");
+  var dialog = document.getElementById("note-dialog");
+  var note = document.getElementById("note");
+  var dialogStatus = document.getElementById("dialog-status");
+  var openDialog = document.getElementById("open-dialog");
+
+  form.addEventListener("submit", function (e) {
+    e.preventDefault();
+    var who = name.value.trim();
+    if (!who) {
+      status.textContent = "Add your name first.";
+      status.dataset.submitted = "false";
+      return;
+    }
+    status.textContent = who + ", " + plan.options[plan.selectedIndex].text.toLowerCase() + ", updates " + (updates.checked ? "on" : "off") + ".";
+    status.dataset.submitted = "true";
+  });
+
+  pin.addEventListener("click", function () {
+    var on = pin.getAttribute("aria-pressed") !== "true";
+    pin.setAttribute("aria-pressed", String(on));
+    pin.textContent = on ? "Pinned" : "Pin task";
+    status.textContent = on ? "Task pinned." : "Task unpinned.";
+  });
+
+  openDialog.addEventListener("click", function () {
+    note.value = "";
+    if (typeof dialog.showModal === "function" && !dialog.open) dialog.showModal();
+    else dialog.setAttribute("open", "");
+  });
+  document.getElementById("close-dialog").addEventListener("click", function () {
+    if (dialog.open) dialog.close();
+  });
+  document.getElementById("confirm-dialog").addEventListener("click", function () {
+    var value = note.value.trim();
+    dialogStatus.textContent = value ? "Note: " + value : "Note saved empty.";
+    if (dialog.open) dialog.close();
+  });
+  dialog.addEventListener("click", function (e) {
+    if (e.target === dialog && dialog.open) dialog.close();
+  });
+})();
+</script>
+</body>
+</html>

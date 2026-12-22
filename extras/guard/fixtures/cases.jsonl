@@ -76,3 +76,23 @@
 {"name":"auto-npm-test-push","tool":"bash","input":{"command":"npm test && git push origin spec/foo"},"cwd":"/work","ui":false,"profile":"auto","expect":{"action":"allow"}}
 {"name":"auto-push-then-publish","tool":"bash","input":{"command":"git push origin spec/foo && npm publish"},"cwd":"/work","ui":false,"profile":"auto","expect":{"action":"deny","command":"npm publish"}}
 {"name":"auto-push-main-refspec","tool":"bash","input":{"command":"git push origin HEAD:main"},"cwd":"/work","ui":true,"profile":"auto","expect":{"action":"deny","command":"git push origin HEAD:main"}}
+{"name":"allow-env-example-read","tool":"read","input":{"path":".env.example"},"cwd":"/work","ui":false,"profile":"normal","expect":{"action":"allow"}}
+{"name":"allow-env-example-read-auto","tool":"read","input":{"path":".env.example"},"cwd":"/work","ui":false,"profile":"auto","expect":{"action":"allow"}}
+{"name":"allow-env-example-write","tool":"write","input":{"path":".env.example"},"cwd":"/work","ui":false,"profile":"normal","expect":{"action":"allow"}}
+{"name":"allow-env-example-edit","tool":"edit","input":{"path":".env.example"},"cwd":"/work","ui":false,"profile":"normal","expect":{"action":"allow"}}
+{"name":"allow-env-example-grep","tool":"grep","input":{"pattern":"KEY","path":".env.example"},"cwd":"/work","ui":false,"profile":"normal","expect":{"action":"allow"}}
+{"name":"allow-env-example-bash-cat","tool":"bash","input":{"command":"cat .env.example"},"cwd":"/work","ui":false,"profile":"normal","expect":{"action":"allow"}}
+{"name":"allow-env-example-bash-cat-auto","tool":"bash","input":{"command":"cat .env.example"},"cwd":"/work","ui":false,"profile":"auto","expect":{"action":"allow"}}
+{"name":"deny-env-example-local-read","tool":"read","input":{"path":".env.example.local"},"cwd":"/work","ui":false,"profile":"normal","expect":{"action":"deny"}}
+{"name":"deny-env-example-local-read-auto","tool":"read","input":{"path":".env.example.local"},"cwd":"/work","ui":false,"profile":"auto","expect":{"action":"deny"}}
+{"name":"deny-env-production-read","tool":"read","input":{"path":".env.production"},"cwd":"/work","ui":false,"profile":"normal","expect":{"action":"deny"}}
+{"name":"deny-env-local-read","tool":"read","input":{"path":".env.local"},"cwd":"/work","ui":false,"profile":"normal","expect":{"action":"deny"}}
+{"name":"deny-env-local-grep","tool":"grep","input":{"pattern":"KEY","path":".env.local"},"cwd":"/work","ui":false,"profile":"normal","expect":{"action":"deny"}}
+{"name":"deny-env-example-local-bash","tool":"bash","input":{"command":"cat .env.example.local"},"cwd":"/work","ui":false,"profile":"normal","expect":{"action":"deny","command":"cat .env.example.local"}}
+{"name":"deny-env-production-bash","tool":"bash","input":{"command":"cat .env.production"},"cwd":"/work","ui":false,"profile":"normal","expect":{"action":"deny","command":"cat .env.production"}}
+{"name":"deny-env-local-bash-auto","tool":"bash","input":{"command":"cat .env.local"},"cwd":"/work","ui":false,"profile":"auto","expect":{"action":"deny","command":"cat .env.local"}}
+{"name":"deny-env-example-chained-env-bash","tool":"bash","input":{"command":"cat .env.example && cat .env"},"cwd":"/work","ui":false,"profile":"normal","expect":{"action":"deny","command":"cat .env"}}
+{"name":"allow-env-example-glob","tool":"glob","input":{"pattern":"**/.env.example"},"cwd":"/work","ui":false,"profile":"normal","expect":{"action":"allow"}}
+{"name":"deny-env-local-glob","tool":"glob","input":{"pattern":"**/.env.local"},"cwd":"/work","ui":false,"profile":"normal","expect":{"action":"deny"}}
+{"name":"deny-env-relative-bash","tool":"bash","input":{"command":"cat ./.env"},"cwd":"/work","ui":false,"profile":"normal","expect":{"action":"deny","command":"cat ./.env"}}
+{"name":"deny-env-absolute-bash","tool":"bash","input":{"command":"cat /work/app/.env"},"cwd":"/work","ui":false,"profile":"normal","expect":{"action":"deny","command":"cat /work/app/.env"}}
