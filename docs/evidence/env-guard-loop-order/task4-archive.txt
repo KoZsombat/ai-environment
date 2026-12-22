@@ -1,0 +1,9 @@
+$ archived external skills
+skills remaining in ~/.agents/skills: 0
+
+folders in ~/.agents/skills-off: 54
+
+$ installed guard policy and rules sync
+omp guard policy cmp exit=0
+claude guard policy cmp exit=0
+omp RULES cmp exit=0
