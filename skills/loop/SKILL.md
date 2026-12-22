@@ -39,7 +39,7 @@ Run `planning-and-task-breakdown`. It turns the spec into small tasks with accep
 
 ## 3.5 Branch and commits
 
-Before code, create the `spec/<slug>` branch or worktree; the tracker resume assumes that name and the base stays clean. Record cleanup consent in the spec once, from the first grill: `Cleanup: preauthorized (worktrees/branches, spec/log, evidence, scratch)`; if a ready spec has none, ask before cleanup. Keep spec, log and scratch as local-only untracked workflow docs and never commit them; run the task's checks first, then show the full `## Evidence` block before every commit, each per-task commit included; commit one task at a time with code/tests, plus `docs/evidence/<slug>/` only as the PR-proof exception. Keep the diff inside the task; never edit a test to make it pass; no new dependency without asking; ask before an irreversible or externally visible action.
+Before code, create the `spec/<slug>` branch or worktree; the tracker resume assumes that name and the base stays clean. Record cleanup consent in the spec once, from the first grill: `Cleanup: preauthorized (worktrees/branches, spec/log, evidence, scratch)`; if a ready spec has none, ask before cleanup. Keep spec, log and scratch as local-only untracked workflow docs and never commit them; run the task's checks before committing; commit one task at a time with code/tests, plus `docs/evidence/<slug>/` only as the PR-proof exception. Keep the diff inside the task; never edit a test to make it pass; no new dependency without asking; ask before an irreversible or externally visible action.
 
 ## 4. Build
 

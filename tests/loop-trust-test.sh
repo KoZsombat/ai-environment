@@ -79,7 +79,7 @@ truth "loop drops the non-trivial split gate" has_none skills/loop/SKILL.md 'Whe
 truth "loop prints resolution and fallback reason" has_all skills/loop/SKILL.md 'Print' 'reason' 'serial'
 truth "loop keeps swarm only for independent tasks" has_all skills/loop/SKILL.md 'independent tasks'
 truth "loop output has full Evidence block" has_all skills/loop/SKILL.md '## Evidence' 'raw output' 'artifact path' 'review panel'
-truth "loop shows full Evidence before every commit, per-task commits included" has_all skills/loop/SKILL.md 'before every commit' 'per-task commit' '## Evidence'
+truth "loop does not gate every commit on Evidence" has_none skills/loop/SKILL.md 'before every commit' 'per-task commit included'
 truth "loop closeout: evidence, then PR body from spec, then cleanup before final commit" in_order skills/loop/SKILL.md '## Evidence' 'PR body' 'local spec' 'before the final commit'
 truth "loop deletes spec after PR creation only when the body needs spec content" has_all skills/loop/SKILL.md 'after PR creation' 'needs spec content'
 truth "loop has one explicit good gate" count_is skills/loop/SKILL.md 'explicit `good`' 1
@@ -95,17 +95,17 @@ truth "loop reads references on demand" has_all skills/loop/SKILL.md 'on demand'
 # pr.md: cleanup consent persisted in the PR body and evidence exception rule.
 truth "pr.md records cleanup consent" has_all skills/loop/references/pr.md 'Cleanup: preauthorized'
 truth "pr.md keeps evidence committed until post-merge" has_all skills/loop/references/pr.md 'committed exception' 'post-merge cleanup'
-truth "pr.md shows Evidence before every commit" has_all skills/loop/references/pr.md 'before every commit'
+truth "pr.md does not gate every commit on Evidence" has_none skills/loop/references/pr.md 'before every commit'
 truth "pr.md composes the PR body and says when spec deletion waits" has_all skills/loop/references/pr.md 'PR body' 'needs spec content' 'after PR creation'
 
 # Docs and contracts.
 truth "docs/specs README describes local-only loop docs and evidence exception" has_all docs/specs/README.md 'untracked' 'docs/evidence/<slug>/' 'local'
-truth "docs/specs README shows Evidence before every commit" has_all docs/specs/README.md 'before every commit'
+truth "docs/specs README does not gate every commit on Evidence" has_none docs/specs/README.md 'before every commit'
 truth "CONTEXT defines first grill, local workflow docs and evidence exception" has_all docs/CONTEXT.md 'first grill' 'local workflow docs' 'evidence exception'
-truth "CONTEXT shows Evidence before every commit" has_all docs/CONTEXT.md 'before every commit'
+truth "CONTEXT does not gate every commit on Evidence" has_none docs/CONTEXT.md 'before every commit'
 truth "AGENTS carries local workflow state and evidence exception" has_all AGENTS.md 'local' 'docs/evidence/<slug>/'
-truth "AGENTS shows Evidence before every commit" has_all AGENTS.md 'before every commit'
-truth "rules shows Evidence before every commit" has_all rules/global.md 'before every commit'
+truth "AGENTS does not gate every commit on Evidence" has_none AGENTS.md 'before every commit'
+truth "rules does not gate every commit on Evidence" has_none rules/global.md 'before every commit'
 truth "rules restrict subagents to concurrent tasks" has_all rules/global.md 'subagents only for concurrent'
 truth "decisions record the cleanup, model and context choices" has_all docs/decisions.md 'first-grill consent' 'first-grill model-role question' 'notes-backed context'
 truth "decisions record the subagent concurrency rule" grep -Fq 'subagents only for concurrent' "$DECISIONS"

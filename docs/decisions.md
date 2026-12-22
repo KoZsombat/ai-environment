@@ -48,4 +48,5 @@ Append-only. One line per decision; never rewrite history.
 2026-12-22  subagents only for concurrent independent tasks, keeping single-task work test-first in the main thread and split-build to separate fresh sessions  because serial 1-1 subagent handoffs add cost without independence  revisit if: a single task needs independent blind authorship and fresh sessions are unavailable
 2026-12-22  archived 54 external skills from ~/.agents/skills to ~/.agents/skills-off  because the repo skills cover their jobs and their descriptions cost ~2.9k tokens per request  revisit if: another project needs them or a host re-installs them
 2026-12-22  the final proof report before push/PR carries every task's evidence inline, not only commit messages or artifact links  because evidence buried in commits was not seen  revisit if: the report becomes too long
+2026-12-22  evidence is shown in the final proof report before push/PR, not required before every commit  because per-commit evidence blocks slowed commits and were often missed  revisit if: commit-level proof is needed
 ```
