@@ -13,6 +13,8 @@ Fan out N workers, drain them, return one report. Use it when the work partition
 
 Open a todo list with one entry per phase before launching anything: frame, fan out, aggregate, report.
 
+Use `swarm` only for concurrent independent tasks: subagents only for concurrent slices, never for 1-1 tasks one after another. For 2+ independent ready tasks, dispatch one worker per ready task concurrently in one message.
+
 ## Phase A: Frame
 
 1. State the done predicate and the artifact or report the swarm must return.
