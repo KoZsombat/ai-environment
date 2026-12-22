@@ -2,7 +2,7 @@
 
 - Verify, then speak: command + exit code, `file:line`, a number, or "I did not check". A green build is not evidence.
 - Non-trivial task and no spec: `grill-me` -> `docs/specs/<slug>.md`. No code before an acceptance check.
-- Unfinished spec: `loop`. Spec, log and scratch stay local workflow docs during the loop; code, tests and `docs/evidence/<slug>/` commit; after an explicit good, delete local docs before the PR and clean up merged worktrees, branches and evidence.
+- Unfinished spec: `loop`. Spec, log and scratch stay local workflow docs during the loop; show `## Evidence` before every commit; code, tests and `docs/evidence/<slug>/` commit; compose the PR body from the spec before deleting local docs (after PR creation only if the body still needs spec content); subagents only for concurrent independent tasks, never for 1-1 tasks one after another; after an explicit good, clean up merged worktrees, branches and evidence.
 - Done is the `ACCEPT:` command exiting 0 plus `verify`.
 - One spec per feature; several ready specs may share one session through the main orchestrator (`docs/program.md`). If scope grows, stop and re-spec.
 - A repeated mistake becomes the strongest gate that prevents it: architecture, type, lint, test, then docs.
