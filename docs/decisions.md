@@ -49,4 +49,5 @@ Append-only. One line per decision; never rewrite history.
 2026-12-22  archived 54 external skills from ~/.agents/skills to ~/.agents/skills-off  because the repo skills cover their jobs and their descriptions cost ~2.9k tokens per request  revisit if: another project needs them or a host re-installs them
 2026-12-22  the final proof report before push/PR carries every task's evidence inline, not only commit messages or artifact links  because evidence buried in commits was not seen  revisit if: the report becomes too long
 2026-12-22  evidence is shown in the final proof report before push/PR, not required before every commit  because per-commit evidence blocks slowed commits and were often missed  revisit if: commit-level proof is needed
+2026-12-22  product-ui design skill installed from the user's design-skill draft with 1440/390 render and contrast/accessibility proof  because TODO item 2 needed the incoming skill in the set  revisit if: upstream diverges or native stack coverage expands
 ```

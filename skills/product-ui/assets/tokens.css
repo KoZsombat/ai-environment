@@ -1,0 +1,203 @@
+/* product-ui starter tokens. Copy, then adjust --main (golden-angle tokens come from scripts/palette.py --main <hex>).
+   Rule: components use only these variables. No raw hex in components. */
+
+:root {
+  color-scheme: light dark;
+
+  /* Type */
+  --font-sans: "Inter", "Geist", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-mono: "Geist Mono", "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --text-xs: 12px;
+  --text-sm: 13px;
+  --text-base: 14px;   /* app UI. Use 16px for marketing/reading */
+  --text-md: 16px;
+  --text-lg: 18px;
+  --text-xl: 22px;
+  --text-2xl: 28px;
+  --text-3xl: 40px;
+  --text-4xl: 56px;
+  --leading-tight: 1.1;
+  --leading-snug: 1.3;
+  --leading-body: 1.55;
+  --tracking-display: -0.03em;
+
+  /* Space (4px base) */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-12: 48px;
+  --space-16: 64px;
+  --space-24: 96px;
+
+  /* Radius: max three */
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 16px;
+
+  /* Motion */
+  --ease-out: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --ease-in: cubic-bezier(0.5, 0, 0.8, 0.3);
+  --dur-fast: 100ms;
+  --dur-base: 160ms;
+  --dur-slow: 260ms;
+
+  /* Layout */
+  --content-max: 1120px;
+  --reading-max: 700px;
+  --sidebar-w: 240px;
+
+  /* Light theme. Example: python scripts/palette.py --main "#5B5BD6" */
+  --bg: #FBFBFB;
+  --bg-subtle: #F6F6F7;
+  --surface: #FFFFFF;
+  --surface-hover: #F3F3F4;
+  --surface-active: #EBEBED;
+  --border-subtle: #ECECEE;
+  --border: #E3E3E6;
+  --border-strong: #C9C9CF;
+  --text: #151519;
+  --text-muted: #666670;
+  --text-faint: #8F8F99;
+
+  --main: #4747D1;
+  --main-hover: #3232C8;
+  --main-subtle: #EDEDF8;
+  --on-main: #FFFFFF;
+  --accent: #4CA329;
+  --accent-on: #151519;
+  --accent-subtle: #F0F7EE;
+  --tone-light: #CFCFCF;
+  --tone-dark: #17175D;
+  --ring: color-mix(in srgb, var(--main) 55%, transparent);
+
+  --success: #1C8252;
+  --warning: #A46404;
+  --danger: #C7232E;
+  --info: #1B60BB;
+
+  --shadow-float:
+    0 1px 2px rgba(16, 16, 24, 0.06),
+    0 8px 24px rgba(16, 16, 24, 0.08);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0D0D0F;
+    --bg-subtle: #121214;
+    --surface: #171719;
+    --surface-hover: #1E1E21;
+    --surface-active: #26262A;
+    --border-subtle: #1D1D20;
+    --border: #28282C;
+    --border-strong: #39393F;
+    --text: #EFEFF0;
+    --text-muted: #A4A4AD;
+    --text-faint: #6F6F7B;
+
+    --main: #9090DE;
+    --main-hover: #A8A8E5;
+    --main-subtle: #18183A;
+    --on-main: #0D0D0F;
+    --accent: #A7DE90;
+    --accent-on: #0D0D0F;
+    --accent-subtle: #23371A;
+
+    --success: #61D19D;
+    --warning: #F0B44C;
+    --danger: #F36871;
+    --info: #68A4F3;
+
+    --shadow-float:
+      0 0 0 1px rgba(255, 255, 255, 0.04),
+      0 12px 32px rgba(0, 0, 0, 0.5);
+  }
+}
+
+:root[data-theme="dark"] {
+  --bg: #0D0D0F;
+  --bg-subtle: #121214;
+  --surface: #171719;
+  --surface-hover: #1E1E21;
+  --surface-active: #26262A;
+  --border-subtle: #1D1D20;
+  --border: #28282C;
+  --border-strong: #39393F;
+  --text: #EFEFF0;
+  --text-muted: #A4A4AD;
+  --text-faint: #6F6F7B;
+  --main: #9090DE;
+  --main-hover: #A8A8E5;
+  --main-subtle: #18183A;
+  --on-main: #0D0D0F;
+  --accent: #A7DE90;
+  --accent-on: #0D0D0F;
+  --accent-subtle: #23371A;
+  --success: #61D19D;
+  --warning: #F0B44C;
+  --danger: #F36871;
+  --info: #68A4F3;
+}
+
+/* Base */
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font: 400 var(--text-base)/var(--leading-body) var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+h1, h2, h3 { text-wrap: balance; font-weight: 600; letter-spacing: var(--tracking-display); line-height: var(--leading-tight); margin: 0; }
+p { text-wrap: pretty; margin: 0; }
+.num, td.num, [data-num] { font-variant-numeric: tabular-nums; }
+
+:focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; border-radius: var(--radius-sm); }
+
+/* Button hierarchy */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: var(--space-2);
+  height: 36px; padding: 0 var(--space-4);
+  font: 500 var(--text-base)/1 var(--font-sans);
+  border: 1px solid var(--border); border-radius: var(--radius-sm);
+  background: var(--surface); color: var(--text); cursor: pointer;
+  transition: background var(--dur-fast) var(--ease-out), border-color var(--dur-fast) var(--ease-out);
+}
+.btn:hover { background: var(--surface-hover); }
+.btn:active { background: var(--surface-active); }
+.btn[disabled] { opacity: .5; cursor: not-allowed; }
+.btn--primary { background: var(--main); border-color: transparent; color: var(--on-main); }
+.btn--primary:hover { background: var(--main-hover); }
+.btn--ghost { background: transparent; border-color: transparent; color: var(--text-muted); }
+.btn--danger { background: var(--danger); border-color: transparent; color: #fff; }
+.btn--sm { height: 28px; padding: 0 var(--space-3); font-size: var(--text-sm); }
+.btn--lg { height: 44px; padding: 0 var(--space-6); font-size: var(--text-md); }
+
+/* Input */
+.input {
+  height: 36px; width: 100%; padding: 0 var(--space-3);
+  font: 400 var(--text-base)/1 var(--font-sans); color: var(--text);
+  background: var(--bg); border: 1px solid var(--border); border-radius: var(--radius-sm);
+  transition: border-color var(--dur-fast) var(--ease-out);
+}
+.input:hover { border-color: var(--border-strong); }
+.input:focus-visible { border-color: var(--main); outline-offset: 0; }
+.input[aria-invalid="true"] { border-color: var(--danger); }
+
+/* Surface + floating layer */
+.card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-md); }
+.float { background: var(--surface); border-radius: var(--radius-md); box-shadow: 0 0 0 1px var(--border), var(--shadow-float); } /* ring inside the shadow stack, never border plus shadow */
+
+kbd {
+  font: 500 var(--text-xs)/1 var(--font-mono);
+  padding: 2px 6px; border: 1px solid var(--border); border-bottom-width: 2px;
+  border-radius: 4px; background: var(--bg-subtle); color: var(--text-muted);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
+}

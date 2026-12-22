@@ -1,0 +1,1228 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Aster House — a quieter kind of escape on the Danish coast</title>
+<meta name="description" content="Aster House is a ten-room retreat and private dining house on the Danish north coast. Ten rooms, one long table, the sea at the end of the dune path.">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#081310">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23081310'/%3E%3Cpath d='M16 7v18M7 16h18M9.6 9.6l12.8 12.8M22.4 9.6L9.6 22.4' stroke='%23C68553' stroke-width='1.6' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Geist:wght@400;500;600&display=swap" rel="stylesheet">
+<script>document.documentElement.classList.add('js');</script>
+<style>
+/* Atmosphere build. One owned object repeats through the page: a brass half-sun on a hairline horizon.
+   It rises once in the hero still-life, marks every section, sits at the ends of the long table,
+   and fills the availability ticks in the booking panel. Main colour #26735E, tokens from scripts/palette.py. */
+:root{
+  color-scheme:light dark;
+  --bg:#FBFBFB; --bg-subtle:#F6F7F6; --surface:#FFFFFF; --surface-hover:#F3F4F4; --surface-active:#EBEDEC;
+  --border-subtle:#ECEEEE; --border:#E3E6E5; --border-strong:#C9CFCD;
+  --text:#151918; --text-muted:#66706E; --text-faint:#899491;
+  --main:#26735E; --main-hover:#1E5C4B; --main-subtle:#EFF6F4; --on-main:#FFFFFF;
+  --accent:#734726; --accent-on:#FFFFFF; --accent-subtle:#F5F2EF;
+  --tone-light:#CFCFCF; --tone-dark:#081310;
+  --success:#1C8252; --warning:#A46404; --danger:#C7232E; --info:#1B60BB;
+  /* committed deep grounds and brass */
+  --deep:#081310; --deep-2:#0E1D18;
+  --deep-line:rgba(238,232,220,.16); --deep-line-strong:rgba(238,232,220,.3);
+  --deep-ink:#F1ECE1; --deep-muted:#ACB0A6; --deep-faint:#808A82;
+  --ivory:#EFE9DD; --ivory-hover:#FAF6EE; --ivory-ink:#0A1713;
+  --brass:#C68553;
+  /* inline portrait palette, fixed on the deep ground */
+  --p-skin:#D9B493; --p-skin-shade:#B98A66; --p-hair:#D5CFC2; --p-hair-dark:#43382E;
+  --p-cloth:#2F5B4E; --p-light:#EFE9DD; --p-apron:#8A5F3E;
+  /* shadow tiers: panel ring + near shadow, and the hero plate float */
+  --sh-1:0 1px 2px rgba(4,10,8,.06), 0 6px 16px rgba(4,10,8,.08);
+  --deep-sh-1:0 1px 2px rgba(0,0,0,.28), 0 14px 34px rgba(0,0,0,.32);
+  --serif:"Cormorant Garamond","Iowan Old Style",Georgia,"Times New Roman",serif;
+  --sans:"Geist",ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --r-xs:4px; --r-ctl:4px; --r-pill:4px;
+  --ease:cubic-bezier(.2,.7,.2,1);
+  --focus:var(--main);
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  color-scheme:dark;
+  --bg:#0D0F0E; --bg-subtle:#121414; --surface:#171919; --surface-hover:#1E2121; --surface-active:#262A28;
+  --border-subtle:#1D201F; --border:#282C2B; --border-strong:#393F3D;
+  --text:#EFF0F0; --text-muted:#A4ADAA; --text-faint:#6F7B78;
+  --main:#53C6A6; --main-hover:#6ACEB2; --main-subtle:#1D342E; --on-main:#0D0F0E;
+  --accent:#C68553; --accent-on:#0D0F0E; --accent-subtle:#33271F;
+  --success:#61D19D; --warning:#F0B44C; --danger:#F36871; --info:#68A4F3;
+}}
+:root[data-theme="dark"]{
+  color-scheme:dark;
+  --bg:#0D0F0E; --bg-subtle:#121414; --surface:#171919; --surface-hover:#1E2121; --surface-active:#262A28;
+  --border-subtle:#1D201F; --border:#282C2B; --border-strong:#393F3D;
+  --text:#EFF0F0; --text-muted:#A4ADAA; --text-faint:#6F7B78;
+  --main:#53C6A6; --main-hover:#6ACEB2; --main-subtle:#1D342E; --on-main:#0D0F0E;
+  --accent:#C68553; --accent-on:#0D0F0E; --accent-subtle:#33271F;
+  --success:#61D19D; --warning:#F0B44C; --danger:#F36871; --info:#68A4F3;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:24px}
+body{margin:0;background:var(--bg);color:var(--text);font:400 16px/1.65 var(--sans);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+img,svg{display:block;max-width:100%}
+a{color:inherit}
+button{font:inherit;color:inherit}
+h1,h2,h3,p,dl,dd,dt,figure{margin:0}
+:focus-visible{outline:2px solid var(--focus);outline-offset:3px}
+::selection{background:color-mix(in srgb,var(--main) 24%,transparent);color:var(--text)}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.skip{position:absolute;left:-9999px;top:10px;padding:12px 18px;background:var(--deep-2);color:var(--deep-ink);border:1px solid var(--deep-line-strong);border-radius:var(--r-ctl);font-size:14px;z-index:10;text-decoration:none}
+.skip:focus{left:16px}
+.wrap{width:100%;max-width:1240px;margin:0 auto;padding:0 clamp(20px,4vw,48px)}
+.ground-deep{background:var(--deep);color:var(--deep-ink);--focus:var(--brass)}
+.sprite{position:absolute;width:0;height:0;overflow:hidden}
+
+/* Header */
+.site-head{background:var(--deep);color:var(--deep-ink);--focus:var(--brass)}
+.head-in{display:flex;align-items:center;gap:32px;min-height:84px}
+.brand{display:inline-flex;align-items:center;gap:10px;font-family:var(--serif);font-size:26px;font-weight:500;letter-spacing:.01em;line-height:1;text-decoration:none;color:inherit}
+.brand .aster{width:17px;height:17px;color:var(--brass);flex:none}
+.nav{display:flex;gap:30px;margin-left:auto}
+.nav a{font-size:14px;color:var(--deep-muted);text-decoration:none;padding:4px 0;transition:color 140ms var(--ease)}
+.nav a:active{color:var(--deep-ink)}
+.head-cta{margin-left:8px}
+
+/* Buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:0 26px;border:1px solid transparent;border-radius:var(--r-pill);font:500 15px/1 var(--sans);letter-spacing:.01em;text-decoration:none;cursor:pointer;transition:background-color 120ms var(--ease),border-color 120ms var(--ease),color 120ms var(--ease),transform 90ms var(--ease)}
+.btn:active{transform:scale(.98)}
+.btn--sm{min-height:44px;padding:0 20px;font-size:14px}
+.btn--ivory{background:var(--ivory);color:var(--ivory-ink)}
+.btn--ghost{background:transparent;color:var(--deep-ink);border-color:var(--deep-line-strong)}
+.btn--main{background:var(--main);color:var(--on-main)}
+.btn--full{width:100%;margin-top:24px}
+.btn[disabled]{opacity:.55;cursor:default;transform:none}
+
+/* Underline sweep link */
+.u{position:relative;display:inline-block;padding-bottom:4px;text-decoration:none;color:inherit;font-size:15px;transition:transform 90ms var(--ease),color 300ms var(--ease)}
+.u::before,.u::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:currentColor;pointer-events:none}
+.u::before{opacity:.35}
+.u::after{transform:scaleX(0);transform-origin:left center;transition:transform 300ms var(--ease)}
+.u:active{transform:translateY(1px)}
+.btn-link{background:none;border:0;padding:0 0 4px;margin-top:22px;font:500 14px/1 var(--sans);color:var(--main);cursor:pointer}
+.linkbtn{appearance:none;display:inline-flex;align-items:center;min-height:44px;padding:0 2px;margin:0;background:none;border:0;font:500 13px/1.3 var(--sans);color:var(--main);text-decoration:underline;text-underline-offset:3px;cursor:pointer;transition:color 120ms var(--ease),transform 90ms var(--ease)}
+.linkbtn:active{transform:translateY(1px)}
+.linkbtn[aria-pressed="true"]{color:var(--main-hover)}
+
+/* Hero */
+.hero{background:var(--deep);color:var(--deep-ink);--focus:var(--brass);padding:clamp(30px,4.5vw,60px) 0 clamp(64px,7vw,100px)}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1.06fr) minmax(0,.94fr);gap:clamp(32px,5vw,84px);align-items:center}
+.kicker{display:flex;align-items:center;gap:14px;font-size:13px;letter-spacing:.06em;color:var(--deep-muted);margin:0 0 28px}
+.kicker .rule{display:inline-block;width:36px;height:1px;background:var(--deep-line-strong);flex:none}
+.hero h1{font-family:var(--serif);font-weight:500;font-size:clamp(54px,6.2vw,92px);line-height:.96;letter-spacing:-.015em;color:var(--deep-ink);max-width:12ch;text-wrap:balance;margin:0 0 28px}
+.hero-lead{font-size:clamp(17px,1.5vw,20px);line-height:1.6;color:var(--deep-muted);max-width:42ch;margin:0 0 36px;text-wrap:pretty}
+.hero-actions{display:flex;flex-wrap:wrap;align-items:center;gap:18px 30px}
+.hero-link{color:var(--deep-ink)}
+.sound{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 4px;background:none;border:0;color:var(--deep-muted);font:500 14px/1 var(--sans);letter-spacing:.01em;cursor:pointer;border-radius:var(--r-ctl);transition:color 140ms var(--ease),transform 90ms var(--ease)}
+.sound-icon{display:grid;place-items:center;width:20px;height:20px;flex:none;line-height:1;padding:0}
+.sound-icon svg{width:20px;height:20px}
+.sound:active{transform:translateY(1px)}
+.sound[aria-pressed="true"]{color:var(--brass)}
+.sound[disabled]{opacity:.5;cursor:default}
+.hero-facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px 24px;margin:52px 0 0;padding-top:20px;border-top:1px solid var(--deep-line)}
+.hero-facts dt{font-size:13px;letter-spacing:.06em;color:var(--deep-faint);margin:0 0 5px}
+.hero-facts dd{font-size:14px;line-height:1.45;color:var(--deep-muted);margin:0}
+
+.still{position:relative;padding-bottom:34px;min-width:0;isolation:isolate}
+.still-svg{width:100%;height:auto;overflow:visible}
+.s-line{fill:none;stroke:var(--deep-ink);stroke-width:1;vector-effect:non-scaling-stroke}
+.s-hair{stroke-opacity:.22}
+.s-mid{stroke-opacity:.5}
+.s-strong{stroke-opacity:.82}
+.s-sun{fill:var(--brass);stroke:none}
+.s-note{fill:var(--deep-faint);font:500 13px/1 var(--sans);letter-spacing:.06em}
+.still-shade{position:absolute;inset:0 0 60px 0;z-index:1;pointer-events:none;border-radius:var(--r-ctl);background:linear-gradient(135deg,transparent 40%,color-mix(in srgb,var(--deep) 52%,transparent) 72%,var(--deep) 100%)} /* design-allow: slop/gradient directional scrim converging toward the hero card zone */
+.still-card{position:absolute;right:6px;bottom:52px;width:min(268px,76%);z-index:2;padding:20px 22px;border:0;border-radius:var(--r-ctl);box-shadow:0 0 0 1px var(--deep-line),var(--deep-sh-1);background:linear-gradient(160deg,color-mix(in srgb,var(--deep-2) 72%,transparent),color-mix(in srgb,var(--deep) 94%,transparent));backdrop-filter:blur(14px) saturate(115%);-webkit-backdrop-filter:blur(14px) saturate(115%)} /* design-allow: slop/gradient, slop/glass scrim and blur keep card text legible over the still-life line art */
+.card-kicker{font-size:13px;letter-spacing:.05em;color:var(--deep-faint);margin:0 0 8px}
+.card-name{font-family:var(--serif);font-weight:500;font-size:clamp(24px,2.2vw,28px);line-height:1.05;letter-spacing:-.005em;color:var(--deep-ink);margin:0 0 6px}
+.card-meta{font-size:14px;line-height:1.5;color:var(--deep-muted);margin:0 0 12px}
+.card-rate{font-size:14px;color:var(--deep-muted);margin:0 0 16px}
+.card-rate strong{font-family:var(--serif);font-weight:500;font-size:20px;color:var(--deep-ink);letter-spacing:0}
+.still figcaption{font-size:13px;color:var(--deep-faint);margin-top:12px}
+
+/* The repeating horizon mark */
+.sec-mark{display:inline-grid;place-items:center;width:26px;height:14px;flex:none;color:var(--main);line-height:1}
+.ground-deep .sec-mark{color:var(--brass)}
+.sec-mark svg{width:26px;height:14px;overflow:visible}
+.sec-mark .hl{fill:none;stroke:currentColor;stroke-width:1;stroke-opacity:.45;vector-effect:non-scaling-stroke}
+.sec-mark .hs{fill:currentColor;stroke:none}
+
+/* Section scaffolding */
+.section{padding:clamp(76px,9vw,124px) 0}
+.sec-kicker{display:flex;align-items:center;gap:12px;font-size:13px;letter-spacing:.06em;color:var(--text-muted);margin:0 0 22px}
+.sec-kicker .num{font-variant-numeric:tabular-nums;padding-right:12px;border-right:1px solid var(--border)}
+.ground-deep .sec-kicker{color:var(--deep-muted)}
+.ground-deep .sec-kicker .num{border-color:var(--deep-line)}
+h2{font-family:var(--serif);font-weight:500;font-size:clamp(36px,4.2vw,58px);line-height:1.04;letter-spacing:-.01em;margin:0 0 20px;text-wrap:balance;max-width:16ch}
+.sec-lead{font-size:clamp(17px,1.4vw,18px);line-height:1.6;color:var(--text-muted);max-width:52ch;margin:0;text-wrap:pretty}
+.ground-deep h2{color:var(--deep-ink)}
+.ground-deep .sec-lead{color:var(--deep-muted)}
+
+/* Rooms and booking */
+.rooms-layout{display:grid;grid-template-columns:minmax(0,1fr) 400px;gap:clamp(32px,5vw,72px);align-items:start}
+.rooms-main{min-width:0}
+.room-fieldset{border:0;padding:0;margin:34px 0 0;min-width:0}
+.room-list{border-top:1px solid var(--border)}
+.room{position:relative;display:grid;grid-template-columns:30px minmax(0,1fr) auto;gap:6px 18px;align-items:start;padding:24px 14px 24px 18px;border-bottom:1px solid var(--border);border-left:2px solid transparent;border-radius:var(--r-xs);cursor:pointer;transition:background-color 140ms var(--ease),border-color 140ms var(--ease)}
+.room input{position:absolute;inset:0;width:100%;height:100%;opacity:0;margin:0;cursor:pointer}
+.room-no{font-size:13px;font-variant-numeric:tabular-nums;color:var(--text-muted);padding-top:9px}
+.room-name{display:block;font-family:var(--serif);font-weight:500;font-size:clamp(25px,2.2vw,30px);line-height:1.06;letter-spacing:-.005em;color:var(--text)}
+.room-desc{display:block;font-size:14px;line-height:1.55;color:var(--text-muted);margin-top:8px;max-width:44ch}
+.room-rate{font-size:14px;font-variant-numeric:tabular-nums;white-space:nowrap;color:var(--text);padding-top:11px}
+.room-rate .from,.room-rate .per{color:var(--text-muted)}
+.room:active{background:var(--surface-active)}
+.room:has(input:checked){background:var(--main-subtle);border-left-color:var(--main)}
+.room:has(input:checked) .room-no{color:var(--main)}
+.room:has(input:focus-visible){outline:2px solid var(--focus);outline-offset:-2px}
+.rooms-more{font-size:14px;line-height:1.55;color:var(--text-muted);margin:20px 0 0}
+
+/* Hosts: inline SVG portraits, never initials */
+.keepers{display:flex;flex-wrap:wrap;align-items:center;gap:14px 28px;margin:26px 0 0}
+.keepers-label{font-size:13px;letter-spacing:.04em;color:var(--text-muted);flex:none;margin:0}
+.keeper-list{display:flex;flex-wrap:wrap;gap:14px 26px;list-style:none;margin:0;padding:0}
+.keeper{display:flex;align-items:center;gap:12px;min-width:0}
+.portrait{display:grid;place-items:center;width:52px;height:52px;flex:none;border-radius:var(--r-ctl);overflow:hidden;line-height:1;padding:0;background:var(--deep-2);box-shadow:0 0 0 1px color-mix(in srgb,var(--text) 16%,transparent)}
+.portrait svg{width:100%;height:100%}
+.portrait--sm{width:44px;height:44px}
+.keeper strong{display:block;font-size:14px;font-weight:500;line-height:1.3;color:var(--text)}
+.keeper .meta{display:block;font-size:13px;line-height:1.4;color:var(--text-muted);max-width:28ch}
+.house-view{margin:32px 0 0;color:var(--text-muted)}
+.house-view svg{width:100%;height:auto}
+.hv-line{fill:none;stroke:currentColor;stroke-width:1;vector-effect:non-scaling-stroke;stroke-opacity:.42}
+.hv-soft{stroke-opacity:.2}
+.house-view figcaption{font-size:13px;line-height:1.5;color:var(--text-muted);margin:6px 0 0}
+
+.panel{background:var(--surface);border:0;border-radius:var(--r-ctl);box-shadow:0 0 0 1px var(--border),var(--sh-1);padding:clamp(22px,2.6vw,32px);min-width:0}
+.panel-kicker{font-size:13px;letter-spacing:.06em;color:var(--text-muted);margin:0 0 12px}
+.panel h3{font-family:var(--serif);font-weight:500;font-size:clamp(26px,2.4vw,32px);line-height:1.06;letter-spacing:-.005em;margin:0 0 12px;text-wrap:balance}
+.panel-note{font-size:14px;line-height:1.55;color:var(--text-muted)}
+
+/* Availability readout, filled by JS from the chosen season */
+.avail{margin:20px 0 0;padding-top:16px;border-top:1px solid var(--border)}
+.avail-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;align-content:flex-start;gap:4px 14px;min-height:45px}
+.avail-label{font-size:13px;line-height:1.4;color:var(--text-muted)}
+.avail-count{font-size:14px;font-weight:500;font-variant-numeric:tabular-nums;color:var(--text)}
+.avail-bar{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:4px;margin:10px 0 0}
+.avail-tick{height:4px;border-radius:var(--r-xs);background:var(--border);transition:background-color 240ms var(--ease)}
+.avail-tick.on{background:var(--main)}
+
+.stay-summary{font-size:14px;line-height:1.5;color:var(--text);margin:20px 0 0;padding:11px 14px;border-left:2px solid var(--main);background:var(--main-subtle);border-radius:var(--r-xs);min-height:64px}
+.saved{font-size:13px;line-height:1.5;color:var(--text);margin:12px 0 0;padding:8px 12px;background:var(--main-subtle);border-left:2px solid var(--main);border-radius:var(--r-xs)}
+.saved[hidden]{display:block;visibility:hidden}
+.field{margin:20px 0 0;padding:0;border:0;min-width:0}
+.label{display:block;padding:0;font-size:13px;letter-spacing:.03em;color:var(--text-muted);margin:0 0 8px}
+.opt{color:var(--text-faint)}
+.seasons{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.season{position:relative;display:block;background:var(--surface);border:1px solid var(--border);border-radius:var(--r-xs);padding:11px 12px;cursor:pointer;transition:background-color 100ms var(--ease),border-color 100ms var(--ease)}
+.season input{position:absolute;inset:0;width:100%;height:100%;opacity:0;margin:0;cursor:pointer}
+.season span{display:block;font-size:14px;font-weight:500;line-height:1.3;color:var(--text)}
+.season small{display:block;font-size:13px;font-weight:400;line-height:1.35;color:var(--text-muted);margin-top:2px}
+.season:active{background:var(--surface-active)}
+.season:has(input:checked){border-color:var(--main);background:var(--main-subtle)}
+.season:has(input:focus-visible){outline:2px solid var(--focus);outline-offset:2px}
+.season.is-off{opacity:.45;cursor:not-allowed}
+.season.is-off span{font-weight:400}
+.help{font-size:13px;line-height:1.45;color:var(--text-muted);margin:10px 0 0}
+.field .help{margin:8px 0 0}
+input[type=text],input[type=email],textarea{width:100%;font:400 15px/1.45 var(--sans);color:var(--text);background:var(--bg);border:1px solid var(--border);border-radius:var(--r-xs);padding:11px 12px;min-width:0;transition:border-color 100ms var(--ease),background-color 100ms var(--ease)}
+input[type=text],input[type=email]{min-height:46px}
+textarea{min-height:84px;resize:vertical}
+input:focus-visible,textarea:focus-visible{outline:2px solid var(--focus);outline-offset:1px;border-color:var(--main)}
+input[aria-invalid="true"]{border-color:var(--danger)}
+.err{font-size:13px;line-height:1.45;color:var(--danger);margin:6px 0 0;min-height:1.45em}
+.err[hidden]{display:block;visibility:hidden}
+.fine{font-size:13px;line-height:1.5;color:var(--text-muted);margin:12px 0 0;text-wrap:pretty}
+.fine a{color:var(--main);text-decoration:underline;text-underline-offset:2px}
+.demo-row{display:flex;flex-wrap:wrap;align-items:center;gap:0 6px}
+.demo-row .linkbtn{font-size:13px}
+.legal{margin:14px 0 0;border-top:1px solid var(--border);border-bottom:1px solid var(--border)}
+.legal-toggle{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;min-height:44px;padding:0;border:0;background:none;text-align:left;list-style:none;cursor:pointer;font-size:13px;font-weight:500;line-height:1.4;color:var(--text);transition:color 120ms var(--ease)}
+.legal-toggle:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+.legal-toggle::after{content:"";width:7px;height:7px;flex:none;margin-right:4px;border-right:1px solid currentColor;border-bottom:1px solid currentColor;transform:rotate(45deg) translateY(-1px);transition:transform 180ms cubic-bezier(.65,0,.35,1)}
+.legal.is-open .legal-toggle::after{transform:rotate(-135deg) translateY(-1px);transition:transform 220ms var(--ease)}
+.legal-panel{display:grid;grid-template-rows:0fr;opacity:0;visibility:hidden;transition:grid-template-rows 180ms cubic-bezier(.65,0,.35,1),opacity 160ms cubic-bezier(.65,0,.35,1),visibility 0s linear 180ms}
+.legal.is-open .legal-panel{grid-template-rows:1fr;opacity:1;visibility:visible;transition:grid-template-rows 220ms var(--ease),opacity 200ms var(--ease),visibility 0s linear 0s}
+.legal-inner{overflow:hidden;min-height:0}
+.legal .help{margin:0 0 12px}
+
+/* Named three-step send progress */
+.progress{margin:12px 0 0;min-height:30px}
+.progress:focus-visible{outline:2px solid var(--focus);outline-offset:4px}
+.progress-step{font-size:13px;line-height:1.45;color:var(--text);margin:0 0 8px;overflow-wrap:anywhere}
+.progress-track{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}
+.progress-track span{height:3px;border-radius:var(--r-xs);background:var(--border);transition:background-color 240ms var(--ease)}
+.progress-track span.on{background:var(--main)}
+
+.progress[hidden]{display:block;visibility:hidden}
+/* Stable frame: the booking panel reserves one state area so form, progress, failure and success swaps never move the panel or page. */
+.panel-states{display:grid}
+.panel-states > *{grid-area:1/1;min-width:0}
+.panel-states > [hidden]{display:block;visibility:hidden;pointer-events:none}
+.success:not([hidden]),.failure:not([hidden]){animation:riseIn 360ms var(--ease) both}
+.tick{width:36px;height:36px;color:var(--main);margin-bottom:16px}
+.tick path{stroke-dasharray:24;stroke-dashoffset:0}
+.success:not([hidden]) .tick path{animation:tickIn 420ms var(--ease) 160ms both}
+.success h3,.failure h3{outline-offset:4px}
+.success-lead,.notice-lead{font-size:14px;line-height:1.6;color:var(--text-muted);overflow-wrap:anywhere;text-wrap:pretty}
+.host-note{display:flex;align-items:center;gap:12px;margin:16px 0 0;padding-top:16px;border-top:1px solid var(--border)}
+.host-note p{font-size:14px;line-height:1.5;color:var(--text);min-width:0}
+.host-note strong{font-weight:500}
+.success-list{margin:18px 0 0;border-top:1px solid var(--border)}
+.success-list div{display:flex;justify-content:space-between;gap:18px;padding:10px 0;border-bottom:1px solid var(--border-subtle);font-size:14px}
+.success-list dt{color:var(--text-muted);flex:none}
+.success-list dd{text-align:right;color:var(--text);min-width:0;overflow-wrap:anywhere}
+.notice-actions{display:flex;flex-wrap:wrap;align-items:center;gap:8px 22px;margin:22px 0 0}
+.notice-actions .btn-link,.notice-actions .u{margin-top:0}
+.notice-actions .btn-link{display:inline-flex;align-items:center;min-height:44px;padding:0 2px}
+
+/* Dining */
+.table-grid{display:grid;grid-template-columns:minmax(0,1.04fr) minmax(0,.76fr);gap:clamp(36px,6vw,96px);align-items:start}
+.table-grid .sec-lead{max-width:50ch}
+.menu{list-style:none;margin:40px 0 0;padding:0;border-top:1px solid var(--deep-line);max-width:560px}
+.menu li{display:grid;grid-template-columns:108px minmax(0,1fr);gap:24px;padding:19px 0;border-bottom:1px solid var(--deep-line)}
+.course{font-size:13px;letter-spacing:.06em;color:var(--deep-faint);padding-top:6px}
+.menu p{font-family:var(--serif);font-size:clamp(19px,1.7vw,22px);line-height:1.35;color:var(--deep-ink);margin:0}
+.menu-note{font-size:14px;line-height:1.6;color:var(--deep-muted);margin:18px 0 0;max-width:48ch}
+.table-aside{min-width:0}
+.table-diagram{margin:16px 0 0;overflow:hidden}
+.table-diagram svg{width:100%;height:auto;color:var(--deep-ink)}
+.js .table-diagram{opacity:0;transform:translateY(6px)}
+.js .table-diagram.in{opacity:1;transform:none;transition:opacity 420ms var(--ease),transform 520ms var(--ease)}
+.js .table-diagram.in svg{animation:drawRule 900ms var(--ease) 160ms both}
+.diagram-cap{font-size:13px;line-height:1.5;color:var(--deep-faint);margin:6px 0 0}
+.dine-facts{margin:34px 0 0;border-top:1px solid var(--deep-line)}
+.dine-facts div{display:grid;grid-template-columns:104px minmax(0,1fr);gap:20px;padding:14px 0;border-bottom:1px solid var(--deep-line)}
+.dine-facts dt{font-size:13px;letter-spacing:.05em;color:var(--deep-faint);margin:0}
+.dine-facts dd{font-size:14px;line-height:1.55;color:var(--deep-ink);margin:0}
+.members{display:flex;align-items:flex-start;gap:10px;font-size:14px;line-height:1.6;color:var(--brass);margin:26px 0 0}
+.members .aster{width:12px;height:12px;flex:none;margin-top:6px;color:currentColor}
+.table-aside .u{margin-top:22px;color:var(--deep-ink);font-size:15px}
+
+/* Gallery */
+.gallery-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.8fr);gap:24px clamp(32px,5vw,72px);align-items:end;margin-bottom:48px}
+.gallery-head h2{margin:0;max-width:14ch}
+.gallery-head .sec-lead{max-width:44ch;margin:0 0 4px}
+.plates{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--border);border-bottom:1px solid var(--border)}
+.plate{padding:32px 28px 38px;display:flex;flex-direction:column;min-width:0}
+.plate:not(:nth-child(3n+1)){box-shadow:inset 1px 0 0 var(--border)}
+.plate:nth-child(n+4){border-top:1px solid var(--border)}
+.plate-art{height:48px;color:var(--text-muted);margin-bottom:26px}
+.sketch{width:80px;height:auto}
+.sketch *{fill:none;stroke:currentColor;stroke-width:1.2;vector-effect:non-scaling-stroke}
+.sketch .dot{fill:currentColor;stroke:none}
+.plate-no{font-size:13px;font-variant-numeric:tabular-nums;color:var(--text-muted);margin:0 0 8px}
+.plate h3{font-family:var(--serif);font-weight:500;font-size:clamp(24px,2vw,28px);line-height:1.1;letter-spacing:-.005em;margin:0 0 10px}
+.plate p:last-child{font-size:14px;line-height:1.62;color:var(--text-muted);margin:0;max-width:36ch;text-wrap:pretty}
+
+/* Closing CTA */
+.cta-band{background:var(--bg-subtle);border-top:1px solid var(--border)}
+.cta-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.82fr);gap:clamp(32px,5vw,84px);align-items:center}
+.cta-actions{display:flex;flex-wrap:wrap;align-items:center;gap:18px 28px;margin-top:34px}
+.house-notes{margin:0;border-top:1px solid var(--border)}
+.house-notes div{display:grid;grid-template-columns:128px minmax(0,1fr);gap:20px;padding:16px 0;border-bottom:1px solid var(--border)}
+.house-notes dt{font-size:13px;letter-spacing:.04em;color:var(--text-muted);margin:0}
+.house-notes dd{font-size:14px;line-height:1.55;color:var(--text);margin:0}
+
+/* Footer */
+.footer{background:var(--deep);color:var(--deep-ink);--focus:var(--brass);padding:clamp(56px,7vw,88px) 0 32px}
+.footer-grid{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,.6fr) minmax(0,.9fr);gap:clamp(28px,4vw,64px)}
+.foot-brand .brand{margin-bottom:16px}
+.footer p{font-size:14px;line-height:1.65;color:var(--deep-muted)}
+.foot-brand p{max-width:34ch}
+.foot-head{font-size:13px;letter-spacing:.06em;color:var(--deep-faint);margin:0 0 14px}
+.foot-col a{display:block;font-size:14px;color:var(--deep-muted);text-decoration:none;padding:4px 0;transition:color 140ms var(--ease)}
+.foot-col a:active{color:var(--deep-ink)}
+.foot-col p{margin:0 0 10px}
+.foot-base{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:10px 32px;margin-top:56px;padding-top:20px;border-top:1px solid var(--deep-line)}
+.foot-base p{font-size:13px;line-height:1.5;color:var(--deep-muted)}
+
+/* Hover states, pointer-fine only */
+@media (hover:hover) and (pointer:fine){
+  .nav a:hover{color:var(--deep-ink)}
+  .btn--ivory:hover{background:var(--ivory-hover)}
+  .btn--ghost:hover{background:rgba(238,232,220,.08);border-color:var(--deep-ink)}
+  .btn--main:hover{background:var(--main-hover)}
+  .u:hover::after{transform:scaleX(1)}
+  .btn-link:hover,.linkbtn:hover{color:var(--main-hover)}
+  .sound:hover{color:var(--deep-ink)}
+  .legal-toggle:hover{color:var(--main)}
+  .room:hover{background:var(--surface-hover)}
+  .room:has(input:checked):hover{background:var(--main-subtle)}
+  .season:not(.is-off):hover{border-color:var(--border-strong)}
+  .season:has(input:checked):hover{border-color:var(--main)}
+  input[type=text]:hover,input[type=email]:hover,textarea:hover{border-color:var(--border-strong)}
+  .foot-col a:hover{color:var(--deep-ink)}
+  .footer .brand:hover .aster{color:var(--ivory-hover)}
+}
+
+/* Motion: one slow hero entrance, the half-sun rises once, one table reveal. Everything stops for reduced motion. */
+@media (prefers-reduced-motion:no-preference){
+  .hero .rise{animation:riseIn 760ms var(--ease) both}
+  .hero-copy .rise:nth-child(1){animation-delay:60ms}
+  .hero-copy .rise:nth-child(2){animation-delay:140ms}
+  .hero-copy .rise:nth-child(3){animation-delay:240ms}
+  .hero-copy .rise:nth-child(4){animation-delay:330ms}
+  .hero-copy .rise:nth-child(5){animation-delay:410ms}
+  .still.rise{animation-delay:280ms}
+  .sun-rise{animation:sunRise 1800ms var(--ease) 340ms both}
+}
+@keyframes riseIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+@keyframes sunRise{from{transform:translateY(58px)}to{transform:translateY(0)}}
+@keyframes tickIn{from{stroke-dashoffset:24}to{stroke-dashoffset:0}}
+@keyframes drawRule{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
+
+@media (max-width:1080px){
+  .rooms-layout{grid-template-columns:minmax(0,1fr) 360px;gap:40px}
+}
+@media (min-width:981px){
+  .panel{position:sticky;top:24px}
+}
+@media (max-width:980px){
+  .rooms-layout{grid-template-columns:minmax(0,1fr)}
+  .panel{max-width:560px}
+}
+@media (max-width:900px){
+  .hero-grid{grid-template-columns:minmax(0,1fr);gap:44px}
+  .still{max-width:560px}
+  .still-card{bottom:40px}
+  .table-grid,.cta-grid{grid-template-columns:minmax(0,1fr)}
+  .gallery-head{grid-template-columns:minmax(0,1fr);align-items:start}
+  .gallery-head .sec-lead{max-width:52ch}
+  .plates{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .plate:not(:nth-child(3n+1)){box-shadow:none}
+  .plate:nth-child(n+4){border-top:0}
+  .plate:nth-child(even){box-shadow:inset 1px 0 0 var(--border)}
+  .plate:nth-child(n+3){border-top:1px solid var(--border)}
+  .footer-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  .foot-brand{grid-column:1 / -1}
+}
+@media (max-width:720px){
+  .nav{display:none}
+  .head-in{min-height:72px}
+  .head-cta{margin-left:auto}
+  .hero{padding-top:24px}
+  .hero-facts{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:40px}
+  .menu li{grid-template-columns:minmax(0,1fr);gap:4px}
+  .course{padding-top:0}
+  .still-card{position:static;width:auto;margin-top:18px}
+  .still-shade{display:none}
+  .still{padding-bottom:0}
+  .still figcaption{margin-top:14px}
+  .dine-facts div{grid-template-columns:92px minmax(0,1fr);gap:16px}
+  .panel{max-width:none}
+}
+@media (max-width:600px){
+  .plates{grid-template-columns:minmax(0,1fr)}
+  .plate{box-shadow:none;border-top:1px solid var(--border);padding:28px 4px 32px}
+  .plate:first-child{border-top:0}
+  .plate:nth-child(even){box-shadow:none}
+  .plate:nth-child(n+3){border-top:1px solid var(--border)}
+  .room{grid-template-columns:26px minmax(0,1fr);gap:4px 14px;padding:20px 12px 20px 14px}
+  .room-rate{grid-column:2;padding-top:0}
+  .footer-grid{grid-template-columns:minmax(0,1fr)}
+  .house-notes div{grid-template-columns:108px minmax(0,1fr);gap:16px}
+  .hero-facts{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+  .hero-facts dd{font-size:13px}
+  .hero-actions{gap:16px 24px}
+  .keeper .meta{max-width:none}
+  .u{padding-top:12px;padding-bottom:12px;margin-top:-12px;margin-bottom:-4px}
+  .u::before,.u::after{bottom:10px}
+  .brand{padding:9px 0}
+  .notice-actions .u{margin-top:0;margin-bottom:0}
+  .foot-col a{display:flex;align-items:center;min-height:44px}
+}
+@media (pointer:coarse){
+  .btn--sm{min-height:44px}
+  .brand{padding:9px 0}
+  .nav{gap:18px}
+  .nav a{padding:10px 0}
+  .u{padding-top:14px;padding-bottom:12px;margin-top:-14px;margin-bottom:-8px}
+  .u::before,.u::after{bottom:8px}
+  .btn-link{margin-top:8px;padding-left:10px;padding-right:10px;margin-left:-10px}
+  .notice-actions .btn-link{margin-top:0;margin-left:0;padding:0 2px}
+  .table-aside .u{margin-top:8px}
+  .foot-col a{padding:10px 0;min-height:44px;display:flex;align-items:center}
+  .legal-toggle{padding:4px 0}
+  .fine a{padding:12px 0}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none !important;transition:none !important;scroll-behavior:auto !important}
+  .hero .rise{opacity:1;transform:none}
+  .js .table-diagram{opacity:1;transform:none}
+  .js .table-diagram.in svg{clip-path:none}
+  .sun-rise{transform:none}
+}
+</style>
+</head>
+<body id="top">
+
+<svg class="sprite" aria-hidden="true" focusable="false" width="0" height="0">
+  <defs>
+    <symbol id="p-inger" viewBox="0 0 64 64">
+      <rect width="64" height="64" fill="var(--deep-2)"/>
+      <path d="M6 64c1-11 10-17 26-17s25 6 26 17Z" fill="var(--p-cloth)"/>
+      <path d="M24 50l-2 14M40 50l2 14" fill="none" stroke="var(--p-light)" stroke-width="1.2" opacity=".55"/>
+      <path d="M28 43h8v8h-8z" fill="var(--p-skin-shade)"/>
+      <circle cx="46" cy="23" r="7" fill="var(--p-hair)"/>
+      <ellipse cx="31" cy="27" rx="11" ry="13" fill="var(--p-skin)"/>
+      <path d="M20 26c0-10 5-15 11-15s11 5 11 15c-3-6-7-7-11-7s-8 1-11 7Z" fill="var(--p-hair)"/>
+      <path d="M23 18c4-3 12-3 16 0" fill="none" stroke="var(--p-hair-dark)" stroke-width=".8" opacity=".4"/>
+      <path d="M26 27c1-.8 2.4-.8 3.4 0M33 27c1-.8 2.4-.8 3.4 0" fill="none" stroke="var(--p-hair-dark)" stroke-width="1.2" stroke-linecap="round"/>
+      <path d="M31 28v4l-1.4 1" fill="none" stroke="var(--p-skin-shade)" stroke-width="1" stroke-linecap="round"/>
+      <path d="M28 36c2 1.4 4 1.4 6 0" fill="none" stroke="var(--p-hair-dark)" stroke-width="1" stroke-linecap="round" opacity=".65"/>
+      <circle cx="20.5" cy="32" r="1.1" fill="var(--brass)"/>
+    </symbol>
+    <symbol id="p-mads" viewBox="0 0 64 64">
+      <rect width="64" height="64" fill="var(--deep-2)"/>
+      <path d="M5 64c2-12 11-18 27-18s25 6 27 18Z" fill="var(--p-light)"/>
+      <path d="M22 49l-3 15h26l-3-15Z" fill="var(--p-apron)"/>
+      <path d="M28 42h8v8h-8z" fill="var(--p-skin-shade)"/>
+      <ellipse cx="32" cy="26" rx="11" ry="13" fill="var(--p-skin)"/>
+      <path d="M21 28c0 11 6 16 11 16s11-5 11-16c-3 5-6 7-11 7s-8-2-11-7Z" fill="var(--p-hair-dark)"/>
+      <path d="M29 38c2 1.1 4 1.1 6 0" fill="none" stroke="var(--p-light)" stroke-width="1" stroke-linecap="round" opacity=".6"/>
+      <path d="M26 26c1-.8 2.4-.8 3.4 0M34 26c1-.8 2.4-.8 3.4 0" fill="none" stroke="var(--p-hair-dark)" stroke-width="1.2" stroke-linecap="round"/>
+      <path d="M32 27v3l-1.4 1" fill="none" stroke="var(--p-skin-shade)" stroke-width="1" stroke-linecap="round"/>
+      <path d="M20 19c1-8 6-12 12-12s11 4 12 12Z" fill="var(--p-cloth)"/>
+      <path d="M20 19h24" fill="none" stroke="var(--p-cloth)" stroke-width="2.4" stroke-linecap="round"/>
+    </symbol>
+  </defs>
+</svg>
+
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-head">
+  <div class="wrap head-in">
+    <a class="brand" href="#top" aria-label="Aster House, back to top">
+      <svg class="aster" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5v19M2.5 12h19M5.3 5.3l13.4 13.4M18.7 5.3L5.3 18.7" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+      <span>Aster House</span>
+    </a>
+    <nav class="nav" aria-label="Primary">
+      <a href="#house">The house</a>
+      <a href="#table">The table</a>
+      <a href="#gallery">Around the house</a>
+    </nav>
+    <a class="btn btn--ghost btn--sm head-cta" href="#stay">Book a stay</a>
+  </div>
+</header>
+
+<main id="main">
+
+<section class="hero" aria-labelledby="hero-title">
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
+      <p class="kicker rise"><span class="rule" aria-hidden="true"></span>North Jutland coast, Denmark</p>
+      <h1 id="hero-title" class="rise">A quieter kind of escape.</h1>
+      <p class="hero-lead rise">Aster House keeps ten rooms and one long table on a quiet stretch of the Danish north coast. Come for the sea air, stay for supper.</p>
+      <div class="hero-actions rise">
+        <a class="btn btn--ivory" href="#stay">Reserve a room</a>
+        <a class="u hero-link" href="#table">See the table</a>
+        <button class="sound" id="sound-toggle" type="button" aria-pressed="false" aria-describedby="sound-note">
+          <span class="sound-icon" aria-hidden="true"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"><path d="M2 10c1.6-2.4 3.2-2.4 4.8 0s3.2 2.4 4.8 0 3.2-2.4 4.8 0 1.4 2 1.6 2.2"/><path d="M3 14.2c1.2-1 2.4-1 3.6 0"/></svg></span>
+          <span id="sound-label">Hear the sea</span>
+        </button>
+        <span class="sr-only" id="sound-note">Plays slow surf and wind generated in your browser. Off by default.</span>
+      </div>
+      <dl class="hero-facts rise">
+        <div><dt>Rooms</dt><dd>Ten, sleeping twenty at most</dd></div>
+        <div><dt>Open</dt><dd>1 May to 8 November</dd></div>
+        <div><dt>Supper</dt><dd>Seven o’clock, one sitting</dd></div>
+      </dl>
+    </div>
+
+    <figure class="still rise" aria-labelledby="still-title">
+      <svg class="still-svg" viewBox="0 0 560 540" role="img" aria-labelledby="still-title">
+        <title id="still-title">Line drawing of Aster House on a dune above a calm sea, the morning sun half risen at the horizon.</title>
+        <defs><clipPath id="sun-clip"><rect x="270" y="140" width="150" height="112"/></clipPath></defs>
+        <!-- registration marks and coordinates -->
+        <g class="s-line s-hair">
+          <path d="M24 20v16M24 20h16M536 20v16M536 20h-16M24 520v-16M24 520h16M536 520v-16M536 520h-16"/>
+        </g>
+        <text x="424" y="36" class="s-note">57.37° N</text>
+        <text x="424" y="54" class="s-note">9.72° E</text>
+        <!-- horizon and half sun, the one object that repeats through the page -->
+        <line x1="30" y1="252" x2="530" y2="252" class="s-line s-mid"/>
+        <path d="M292 252A58 58 0 0 1 408 252Z" class="s-sun sun-rise" clip-path="url(#sun-clip)"/>
+        <!-- sea rules -->
+        <g class="s-line">
+          <line x1="44" y1="274" x2="516" y2="274" class="s-hair"/>
+          <line x1="110" y1="296" x2="450" y2="296" class="s-hair"/>
+          <line x1="64" y1="320" x2="496" y2="320" class="s-hair"/>
+          <line x1="150" y1="346" x2="410" y2="346" class="s-hair"/>
+          <line x1="44" y1="372" x2="516" y2="372" class="s-hair"/>
+          <line x1="196" y1="400" x2="364" y2="400" class="s-hair"/>
+        </g>
+        <!-- the house -->
+        <g class="s-line s-strong">
+          <path d="M82 420V344H198V420"/>
+          <path d="M68 344L140 302L212 344"/>
+          <path d="M172 298H184V326M172 298V320"/>
+          <path d="M102 358H124V386H102ZM113 358V386M102 372H124"/>
+          <path d="M160 358H182V386H160ZM171 358V386M160 372H182"/>
+          <path d="M132 420V382H152V420"/>
+        </g>
+        <!-- dune and path -->
+        <g class="s-line">
+          <path d="M20 448C120 414 220 414 300 432S460 438 540 420" class="s-mid"/>
+          <path d="M20 480C150 452 280 470 400 486S500 474 540 462" class="s-hair"/>
+          <path d="M250 442C276 462 308 486 346 516" class="s-hair" stroke-dasharray="3 6"/>
+          <path d="M188 440l6-9M204 436l5-8M222 434l4-8M482 430l-4-8M498 428l-5-8" class="s-hair"/>
+        </g>
+      </svg>
+      <span class="still-shade" aria-hidden="true"></span>
+      <div class="still-card">
+        <p class="card-kicker">A room to begin with</p>
+        <p class="card-name">The Dune Room</p>
+        <p class="card-meta">Sea-facing, 38&nbsp;m², sleeps two</p>
+        <p class="card-rate"><strong>from €340</strong> a night</p>
+        <a class="u" href="#house">See all ten rooms</a>
+      </div>
+      <figcaption>Morning from the dune, looking north-west.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="section" id="house" aria-labelledby="house-title">
+  <div class="wrap rooms-layout">
+    <div class="rooms-main">
+      <p class="sec-kicker"><span class="sec-mark" aria-hidden="true"><svg viewBox="0 0 26 14"><path class="hl" d="M0 12h26"/><path class="hs" d="M7 12a6 6 0 0 1 12 0Z"/></svg></span><span class="num">01</span>The house</p>
+      <h2 id="house-title">Ten rooms, each with a long view.</h2>
+      <p class="sec-lead">The house was a sea captain’s home and a dairy before it was ours. There are ten rooms, no two alike, and one rule that keeps the place quiet: twenty guests at most.</p>
+
+      <fieldset class="room-fieldset">
+        <legend class="sr-only">Choose a room</legend>
+        <div class="room-list">
+          <label class="room">
+            <input type="radio" name="room" value="dune" data-name="The Dune Room" data-price="340" data-code="DR" checked>
+            <span class="room-no">01</span>
+            <span class="room-body">
+              <span class="room-name">The Dune Room</span>
+              <span class="room-desc">Sea-facing, 38&nbsp;m², sleeps two. A wide window seat over the marram grass and nothing between you and the horizon.</span>
+            </span>
+            <span class="room-rate"><span class="from">from</span> €340 <span class="per">a night</span></span>
+          </label>
+          <label class="room">
+            <input type="radio" name="room" value="attic" data-name="The Attic Suite" data-price="480" data-code="AS">
+            <span class="room-no">02</span>
+            <span class="room-body">
+              <span class="room-name">The Attic Suite</span>
+              <span class="room-desc">Top floor, 54&nbsp;m², sleeps three. Exposed beams, a deep bath and a skylight set over the bed for the weather.</span>
+            </span>
+            <span class="room-rate"><span class="from">from</span> €480 <span class="per">a night</span></span>
+          </label>
+          <label class="room">
+            <input type="radio" name="room" value="garden" data-name="The Garden Room" data-price="290" data-code="GR">
+            <span class="room-no">03</span>
+            <span class="room-body">
+              <span class="room-name">The Garden Room</span>
+              <span class="room-desc">Ground floor, 32&nbsp;m², sleeps two. Opens through wide doors onto the herb garden and the morning sun.</span>
+            </span>
+            <span class="room-rate"><span class="from">from</span> €290 <span class="per">a night</span></span>
+          </label>
+        </div>
+      </fieldset>
+      <p class="rooms-more">Seven further rooms, from €260 a night. Ask for the full list when you write.</p>
+
+      <div class="keepers">
+        <p class="keepers-label">Who keeps the house</p>
+        <ul class="keeper-list">
+          <li class="keeper">
+            <span class="portrait" aria-hidden="true"><svg viewBox="0 0 64 64"><use href="#p-inger"/></svg></span>
+            <span><strong>Inger Holm</strong><span class="meta">Keeps the rooms and answers every request.</span></span>
+          </li>
+          <li class="keeper">
+            <span class="portrait" aria-hidden="true"><svg viewBox="0 0 64 64"><use href="#p-mads"/></svg></span>
+            <span><strong>Mads Holm</strong><span class="meta">Cooks the one menu at seven.</span></span>
+          </li>
+        </ul>
+      </div>
+
+      <figure class="house-view">
+        <svg viewBox="0 0 520 150" aria-hidden="true">
+          <line x1="8" y1="70" x2="512" y2="70" class="hv-line"/>
+          <path d="M206 70a54 54 0 0 1 108 0Z" class="s-sun"/>
+          <path d="M4 114C110 88 210 98 300 112s140 18 216 4" class="hv-line"/>
+          <path d="M4 134C130 118 260 138 380 144s100-2 136-8" class="hv-line hv-soft"/>
+          <path d="M64 112V96h36v16M57 96l25-16 25 16M83 112v-10h10v10" class="hv-line"/>
+          <path d="M318 114V98h40v16M311 98l27-17 27 17M337 114v-10h12v10" class="hv-line hv-soft"/>
+          <path d="M164 116l40-4M196 120l30 14" class="hv-line hv-soft" stroke-dasharray="3 6"/>
+          <path d="M120 106l4-7M134 104l3-6M394 108l-3-7M408 106l-4-6" class="hv-line hv-soft"/>
+        </svg>
+        <figcaption>The house from the dune path, half a mile north.</figcaption>
+      </figure>
+    </div>
+
+    <aside class="panel" id="stay" aria-labelledby="book-title">
+      <p class="panel-kicker">Request a stay</p>
+      <h3 id="book-title">Tell us when, and we’ll write back.</h3>
+      <p class="panel-note">We answer by hand, usually within a day. Two nights minimum.</p>
+
+      <div class="avail">
+        <div class="avail-head">
+          <span class="avail-label" id="avail-label">Late summer, 15 August to 20 September</span>
+          <span class="avail-count" id="avail-count">4 of 10 rooms open</span>
+        </div>
+        <div class="avail-bar" id="avail-bar" role="img" aria-label="4 of 10 rooms open in late summer">
+          <span class="avail-tick on"></span><span class="avail-tick on"></span><span class="avail-tick on"></span><span class="avail-tick on"></span><span class="avail-tick"></span><span class="avail-tick"></span><span class="avail-tick"></span><span class="avail-tick"></span><span class="avail-tick"></span><span class="avail-tick"></span>
+        </div>
+        <p class="help" id="avail-note">The Dune Room is open 15 August to 20 September. Two nights minimum.</p>
+      </div>
+
+      <div class="panel-states">
+      <form id="book-form" novalidate>
+        <p class="stay-summary" id="stay-summary" aria-live="polite">The Dune Room, late summer, from €340 a night.</p>
+        <p class="saved" id="saved-note" hidden>Picked up from your last visit. It stays in this browser only. <button type="button" class="linkbtn" id="forget">Forget saved details</button></p>
+        <fieldset class="field">
+          <legend class="label">Season</legend>
+          <div class="seasons">
+            <label class="season">
+              <input type="radio" name="season" value="spring" data-name="Spring" data-window="2 May to 20 June" data-code="SP" data-open="6">
+              <span>Spring<small>2 May to 20 June</small></span>
+            </label>
+            <label class="season">
+              <input type="radio" name="season" value="late-summer" data-name="Late summer" data-window="15 August to 20 September" data-code="LS" data-open="4" checked>
+              <span>Late summer<small>15 Aug to 20 Sep</small></span>
+            </label>
+            <label class="season">
+              <input type="radio" name="season" value="autumn" data-name="Autumn" data-window="1 October to 8 November" data-code="AU" data-open="7">
+              <span>Autumn<small>1 Oct to 8 Nov</small></span>
+            </label>
+            <label class="season is-off">
+              <input type="radio" name="season" value="winter" disabled aria-describedby="winter-note">
+              <span>Winter<small>Closed</small></span>
+            </label>
+          </div>
+          <p class="help" id="winter-note">Winter is closed. The house shuts from 15 December to 1 March.</p>
+        </fieldset>
+
+        <div class="field">
+          <label class="label" for="name">Your name</label>
+          <input id="name" name="name" type="text" autocomplete="name" required aria-describedby="name-err">
+          <p class="err" id="name-err" hidden>Please add a name so we know who to write to.</p>
+        </div>
+        <div class="field">
+          <label class="label" for="email">Email</label>
+          <input id="email" name="email" type="email" autocomplete="email" inputmode="email" spellcheck="false" required aria-describedby="email-err email-help">
+          <p class="err" id="email-err" hidden>Please check the email address.</p>
+          <p class="help" id="email-help">We reply here within a day. Not added to a list.</p>
+        </div>
+        <div class="field">
+          <label class="label" for="note">Anything we should know? <span class="opt">Optional</span></label>
+          <textarea id="note" name="note" rows="2" aria-describedby="note-help"></textarea>
+          <p class="help" id="note-help">Read only by Inger and the housekeepers.</p>
+        </div>
+        <button class="btn btn--main btn--full" type="submit" id="book-submit">Request this stay</button>
+        <div class="progress" id="book-progress" tabindex="-1" hidden>
+          <p class="progress-step" id="progress-step" role="status" aria-live="polite">Step 1 of 3: checking the diary</p>
+          <div class="progress-track" aria-hidden="true"><span></span><span></span><span></span></div>
+        </div>
+        <p class="fine">No payment now. If the dates are free we reply with a payment link and hold the room for 24 hours. By sending you agree to the <a href="#legal" id="legal-link">house terms and privacy note</a>.</p>
+        <div class="legal" id="legal">
+          <button type="button" class="legal-toggle" id="legal-toggle" aria-expanded="false" aria-controls="legal-panel">House terms and privacy note</button>
+          <div class="legal-panel" id="legal-panel">
+            <div class="legal-inner">
+              <p class="help"><strong>Terms.</strong> A request is not a booking. We hold the room for 24 hours after we reply, and the stay is confirmed when the deposit is paid. Two nights minimum, three on summer weekends. Cancel up to 14 days before arrival for a full refund.</p>
+              <p class="help"><strong>Privacy.</strong> We use your name, email and note only to answer this request. In this demo the copy on this device is the only copy kept; nothing is sent to the house.</p>
+            </div>
+          </div>
+        </div>
+        <p class="fine demo-row">Illustrative demo. No request is sent. <button type="button" class="linkbtn" id="fail-toggle" aria-pressed="false">Make the next send fail</button></p>
+      </form>
+
+      <div class="failure" id="book-failure" hidden>
+        <p class="panel-kicker">Not sent</p>
+        <h3 id="fail-title" tabindex="-1">The request didn’t send.</h3>
+        <p class="notice-lead" id="fail-lead">Nothing was sent and nothing is held. Your room, dates and details are still in the form.</p>
+        <dl class="success-list">
+          <div><dt>Room</dt><dd id="fail-room">The Dune Room</dd></div>
+          <div><dt>Season</dt><dd id="fail-season">Late summer, 15 August to 20 September</dd></div>
+          <div><dt>Reference</dt><dd id="fail-ref">AH-DR-LS</dd></div>
+        </dl>
+        <div class="notice-actions">
+          <button class="btn btn--main" type="button" id="fail-retry">Send it again</button>
+          <button class="u btn-link" type="button" id="fail-edit">Change dates</button>
+        </div>
+        <p class="fine">If it keeps failing, write to <a href="mailto:inger@asterhouse.dk">inger@asterhouse.dk</a> and quote the reference. Nothing is charged.</p>
+      </div>
+
+      <div class="success" id="book-success" hidden>
+        <svg class="tick" viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="16" fill="none" stroke="currentColor" stroke-width="1" opacity=".35"/><path d="M11 18.5l5 5 9.5-10.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <p class="panel-kicker">Request received</p>
+        <h3 id="success-title" tabindex="-1">Your request is with us.</h3>
+        <p class="success-lead" id="success-lead">We will write to you within a day to confirm the room and hold the dates.</p>
+        <div class="host-note">
+          <span class="portrait portrait--sm" aria-hidden="true"><svg viewBox="0 0 64 64"><use href="#p-inger"/></svg></span>
+          <p><strong>Inger reads these herself.</strong> She will write from the house, not a booking system.</p>
+        </div>
+        <dl class="success-list">
+          <div><dt>Room</dt><dd id="success-room">The Dune Room</dd></div>
+          <div><dt>Season</dt><dd id="success-season">Late summer, 15 August to 20 September</dd></div>
+          <div><dt>Rate</dt><dd id="success-rate">From €340 a night</dd></div>
+          <div><dt>Reference</dt><dd id="success-ref">AH-DR-LS</dd></div>
+        </dl>
+        <div class="notice-actions">
+          <button class="u btn-link" type="button" id="book-reset">Change details</button>
+          <a class="u btn-link" href="#house">Back to the rooms</a>
+        </div>
+        <p class="fine">Illustrative demo. No request was sent and no dates are held.</p>
+      </div>
+      </div>
+    </aside>
+  </div>
+</section>
+
+<section class="section ground-deep" id="table" aria-labelledby="table-title">
+  <div class="wrap table-grid">
+    <div>
+      <p class="sec-kicker"><span class="sec-mark" aria-hidden="true"><svg viewBox="0 0 26 14"><path class="hl" d="M0 12h26"/><path class="hs" d="M7 12a6 6 0 0 1 12 0Z"/></svg></span><span class="num">02</span>The table</p>
+      <h2 id="table-title">Supper at seven, if you want it.</h2>
+      <p class="sec-lead">One long table in the old dairy, twelve seats, and a set menu that follows the morning boats and whatever the garden gives that week. House guests eat here; the kitchen cooks one menu for everyone at seven.</p>
+      <ol class="menu">
+        <li><span class="course">To begin</span><p>Oysters from the Limfjord, sea buckthorn, rye crisp.</p></li>
+        <li><span class="course">Main</span><p>Turbot roasted on the bone, brown butter, new potatoes.</p></li>
+        <li><span class="course">To finish</span><p>Buttermilk ice, blackcurrant leaf, honey from the hedge.</p></li>
+      </ol>
+      <p class="menu-note">A late-summer menu. The kitchen rewrites it every Monday; tell us about allergies when you write.</p>
+    </div>
+
+    <div class="table-aside">
+      <div class="table-diagram" aria-hidden="true">
+        <svg viewBox="0 0 420 92">
+          <line x1="22" y1="46" x2="398" y2="46" class="s-line s-strong"/>
+          <g class="s-line s-mid">
+            <path d="M62 32v28M94 32v28M126 32v28M158 32v28M190 32v28M222 32v28M254 32v28M286 32v28M318 32v28M350 32v28"/>
+          </g>
+          <path d="M4 46a6 6 0 0 1 12 0Z" class="s-sun"/>
+          <path d="M404 46a6 6 0 0 1 12 0Z" class="s-sun"/>
+        </svg>
+      </div>
+      <p class="diagram-cap">The long table: twelve seats, the half-sun at each end.</p>
+      <dl class="dine-facts">
+        <div><dt>Evening</dt><dd>Doors at 18:30. The table sits at 19:00, all together.</dd></div>
+        <div><dt>Price</dt><dd>€95 a guest; wine from the cellar list.</dd></div>
+        <div><dt>Diet</dt><dd>Tell us when you write; the kitchen plans the menu on Monday.</dd></div>
+      </dl>
+      <p class="members">
+        <svg class="aster" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5v19M2.5 12h19M5.3 5.3l13.4 13.4M18.7 5.3L5.3 18.7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+        <span>Members’ table: eight seats open to non-residents on Fridays at 19:00.</span>
+      </p>
+      <a class="u" href="#stay">Request a seat at the table</a>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="gallery" aria-labelledby="gallery-title">
+  <div class="wrap">
+    <p class="sec-kicker"><span class="sec-mark" aria-hidden="true"><svg viewBox="0 0 26 14"><path class="hl" d="M0 12h26"/><path class="hs" d="M7 12a6 6 0 0 1 12 0Z"/></svg></span><span class="num">03</span>Around the house</p>
+    <div class="gallery-head">
+      <h2 id="gallery-title">Six small things worth the walk.</h2>
+      <p class="sec-lead">No spa, no schedule, no list of activities. These are the parts of the house and the dune we use ourselves. The drawings are to no scale.</p>
+    </div>
+    <ul class="plates">
+      <li class="plate">
+        <div class="plate-art" aria-hidden="true">
+          <svg class="sketch" viewBox="0 0 80 48"><path d="M6 42C24 32 46 36 72 16"/><path d="M10 46C30 40 52 42 66 32"/><path d="M18 30l4-6M56 25l-2-5M36 36l3-5"/><path class="dot" d="M58 15a4 4 0 0 1 8 0Z"/></svg>
+        </div>
+        <p class="plate-no">01</p>
+        <h3>The dune path</h3>
+        <p>A ten-minute walk over the marram grass, past the old lighthouse, to a beach that is usually yours alone.</p>
+      </li>
+      <li class="plate">
+        <div class="plate-art" aria-hidden="true">
+          <svg class="sketch" viewBox="0 0 80 48"><path d="M8 28H72M16 28v11M28 28v8M40 28v11M52 28v8M64 28v11M8 39h64"/><path d="M16 22h48"/></svg>
+        </div>
+        <p class="plate-no">02</p>
+        <h3>The bathing jetty</h3>
+        <p>Wooden steps into the shallow water. Best an hour before high tide, when the current turns and the light comes flat across.</p>
+      </li>
+      <li class="plate">
+        <div class="plate-art" aria-hidden="true">
+          <svg class="sketch" viewBox="0 0 80 48"><path d="M40 44V12M40 34c-9-2-14-8-14-16M40 26c9-2 14-8 14-16M40 40c-8 0-13-3-16-8M40 38c7 0 12-3 15-8"/><path d="M20 44h40"/></svg>
+        </div>
+        <p class="plate-no">03</p>
+        <h3>The herb garden</h3>
+        <p>Sorrel, lovage, thyme and a stubborn rosemary. The kitchen picks from it every morning; the gate is never locked.</p>
+      </li>
+      <li class="plate">
+        <div class="plate-art" aria-hidden="true">
+          <svg class="sketch" viewBox="0 0 80 48"><path d="M8 36c13-7 22-7 32 0 10-7 19-7 32 0V16c-13-6-22-6-32 0-10-6-19-6-32 0Z"/><path d="M40 16v20"/></svg>
+        </div>
+        <p class="plate-no">04</p>
+        <h3>The reading room</h3>
+        <p>Two armchairs, a wall of inherited books and a fire lit from October. Coffee is left outside the door at eight.</p>
+      </li>
+      <li class="plate">
+        <div class="plate-art" aria-hidden="true">
+          <svg class="sketch" viewBox="0 0 80 48"><path d="M18 42V24a22 22 0 0 1 44 0v18Z"/><path d="M40 36c-6-5-2-9 0-14 2 5 6 9 0 14Z"/><path d="M8 42h64"/></svg>
+        </div>
+        <p class="plate-no">05</p>
+        <h3>The keeper’s fire</h3>
+        <p>The sitting-room fireplace, built from beach stone by the last keeper of the light. It is lit at four on cold afternoons.</p>
+      </li>
+      <li class="plate">
+        <div class="plate-art" aria-hidden="true">
+          <svg class="sketch" viewBox="0 0 80 48"><path d="M10 42h16V31h16V20h16V9h12"/><path d="M10 35L72 4"/></svg>
+        </div>
+        <p class="plate-no">06</p>
+        <h3>The north stair</h3>
+        <p>Forty-one steps to the attic rooms and a window seat that looks straight down the coast.</p>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<section class="section cta-band" aria-labelledby="cta-title">
+  <div class="wrap cta-grid">
+    <div>
+      <p class="sec-kicker"><span class="sec-mark" aria-hidden="true"><svg viewBox="0 0 26 14"><path class="hl" d="M0 12h26"/><path class="hs" d="M7 12a6 6 0 0 1 12 0Z"/></svg></span><span class="num">04</span>Stay</p>
+      <h2 id="cta-title">Come for a week, or a quiet Tuesday.</h2>
+      <p class="sec-lead">Tell us the room and the season. We hold it while we write back, usually the same day.</p>
+      <div class="cta-actions">
+        <a class="btn btn--main" href="#stay">Request a stay</a>
+        <a class="u" href="#house">See the rooms again</a>
+      </div>
+    </div>
+    <dl class="house-notes">
+      <div><dt>Minimum stay</dt><dd>Two nights; three on summer weekends.</dd></div>
+      <div><dt>Children</dt><dd>Twelve and over are welcome. The house is quiet by design.</dd></div>
+      <div><dt>Dogs</dt><dd>One small dog per room, by arrangement.</dd></div>
+      <div><dt>Season</dt><dd>Open 1 May to 8 November; closed in winter.</dd></div>
+    </dl>
+  </div>
+</section>
+
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="foot-brand">
+        <a class="brand" href="#top" aria-label="Aster House, back to top">
+          <svg class="aster" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5v19M2.5 12h19M5.3 5.3l13.4 13.4M18.7 5.3L5.3 18.7" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+          <span>Aster House</span>
+        </a>
+        <p>A ten-room retreat and private dining house on the Danish north coast. Gl. Strandvej 4, 9480 Løkken, Denmark.</p>
+      </div>
+      <nav class="foot-col" aria-label="House">
+        <p class="foot-head">The house</p>
+        <a href="#house">Rooms</a>
+        <a href="#table">The table</a>
+        <a href="#gallery">Around the house</a>
+        <a href="#stay">Request a stay</a>
+      </nav>
+      <div class="foot-col">
+        <p class="foot-head">Good to know</p>
+        <p>Check-in from 15:00, out by 11:00.</p>
+        <p>Nearest station: Hjørring, 25 minutes by taxi.</p>
+        <p>Closed 15 December to 1 March.</p>
+      </div>
+    </div>
+    <div class="foot-base">
+      <p>Illustrative demo. Aster House is a fictional house; rooms, rates and availability are invented.</p>
+      <p>North Jutland, Denmark. 57.37° N, 9.72° E.</p>
+    </div>
+  </div>
+</footer>
+
+<p class="sr-only" id="sr-status" role="status" aria-live="polite"></p>
+
+<script>
+(function(){
+  var $ = function(id){ return document.getElementById(id); };
+  var roomInputs = Array.prototype.slice.call(document.querySelectorAll('input[name="room"]'));
+  var seasonInputs = Array.prototype.slice.call(document.querySelectorAll('input[name="season"]'));
+  var summary = $('stay-summary');
+  var form = $('book-form');
+  var success = $('book-success');
+  var failure = $('book-failure');
+  var progress = $('book-progress');
+  var progressStep = $('progress-step');
+  var progressTrack = progress.querySelector('.progress-track');
+  var submit = $('book-submit');
+  var reset = $('book-reset');
+  var retry = $('fail-retry');
+  var failEdit = $('fail-edit');
+  var nameInput = $('name'), emailInput = $('email'), noteInput = $('note');
+  var nameErr = $('name-err'), emailErr = $('email-err');
+  var successTitle = $('success-title'), failTitle = $('fail-title');
+  var availLabel = $('avail-label'), availCount = $('avail-count'), availBar = $('avail-bar'), availNote = $('avail-note');
+  var availTicks = Array.prototype.slice.call(availBar.querySelectorAll('.avail-tick'));
+  var savedNote = $('saved-note'), forgetBtn = $('forget');
+  var failToggle = $('fail-toggle');
+  var srStatus = $('sr-status');
+  var legal = $('legal'), legalToggle = $('legal-toggle'), legalLink = $('legal-link');
+  var KEY = 'aster-house.stay.v1';
+  var failNext = false, pending = false;
+
+  function checked(list){ for(var i=0;i<list.length;i++){ if(list[i].checked){ return list[i]; } } return null; }
+  function current(){ return { room: checked(roomInputs), season: checked(seasonInputs) }; }
+  function seasonWindow(s){ return s.dataset.name + ', ' + s.dataset.window; }
+  function refCode(c){ return 'AH-' + c.room.dataset.code + '-' + c.season.dataset.code; }
+
+  function render(){
+    var c = current();
+    if(!c.room || !c.season){ return; }
+    var sName = c.season.dataset.name;
+    var open = Number(c.season.dataset.open) || 0;
+    summary.textContent = c.room.dataset.name + ', ' + sName.toLowerCase() + ', from €' + c.room.dataset.price + ' a night.';
+    availLabel.textContent = sName + ', ' + c.season.dataset.window;
+    availCount.textContent = open + ' of 10 rooms open';
+    availBar.setAttribute('aria-label', open + ' of 10 rooms open in ' + sName.toLowerCase());
+    availTicks.forEach(function(t, i){ t.classList.toggle('on', i < open); });
+    availNote.textContent = c.room.dataset.name + ' is open ' + c.season.dataset.window + '. Two nights minimum.';
+  }
+
+  /* Remembered dates: room, season and contact stay on this device, and can be forgotten on request. */
+  function readStore(){
+    try{ var raw = localStorage.getItem(KEY); return raw ? JSON.parse(raw) : null; }catch(e){ return null; }
+  }
+  function save(){
+    var c = current();
+    try{
+      localStorage.setItem(KEY, JSON.stringify({
+        room: c.room ? c.room.value : '',
+        season: c.season ? c.season.value : '',
+        name: nameInput.value, email: emailInput.value, note: noteInput.value
+      }));
+    }catch(e){}
+  }
+  function restore(){
+    var d = readStore();
+    if(!d){ return; }
+    if(d.room){ roomInputs.forEach(function(i){ if(i.value === d.room){ i.checked = true; } }); }
+    if(d.season){ seasonInputs.forEach(function(i){ if(i.value === d.season && !i.disabled){ i.checked = true; } }); }
+    if(d.name && !nameInput.value){ nameInput.value = d.name; }
+    if(d.email && !emailInput.value){ emailInput.value = d.email; }
+    if(d.note && !noteInput.value){ noteInput.value = d.note; }
+    if(savedNote && (d.room || d.season || d.name || d.email || d.note)){ savedNote.hidden = false; }
+  }
+  forgetBtn.addEventListener('click', function(){
+    try{ localStorage.removeItem(KEY); }catch(e){}
+    savedNote.hidden = true;
+    srStatus.textContent = 'Saved details forgotten. What is in the form now stays until you change it.';
+  });
+
+  function setError(input, errEl, show){
+    if(show){
+      input.setAttribute('aria-invalid', 'true');
+      errEl.hidden = false;
+    } else {
+      input.removeAttribute('aria-invalid');
+      errEl.hidden = true;
+    }
+  }
+  function validEmail(value){
+    return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value);
+  }
+  nameInput.addEventListener('input', function(){
+    if(nameInput.value.trim().length > 0){ setError(nameInput, nameErr, false); }
+    save();
+  });
+  emailInput.addEventListener('input', function(){
+    if(validEmail(emailInput.value.trim())){ setError(emailInput, emailErr, false); }
+    save();
+  });
+  noteInput.addEventListener('input', save);
+  roomInputs.forEach(function(input){ input.addEventListener('change', function(){ render(); save(); }); });
+  seasonInputs.forEach(function(input){ input.addEventListener('change', function(){ render(); save(); }); });
+
+  function setStep(n, c){
+    progressStep.textContent = n === 1
+      ? 'Step 1 of 3: checking the diary for ' + c.room.dataset.name
+      : n === 2
+        ? 'Step 2 of 3: holding ' + c.season.dataset.window
+        : 'Step 3 of 3: sending your request to Inger';
+    Array.prototype.forEach.call(progressTrack.children, function(el, i){ el.classList.toggle('on', i < n); });
+  }
+  function lock(on){ submit.disabled = on; form.setAttribute('aria-busy', on ? 'true' : 'false'); }
+
+  function finish(c, emailValue, failed){
+    progress.hidden = true;
+    lock(false);
+    if(failed){
+      $('fail-room').textContent = c.room.dataset.name;
+      $('fail-season').textContent = seasonWindow(c.season);
+      $('fail-ref').textContent = refCode(c);
+      $('fail-lead').textContent = 'Nothing was sent and nothing is held. ' + c.room.dataset.name + ', ' + c.season.dataset.window + ' and your details are still in the form.';
+      form.hidden = true;
+      failure.hidden = false;
+      failTitle.focus();
+      return;
+    }
+    $('success-room').textContent = c.room.dataset.name;
+    $('success-season').textContent = seasonWindow(c.season);
+    $('success-rate').textContent = 'From €' + c.room.dataset.price + ' a night';
+    $('success-ref').textContent = refCode(c);
+    $('success-lead').textContent = 'Inger will write to ' + emailValue + ' within a day to confirm the room and hold the dates.';
+    form.hidden = true;
+    success.hidden = false;
+    successTitle.focus();
+  }
+
+  function run(){
+    if(pending){ return; }
+    var c = current();
+    if(!c.room || !c.season){ return; }
+    var emailValue = emailInput.value.trim();
+    var willFail = failNext || (typeof navigator.onLine === 'boolean' && !navigator.onLine);
+    pending = true;
+    lock(true);
+    failure.hidden = true;
+    success.hidden = true;
+    progress.hidden = false;
+    Array.prototype.forEach.call(progressTrack.children, function(el){ el.classList.remove('on'); });
+    setStep(1, c);
+    window.setTimeout(function(){ setStep(2, c); }, 580);
+    window.setTimeout(function(){ setStep(3, c); }, 1160);
+    window.setTimeout(function(){
+      pending = false;
+      failNext = false;
+      failToggle.setAttribute('aria-pressed', 'false');
+      failToggle.textContent = 'Make the next send fail';
+      finish(c, emailValue, willFail);
+    }, 1760);
+  }
+
+  form.addEventListener('submit', function(event){
+    event.preventDefault();
+    if(pending){ return; }
+    var nameOk = nameInput.value.trim().length > 0;
+    var emailOk = validEmail(emailInput.value.trim());
+    setError(nameInput, nameErr, !nameOk);
+    setError(emailInput, emailErr, !emailOk);
+    if(!nameOk){ nameInput.focus(); return; }
+    if(!emailOk){ emailInput.focus(); return; }
+    save();
+    run();
+  });
+
+  reset.addEventListener('click', function(){
+    success.hidden = true;
+    form.hidden = false;
+    render();
+    submit.focus();
+  });
+  retry.addEventListener('click', function(){
+    failure.hidden = true;
+    form.hidden = false;
+    run();
+    progress.focus();
+  });
+  failEdit.addEventListener('click', function(){
+    failure.hidden = true;
+    form.hidden = false;
+    render();
+    var c = current();
+    if(c.season){ c.season.focus(); }
+  });
+  failToggle.addEventListener('click', function(){
+    failNext = !failNext;
+    failToggle.setAttribute('aria-pressed', failNext ? 'true' : 'false');
+    failToggle.textContent = failNext ? 'Next send will fail' : 'Make the next send fail';
+  });
+  function setLegal(open){
+    legal.classList.toggle('is-open', open);
+    legalToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+  }
+  legalToggle.addEventListener('click', function(){ setLegal(!legal.classList.contains('is-open')); });
+  legalLink.addEventListener('click', function(){ setLegal(true); });
+
+  restore();
+  render();
+
+  /* Sound: slow surf and wind, synthesized in the browser, off until asked for. */
+  var soundBtn = $('sound-toggle'), soundLabel = $('sound-label'), sea = null, soundOn = false;
+  function makeSea(){
+    var AC = window.AudioContext || window.webkitAudioContext;
+    if(!AC){ return null; }
+    try{
+      var ctx = new AC();
+      var len = Math.floor(ctx.sampleRate * 4);
+      var buf = ctx.createBuffer(1, len, ctx.sampleRate), data = buf.getChannelData(0), last = 0;
+      for(var i = 0; i < len; i++){
+        var white = Math.random() * 2 - 1;
+        last = (last + 0.02 * white) / 1.02;
+        data[i] = last * 3.2;
+      }
+      var src = ctx.createBufferSource();
+      src.buffer = buf;
+      src.loop = true;
+      var filter = ctx.createBiquadFilter();
+      filter.type = 'lowpass';
+      filter.frequency.value = 540;
+      filter.Q.value = 0.4;
+      var swell = ctx.createGain();
+      swell.gain.value = 0.55;
+      var lfo = ctx.createOscillator();
+      lfo.frequency.value = 0.085;
+      var lfoAmt = ctx.createGain();
+      lfoAmt.gain.value = 0.42;
+      lfo.connect(lfoAmt);
+      lfoAmt.connect(swell.gain);
+      var out = ctx.createGain();
+      out.gain.value = 0;
+      src.connect(filter);
+      filter.connect(swell);
+      swell.connect(out);
+      out.connect(ctx.destination);
+      src.start();
+      lfo.start();
+      return { ctx: ctx, out: out };
+    }catch(e){ return null; }
+  }
+  soundBtn.addEventListener('click', function(){
+    if(!sea){
+      sea = makeSea();
+      if(!sea){
+        soundBtn.disabled = true;
+        soundLabel.textContent = 'Sound unavailable';
+        return;
+      }
+    }
+    var now = sea.ctx.currentTime;
+    if(!soundOn){
+      sea.ctx.resume();
+      sea.out.gain.cancelScheduledValues(now);
+      sea.out.gain.setTargetAtTime(0.085, now, 0.8);
+      soundOn = true;
+      soundBtn.setAttribute('aria-pressed', 'true');
+      soundLabel.textContent = 'Sound on';
+    } else {
+      sea.out.gain.cancelScheduledValues(now);
+      sea.out.gain.setTargetAtTime(0, now, 0.25);
+      soundOn = false;
+      soundBtn.setAttribute('aria-pressed', 'false');
+      soundLabel.textContent = 'Hear the sea';
+      window.setTimeout(function(){
+        if(!soundOn && sea){ sea.ctx.suspend(); }
+      }, 1500);
+    }
+  });
+  window.addEventListener('pagehide', function(){
+    if(sea){ try{ sea.ctx.close(); }catch(e){} }
+  });
+
+  var diagram = document.querySelector('.table-diagram');
+  if(diagram){
+    if('IntersectionObserver' in window){
+      var io = new IntersectionObserver(function(entries){
+        entries.forEach(function(entry){
+          if(entry.isIntersecting){
+            entry.target.classList.add('in');
+            io.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.35 });
+      io.observe(diagram);
+    } else {
+      diagram.classList.add('in');
+    }
+  }
+})();
+</script>
+</body>
+</html>

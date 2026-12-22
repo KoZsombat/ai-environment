@@ -1,0 +1,1688 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#FBFBFB" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0D0F0E" media="(prefers-color-scheme: dark)">
+<meta name="description" content="Moor daily wind-down practice: plan setup, today view, rest and recovery states, community states and data return controls. Illustrative demo data.">
+<title>Moor: daily wind-down practice</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23217863'/%3E%3Cpath d='M5 18c3-4 5 4 8 0s5 4 8 0 4 2 6 0' fill='none' stroke='%23FFFFFF' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E">
+<style>
+/* Conditional habit exemplar for product-ui. Built for a recorded habit retention stance; the community panel applies only when the brief records social or combined. */
+:root{
+  color-scheme:light dark;
+  --bg:#FBFBFB; --bg-subtle:#F6F7F6; --surface:#FFFFFF; --surface-hover:#F3F4F4; --surface-active:#EBEDEC;
+  --border-subtle:#ECEEEE; --border:#E3E6E5; --border-strong:#C9CFCD;
+  --text:#151918; --text-muted:#66706E; --text-faint:#899492;
+  --main:#217863; --main-hover:#1A604F; --main-subtle:#EDF7F5; --on-main:#FFFFFF;
+  --accent:#784A21; --accent-subtle:#F7F2EE;
+  --danger:#C7232E;
+  --field:#0C2A23; --field-text:#E4ECE9; --field-muted:#A9BBB5; --field-border:#2A554B;
+  --field-btn:#EDF7F5; --field-btn-hover:#FFFFFF; --field-btn-text:#0C2A23;
+  --font:"Avenir Next","Segoe UI",system-ui,-apple-system,sans-serif;
+  --mono:"SF Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  --r-ctl:16px; --r-panel:16px; --r-pill:16px;
+  --sh-pop:0 0 0 1px var(--border),0 16px 40px color-mix(in srgb,var(--text) 14%,transparent);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    color-scheme:dark;
+    --bg:#0D0F0E; --bg-subtle:#121414; --surface:#171919; --surface-hover:#1E2121; --surface-active:#262A29;
+    --border-subtle:#1D201F; --border:#282C2B; --border-strong:#393F3D;
+    --text:#EFF0F0; --text-muted:#A4ADAB; --text-faint:#6F7B78;
+    --main:#52C6AB; --main-hover:#69CEB6; --main-subtle:#193931; --on-main:#0D0F0E;
+    --accent:#C68952; --accent-subtle:#37281B;
+    --danger:#F36871;
+    --field:#12332B; --field-text:#E4ECE9; --field-muted:#A9C1BA; --field-border:#2A5A4C;
+    --field-btn:#52C6AB; --field-btn-hover:#69CEB6; --field-btn-text:#0D0F0E;
+    --sh-pop:0 0 0 1px var(--border),0 20px 48px color-mix(in srgb,var(--bg) 80%,transparent);
+  }
+}
+:root[data-theme="dark"]{
+  color-scheme:dark;
+  --bg:#0D0F0E; --bg-subtle:#121414; --surface:#171919; --surface-hover:#1E2121; --surface-active:#262A29;
+  --border-subtle:#1D201F; --border:#282C2B; --border-strong:#393F3D;
+  --text:#EFF0F0; --text-muted:#A4ADAB; --text-faint:#6F7B78;
+  --main:#52C6AB; --main-hover:#69CEB6; --main-subtle:#193931; --on-main:#0D0F0E;
+  --accent:#C68952; --accent-subtle:#37281B;
+  --danger:#F36871;
+  --field:#12332B; --field-text:#E4ECE9; --field-muted:#A9C1BA; --field-border:#2A5A4C;
+  --field-btn:#52C6AB; --field-btn-hover:#69CEB6; --field-btn-text:#0D0F0E;
+  --sh-pop:0 0 0 1px var(--border),0 20px 48px color-mix(in srgb,var(--bg) 80%,transparent);
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--text);font-family:var(--font);font-size:14px;line-height:1.5;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;min-height:100vh}
+h1,h2,h3,p,ul,ol,dl,dd,dt,figure{margin:0}
+ul,ol{list-style:none;padding:0}
+button,input,select{font:inherit;color:inherit}
+a{color:inherit}
+svg{display:block;flex:none}
+h1,h2,h3{text-wrap:balance}
+p{text-wrap:pretty}
+:focus-visible{outline:2px solid var(--main);outline-offset:2px}
+::selection{background:var(--main);color:var(--on-main)}
+.skip{position:fixed;left:12px;top:-60px;z-index:100;display:inline-flex;align-items:center;min-height:44px;padding:10px 16px;border-radius:var(--r-ctl);background:var(--main);color:var(--on-main);text-decoration:none;font-weight:600}
+.skip:focus{top:10px}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.desktop-only{display:block}
+.mobile-only{display:none}
+
+/* Demo bar, not part of the product */
+.demo-bar{display:flex;align-items:center;gap:8px 12px;flex-wrap:wrap;padding:8px 16px;background:var(--field);color:var(--field-text);min-height:48px}
+.demo-tag{font-size:12px;font-weight:500;color:var(--field-muted);white-space:nowrap}
+.demo-states{display:flex;flex-wrap:wrap;gap:6px;flex:1;min-width:0}
+.demo-btn{display:inline-flex;align-items:center;justify-content:center;min-height:32px;padding:8px 12px;border-radius:var(--r-ctl);border:1px solid var(--field-border);background:transparent;color:var(--field-text);font-size:12px;font-weight:500;cursor:pointer;white-space:nowrap;transition:background-color .12s ease,color .12s ease,border-color .12s ease}
+.demo-btn:hover{background:color-mix(in srgb,var(--field-text) 14%,transparent)}
+.demo-btn[aria-pressed="true"]{background:var(--field-btn);color:var(--field-btn-text);border-color:transparent;font-weight:600}
+.demo-btn:focus-visible{outline-color:var(--field-btn)}
+.demo-theme{margin-left:auto}
+
+/* Shared atoms */
+.brand{display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:0;border:0;background:transparent;color:var(--text);font-size:16px;font-weight:600;letter-spacing:-.01em;cursor:pointer}
+.brand-mark{width:32px;height:32px;border-radius:var(--r-ctl);background:var(--main);color:var(--on-main);display:grid;place-items:center;line-height:1;padding:0;flex:none}
+.brand-mark svg{width:18px;height:18px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:10px 16px;border-radius:var(--r-ctl);border:1px solid transparent;font-size:14px;font-weight:600;line-height:1.2;cursor:pointer;text-align:center;white-space:nowrap;transition:background-color .12s ease,border-color .12s ease,color .12s ease,transform .08s ease}
+.btn:active{transform:translateY(1px)}
+.btn svg{width:16px;height:16px}
+.btn--main{background:var(--main);color:var(--on-main)}
+.btn--main:hover{background:var(--main-hover)}
+.btn--quiet{background:var(--surface);border-color:var(--border);color:var(--text)}
+.btn--quiet:hover{background:var(--surface-hover);border-color:var(--border-strong)}
+.btn--ghost{background:transparent;border-color:transparent;color:var(--text-muted)}
+.btn--ghost:hover{background:var(--surface-hover);color:var(--text)}
+.btn--danger{background:var(--danger);color:var(--bg)}
+.btn--danger:hover{background:color-mix(in srgb,var(--danger) 86%,var(--text))}
+.btn--field{background:var(--field-btn);color:var(--field-btn-text)}
+.btn--field:hover{background:var(--field-btn-hover)}
+.btn--block{width:100%}
+.link-btn{display:inline-flex;align-items:center;justify-content:center;min-height:36px;padding:6px 0;border:0;background:none;color:var(--main);font-size:14px;font-weight:600;text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px;cursor:pointer;text-align:left;transition:color .12s ease}
+.link-btn:hover{color:var(--main-hover)}
+.panel{background:var(--surface);border:1px solid var(--border);border-radius:var(--r-panel);padding:24px;min-width:0}
+.panel--accent{background:var(--accent-subtle);border-color:color-mix(in srgb,var(--accent) 28%,var(--border))}
+.panel--accent .panel-title{color:var(--accent)}
+.panel--field{background:var(--field);border-color:var(--field-border);color:var(--field-text)}
+.panel--field h3,.panel--field strong{color:var(--field-text)}
+.panel--field :focus-visible{outline-color:var(--field-btn)}
+.panel-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:16px}
+.panel-title{font-size:20px;font-weight:600;letter-spacing:-.01em;line-height:1.25}
+.panel-meta{font-size:12px;color:var(--text-muted);line-height:1.45}
+.panel-copy{font-size:14px;line-height:1.55;color:var(--text-muted);max-width:62ch}
+.panel--accent .panel-copy{color:color-mix(in srgb,var(--text) 78%,var(--accent))}
+.panel--accent .panel-meta{color:color-mix(in srgb,var(--text-muted) 88%,var(--accent))}
+.rest-lede{font-size:16px;font-weight:500;line-height:1.45;max-width:58ch}
+.panel--accent .rest-lede{color:var(--text)}
+
+/* Fields, switch, status */
+.field{display:flex;flex-direction:column;gap:6px;min-width:0}
+.field label,.field-label{font-size:14px;font-weight:500;color:var(--text-muted)}
+.field select{height:48px;width:100%;min-width:0;padding:0 40px 0 12px;border-radius:var(--r-ctl);border:1px solid var(--border);background:var(--bg);font-size:14px;appearance:none;-webkit-appearance:none;cursor:pointer}
+.select-wrap{position:relative;display:block}
+.select-wrap svg{position:absolute;right:14px;top:50%;transform:translateY(-50%);width:16px;height:16px;color:var(--text-muted);pointer-events:none}
+.field select:focus-visible{border-color:var(--main)}
+.file-input{width:100%;min-height:44px;padding:10px 12px;border-radius:var(--r-ctl);border:1px solid var(--border);background:var(--bg);font-size:14px;color:var(--text)}
+.switch{position:relative;display:inline-flex;align-items:center;justify-content:center;width:52px;height:44px;padding:0;border:0;background:transparent;cursor:pointer;flex:none}
+.switch-track{display:block;width:44px;height:26px;border-radius:var(--r-pill);background:var(--surface-active);border:1px solid var(--border-strong);position:relative;transition:background-color .15s ease,border-color .15s ease}
+.switch-thumb{position:absolute;top:2px;left:2px;width:20px;height:20px;border-radius:var(--r-pill);background:var(--surface);box-shadow:0 0 0 1px var(--border);transition:transform .15s ease}
+.switch[aria-checked="true"] .switch-track{background:var(--main);border-color:var(--main)}
+.switch[aria-checked="true"] .switch-thumb{transform:translateX(18px);background:var(--on-main)}
+.switch-copy{min-width:0}
+.switch-copy strong{display:block;font-size:14px;font-weight:600}
+.switch-copy span{display:block;font-size:12px;color:var(--text-muted);margin-top:2px;line-height:1.45}
+.status-line{font-size:12px;line-height:1.45;color:var(--text-muted);min-height:18px;margin-top:8px;max-width:62ch}
+.quote-preview{margin-top:16px;padding-left:16px;border-left:2px solid var(--main);font-size:14px;line-height:1.55;max-width:58ch}
+
+/* Desktop shell */
+.desktop-app{display:grid;grid-template-columns:236px minmax(0,1fr);min-height:calc(100vh - 48px);background:var(--bg)}
+.sidebar{background:var(--surface);border-right:1px solid var(--border);padding:16px 12px;display:flex;flex-direction:column;gap:16px;position:sticky;top:0;align-self:start;max-height:100vh;overflow-y:auto;scrollbar-width:thin}
+.side-nav{display:flex;flex-direction:column;gap:2px}
+.side-nav-btn{display:flex;align-items:center;gap:10px;width:100%;min-height:44px;padding:10px 12px;border:0;border-radius:var(--r-ctl);background:transparent;color:var(--text-muted);font-size:14px;font-weight:500;text-align:left;cursor:pointer;transition:background-color .12s ease,color .12s ease}
+.side-nav-btn svg{width:18px;height:18px}
+.side-nav-btn:hover{background:var(--surface-hover);color:var(--text)}
+.side-nav-btn[aria-current="page"]{background:var(--main-subtle);color:var(--main);font-weight:600}
+.side-plan{margin-top:auto;display:flex;flex-direction:column;gap:8px;padding:16px;border-radius:var(--r-ctl);background:var(--bg-subtle);border:1px solid var(--border-subtle)}
+.side-plan .label{font-size:12px;font-weight:500;color:var(--text-muted)}
+.side-plan strong{font-size:14px;font-weight:600;line-height:1.4}
+.side-plan p{font-size:12px;line-height:1.5;color:var(--text-muted)}
+.side-plan .link-btn{font-size:12px;justify-content:flex-start;min-height:36px}
+.main-col{min-width:0;display:flex;flex-direction:column}
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:16px 32px;border-bottom:1px solid var(--border-subtle);min-height:56px}
+.crumb{font-size:14px;color:var(--text-muted)}
+.crumb b{color:var(--text);font-weight:600}
+.topbar-meta{font-size:12px;color:var(--text-muted);white-space:nowrap}
+.content{padding:32px 32px 48px;max-width:1160px;width:100%;margin:0 auto}
+.page-head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:24px}
+.page-head h2{font-size:24px;font-weight:600;letter-spacing:-.02em;line-height:1.2}
+.page-head p{font-size:14px;line-height:1.5;color:var(--text-muted);margin-top:4px;max-width:64ch}
+.plan-inline{font-size:12px;color:var(--text-muted);max-width:52ch}
+.home-grid,.duo-grid,.run-grid,.return-grid{display:grid;gap:24px;align-items:start}
+.home-grid{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr)}
+.duo-grid{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr)}
+.run-grid{grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr)}
+.return-grid{grid-template-columns:minmax(0,1.12fr) minmax(0,1fr)}
+.col{display:flex;flex-direction:column;gap:24px;min-width:0}
+
+/* Hero field and ring */
+.hero-field{display:grid;grid-template-columns:auto minmax(0,1fr);gap:28px;align-items:center;padding:28px}
+.ring{position:relative;width:168px;height:168px;flex:none}
+.ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.ring-track{fill:none;stroke:var(--field-muted);stroke-opacity:.3;stroke-width:10}
+.ring-seg{fill:none;stroke:var(--field-btn);stroke-width:10;stroke-linecap:round}
+.ring-center{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
+.ring-num{font-size:32px;font-weight:600;letter-spacing:-.02em;line-height:1.05;color:var(--field-text)}
+.ring-sub{font-size:12px;color:var(--field-muted)}
+.hero-body{display:flex;flex-direction:column;gap:12px;min-width:0}
+.hero-kicker{font-size:12px;font-weight:500;color:var(--field-muted)}
+.hero-body h3{font-size:24px;font-weight:600;letter-spacing:-.02em;line-height:1.2;color:var(--field-text)}
+.hero-legend{display:flex;flex-direction:column;gap:2px}
+.hero-legend strong{font-size:16px;font-weight:600;color:var(--field-text)}
+.hero-legend span{font-size:14px;color:var(--field-muted)}
+.hero-plan{font-size:14px;line-height:1.55;color:var(--field-muted);max-width:56ch}
+.hero-actions{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.hero-status{font-size:12px;line-height:1.45;color:var(--field-muted);min-height:18px}
+
+/* Week list, plan rows, timeline, facts, sessions */
+.week-list,.fact-list,.session-list,.timeline{display:flex;flex-direction:column}
+.week-row{display:grid;grid-template-columns:56px minmax(0,1fr) auto;gap:12px;align-items:center;padding:12px 0;border-top:1px solid var(--border-subtle);font-size:14px}
+.week-row:first-child{border-top:0;padding-top:0}
+.week-row:last-child{padding-bottom:0}
+.week-day{font-size:12px;color:var(--text-muted);white-space:nowrap}
+.week-name{font-weight:500;min-width:0}
+.week-state{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:500;color:var(--text-muted);white-space:nowrap}
+.week-state svg{width:14px;height:14px}
+.week-state--done{color:var(--main)}
+.week-state--today{color:var(--text);font-weight:600}
+.rhythm-figure{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;margin:4px 0 8px}
+.rhythm-figure strong{font-size:32px;font-weight:600;letter-spacing:-.02em;line-height:1.05}
+.rhythm-figure span{font-size:14px;color:var(--text-muted)}
+.rhythm-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+.mastery-stats,.plan-rows{display:flex;flex-direction:column}
+.mastery-row,.plan-row{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:12px 0;border-top:1px solid var(--border-subtle);font-size:14px}
+.mastery-row:first-child,.plan-row:first-child{border-top:0;padding-top:0}
+.mastery-row span,.plan-row span{color:var(--text-muted)}
+.mastery-row strong,.plan-row strong{font-weight:600;text-align:right}
+.panel--accent .mastery-row{border-top-color:color-mix(in srgb,var(--accent) 24%,transparent)}
+.panel--accent .mastery-row span{color:color-mix(in srgb,var(--text-muted) 88%,var(--accent))}
+.fact-list li{padding:12px 0;border-top:1px solid var(--border-subtle)}
+.fact-list li:first-child{border-top:0;padding-top:0}
+.fact-list strong{display:block;font-size:14px;font-weight:600}
+.fact-list span{display:block;font-size:12px;color:var(--text-muted);margin-top:2px;line-height:1.5;max-width:60ch}
+.panel--accent .fact-list span{color:color-mix(in srgb,var(--text-muted) 88%,var(--accent))}
+.timeline-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:start;padding:12px 0;border-top:1px solid var(--border-subtle);font-size:14px}
+.timeline-row:first-child{border-top:0;padding-top:0}
+.timeline-row strong{font-weight:500}
+.t-when{display:block;font-size:12px;color:var(--text-muted);margin-top:2px}
+.seg-row{display:flex;gap:6px;margin-top:16px}
+.seg{flex:1;height:8px;border-radius:var(--r-pill);background:color-mix(in srgb,var(--accent) 18%,var(--border))}
+.seg.is-done{background:var(--main)}
+.seg-legend{display:flex;flex-direction:column;gap:2px;margin-top:8px}
+.seg-legend strong{font-size:14px;font-weight:600}
+.seg-legend span{font-size:12px;color:var(--text-muted)}
+.panel--accent .seg-legend span{color:color-mix(in srgb,var(--text-muted) 88%,var(--accent))}
+.session-row{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:12px 0;border-top:1px solid var(--border-subtle);font-size:14px}
+.session-row:first-child{border-top:0;padding-top:0}
+.s-name{display:block;font-weight:500}
+.s-meta{display:block;font-size:12px;color:var(--text-muted);margin-top:2px}
+.s-min{font-family:var(--mono);font-size:14px;font-weight:500;font-variant-numeric:tabular-nums;white-space:nowrap}
+.session-total{display:flex;justify-content:space-between;gap:12px;padding-top:12px;margin-top:4px;border-top:1px solid var(--border);font-size:12px;color:var(--text-muted)}
+.empty-state{display:flex;flex-direction:column;align-items:flex-start;gap:12px}
+.empty-state p{font-size:14px;line-height:1.55;color:var(--text-muted);max-width:58ch}
+.empty-ico{width:48px;height:48px;border-radius:var(--r-ctl);background:var(--main-subtle);color:var(--main);display:grid;place-items:center;line-height:1;padding:0;flex:none}
+.empty-ico svg{width:22px;height:22px}
+.import-region{margin-top:12px;display:flex;flex-direction:column;gap:6px;padding-top:12px;border-top:1px solid var(--border-subtle)}
+.stat-strip{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));background:var(--surface);border:1px solid var(--border);border-radius:var(--r-panel);margin-bottom:24px;overflow:hidden}
+.stat{padding:24px;border-left:1px solid var(--border-subtle);min-width:0}
+.stat:first-child{border-left:0}
+.stat strong{display:block;font-size:32px;font-weight:600;letter-spacing:-.02em;line-height:1.05}
+.stat span{display:block;font-size:12px;color:var(--text-muted);margin-top:4px;line-height:1.4}
+
+/* First-run intake */
+.intake-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--r-panel);padding:24px;min-height:430px;display:flex;flex-direction:column;transition:background-color .18s ease,border-color .18s ease}
+.intake-card.is-plan{background:var(--accent-subtle);border-color:color-mix(in srgb,var(--accent) 30%,var(--border))}
+.intake-progress{display:flex;gap:6px;margin-bottom:12px}
+.intake-progress span{flex:1;height:4px;border-radius:var(--r-pill);background:var(--border)}
+.intake-progress span.is-on{background:var(--main)}
+.intake-step-label{font-size:12px;font-weight:500;color:var(--text-muted)}
+.intake-step{border:0;padding:0;margin:0;min-width:0}
+.step-q{font-size:20px;font-weight:600;letter-spacing:-.01em;line-height:1.25;padding:0;margin:4px 0 12px}
+.step-hint{font-size:12px;line-height:1.5;color:var(--text-muted);margin-bottom:12px;max-width:56ch}
+.intake-options{display:flex;flex-direction:column;gap:8px}
+.option{position:relative;display:flex;align-items:flex-start;gap:12px;min-height:48px;padding:12px 16px;border-radius:var(--r-ctl);border:1px solid var(--border);background:var(--surface);cursor:pointer;transition:border-color .12s ease,background-color .12s ease}
+.option:hover{border-color:var(--border-strong);background:var(--surface-hover)}
+.option input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.option-mark{width:18px;height:18px;border-radius:var(--r-pill);border:1.5px solid var(--border-strong);background:var(--surface);flex:none;margin-top:2px;position:relative}
+.option input:checked + .option-mark{border-color:var(--main);background:var(--main);box-shadow:inset 0 0 0 3px var(--surface)}
+.option:has(input:checked){border-color:var(--main);background:var(--main-subtle)}
+.option:has(input:focus-visible){outline:2px solid var(--main);outline-offset:2px}
+.option-copy strong{display:block;font-size:14px;font-weight:600;line-height:1.35}
+.option-copy span{display:block;font-size:12px;color:var(--text-muted);margin-top:2px;line-height:1.45}
+.intake-controls{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:auto;padding-top:16px}
+.intake-nav{display:flex;align-items:center;gap:16px}
+.intake-output{display:flex;flex-direction:column;gap:12px;flex:1;min-height:0}
+.intake-kicker{font-size:12px;font-weight:500;color:var(--accent)}
+.intake-output h3{font-size:24px;font-weight:600;letter-spacing:-.02em;line-height:1.2;color:var(--text)}
+.plan-lead{font-size:16px;line-height:1.5;color:var(--text);max-width:58ch}
+.plan-detail{font-size:14px;line-height:1.55;color:var(--text-muted);max-width:60ch}
+.intake-card.is-plan .plan-detail{color:color-mix(in srgb,var(--text) 76%,var(--accent))}
+.output-actions{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin-top:auto;padding-top:12px}
+
+/* Dialogs */
+.dialog{width:min(480px,calc(100vw - 32px));max-height:calc(100vh - 32px);padding:0;border:0;border-radius:var(--r-panel);background:var(--surface);color:var(--text);box-shadow:var(--sh-pop);overflow:auto}
+.dialog::backdrop{background:color-mix(in srgb,var(--field) 62%,transparent)}
+.dialog-body{padding:24px;display:flex;flex-direction:column;gap:16px}
+.dialog-body h2{font-size:24px;font-weight:600;letter-spacing:-.02em;line-height:1.2}
+.dialog-lead{font-size:14px;line-height:1.55;color:var(--text-muted);max-width:52ch}
+.dialog-actions{display:flex;justify-content:flex-end;gap:8px;flex-wrap:wrap;margin-top:8px}
+
+/* Phone composition */
+@media (max-width:760px){
+  .desktop-only{display:none}
+  .mobile-only{display:block}
+  body{font-size:16px}
+  .demo-bar{padding:8px 12px}
+  .demo-tag{display:none}
+  .demo-btn{min-height:44px;padding:10px 12px}
+  .mobile-app{min-height:100vh;min-height:100dvh;background:var(--bg);display:flex;flex-direction:column}
+  .m-header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 16px;background:var(--bg);border-bottom:1px solid var(--border-subtle);position:sticky;top:0;z-index:20}
+  .m-date{font-size:12px;color:var(--text-muted);white-space:nowrap}
+  .m-body{padding:16px 16px calc(204px + env(safe-area-inset-bottom));width:100%;min-width:0}
+  .m-heading{font-size:24px;font-weight:600;letter-spacing:-.02em;line-height:1.2}
+  .m-sub{font-size:16px;line-height:1.5;color:var(--text-muted);margin-top:4px;max-width:60ch}
+  .m-body .panel{margin-top:16px;padding:20px}
+  .m-body .stat-strip{margin-top:16px}
+  .m-body .panel-title{font-size:20px}
+  .m-body .panel-copy,.m-body .rest-lede{font-size:16px}
+  .m-body .panel-meta,.m-body .status-line,.m-body .hero-status{font-size:12px}
+  .m-body .btn,.m-body .m-sticky .btn{min-height:44px;font-size:16px;padding:12px 16px}
+  .m-body .link-btn{min-height:44px;font-size:16px}
+  .m-body .option{padding:12px 14px}
+  .m-body .option-copy strong{font-size:16px}
+  .m-body .week-row,.m-body .session-row,.m-body .mastery-row,.m-body .plan-row,.m-body .timeline-row,.m-body .fact-list strong{font-size:16px}
+  .m-body .week-state,.m-body .week-day,.m-body .fact-list span,.m-body .switch-copy span,.m-body .s-meta,.m-body .seg-legend span,.m-body .session-total{font-size:12px}
+  .m-body .switch-copy strong{font-size:16px}
+  .m-body .rhythm-figure strong{font-size:32px}
+  .m-body .field select,.m-body .file-input{font-size:16px}
+  .m-body .field label,.m-body .field-label{font-size:14px}
+  .intake-card{margin-top:16px;padding:20px;min-height:440px}
+  .intake-output h3{font-size:24px}
+  .plan-lead{font-size:16px}
+  .plan-detail{font-size:14px}
+  .m-hero{background:var(--field);border:1px solid var(--field-border);border-radius:var(--r-panel);padding:24px 20px;margin-top:16px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:12px}
+  .m-hero .ring{width:148px;height:148px}
+  .m-hero .hero-legend strong{font-size:16px}
+  .m-hero .hero-legend span{font-size:16px}
+  .m-hero .hero-plan{font-size:14px}
+  .m-hero .hero-status{font-size:12px}
+  .m-sticky{position:fixed;left:0;right:0;bottom:calc(64px + env(safe-area-inset-bottom));z-index:30;padding:12px 16px;background:var(--bg);border-top:1px solid var(--border-subtle)}
+  .m-sticky .btn{width:100%;min-height:48px;font-size:16px;padding:12px 16px}
+  .m-tabs{position:fixed;left:0;right:0;bottom:0;z-index:40;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));background:var(--surface);border-top:1px solid var(--border);padding:6px 8px calc(6px + env(safe-area-inset-bottom))}
+  .m-tab{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:52px;padding:4px 0;border:0;border-radius:var(--r-ctl);background:transparent;color:var(--text-muted);font-size:12px;font-weight:500;cursor:pointer;transition:background-color .12s ease,color .12s ease}
+  .m-tab svg{width:20px;height:20px}
+  .m-tab[aria-current="page"]{color:var(--main);font-weight:600}
+  .m-tab:active{background:var(--surface-hover)}
+  .stat-strip{grid-template-columns:minmax(0,1fr)}
+  .stat{border-left:0;border-top:1px solid var(--border-subtle);padding:16px 20px}
+  .stat:first-child{border-top:0}
+  .stat strong{font-size:32px}
+  .stat span{font-size:12px}
+  .m-body .empty-state p{font-size:16px}
+  .dialog-body{padding:20px}
+  .dialog-actions .btn{flex:1 1 140px}
+}
+@media (max-width:1080px) and (min-width:761px){
+  .home-grid,.duo-grid,.run-grid,.return-grid{grid-template-columns:minmax(0,1fr)}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{transition:none!important;animation:none!important}
+}
+[hidden]{display:none}
+</style>
+<script>try{var t=localStorage.getItem('moor-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t);}catch(e){}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<h1 class="sr-only">Moor daily wind-down practice</h1>
+
+<div class="demo-bar">
+  <span class="demo-tag">Demo state</span>
+  <div class="demo-states" role="group" aria-label="Demo state switcher">
+    <button class="demo-btn" type="button" data-state-button="first-run" aria-pressed="false">First run</button>
+    <button class="demo-btn" type="button" data-state-button="active" aria-pressed="true">Active</button>
+    <button class="demo-btn" type="button" data-state-button="grace" aria-pressed="false">Grace day</button>
+    <button class="demo-btn" type="button" data-state-button="recovered" aria-pressed="false">Recovered</button>
+    <button class="demo-btn" type="button" data-state-button="missed" aria-pressed="false">Missed</button>
+    <button class="demo-btn" type="button" data-state-button="community-empty" aria-pressed="false">Community empty</button>
+    <button class="demo-btn" type="button" data-state-button="community" aria-pressed="false">Community</button>
+    <button class="demo-btn" type="button" data-state-button="return" aria-pressed="false">Return</button>
+  </div>
+  <button class="demo-btn demo-theme" type="button" data-theme-toggle>Dark theme</button>
+</div>
+
+<main id="main">
+<!-- DESKTOP COMPOSITION -->
+<div class="desktop-only">
+  <div class="desktop-app">
+    <aside class="sidebar" aria-label="Moor navigation">
+      <button class="brand" type="button" data-go-state="active" aria-label="Moor home">
+        <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M3 14c2.5-3.5 4.5 3.5 7 0s4.5 3.5 7 0 3.5 1.8 4 0"/><path d="M3 18c2.5-2.5 4.5 2.5 7 0s4.5 2.5 7 0 3.5 1.4 4 0"/></svg></span>
+        <span>Moor</span>
+      </button>
+      <nav class="side-nav" aria-label="Primary">
+        <button class="side-nav-btn" type="button" data-goto-state="active" aria-current="page">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11 12 4l8 7"/><path d="M6 10v9h12v-9"/></svg>
+          <span>Today</span>
+        </button>
+        <button class="side-nav-btn" type="button" data-goto-state="return">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></svg>
+          <span>History</span>
+        </button>
+        <button class="side-nav-btn" type="button" data-goto-state="community-empty">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3"/><path d="M3.5 19c.6-3 2.8-4.5 5.5-4.5s4.9 1.5 5.5 4.5"/><path d="M16 5.5a3 3 0 0 1 0 5"/><path d="M17.5 14.8c1.8.6 3 2 3.5 4.2"/></svg>
+          <span>Community</span>
+        </button>
+        <button class="side-nav-btn" type="button" data-open-plan>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h9M18 7h2M4 17h2M11 17h9"/><circle cx="15.5" cy="7" r="2"/><circle cx="8.5" cy="17" r="2"/></svg>
+          <span>Plan settings</span>
+        </button>
+      </nav>
+      <div class="side-plan">
+        <span class="label">Your plan</span>
+        <strong data-plan-inline>Wind down after work, 10 minutes, 3 sessions a week.</strong>
+        <p>Rest days and pauses keep your rhythm without a penalty.</p>
+        <button class="link-btn" type="button" data-open-plan>Edit in settings</button>
+      </div>
+    </aside>
+    <div class="main-col">
+      <header class="topbar">
+        <span class="crumb">Today <b>Saturday, 19 December</b></span>
+        <span class="topbar-meta">Week 14 to 20 December 2026</span>
+      </header>
+      <div class="content">
+        <!-- First run -->
+        <section class="state-panel" data-state-panel="first-run" aria-labelledby="d-run-title" hidden>
+          <div class="page-head">
+            <div>
+              <h2 id="d-run-title">Set up your plan</h2>
+              <p>Three questions, one per step. Skip any question and Moor uses the default for your plan.</p>
+            </div>
+          </div>
+          <div class="run-grid">
+            <div class="panel">
+              <div class="panel-head"><h3 class="panel-title">What your plan sets</h3></div>
+              <ul class="fact-list">
+                <li><strong>Goal</strong><span>What the evening wind-down is for.</span></li>
+                <li><strong>Session length</strong><span>5, 10 or 15 minutes.</span></li>
+                <li><strong>Reminder</strong><span>One nudge at a time you choose. Off unless you pick one.</span></li>
+                <li><strong>Weekly target</strong><span>3 sessions a week.</span></li>
+              </ul>
+            </div>
+            <div class="intake-card" data-intake>
+              <div data-intake-steps>
+                <div class="intake-progress" aria-hidden="true"><span data-bar></span><span data-bar></span><span data-bar></span></div>
+                <p class="intake-step-label" data-step-label>Step 1 of 3</p>
+                <fieldset class="intake-step" data-step="1" data-key="goal">
+                  <legend class="step-q">What do you want the practice to do?</legend>
+                  <div class="intake-options">
+                    <label class="option"><input type="radio" name="d-goal" value="Wind down after work"><span class="option-mark" aria-hidden="true"></span><span class="option-copy"><strong>Wind down after work</strong><span>Release the day before dinner.</span></span></label>
+                    <label class="option"><input type="radio" name="d-goal" value="Sleep easier"><span class="option-mark" aria-hidden="true"></span><span class="option-copy"><strong>Sleep easier</strong><span>A slow breath and stretch before bed.</span></span></label>
+                    <label class="option"><input type="radio" name="d-goal" value="Stay loose between runs"><span class="option-mark" aria-hidden="true"></span><span class="option-copy"><strong>Stay loose between runs</strong><span>Ten easy minutes on rest days.</span></span></label>
+                  </div>
+                </fieldset>
+                <fieldset class="intake-step" data-step="2" data-key="minutes" hidden>
+                  <legend class="step-q">How long should each session be?</legend>
+                  <div class="intake-options">
+                    <label class="option"><input type="radio" name="d-minutes" value="5 minutes"><span class="option-mark" aria-hidden="true"></span><span class="option-copy"><strong>5 minutes</strong><span>A short pause in the day.</span></span></label>
+                    <label class="option"><input type="radio" name="d-minutes" value="10 minutes"><span class="option-mark" aria-hidden="true"></span><span class="option-copy"><strong>10 minutes</strong><span>The default wind-down.</span></span></label>
+                    <label class="option"><input type="radio" name="d-minutes" value="15 minutes"><span class="option-mark" aria-hidden="true"></span><span class="option-copy"><strong>15 minutes</strong><span>A longer stretch and breath.</span></span></label>
+                  </div>
+                </fieldset>
+                <fieldset class="intake-step" data-step="3" data-key="reminder" hidden>
+                  <legend class="step-q">When should Moor check in?</legend>
+                  <p class="step-hint">No reminder is sent unless you pick a time. You can change or turn it off later.</p>
+                  <div class="intake-options">
+                    <label class="option"><input type="radio" name="d-reminder" value="20:30 after dinner"><span class="option-mark" aria-hidden="true"></span><span class="option-copy"><strong>20:30 after dinner</strong><span>A nudge between the meal and the evening.</span></span></label>
+                    <label class="option"><input type="radio" name="d-reminder" value="21:30 before bed"><span class="option-mark" aria-hidden="true"></span><span class="option-copy"><strong>21:30 before bed</strong><span>Ten minutes to settle before sleep.</span></span></label>
+                    <label class="option"><input type="radio" name="d-reminder" value="07:30 before work"><span class="option-mark" aria-hidden="true"></span><span class="option-copy"><strong>07:30 before work</strong><span>Start the day with a stretch.</span></span></label>
+                  </div>
+                </fieldset>
+                <div class="intake-controls">
+                  <div class="intake-nav">
+                    <button class="link-btn" type="button" data-intake-back hidden>Back</button>
+                    <button class="link-btn" type="button" data-intake-skip>Skip</button>
+                  </div>
+                  <button class="btn btn--main" type="button" data-intake-advance>Continue</button>
+                </div>
+              </div>
+              <div class="intake-output" hidden>
+                <p class="intake-kicker">Built from your answers</p>
+                <h3 data-out-title>Your 10-minute plan</h3>
+                <p class="plan-lead"><span data-out-goal>Wind down after work</span>, <span data-out-minutes>10 minutes</span> each session, 3 sessions a week.</p>
+                <p class="plan-detail" data-out-reminder>Reminders are off. Turn one on in plan settings any time.</p>
+                <p class="plan-detail">First session is ready on Today. Change any answer in plan settings.</p>
+                <div class="output-actions">
+                  <button class="btn btn--main" type="button" data-go-state="active">Go to today</button>
+                  <button class="link-btn" type="button" data-open-plan>Edit in settings</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Active home -->
+        <section class="state-panel" data-state-panel="active" aria-labelledby="d-active-title">
+          <div class="page-head">
+            <div>
+              <h2 id="d-active-title">Today</h2>
+              <p>Saturday, 19 December. Week 14 to 20 December.</p>
+            </div>
+            <p class="plan-inline">Your plan: <span data-plan-inline>Wind down after work, 10 minutes, 3 sessions a week.</span></p>
+          </div>
+          <div class="home-grid">
+            <div class="col">
+              <div class="panel panel--field hero-field">
+                <div class="ring" role="img" aria-label="2 of 3 sessions done this week">
+                  <svg viewBox="0 0 128 128" aria-hidden="true">
+                    <circle class="ring-track" cx="64" cy="64" r="52" pathLength="100"/>
+                    <circle class="ring-seg" cx="64" cy="64" r="52" pathLength="100" stroke-dasharray="28 72"/>
+                    <circle class="ring-seg" cx="64" cy="64" r="52" pathLength="100" stroke-dasharray="28 72" transform="rotate(120 64 64)"/>
+                  </svg>
+                  <div class="ring-center"><span class="ring-num">2/3</span><span class="ring-sub">sessions</span></div>
+                </div>
+                <div class="hero-body">
+                  <p class="hero-kicker" data-hero-kicker>Evening wind-down</p>
+                  <h3>One session left this week</h3>
+                  <div class="hero-legend"><strong>2 of 3 sessions done</strong><span>1 left by Sunday 20 December</span></div>
+                  <p class="hero-plan" data-hero-plan>10 minutes to wind down after work. The next session is ready when you are.</p>
+                  <div class="hero-actions">
+                    <button class="btn btn--field" type="button" data-start>
+                      <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8 5.5v13l10-6.5-10-6.5Z"/></svg>
+                      <span data-start-label>Start 10-minute session</span>
+                    </button>
+                  </div>
+                  <p class="hero-status" data-start-status aria-live="polite"></p>
+                </div>
+              </div>
+              <div class="panel">
+                <div class="panel-head"><h3 class="panel-title">This week</h3><button class="link-btn" type="button" data-go-state="return">All sessions</button></div>
+                <ul class="week-list">
+                  <li class="week-row"><span class="week-day">Tue 15</span><span class="week-name" data-week-session>Evening wind-down, 10 min</span><span class="week-state week-state--done"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 4 4 10-10"/></svg>Done</span></li>
+                  <li class="week-row"><span class="week-day">Fri 18</span><span class="week-name" data-week-session>Evening wind-down, 10 min</span><span class="week-state week-state--done"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 4 4 10-10"/></svg>Done</span></li>
+                  <li class="week-row"><span class="week-day">Sat 19</span><span class="week-name">Today, one left</span><span class="week-state week-state--today">1 left</span></li>
+                  <li class="week-row"><span class="week-day">Sun 20</span><span class="week-name">Week ends</span><span class="week-state">Upcoming</span></li>
+                </ul>
+              </div>
+            </div>
+            <div class="col">
+              <div class="panel">
+                <div class="panel-head"><h3 class="panel-title">Rhythm</h3><span class="panel-meta">3 sessions a week</span></div>
+                <div class="rhythm-figure"><strong>2 weeks</strong><span>at 3 sessions a week</span></div>
+                <p class="panel-copy">Pause or take a rest day whenever you need. Your rhythm stays where it is.</p>
+                <div class="rhythm-actions">
+                  <button class="btn btn--quiet" type="button" data-pause aria-pressed="false">Pause rhythm</button>
+                  <button class="btn btn--quiet" type="button" data-rest>Take a rest day</button>
+                </div>
+                <p class="status-line" data-rhythm-status aria-live="polite"></p>
+              </div>
+              <div class="panel panel--accent">
+                <div class="panel-head"><h3 class="panel-title">Mastery so far</h3><span class="panel-meta">Since 23 November 2026</span></div>
+                <div class="mastery-stats">
+                  <div class="mastery-row"><span>Sessions completed</span><strong>12</strong></div>
+                  <div class="mastery-row"><span>Longest session</span><strong>14 minutes</strong></div>
+                  <div class="mastery-row"><span>Best week</span><strong>4 sessions, 7 to 13 December</strong></div>
+                </div>
+                <p class="panel-copy">Counts come from logged sessions only, not opens or reminders.</p>
+              </div>
+              <div class="panel">
+                <div class="panel-head"><h3 class="panel-title">Reminder preview</h3><button class="switch" type="button" role="switch" aria-checked="false" aria-labelledby="d-rem-label" data-switch="reminder"><span class="switch-track"><span class="switch-thumb"></span></span></button></div>
+                <div class="switch-copy"><strong id="d-rem-label">Reminder</strong><span data-reminder-inline>Off. One nudge at 20:30 when turned on.</span></div>
+                <p class="quote-preview" data-quote-preview>“Your 10-minute session is ready when you are.”</p>
+                <p class="status-line" data-reminder-status aria-live="polite"></p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Grace day -->
+        <section class="state-panel" data-state-panel="grace" aria-labelledby="d-grace-title" hidden>
+          <div class="page-head">
+            <div>
+              <h2 id="d-grace-title">Rest day</h2>
+              <p>Saturday, 19 December. Your goal stays the same.</p>
+            </div>
+          </div>
+          <div class="duo-grid">
+            <div class="col">
+              <div class="panel panel--accent">
+                <div class="panel-head"><h3 class="panel-title">Rest day used today</h3><span class="panel-meta">Saturday, 19 December</span></div>
+                <p class="rest-lede">You marked Saturday 19 December as a rest day. This week's goal is unchanged.</p>
+                <p class="panel-copy">Rest days are part of a habit that lasts. Nothing is deducted, no reminder is sent today, and your 2-week rhythm stays as it is.</p>
+                <div class="seg-row" aria-hidden="true"><span class="seg is-done"></span><span class="seg is-done"></span><span class="seg"></span></div>
+                <p class="seg-legend"><strong>2 of 3 sessions done</strong><span>1 left by Sunday 20 December</span></p>
+              </div>
+              <div class="panel">
+                <div class="panel-head"><h3 class="panel-title">What a rest day does</h3></div>
+                <ul class="fact-list">
+                  <li><strong>Covers one calendar day</strong><span>The day is set aside, not lost.</span></li>
+                  <li><strong>Does not count as a session</strong><span>This week's goal stays at 3 sessions.</span></li>
+                  <li><strong>Keeps your rhythm</strong><span>2 weeks at 3 sessions a week, unchanged.</span></li>
+                </ul>
+              </div>
+            </div>
+            <div class="col">
+              <div class="panel">
+                <div class="panel-head"><h3 class="panel-title">This week</h3><span class="panel-meta">Week 14 to 20 December</span></div>
+                <ul class="week-list">
+                  <li class="week-row"><span class="week-day">Tue 15</span><span class="week-name" data-week-session>Evening wind-down, 10 min</span><span class="week-state week-state--done"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 4 4 10-10"/></svg>Done</span></li>
+                  <li class="week-row"><span class="week-day">Fri 18</span><span class="week-name" data-week-session>Evening wind-down, 10 min</span><span class="week-state week-state--done"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 4 4 10-10"/></svg>Done</span></li>
+                  <li class="week-row"><span class="week-day">Sat 19</span><span class="week-name">Rest day</span><span class="week-state"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="6" width="16" height="14" rx="3"/><path d="M4 10h16M9 4v4M15 4v4"/></svg>Rest day</span></li>
+                  <li class="week-row"><span class="week-day">Sun 20</span><span class="week-name">Week ends</span><span class="week-state">1 left by Sunday</span></li>
+                </ul>
+              </div>
+              <div class="panel">
+                <div class="panel-head"><h3 class="panel-title">Your plan</h3><button class="link-btn" type="button" data-open-plan>Edit in settings</button></div>
+                <div class="plan-rows">
+                  <div class="plan-row"><span>Goal</span><strong data-plan-goal>Wind down after work</strong></div>
+                  <div class="plan-row"><span>Session</span><strong data-plan-minutes>10 minutes</strong></div>
+                  <div class="plan-row"><span>Cadence</span><strong>3 sessions a week</strong></div>
+                </div>
+                <div class="rhythm-actions">
+                  <button class="btn btn--quiet" type="button" data-start>Start a session anyway</button>
+                  <button class="btn btn--ghost" type="button" data-go-state="active">Back to today</button>
+                </div>
+                <p class="status-line" data-start-status aria-live="polite"></p>
+              </div>
+            </div>
+          </div>
+        </section>
+        <!-- Recovered -->
+        <section class="state-panel" data-state-panel="recovered" aria-labelledby="d-recovered-title" hidden>
+          <div class="page-head">
+            <div>
+              <h2 id="d-recovered-title">Rhythm recovered</h2>
+              <p>Saturday, 19 December. Friday's moved session is logged and your week is back on track.</p>
+            </div>
+          </div>
+          <div class="duo-grid">
+            <div class="col">
+              <div class="panel panel--accent">
+                <div class="panel-head"><h3 class="panel-title">Recovery logged</h3><span class="panel-meta">2 weeks at 3 sessions a week</span></div>
+                <p class="rest-lede">You moved Thursday's session to Friday 18 December and finished 10 minutes.</p>
+                <p class="panel-copy">A moved session counts the same as a scheduled one. This week stands at 2 of 3 sessions, with 1 left by Sunday 20 December. No penalty was applied.</p>
+                <div class="seg-row" aria-hidden="true"><span class="seg is-done"></span><span class="seg is-done"></span><span class="seg"></span></div>
+                <p class="seg-legend"><strong>2 of 3 sessions done</strong><span>1 left by Sunday 20 December</span></p>
+              </div>
+              <div class="panel">
+                <div class="panel-head"><h3 class="panel-title">What happened this week</h3></div>
+                <ul class="timeline">
+                  <li class="timeline-row"><div><strong>No session on Thursday 17 December</strong><span class="t-when">Moved to Friday</span></div><span class="week-state week-state--done"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 4 4 10-10"/></svg>Recovered</span></li>
+                  <li class="timeline-row"><div><strong data-session-long>Evening wind-down, 10 minutes</strong><span class="t-when">Friday 18 December</span></div><span class="week-state week-state--done"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 4 4 10-10"/></svg>Done</span></li>
+                  <li class="timeline-row"><div><strong>One session left</strong><span class="t-when">By Sunday 20 December</span></div><span class="week-state">Open</span></li>
+                </ul>
+              </div>
+            </div>
+            <div class="col">
+              <div class="panel">
+                <div class="panel-head"><h3 class="panel-title">Start the last one</h3></div>
+                <p class="panel-copy">The same <span data-min-phrase>10-minute</span> session counts toward this week. There is no catch-up work and no doubled session.</p>
+                <div class="rhythm-actions">
+                  <button class="btn btn--main" type="button" data-start>
+                    <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8 5.5v13l10-6.5-10-6.5Z"/></svg>
+                    <span data-start-label>Start 10-minute session</span>
+                  </button>
+                  <button class="btn btn--quiet" type="button" data-go-state="active">Back to today</button>
+                </div>
+                <p class="status-line" data-start-status aria-live="polite"></p>
+              </div>
+              <div class="panel">
+                <div class="panel-head"><h3 class="panel-title">Rhythm</h3><span class="panel-meta">3 sessions a week</span></div>
+                <div class="rhythm-figure"><strong>2 weeks</strong><span>at 3 sessions a week</span></div>
+                <p class="panel-copy">A recovered day keeps the rhythm running. Pause it any time from Today.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Missed -->
+        <section class="state-panel" data-state-panel="missed" aria-labelledby="d-missed-title" hidden>
+          <div class="page-head">
+            <div>
+              <h2 id="d-missed-title">No session logged yesterday</h2>
+              <p>Saturday, 19 December. Your plan is still here.</p>
+            </div>
+          </div>
+          <div class="duo-grid">
+            <div class="col">
+              <div class="panel">
+                <div class="panel-head"><h3 class="panel-title">Your plan is unchanged</h3><span class="panel-meta">3 sessions a week</span></div>
+                <p class="rest-lede">Friday 18 December passed without a session. That is fine, and it changes nothing about your plan.</p>
+                <p class="panel-copy">1 of 3 sessions is done this week, with 2 left by Sunday 20 December. Start a <span data-min-phrase>10-minute</span> session when it suits, or take a rest day and keep the goal as it is.</p>
+                <div class="rhythm-actions">
+                  <button class="btn btn--main" type="button" data-start>
+                    <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8 5.5v13l10-6.5-10-6.5Z"/></svg>
+                    <span data-start-label>Start 10-minute session</span>
+                  </button>
+                  <button class="btn btn--quiet" type="button" data-rest>Take a rest day</button>
+                </div>
+                <p class="status-line" data-start-status aria-live="polite"></p>
+                <p class="status-line" data-rest-status aria-live="polite"></p>
+              </div>
+              <div class="panel panel--accent">
+                <div class="panel-head"><h3 class="panel-title">Earlier sessions are saved</h3></div>
+                <p class="panel-copy">Your completed sessions, saved note and plan settings are unchanged. A skipped day does not reset counts or mastery.</p>
+              </div>
+            </div>
+            <div class="col">
+              <div class="panel">
+                <div class="panel-head"><h3 class="panel-title">This week</h3><span class="panel-meta">Week 14 to 20 December</span></div>
+                <ul class="week-list">
+                  <li class="week-row"><span class="week-day">Tue 15</span><span class="week-name" data-week-session>Evening wind-down, 10 min</span><span class="week-state week-state--done"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 4 4 10-10"/></svg>Done</span></li>
+                  <li class="week-row"><span class="week-day">Fri 18</span><span class="week-name">No session logged</span><span class="week-state">No session</span></li>
+                  <li class="week-row"><span class="week-day">Sat 19</span><span class="week-name">Today</span><span class="week-state week-state--today">2 left</span></li>
+                  <li class="week-row"><span class="week-day">Sun 20</span><span class="week-name">Week ends</span><span class="week-state">Upcoming</span></li>
+                </ul>
+              </div>
+              <div class="panel">
+                <div class="panel-head"><h3 class="panel-title">Rest of the plan</h3><button class="link-btn" type="button" data-open-plan>Edit in settings</button></div>
+                <div class="plan-rows">
+                  <div class="plan-row"><span>Goal</span><strong data-plan-goal>Wind down after work</strong></div>
+                  <div class="plan-row"><span>Session</span><strong data-plan-minutes>10 minutes</strong></div>
+                  <div class="plan-row"><span>Cadence</span><strong>3 sessions a week</strong></div>
+                </div>
+                <p class="panel-copy">A rest day covers the day without counting as a session or changing the weekly target.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Community empty (social or combined stance only) -->
+        <section class="state-panel" data-state-panel="community-empty" aria-labelledby="d-comm-title" hidden>
+          <div class="page-head">
+            <div>
+              <h2 id="d-comm-title">Community</h2>
+              <p>Saturday, 19 December. Your circle is empty.</p>
+            </div>
+          </div>
+          <div class="duo-grid">
+            <div class="col">
+              <div class="panel">
+                <div class="empty-state">
+                  <span class="empty-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3"/><path d="M3.5 19c.6-3 2.8-4.5 5.5-4.5s4.9 1.5 5.5 4.5"/><path d="M16 5.5a3 3 0 0 1 0 5"/><path d="M17.5 14.8c1.8.6 3 2 3.5 4.2"/></svg></span>
+                  <h3 class="panel-title">You haven't joined a circle yet</h3>
+                  <p>Circles are small groups on the same plan. Join one to answer the daily prompt and share notes. Answers stay inside the circle.</p>
+                  <div class="rhythm-actions">
+                    <button class="btn btn--main" type="button" data-find-circle>Find a circle</button>
+                    <button class="btn btn--ghost" type="button" data-go-state="active">Back to today</button>
+                  </div>
+                  <div class="import-region" data-circle-result hidden>
+                    <strong>Wind-down circle <span class="panel-meta" data-source="Illustrative demo data">8 friends, illustrative demo data</span></strong>
+                    <p class="panel-copy">Week 14–20 December. A small friends group on the same wind-down plan. Join to see today's prompt and answers.</p>
+                    <div class="rhythm-actions">
+                      <button class="btn btn--main" type="button" data-go-state="community">Join Wind-down circle</button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="panel panel--accent">
+                <div class="panel-head"><h3 class="panel-title">Today's prompt</h3><span class="panel-meta">Starter question</span></div>
+                <p class="rest-lede">What helps you wind down after a busy day?</p>
+                <p class="panel-copy">When you join a circle, this prompt appears on Today and your answer is shared with that circle only.</p>
+              </div>
+            </div>
+            <div class="col">
+              <div class="panel">
+                <div class="panel-head"><h3 class="panel-title">How circles work</h3></div>
+                <ul class="fact-list">
+                  <li><strong>Same plan, small group</strong><span>People doing a similar wind-down practice.</span></li>
+                  <li><strong>One prompt a day</strong><span>Answer with a sentence, or skip it.</span></li>
+                  <li><strong>No public counts</strong><span>No follower totals or ranks shown to other members.</span></li>
+                </ul>
+                <p class="panel-copy">This screen stays empty until you join a circle. Leaving returns you to Today.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Community populated (social or combined stance only) -->
+        <section class="state-panel" data-state-panel="community" aria-labelledby="d-community-title" hidden>
+          <div class="page-head">
+            <div>
+              <h2 id="d-community-title">Community</h2>
+              <p>Saturday, 19 December. Week 14–20 December in Wind-down circle.</p>
+            </div>
+          </div>
+          <div class="duo-grid">
+            <div class="col">
+              <div class="panel">
+                <div class="panel-head"><h3 class="panel-title">Wind-down circle</h3><span class="panel-meta" data-source="Illustrative demo data">8 friends, illustrative demo data</span></div>
+                <p class="rest-lede">A small friends group on the same wind-down plan. This week runs 14–20 December and resets on Monday 21 December.</p>
+                <p class="panel-copy">No public ranks or follower totals. Names and answers are shown only to members of this circle, and sharing is opt-in.</p>
+                <div class="rhythm-actions">
+                  <button class="btn btn--quiet" type="button" data-go-state="community-empty">Leave circle</button>
+                </div>
+              </div>
+              <div class="panel">
+                <div class="panel-head"><h3 class="panel-title">Visibility</h3><button class="switch" type="button" role="switch" aria-checked="false" aria-labelledby="d-vis-label" data-switch="visibility"><span class="switch-track"><span class="switch-thumb"></span></span></button></div>
+                <div class="switch-copy"><strong id="d-vis-label">Show my answers to the circle</strong><span data-visibility-inline>Off. Your answers stay visible only to you.</span></div>
+                <p class="status-line" data-visibility-status aria-live="polite"></p>
+              </div>
+            </div>
+            <div class="col">
+              <div class="panel panel--accent">
+                <div class="panel-head"><h3 class="panel-title">Today's prompt</h3><span class="panel-meta">Week 14–20 December</span></div>
+                <p class="rest-lede">What helps you wind down after a busy day?</p>
+                <p class="quote-preview">“I dim the kitchen light and lay the mat out before dinner, so the stretch is the easy choice.” Mira, Wind-down circle</p>
+                <p class="panel-meta">One advice entry from a circle member. Report or block is available on every post.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Return -->
+        <section class="state-panel" data-state-panel="return" aria-labelledby="d-return-title" hidden>
+          <div class="page-head">
+            <div>
+              <h2 id="d-return-title">Your practice so far</h2>
+              <p>Since 23 November 2026. Everything is saved and ready when you return.</p>
+            </div>
+            <button class="btn btn--main" type="button" data-go-state="active">Back to today</button>
+          </div>
+          <div class="stat-strip">
+            <div class="stat"><strong>12</strong><span>sessions completed</span></div>
+            <div class="stat"><strong>128</strong><span>minutes practiced</span></div>
+            <div class="stat"><strong>2 weeks</strong><span>at 3 sessions a week</span></div>
+          </div>
+          <div class="return-grid">
+            <div class="col">
+              <div class="panel">
+                <div class="panel-head"><h3 class="panel-title">Recent sessions</h3><span class="panel-meta">Last 4, newest first</span></div>
+                <ul class="session-list">
+                  <li class="session-row"><div><span class="s-name">Evening wind-down</span><span class="s-meta">Friday 18 December 2026</span></div><span class="s-min">10 min</span></li>
+                  <li class="session-row"><div><span class="s-name">Evening wind-down</span><span class="s-meta">Tuesday 15 December 2026</span></div><span class="s-min">10 min</span></li>
+                  <li class="session-row"><div><span class="s-name">Evening wind-down</span><span class="s-meta">Sunday 13 December 2026</span></div><span class="s-min">12 min</span></li>
+                  <li class="session-row"><div><span class="s-name">Evening wind-down</span><span class="s-meta">Friday 11 December 2026</span></div><span class="s-min">10 min</span></li>
+                </ul>
+                <p class="session-total"><span>Total for these 4 sessions</span><span class="s-min">42 min</span></p>
+              </div>
+              <div class="panel panel--accent">
+                <div class="panel-head"><h3 class="panel-title">Saved note</h3><span class="panel-meta">16 December 2026</span></div>
+                <p class="rest-lede">“Shoulders looser by the end. 10 minutes fits after dinner.”</p>
+                <p class="panel-copy">Written after session 11 of 12. Notes stay with your sessions and are included in export.</p>
+              </div>
+            </div>
+            <div class="col">
+              <div class="panel">
+                <div class="panel-head"><h3 class="panel-title">Bring your history</h3></div>
+                <p class="panel-copy">Practiced somewhere else? Import a CSV or JSON file with your sessions and count them from day one.</p>
+                <div class="rhythm-actions">
+                  <button class="btn btn--quiet" type="button" data-import-toggle aria-expanded="false" aria-controls="d-import">Import from day one</button>
+                </div>
+                <div class="import-region" id="d-import" data-import-region hidden>
+                  <label class="field-label" for="d-import-file">Session file</label>
+                  <input class="file-input" id="d-import-file" type="file" accept=".csv,.json" data-import-input>
+                  <p class="panel-meta">Columns: date, minutes. One session per row.</p>
+                  <p class="status-line" data-import-status aria-live="polite"></p>
+                </div>
+              </div>
+              <div class="panel">
+                <div class="panel-head"><h3 class="panel-title">Your data</h3></div>
+                <p class="panel-copy">Export your sessions, notes and plan as a JSON file, or delete everything from your account.</p>
+                <div class="rhythm-actions">
+                  <button class="btn btn--quiet" type="button" data-export>
+                    <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg>
+                    Export my data
+                  </button>
+                  <button class="btn btn--danger" type="button" data-open-delete>
+                    <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 7h14M9 7V4h6v3M7 7l1 13h8l1-13"/></svg>
+                    Delete all data
+                  </button>
+                </div>
+                <p class="status-line" data-export-status aria-live="polite"></p>
+                <p class="status-line" data-delete-status aria-live="polite" hidden></p>
+              </div>
+              <div class="panel">
+                <div class="panel-head"><h3 class="panel-title">Returning after a break</h3></div>
+                <p class="panel-copy">Come back at any pace. Your plan, history and note are where you left them, and the first session is one tap from Today.</p>
+                <div class="rhythm-actions">
+                  <button class="btn btn--ghost" type="button" data-go-state="active">Back to today</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+    </div>
+  </div>
+</div>
+<!-- MOBILE COMPOSITION -->
+<div class="mobile-only">
+  <div class="mobile-app">
+    <header class="m-header">
+      <button class="brand" type="button" data-go-state="active" aria-label="Moor home">
+        <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M3 14c2.5-3.5 4.5 3.5 7 0s4.5 3.5 7 0 3.5 1.8 4 0"/><path d="M3 18c2.5-2.5 4.5 2.5 7 0s4.5 2.5 7 0 3.5 1.4 4 0"/></svg></span>
+        <span>Moor</span>
+      </button>
+      <span class="m-date">19 December</span>
+    </header>
+
+    <!-- Mobile first run -->
+    <section class="state-panel m-panel" data-state-panel="first-run" aria-labelledby="m-run-title" hidden>
+      <div class="m-body">
+        <h2 class="m-heading" id="m-run-title">Set up your plan</h2>
+        <p class="m-sub">Three questions, one per step. Skip any question and Moor uses the default.</p>
+        <div class="intake-card" data-intake>
+          <div data-intake-steps>
+            <div class="intake-progress" aria-hidden="true"><span data-bar></span><span data-bar></span><span data-bar></span></div>
+            <p class="intake-step-label" data-step-label>Step 1 of 3</p>
+            <fieldset class="intake-step" data-step="1" data-key="goal">
+              <legend class="step-q">What do you want the practice to do?</legend>
+              <div class="intake-options">
+                <label class="option"><input type="radio" name="m-goal" value="Wind down after work"><span class="option-mark" aria-hidden="true"></span><span class="option-copy"><strong>Wind down after work</strong><span>Release the day before dinner.</span></span></label>
+                <label class="option"><input type="radio" name="m-goal" value="Sleep easier"><span class="option-mark" aria-hidden="true"></span><span class="option-copy"><strong>Sleep easier</strong><span>A slow breath and stretch before bed.</span></span></label>
+                <label class="option"><input type="radio" name="m-goal" value="Stay loose between runs"><span class="option-mark" aria-hidden="true"></span><span class="option-copy"><strong>Stay loose between runs</strong><span>Ten easy minutes on rest days.</span></span></label>
+              </div>
+            </fieldset>
+            <fieldset class="intake-step" data-step="2" data-key="minutes" hidden>
+              <legend class="step-q">How long should each session be?</legend>
+              <div class="intake-options">
+                <label class="option"><input type="radio" name="m-minutes" value="5 minutes"><span class="option-mark" aria-hidden="true"></span><span class="option-copy"><strong>5 minutes</strong><span>A short pause in the day.</span></span></label>
+                <label class="option"><input type="radio" name="m-minutes" value="10 minutes"><span class="option-mark" aria-hidden="true"></span><span class="option-copy"><strong>10 minutes</strong><span>The default wind-down.</span></span></label>
+                <label class="option"><input type="radio" name="m-minutes" value="15 minutes"><span class="option-mark" aria-hidden="true"></span><span class="option-copy"><strong>15 minutes</strong><span>A longer stretch and breath.</span></span></label>
+              </div>
+            </fieldset>
+            <fieldset class="intake-step" data-step="3" data-key="reminder" hidden>
+              <legend class="step-q">When should Moor check in?</legend>
+              <p class="step-hint">No reminder is sent unless you pick a time. You can change or turn it off later.</p>
+              <div class="intake-options">
+                <label class="option"><input type="radio" name="m-reminder" value="20:30 after dinner"><span class="option-mark" aria-hidden="true"></span><span class="option-copy"><strong>20:30 after dinner</strong><span>A nudge between the meal and the evening.</span></span></label>
+                <label class="option"><input type="radio" name="m-reminder" value="21:30 before bed"><span class="option-mark" aria-hidden="true"></span><span class="option-copy"><strong>21:30 before bed</strong><span>Ten minutes to settle before sleep.</span></span></label>
+                <label class="option"><input type="radio" name="m-reminder" value="07:30 before work"><span class="option-mark" aria-hidden="true"></span><span class="option-copy"><strong>07:30 before work</strong><span>Start the day with a stretch.</span></span></label>
+              </div>
+            </fieldset>
+            <div class="intake-controls">
+              <div class="intake-nav">
+                <button class="link-btn" type="button" data-intake-back hidden>Back</button>
+                <button class="link-btn" type="button" data-intake-skip>Skip</button>
+              </div>
+            </div>
+          </div>
+          <div class="intake-output" hidden>
+            <p class="intake-kicker">Built from your answers</p>
+            <h3 data-out-title>Your 10-minute plan</h3>
+            <p class="plan-lead"><span data-out-goal>Wind down after work</span>, <span data-out-minutes>10 minutes</span> each session, 3 sessions a week.</p>
+            <p class="plan-detail" data-out-reminder>Reminders are off. Turn one on in plan settings any time.</p>
+            <p class="plan-detail">First session is ready on Today.</p>
+            <div class="output-actions">
+              <button class="link-btn" type="button" data-open-plan>Edit in settings</button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="m-sticky"><button class="btn btn--main" type="button" data-intake-advance>Continue</button></div>
+    </section>
+
+    <!-- Mobile active -->
+    <section class="state-panel m-panel" data-state-panel="active" aria-labelledby="m-active-title">
+      <div class="m-body">
+        <h2 class="m-heading" id="m-active-title">Today</h2>
+        <p class="m-sub">Saturday, 19 December. Week 14 to 20 December.</p>
+        <div class="m-hero">
+          <div class="ring" role="img" aria-label="2 of 3 sessions done this week">
+            <svg viewBox="0 0 128 128" aria-hidden="true">
+              <circle class="ring-track" cx="64" cy="64" r="52" pathLength="100"/>
+              <circle class="ring-seg" cx="64" cy="64" r="52" pathLength="100" stroke-dasharray="28 72"/>
+              <circle class="ring-seg" cx="64" cy="64" r="52" pathLength="100" stroke-dasharray="28 72" transform="rotate(120 64 64)"/>
+            </svg>
+            <div class="ring-center"><span class="ring-num">2/3</span><span class="ring-sub">sessions</span></div>
+          </div>
+          <div class="hero-legend"><strong>2 of 3 sessions done</strong><span>1 left by Sunday 20 December</span></div>
+          <p class="hero-plan" data-hero-plan>10 minutes to wind down after work. The next session is ready when you are.</p>
+          <p class="hero-status" data-start-status aria-live="polite"></p>
+        </div>
+
+        <div class="panel">
+          <div class="panel-head"><h3 class="panel-title">Rhythm</h3><span class="panel-meta">3 sessions a week</span></div>
+          <div class="rhythm-figure"><strong>2 weeks</strong><span>at 3 sessions a week</span></div>
+          <p class="panel-copy">Pause or take a rest day whenever you need. Your rhythm stays where it is.</p>
+          <div class="rhythm-actions">
+            <button class="btn btn--quiet" type="button" data-pause aria-pressed="false">Pause rhythm</button>
+            <button class="btn btn--quiet" type="button" data-rest>Take a rest day</button>
+          </div>
+          <p class="status-line" data-rhythm-status aria-live="polite"></p>
+        </div>
+
+        <div class="panel panel--accent">
+          <div class="panel-head"><h3 class="panel-title">Mastery so far</h3><span class="panel-meta">Since 23 November 2026</span></div>
+          <div class="mastery-stats">
+            <div class="mastery-row"><span>Sessions completed</span><strong>12</strong></div>
+            <div class="mastery-row"><span>Longest session</span><strong>14 minutes</strong></div>
+            <div class="mastery-row"><span>Best week</span><strong>4 sessions, 7 to 13 December</strong></div>
+          </div>
+          <p class="panel-copy">Counts come from logged sessions only, not opens or reminders.</p>
+        </div>
+
+        <div class="panel">
+          <div class="panel-head"><h3 class="panel-title">Reminder preview</h3><button class="switch" type="button" role="switch" aria-checked="false" aria-labelledby="m-rem-label" data-switch="reminder"><span class="switch-track"><span class="switch-thumb"></span></span></button></div>
+          <div class="switch-copy"><strong id="m-rem-label">Reminder</strong><span data-reminder-inline>Off. One nudge at 20:30 when turned on.</span></div>
+          <p class="quote-preview" data-quote-preview>“Your 10-minute session is ready when you are.”</p>
+          <p class="status-line" data-reminder-status aria-live="polite"></p>
+        </div>
+
+        <div class="panel">
+          <div class="panel-head"><h3 class="panel-title">This week</h3><button class="link-btn" type="button" data-go-state="return">All sessions</button></div>
+          <ul class="week-list">
+            <li class="week-row"><span class="week-day">Tue 15</span><span class="week-name" data-week-session>Evening wind-down, 10 min</span><span class="week-state week-state--done"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 4 4 10-10"/></svg>Done</span></li>
+            <li class="week-row"><span class="week-day">Fri 18</span><span class="week-name" data-week-session>Evening wind-down, 10 min</span><span class="week-state week-state--done"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 4 4 10-10"/></svg>Done</span></li>
+            <li class="week-row"><span class="week-day">Sat 19</span><span class="week-name">Today, one left</span><span class="week-state week-state--today">1 left</span></li>
+            <li class="week-row"><span class="week-day">Sun 20</span><span class="week-name">Week ends</span><span class="week-state">Upcoming</span></li>
+          </ul>
+        </div>
+      </div>
+      <div class="m-sticky">
+        <button class="btn btn--main" type="button" data-start>
+          <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8 5.5v13l10-6.5-10-6.5Z"/></svg>
+          <span data-start-label>Start 10-minute session</span>
+        </button>
+      </div>
+    </section>
+    <!-- Mobile grace day -->
+    <section class="state-panel m-panel" data-state-panel="grace" aria-labelledby="m-grace-title" hidden>
+      <div class="m-body">
+        <h2 class="m-heading" id="m-grace-title">Rest day</h2>
+        <p class="m-sub">Saturday, 19 December. Your goal stays the same.</p>
+        <div class="panel panel--accent">
+          <div class="panel-head"><h3 class="panel-title">Rest day used today</h3><span class="panel-meta">Saturday, 19 December</span></div>
+          <p class="rest-lede">You marked Saturday 19 December as a rest day. This week's goal is unchanged.</p>
+          <p class="panel-copy">Rest days are part of a habit that lasts. Nothing is deducted, no reminder is sent today, and your 2-week rhythm stays as it is.</p>
+          <div class="seg-row" aria-hidden="true"><span class="seg is-done"></span><span class="seg is-done"></span><span class="seg"></span></div>
+          <p class="seg-legend"><strong>2 of 3 sessions done</strong><span>1 left by Sunday 20 December</span></p>
+        </div>
+        <div class="panel">
+          <div class="panel-head"><h3 class="panel-title">This week</h3><span class="panel-meta">Week 14 to 20 December</span></div>
+          <ul class="week-list">
+            <li class="week-row"><span class="week-day">Tue 15</span><span class="week-name" data-week-session>Evening wind-down, 10 min</span><span class="week-state week-state--done"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 4 4 10-10"/></svg>Done</span></li>
+            <li class="week-row"><span class="week-day">Fri 18</span><span class="week-name" data-week-session>Evening wind-down, 10 min</span><span class="week-state week-state--done"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 4 4 10-10"/></svg>Done</span></li>
+            <li class="week-row"><span class="week-day">Sat 19</span><span class="week-name">Rest day</span><span class="week-state"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="6" width="16" height="14" rx="3"/><path d="M4 10h16M9 4v4M15 4v4"/></svg>Rest day</span></li>
+            <li class="week-row"><span class="week-day">Sun 20</span><span class="week-name">Week ends</span><span class="week-state">1 left by Sunday</span></li>
+          </ul>
+        </div>
+        <div class="panel">
+          <div class="panel-head"><h3 class="panel-title">Your plan</h3><button class="link-btn" type="button" data-open-plan>Edit in settings</button></div>
+          <div class="plan-rows">
+            <div class="plan-row"><span>Goal</span><strong data-plan-goal>Wind down after work</strong></div>
+            <div class="plan-row"><span>Session</span><strong data-plan-minutes>10 minutes</strong></div>
+            <div class="plan-row"><span>Cadence</span><strong>3 sessions a week</strong></div>
+          </div>
+          <p class="panel-copy">A rest day covers one calendar day and keeps the weekly target at 3 sessions.</p>
+          <div class="rhythm-actions">
+            <button class="btn btn--quiet" type="button" data-start>Start a session anyway</button>
+          </div>
+          <p class="status-line" data-start-status aria-live="polite"></p>
+        </div>
+      </div>
+      <div class="m-sticky"><button class="btn btn--main" type="button" data-go-state="active">Back to today</button></div>
+    </section>
+
+    <!-- Mobile recovered -->
+    <section class="state-panel m-panel" data-state-panel="recovered" aria-labelledby="m-recovered-title" hidden>
+      <div class="m-body">
+        <h2 class="m-heading" id="m-recovered-title">Rhythm recovered</h2>
+        <p class="m-sub">Saturday, 19 December. Friday's moved session is logged and your week is back on track.</p>
+        <div class="panel panel--accent">
+          <div class="panel-head"><h3 class="panel-title">Recovery logged</h3><span class="panel-meta">2 weeks at 3 sessions a week</span></div>
+          <p class="rest-lede">You moved Thursday's session to Friday 18 December and finished 10 minutes.</p>
+          <p class="panel-copy">A moved session counts the same as a scheduled one. This week stands at 2 of 3 sessions, with 1 left by Sunday 20 December. No penalty was applied.</p>
+          <div class="seg-row" aria-hidden="true"><span class="seg is-done"></span><span class="seg is-done"></span><span class="seg"></span></div>
+          <p class="seg-legend"><strong>2 of 3 sessions done</strong><span>1 left by Sunday 20 December</span></p>
+        </div>
+        <div class="panel">
+          <div class="panel-head"><h3 class="panel-title">What happened this week</h3></div>
+          <ul class="timeline">
+            <li class="timeline-row"><div><strong>No session on Thursday 17 December</strong><span class="t-when">Moved to Friday</span></div><span class="week-state week-state--done">Recovered</span></li>
+            <li class="timeline-row"><div><strong data-session-long>Evening wind-down, 10 minutes</strong><span class="t-when">Friday 18 December</span></div><span class="week-state week-state--done">Done</span></li>
+            <li class="timeline-row"><div><strong>One session left</strong><span class="t-when">By Sunday 20 December</span></div><span class="week-state">Open</span></li>
+          </ul>
+        </div>
+        <div class="panel">
+          <div class="panel-head"><h3 class="panel-title">Start the last one</h3></div>
+          <p class="panel-copy">The same <span data-min-phrase>10-minute</span> session counts toward this week. There is no catch-up work and no doubled session.</p>
+          <p class="status-line" data-start-status aria-live="polite"></p>
+          <div class="rhythm-actions">
+            <button class="btn btn--quiet" type="button" data-go-state="active">Back to today</button>
+          </div>
+        </div>
+      </div>
+      <div class="m-sticky">
+        <button class="btn btn--main" type="button" data-start>
+          <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8 5.5v13l10-6.5-10-6.5Z"/></svg>
+          <span data-start-label>Start 10-minute session</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- Mobile missed -->
+    <section class="state-panel m-panel" data-state-panel="missed" aria-labelledby="m-missed-title" hidden>
+      <div class="m-body">
+        <h2 class="m-heading" id="m-missed-title">No session logged yesterday</h2>
+        <p class="m-sub">Saturday, 19 December. Your plan is still here.</p>
+        <div class="panel">
+          <div class="panel-head"><h3 class="panel-title">Your plan is unchanged</h3><span class="panel-meta">3 sessions a week</span></div>
+          <p class="rest-lede">Friday 18 December passed without a session. That is fine, and it changes nothing about your plan.</p>
+          <p class="panel-copy">1 of 3 sessions is done this week, with 2 left by Sunday 20 December. Start a <span data-min-phrase>10-minute</span> session when it suits, or take a rest day and keep the goal as it is.</p>
+          <div class="rhythm-actions">
+            <button class="btn btn--quiet" type="button" data-rest>Take a rest day</button>
+          </div>
+          <p class="status-line" data-start-status aria-live="polite"></p>
+          <p class="status-line" data-rest-status aria-live="polite"></p>
+        </div>
+        <div class="panel">
+          <div class="panel-head"><h3 class="panel-title">This week</h3><span class="panel-meta">Week 14 to 20 December</span></div>
+          <ul class="week-list">
+            <li class="week-row"><span class="week-day">Tue 15</span><span class="week-name" data-week-session>Evening wind-down, 10 min</span><span class="week-state week-state--done"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 4 4 10-10"/></svg>Done</span></li>
+            <li class="week-row"><span class="week-day">Fri 18</span><span class="week-name">No session logged</span><span class="week-state">No session</span></li>
+            <li class="week-row"><span class="week-day">Sat 19</span><span class="week-name">Today</span><span class="week-state week-state--today">2 left</span></li>
+            <li class="week-row"><span class="week-day">Sun 20</span><span class="week-name">Week ends</span><span class="week-state">Upcoming</span></li>
+          </ul>
+        </div>
+        <div class="panel panel--accent">
+          <div class="panel-head"><h3 class="panel-title">Earlier sessions are saved</h3></div>
+          <p class="panel-copy">Your completed sessions, saved note and plan settings are unchanged. A skipped day does not reset counts or mastery.</p>
+        </div>
+      </div>
+      <div class="m-sticky">
+        <button class="btn btn--main" type="button" data-start>
+          <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8 5.5v13l10-6.5-10-6.5Z"/></svg>
+          <span data-start-label>Start 10-minute session</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- Mobile community empty (social or combined stance only) -->
+    <section class="state-panel m-panel" data-state-panel="community-empty" aria-labelledby="m-comm-title" hidden>
+      <div class="m-body">
+        <h2 class="m-heading" id="m-comm-title">Community</h2>
+        <p class="m-sub">Saturday, 19 December. Your circle is empty.</p>
+        <div class="panel">
+          <div class="empty-state">
+            <span class="empty-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3"/><path d="M3.5 19c.6-3 2.8-4.5 5.5-4.5s4.9 1.5 5.5 4.5"/><path d="M16 5.5a3 3 0 0 1 0 5"/><path d="M17.5 14.8c1.8.6 3 2 3.5 4.2"/></svg></span>
+            <h3 class="panel-title">You haven't joined a circle yet</h3>
+            <p>Circles are small groups on the same plan. Join one to answer the daily prompt and share notes. Answers stay inside the circle.</p>
+            <div class="rhythm-actions">
+              <button class="btn btn--ghost" type="button" data-go-state="active">Back to today</button>
+            </div>
+            <div class="import-region" data-circle-result hidden>
+              <strong>Wind-down circle <span class="panel-meta" data-source="Illustrative demo data">8 friends, illustrative demo data</span></strong>
+              <p class="panel-copy">Week 14–20 December. A small friends group on the same wind-down plan. Join to see today's prompt and answers.</p>
+              <div class="rhythm-actions">
+                <button class="btn btn--main" type="button" data-go-state="community">Join Wind-down circle</button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="panel panel--accent">
+          <div class="panel-head"><h3 class="panel-title">Today's prompt</h3><span class="panel-meta">Starter question</span></div>
+          <p class="rest-lede">What helps you wind down after a busy day?</p>
+          <p class="panel-copy">When you join a circle, this prompt appears on Today and your answer is shared with that circle only.</p>
+        </div>
+        <div class="panel">
+          <div class="panel-head"><h3 class="panel-title">How circles work</h3></div>
+          <ul class="fact-list">
+            <li><strong>Same plan, small group</strong><span>People doing a similar wind-down practice.</span></li>
+            <li><strong>One prompt a day</strong><span>Answer with a sentence, or skip it.</span></li>
+            <li><strong>No public counts</strong><span>No follower totals or ranks shown to other members.</span></li>
+          </ul>
+          <p class="panel-copy">This screen stays empty until you join a circle. Leaving returns you to Today.</p>
+        </div>
+      </div>
+      <div class="m-sticky"><button class="btn btn--main" type="button" data-find-circle>Find a circle</button></div>
+    </section>
+
+    <!-- Mobile community (social or combined stance only) -->
+    <section class="state-panel m-panel" data-state-panel="community" aria-labelledby="m-community-title" hidden>
+      <div class="m-body">
+        <h2 class="m-heading" id="m-community-title">Community</h2>
+        <p class="m-sub">Saturday, 19 December. Week 14–20 December in Wind-down circle.</p>
+        <div class="panel">
+          <div class="panel-head"><h3 class="panel-title">Wind-down circle</h3><span class="panel-meta" data-source="Illustrative demo data">8 friends, illustrative demo data</span></div>
+          <p class="rest-lede">A small friends group on the same wind-down plan. This week runs 14–20 December and resets on Monday 21 December.</p>
+          <p class="panel-copy">No public ranks or follower totals. Names and answers are shown only to members of this circle, and sharing is opt-in.</p>
+          <div class="rhythm-actions">
+            <button class="btn btn--quiet" type="button" data-go-state="community-empty">Leave circle</button>
+          </div>
+        </div>
+        <div class="panel">
+          <div class="panel-head"><h3 class="panel-title">Visibility</h3><button class="switch" type="button" role="switch" aria-checked="false" aria-labelledby="m-vis-label" data-switch="visibility"><span class="switch-track"><span class="switch-thumb"></span></span></button></div>
+          <div class="switch-copy"><strong id="m-vis-label">Show my answers to the circle</strong><span data-visibility-inline>Off. Your answers stay visible only to you.</span></div>
+          <p class="status-line" data-visibility-status aria-live="polite"></p>
+        </div>
+        <div class="panel panel--accent">
+          <div class="panel-head"><h3 class="panel-title">Today's prompt</h3><span class="panel-meta">Week 14–20 December</span></div>
+          <p class="rest-lede">What helps you wind down after a busy day?</p>
+          <p class="quote-preview">“I dim the kitchen light and lay the mat out before dinner, so the stretch is the easy choice.” Mira, Wind-down circle</p>
+          <p class="panel-meta">One advice entry from a circle member. Report or block is available on every post.</p>
+        </div>
+      </div>
+      <div class="m-sticky"><button class="btn btn--quiet" type="button" data-go-state="community-empty">Leave circle</button></div>
+    </section>
+
+    <!-- Mobile return -->
+    <section class="state-panel m-panel" data-state-panel="return" aria-labelledby="m-return-title" hidden>
+      <div class="m-body">
+        <h2 class="m-heading" id="m-return-title">Your practice so far</h2>
+        <p class="m-sub">Since 23 November 2026. Everything is saved and ready when you return.</p>
+        <div class="stat-strip">
+          <div class="stat"><strong>12</strong><span>sessions completed</span></div>
+          <div class="stat"><strong>128</strong><span>minutes practiced</span></div>
+          <div class="stat"><strong>2 weeks</strong><span>at 3 sessions a week</span></div>
+        </div>
+        <div class="panel">
+          <div class="panel-head"><h3 class="panel-title">Recent sessions</h3><span class="panel-meta">Last 4, newest first</span></div>
+          <ul class="session-list">
+            <li class="session-row"><div><span class="s-name">Evening wind-down</span><span class="s-meta">Friday 18 December 2026</span></div><span class="s-min">10 min</span></li>
+            <li class="session-row"><div><span class="s-name">Evening wind-down</span><span class="s-meta">Tuesday 15 December 2026</span></div><span class="s-min">10 min</span></li>
+            <li class="session-row"><div><span class="s-name">Evening wind-down</span><span class="s-meta">Sunday 13 December 2026</span></div><span class="s-min">12 min</span></li>
+            <li class="session-row"><div><span class="s-name">Evening wind-down</span><span class="s-meta">Friday 11 December 2026</span></div><span class="s-min">10 min</span></li>
+          </ul>
+          <p class="session-total"><span>Total for these 4 sessions</span><span class="s-min">42 min</span></p>
+        </div>
+        <div class="panel panel--accent">
+          <div class="panel-head"><h3 class="panel-title">Saved note</h3><span class="panel-meta">16 December 2026</span></div>
+          <p class="rest-lede">“Shoulders looser by the end. 10 minutes fits after dinner.”</p>
+          <p class="panel-copy">Written after session 11 of 12. Notes stay with your sessions and are included in export.</p>
+        </div>
+        <div class="panel">
+          <div class="panel-head"><h3 class="panel-title">Bring your history</h3></div>
+          <p class="panel-copy">Practiced somewhere else? Import a CSV or JSON file with your sessions and count them from day one.</p>
+          <div class="rhythm-actions">
+            <button class="btn btn--quiet" type="button" data-import-toggle aria-expanded="false" aria-controls="m-import">Import from day one</button>
+          </div>
+          <div class="import-region" id="m-import" data-import-region hidden>
+            <label class="field-label" for="m-import-file">Session file</label>
+            <input class="file-input" id="m-import-file" type="file" accept=".csv,.json" data-import-input>
+            <p class="panel-meta">Columns: date, minutes. One session per row.</p>
+            <p class="status-line" data-import-status aria-live="polite"></p>
+          </div>
+        </div>
+        <div class="panel">
+          <div class="panel-head"><h3 class="panel-title">Your data</h3></div>
+          <p class="panel-copy">Export your sessions, notes and plan as a JSON file, or delete everything from your account.</p>
+          <div class="rhythm-actions">
+            <button class="btn btn--quiet" type="button" data-export>
+              <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg>
+              Export my data
+            </button>
+            <button class="btn btn--danger" type="button" data-open-delete>
+              <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 7h14M9 7V4h6v3M7 7l1 13h8l1-13"/></svg>
+              Delete all data
+            </button>
+          </div>
+          <p class="status-line" data-export-status aria-live="polite"></p>
+          <p class="status-line" data-delete-status aria-live="polite" hidden></p>
+        </div>
+        <div class="panel">
+          <div class="panel-head"><h3 class="panel-title">Returning after a break</h3></div>
+          <p class="panel-copy">Come back at any pace. Your plan, history and note are where you left them, and the first session is one tap from Today.</p>
+        </div>
+      </div>
+      <div class="m-sticky"><button class="btn btn--main" type="button" data-go-state="active">Back to today</button></div>
+    </section>
+
+    <nav class="m-tabs" aria-label="Mobile navigation">
+      <button class="m-tab" type="button" data-goto-state="active" aria-current="page">
+        <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11 12 4l8 7"/><path d="M6 10v9h12v-9"/></svg>
+        <span>Today</span>
+      </button>
+      <button class="m-tab" type="button" data-goto-state="return">
+        <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></svg>
+        <span>History</span>
+      </button>
+      <button class="m-tab" type="button" data-goto-state="community-empty">
+        <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3"/><path d="M3.5 19c.6-3 2.8-4.5 5.5-4.5s4.9 1.5 5.5 4.5"/><path d="M16 5.5a3 3 0 0 1 0 5"/><path d="M17.5 14.8c1.8.6 3 2 3.5 4.2"/></svg>
+        <span>Community</span>
+      </button>
+      <button class="m-tab" type="button" data-open-plan>
+        <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h9M18 7h2M4 17h2M11 17h9"/><circle cx="15.5" cy="7" r="2"/><circle cx="8.5" cy="17" r="2"/></svg>
+        <span>Settings</span>
+      </button>
+    </nav>
+  </div>
+</div>
+</main>
+<dialog id="plan-dialog" class="dialog" aria-labelledby="plan-dialog-title">
+  <form method="dialog" class="dialog-body">
+    <h2 id="plan-dialog-title">Plan settings</h2>
+    <p class="dialog-lead">Change the answers from setup: goal, session length and reminder. The weekly target stays at 3 sessions.</p>
+    <div class="field">
+      <label for="set-goal">Goal</label>
+      <div class="select-wrap">
+        <select id="set-goal" name="goal">
+          <option value="Wind down after work">Wind down after work</option>
+          <option value="Sleep easier">Sleep easier</option>
+          <option value="Stay loose between runs">Stay loose between runs</option>
+        </select>
+        <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+      </div>
+    </div>
+    <div class="field">
+      <label for="set-minutes">Session length</label>
+      <div class="select-wrap">
+        <select id="set-minutes" name="minutes">
+          <option value="5 minutes">5 minutes</option>
+          <option value="10 minutes" selected>10 minutes</option>
+          <option value="15 minutes">15 minutes</option>
+        </select>
+        <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+      </div>
+    </div>
+    <div class="field">
+      <label for="set-reminder">Reminder</label>
+      <div class="select-wrap">
+        <select id="set-reminder" name="reminder">
+          <option value="Off" selected>Off</option>
+          <option value="20:30 after dinner">20:30 after dinner</option>
+          <option value="21:30 before bed">21:30 before bed</option>
+          <option value="07:30 before work">07:30 before work</option>
+        </select>
+        <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+      </div>
+    </div>
+    <div class="field">
+      <span class="field-label">Rhythm</span>
+      <div class="rhythm-actions">
+        <button class="btn btn--quiet" type="button" data-pause-dialog>Pause rhythm</button>
+      </div>
+      <p class="panel-meta">Pausing keeps your 2-week rhythm and history. Resume any time.</p>
+    </div>
+    <div class="field">
+      <span class="field-label">Your data</span>
+      <div class="rhythm-actions">
+        <button class="btn btn--quiet" type="button" data-export>Export my data</button>
+        <button class="btn btn--danger" type="button" data-open-delete>Delete all data</button>
+      </div>
+      <p class="panel-meta">Delete asks for confirmation and removes sessions, notes and plan.</p>
+      <p class="status-line" data-dialog-status aria-live="polite"></p>
+    </div>
+    <div class="dialog-actions">
+      <button class="btn btn--quiet" type="submit" value="cancel">Cancel</button>
+      <button class="btn btn--main" type="submit" value="save">Save changes</button>
+    </div>
+  </form>
+</dialog>
+
+<dialog id="delete-dialog" class="dialog" aria-labelledby="delete-dialog-title">
+  <form method="dialog" class="dialog-body">
+    <h2 id="delete-dialog-title">Delete all data</h2>
+    <p class="dialog-lead">This removes 12 sessions, 1 saved note and your plan. It cannot be undone.</p>
+    <div class="dialog-actions">
+      <button class="btn btn--quiet" type="submit" value="cancel">Cancel</button>
+      <button class="btn btn--danger" type="submit" value="delete">Delete all data</button>
+    </div>
+  </form>
+</dialog>
+<!-- SCRIPT_MARKER -->
+<script>
+(function(){
+  var root=document.documentElement;
+  var themeBtns=[].slice.call(document.querySelectorAll('[data-theme-toggle]'));
+  function activeTheme(){
+    var t=root.getAttribute('data-theme');
+    if(t==='light'||t==='dark') return t;
+    return window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+  }
+  function syncTheme(){
+    themeBtns.forEach(function(b){ b.textContent=activeTheme()==='dark' ? 'Light theme' : 'Dark theme'; });
+  }
+  themeBtns.forEach(function(b){
+    b.addEventListener('click', function(){
+      var next=activeTheme()==='dark' ? 'light' : 'dark';
+      root.setAttribute('data-theme', next);
+      try{ localStorage.setItem('moor-theme', next); }catch(e){}
+      syncTheme();
+    });
+  });
+  syncTheme();
+
+  /* Shared plan state: one object drives first run, Today, settings and export */
+  var plan={
+    goal:'Wind down after work',
+    minutes:'10 minutes',
+    reminderOn:false,
+    reminderTime:'20:30',
+    paused:false
+  };
+  var REMINDER_LABELS={'20:30':'20:30 after dinner','21:30':'21:30 before bed','07:30':'07:30 before work'};
+  var GOAL_KICKER={'Wind down after work':'Evening wind-down','Sleep easier':'Bedtime wind-down','Stay loose between runs':'Between-runs stretch'};
+  var visibilityOn=false;
+
+  function minNum(){ return plan.minutes.replace(' minutes',''); }
+  function goalLower(){ return plan.goal.charAt(0).toLowerCase()+plan.goal.slice(1); }
+  function reminderChoice(){ return plan.reminderOn ? (REMINDER_LABELS[plan.reminderTime]||REMINDER_LABELS['20:30']) : 'Off'; }
+
+  var stateButtons=[].slice.call(document.querySelectorAll('[data-state-button]'));
+  var panels=[].slice.call(document.querySelectorAll('[data-state-panel]'));
+  var navButtons=[].slice.call(document.querySelectorAll('[data-goto-state]'));
+  var goButtons=[].slice.call(document.querySelectorAll('[data-go-state]'));
+  var STATE_NAV={'active':'active','grace':'active','recovered':'active','missed':'active','return':'return','community-empty':'community-empty','community':'community-empty'};
+  function setState(name){
+    panels.forEach(function(p){
+      if(p.getAttribute('data-state-panel')===name) p.removeAttribute('hidden');
+      else p.setAttribute('hidden','');
+    });
+    stateButtons.forEach(function(b){ b.setAttribute('aria-pressed', String(b.getAttribute('data-state-button')===name)); });
+    var navFor=STATE_NAV[name]||null;
+    navButtons.forEach(function(b){
+      if(navFor && b.getAttribute('data-goto-state')===navFor) b.setAttribute('aria-current','page');
+      else b.removeAttribute('aria-current');
+    });
+  }
+  stateButtons.forEach(function(b){
+    b.addEventListener('click', function(){ setState(b.getAttribute('data-state-button')); });
+  });
+  navButtons.concat(goButtons).forEach(function(b){
+    b.addEventListener('click', function(){
+      setState(b.getAttribute(b.hasAttribute('data-goto-state') ? 'data-goto-state' : 'data-go-state'));
+      window.scrollTo(0,0);
+    });
+  });
+
+  var planDialog=document.getElementById('plan-dialog');
+  var deleteDialog=document.getElementById('delete-dialog');
+
+  function renderReminder(){
+    var label=REMINDER_LABELS[plan.reminderTime]||plan.reminderTime;
+    document.querySelectorAll('[data-switch="reminder"]').forEach(function(sw){
+      sw.setAttribute('aria-checked', String(plan.reminderOn));
+    });
+    document.querySelectorAll('[data-reminder-inline]').forEach(function(el){
+      el.textContent=plan.reminderOn
+        ? 'On. One nudge at '+plan.reminderTime+', naming the session.'
+        : 'Off. One nudge at '+plan.reminderTime+' when turned on.';
+    });
+    document.querySelectorAll('[data-out-reminder]').forEach(function(el){
+      el.textContent=plan.reminderOn
+        ? 'Reminder: '+label+'. One nudge that names the session, and you can turn it off any time.'
+        : 'Reminders are off. Turn one on in plan settings any time.';
+    });
+    var sel=document.getElementById('set-reminder');
+    if(sel) sel.value=reminderChoice();
+  }
+  function renderPause(){
+    document.querySelectorAll('[data-pause]').forEach(function(b){
+      b.setAttribute('aria-pressed', String(plan.paused));
+      b.textContent=plan.paused ? 'Resume rhythm' : 'Pause rhythm';
+    });
+    var db=document.querySelector('[data-pause-dialog]');
+    if(db) db.textContent=plan.paused ? 'Resume rhythm' : 'Pause rhythm';
+  }
+  function syncDialog(){
+    var g=document.getElementById('set-goal');
+    var m=document.getElementById('set-minutes');
+    var r=document.getElementById('set-reminder');
+    if(g) g.value=plan.goal;
+    if(m) m.value=plan.minutes;
+    if(r) r.value=reminderChoice();
+  }
+  function renderVisibility(){
+    document.querySelectorAll('[data-switch="visibility"]').forEach(function(sw){
+      sw.setAttribute('aria-checked', String(visibilityOn));
+    });
+    document.querySelectorAll('[data-visibility-inline]').forEach(function(el){
+      el.textContent=visibilityOn
+        ? 'On. Only members of Wind-down circle can see your answers and name.'
+        : 'Off. Your answers stay visible only to you.';
+    });
+  }
+  function renderPlan(){
+    var summary=plan.goal+', '+plan.minutes+', 3 sessions a week.';
+    var heroCopy=plan.minutes+' to '+goalLower()+'. The next session is ready when you are.';
+    document.querySelectorAll('[data-plan-inline]').forEach(function(el){ el.textContent=summary; });
+    document.querySelectorAll('[data-out-title]').forEach(function(el){ el.textContent='Your '+minNum()+'-minute plan'; });
+    document.querySelectorAll('[data-out-goal]').forEach(function(el){ el.textContent=plan.goal; });
+    document.querySelectorAll('[data-out-minutes]').forEach(function(el){ el.textContent=plan.minutes; });
+    document.querySelectorAll('[data-plan-goal]').forEach(function(el){ el.textContent=plan.goal; });
+    document.querySelectorAll('[data-plan-minutes]').forEach(function(el){ el.textContent=plan.minutes; });
+    document.querySelectorAll('[data-hero-kicker]').forEach(function(el){ el.textContent=GOAL_KICKER[plan.goal]||'Evening wind-down'; });
+    document.querySelectorAll('[data-hero-plan]').forEach(function(el){ el.textContent=heroCopy; });
+    document.querySelectorAll('[data-start-label]').forEach(function(el){ el.textContent='Start '+minNum()+'-minute session'; });
+    document.querySelectorAll('[data-week-session]').forEach(function(el){ el.textContent=plan.goal+', '+minNum()+' min'; });
+    document.querySelectorAll('[data-session-long]').forEach(function(el){ el.textContent=plan.goal+', '+plan.minutes; });
+    document.querySelectorAll('[data-min-phrase]').forEach(function(el){ el.textContent=minNum()+'-minute'; });
+    document.querySelectorAll('[data-quote-preview]').forEach(function(el){ el.textContent='“Your '+minNum()+'-minute session is ready when you are.”'; });
+    renderReminder();
+    renderPause();
+    syncDialog();
+  }
+
+  /* First-run intake: one question per step, skippable, ending on the real plan */
+  [].slice.call(document.querySelectorAll('[data-intake]')).forEach(function(intake){
+    var panel=intake.closest('[data-state-panel]');
+    var steps=[].slice.call(intake.querySelectorAll('.intake-step'));
+    var stepsWrap=intake.querySelector('[data-intake-steps]');
+    var output=intake.querySelector('.intake-output');
+    var label=intake.querySelector('[data-step-label]');
+    var bars=[].slice.call(intake.querySelectorAll('[data-bar]'));
+    var backBtns=[].slice.call(panel.querySelectorAll('[data-intake-back]'));
+    var skipBtns=[].slice.call(panel.querySelectorAll('[data-intake-skip]'));
+    var advBtns=[].slice.call(panel.querySelectorAll('[data-intake-advance]'));
+    var total=steps.length;
+    var step=1;
+    var answers={ goal:'Wind down after work', minutes:'10 minutes', reminder:'Off' };
+    output.setAttribute('aria-live','polite');
+
+    function renderStep(){
+      steps.forEach(function(s){
+        if(Number(s.getAttribute('data-step'))===step) s.removeAttribute('hidden');
+        else s.setAttribute('hidden','');
+      });
+      if(label) label.textContent='Step '+step+' of '+total;
+      bars.forEach(function(b,i){ b.classList.toggle('is-on', i<step); });
+      backBtns.forEach(function(b){ if(step===1) b.setAttribute('hidden',''); else b.removeAttribute('hidden'); });
+      advBtns.forEach(function(b){
+        if(intake.getAttribute('data-stage')==='done') b.textContent='Go to today';
+        else b.textContent=step===total ? 'Build my plan' : 'Continue';
+      });
+    }
+    function finish(){
+      plan.goal=answers.goal;
+      plan.minutes=answers.minutes;
+      if(answers.reminder!=='Off'){
+        plan.reminderTime=answers.reminder.split(' ')[0];
+        plan.reminderOn=true;
+      } else {
+        plan.reminderOn=false;
+      }
+      renderPlan();
+      intake.setAttribute('data-stage','done');
+      stepsWrap.setAttribute('hidden','');
+      output.removeAttribute('hidden');
+      intake.classList.add('is-plan');
+      advBtns.forEach(function(b){ b.textContent='Go to today'; });
+    }
+    function advance(){
+      if(intake.getAttribute('data-stage')==='done'){ setState('active'); window.scrollTo(0,0); return; }
+      var cur=steps[step-1];
+      var key=cur.getAttribute('data-key');
+      var picked=cur.querySelector('input:checked');
+      if(picked) answers[key]=picked.value;
+      else if(key==='reminder') answers[key]='Off';
+      if(step<total){ step++; renderStep(); }
+      else finish();
+    }
+    advBtns.forEach(function(b){ b.addEventListener('click', advance); });
+    backBtns.forEach(function(b){ b.addEventListener('click', function(){ if(step>1){ step--; renderStep(); } }); });
+    skipBtns.forEach(function(b){
+      b.addEventListener('click', function(){
+        var cur=steps[step-1];
+        var key=cur.getAttribute('data-key');
+        cur.querySelectorAll('input').forEach(function(i){ i.checked=false; });
+        answers[key]=key==='goal' ? 'Wind down after work' : key==='minutes' ? '10 minutes' : 'Off';
+        if(step<total){ step++; renderStep(); }
+        else finish();
+      });
+    });
+    renderStep();
+  });
+
+  /* Session start, rest day and rhythm pause */
+  [].slice.call(document.querySelectorAll('[data-start]')).forEach(function(b){
+    b.addEventListener('click', function(){
+      var panel=b.closest('[data-state-panel]');
+      if(!panel) return;
+      panel.querySelectorAll('[data-start-status]').forEach(function(el){
+        el.textContent='Session underway. '+plan.minutes+', '+goalLower()+'.';
+      });
+    });
+  });
+  [].slice.call(document.querySelectorAll('[data-rest]')).forEach(function(b){
+    b.addEventListener('click', function(){
+      var panel=b.closest('[data-state-panel]');
+      if(!panel) return;
+      var st=panel.querySelector('[data-rest-status]')||panel.querySelector('[data-rhythm-status]');
+      if(st) st.textContent='Rest day used for Saturday 19 December. Your goal stays at 3 sessions this week.';
+    });
+  });
+  function togglePause(){
+    plan.paused=!plan.paused;
+    renderPause();
+    var msg=plan.paused ? 'Rhythm paused. Your 2 weeks stay saved.' : 'Rhythm resumed.';
+    document.querySelectorAll('[data-rhythm-status]').forEach(function(el){ el.textContent=msg; });
+    var dst=document.querySelector('[data-dialog-status]');
+    if(dst && planDialog && planDialog.open) dst.textContent=msg;
+  }
+  [].slice.call(document.querySelectorAll('[data-pause],[data-pause-dialog]')).forEach(function(b){
+    b.addEventListener('click', togglePause);
+  });
+
+  /* Reminder and community visibility switches stay in sync across desktop and mobile */
+  [].slice.call(document.querySelectorAll('[data-switch="reminder"]')).forEach(function(b){
+    b.addEventListener('click', function(){
+      plan.reminderOn=!plan.reminderOn;
+      renderReminder();
+      var msg=plan.reminderOn
+        ? 'Reminder on. One nudge at '+plan.reminderTime+', naming the session.'
+        : 'Reminder off. Turn it on any time.';
+      document.querySelectorAll('[data-reminder-status]').forEach(function(el){ el.textContent=msg; });
+    });
+  });
+  [].slice.call(document.querySelectorAll('[data-switch="visibility"]')).forEach(function(b){
+    b.addEventListener('click', function(){
+      visibilityOn=!visibilityOn;
+      renderVisibility();
+      var msg=visibilityOn
+        ? 'Sharing on for Wind-down circle. You can turn it off or leave any time.'
+        : 'Sharing off. Your answers stay private.';
+      document.querySelectorAll('[data-visibility-status]').forEach(function(el){ el.textContent=msg; });
+    });
+  });
+  [].slice.call(document.querySelectorAll('[data-find-circle]')).forEach(function(b){
+    b.addEventListener('click', function(){
+      var panel=b.closest('[data-state-panel]');
+      var res=panel ? panel.querySelector('[data-circle-result]') : null;
+      if(!res) return;
+      res.hidden=false;
+      var join=res.querySelector('button');
+      if(join) join.focus();
+    });
+  });
+
+  /* Plan settings dialog: edit intake answers, pause, export and delete */
+  function openDialog(d){ d.returnValue=''; if(typeof d.showModal==='function') d.showModal(); else d.setAttribute('open',''); }
+  [].slice.call(document.querySelectorAll('[data-open-plan]')).forEach(function(b){
+    b.addEventListener('click', function(){
+      syncDialog();
+      var dst=document.querySelector('[data-dialog-status]');
+      if(dst) dst.textContent='';
+      openDialog(planDialog);
+    });
+  });
+  planDialog.addEventListener('close', function(){
+    if(planDialog.returnValue!=='save') return;
+    plan.goal=document.getElementById('set-goal').value;
+    plan.minutes=document.getElementById('set-minutes').value;
+    var reminder=document.getElementById('set-reminder').value;
+    if(reminder==='Off'){
+      plan.reminderOn=false;
+    } else {
+      plan.reminderTime=reminder.split(' ')[0];
+      plan.reminderOn=true;
+    }
+    renderPlan();
+    var dst=document.querySelector('[data-dialog-status]');
+    if(dst) dst.textContent='Plan saved. '+plan.goal+', '+plan.minutes+'.';
+  });
+
+  /* Return: import, export, delete */
+  [].slice.call(document.querySelectorAll('[data-import-toggle]')).forEach(function(b){
+    b.addEventListener('click', function(){
+      var region=document.getElementById(b.getAttribute('aria-controls'));
+      var open=b.getAttribute('aria-expanded')==='true';
+      b.setAttribute('aria-expanded', String(!open));
+      if(region) region.hidden=open;
+      if(!open && region){
+        var inp=region.querySelector('[data-import-input]');
+        if(inp) inp.focus();
+      }
+    });
+  });
+  [].slice.call(document.querySelectorAll('[data-import-input]')).forEach(function(inp){
+    inp.addEventListener('change', function(){
+      var panel=inp.closest('[data-state-panel]');
+      var st=panel ? panel.querySelector('[data-import-status]') : null;
+      if(st) st.textContent=inp.files && inp.files[0] ? inp.files[0].name+' selected. Import adds sessions from day one.' : 'No file selected.';
+    });
+  });
+  [].slice.call(document.querySelectorAll('[data-export]')).forEach(function(b){
+    b.addEventListener('click', function(){
+      var data={
+        product:'Moor',
+        exported:'2026-12-19',
+        plan:{
+          goal:plan.goal,
+          minutes:parseInt(minNum(),10),
+          sessionsPerWeek:3,
+          reminder:reminderChoice(),
+          paused:plan.paused
+        },
+        totals:{sessions:12,minutes:128},
+        recentSessions:[
+          {date:'2026-12-18',minutes:10},
+          {date:'2026-12-15',minutes:10},
+          {date:'2026-12-13',minutes:12},
+          {date:'2026-12-11',minutes:10}
+        ],
+        savedNote:{date:'2026-12-16',text:'Shoulders looser by the end. 10 minutes fits after dinner.'}
+      };
+      var blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'});
+      var url=URL.createObjectURL(blob);
+      var a=document.createElement('a');
+      a.href=url; a.download='moor-export-2026-12-19.json';
+      document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(function(){ URL.revokeObjectURL(url); }, 1000);
+      var msg='Export ready. Saved as moor-export-2026-12-19.json.';
+      document.querySelectorAll('[data-export-status]').forEach(function(el){ el.textContent=msg; });
+      var dst=document.querySelector('[data-dialog-status]');
+      if(dst) dst.textContent=msg;
+    });
+  });
+  [].slice.call(document.querySelectorAll('[data-open-delete]')).forEach(function(b){
+    b.addEventListener('click', function(){
+      if(planDialog.open) planDialog.close();
+      openDialog(deleteDialog);
+    });
+  });
+  deleteDialog.addEventListener('close', function(){
+    if(deleteDialog.returnValue!=='delete') return;
+    document.querySelectorAll('[data-delete-status]').forEach(function(el){
+      el.hidden=false;
+      el.textContent='Delete confirmed. This demo keeps no account, so the reset applies when you reload.';
+    });
+  });
+
+  renderPlan();
+  renderVisibility();
+  setState('active');
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,5 @@
+desktop 1440x900 light: ok
+mobile 390x844 light: ok
+shots: docs/evidence/product-ui/ui-check/desktop-light.png docs/evidence/product-ui/ui-check/mobile-light.png
+docs/evidence/product-ui/ui-check/desktop-light.png: PNG image data, 1440 x 900, 8-bit/color RGB, non-interlaced
+docs/evidence/product-ui/ui-check/mobile-light.png:  PNG image data, 390 x 844, 8-bit/color RGB, non-interlaced

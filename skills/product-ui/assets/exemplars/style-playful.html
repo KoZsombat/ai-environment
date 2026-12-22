@@ -1,0 +1,1124 @@
+<!doctype html>
+<html lang="en" id="top">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Huddle — Saturday morning, sorted</title>
+<meta name="description" content="Huddle keeps rosters, snacks and carpool for weekend youth sports in one shared plan, so volunteer coaches and parents can stop chasing the group chat.">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#FBFBFB" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0F0E0D" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Crect x='1.5' y='1.5' width='33' height='33' rx='11' fill='%23DC320F' stroke='%231B1715' stroke-width='2.4'/%3E%3Cpath d='M12 9.5v17M24 9.5v17M12 18h12' fill='none' stroke='%23FFFFFF' stroke-width='3.2' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..600&amp;display=swap" rel="stylesheet">
+<style>
+/* EXEMPLAR: character-genre landing page. Product: Huddle, weekend youth sports team planner.
+   Tokens from scripts/palette.py --main "#DC320F".
+   Colour meanings: coral (--main) = action, identity, focus; blue (--accent) = schedule and signup
+   highlight; dusty pink (--tone-light) = soft field; green (--success) = covered state only.
+   Character: Hawk runs the "huddle check" — its face, line and open-jobs list track every snack
+   and car-seat claim, so deleting it removes the plan's summary. Idle breath and the one-shot
+   cheer are state-driven, with static expressions under reduced motion.
+   Signature moment: tapping a snack or car seat stamps the row, updates the board and changes Hawk.
+   Radii: 16px chips and rows, 24px cards, pill. One family, one icon set, one spacing scale. */
+:root{
+  color-scheme: light dark;
+  --bg:#FBFBFB; --bg-subtle:#F7F6F6; --surface:#FFFFFF; --surface-hover:#F4F3F3; --surface-active:#EDEBEB;
+  --border-subtle:#EEEDEC; --border:#E6E3E3; --border-strong:#CFCAC9;
+  --text:#191615; --text-muted:#706866; --text-faint:#99908F;
+  --main:#DC320F; --main-hover:#BF2B0D; --main-subtle:#F9EEEC; --on-main:#FFFFFF;
+  --accent:#2840F1; --accent-on:#FFFFFF; --accent-subtle:#ECEDF9;
+  --tone-light:#DBC6C2; --tone-dark:#6C1907;
+  --success:#1C8252; --warning:#A46404; --danger:#C7232E; --info:#1B60BB;
+  --ink:#1B1715; --pop:#1B1715; --on-success:#FFFFFF; --chalk:#FFFFFF;
+  --font-body:"Bricolage Grotesque",ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --font-display:var(--font-body);
+  --skin-1:#F2C9A8; --skin-2:#C08A5C; --skin-3:#8A5A3C; --skin-4:#E8B58C;
+  --hair-1:#2A1F1B; --hair-2:#6E4526; --hair-3:#D9A657; --hair-4:#9A9490; --beak:#F2A93B;
+  --r-s:24px; --r-m:24px; --r-pill:24px;
+  --f-xs:12px; --f-sm:14px; --f-base:16px; --f-md:18px; --f-lg:20px; --f-xl:24px;
+  --f-h2:clamp(30px,4vw,46px);
+  --f-h1:clamp(36px,6vw,84px);
+  --ease-out:cubic-bezier(.2,.7,.2,1);
+  --ease-spring:cubic-bezier(.25,1.4,.45,1);
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    color-scheme: dark;
+    --bg:#0F0E0D; --bg-subtle:#141212; --surface:#191717; --surface-hover:#211F1E; --surface-active:#2A2626;
+    --border-subtle:#201E1D; --border:#2C2928; --border-strong:#3F3A39;
+    --text:#F0EFEF; --text-muted:#ADA5A4; --text-faint:#7B716F;
+    --main:#EF907D; --main-hover:#F2A798; --main-subtle:#3D1B14; --on-main:#0F0E0D;
+    --accent:#7D8BEF; --accent-on:#0F0E0D; --accent-subtle:#14193D;
+    --success:#61D19D; --warning:#F0B44C; --danger:#F36871; --info:#68A4F3;
+    --ink:#6B615E; --pop:#000000; --on-success:#0F0E0D; --chalk:#FFFFFF;
+  }
+}
+:root[data-theme="dark"]{
+  color-scheme: dark;
+  --bg:#0F0E0D; --bg-subtle:#141212; --surface:#191717; --surface-hover:#211F1E; --surface-active:#2A2626;
+  --border-subtle:#201E1D; --border:#2C2928; --border-strong:#3F3A39;
+  --text:#F0EFEF; --text-muted:#ADA5A4; --text-faint:#7B716F;
+  --main:#EF907D; --main-hover:#F2A798; --main-subtle:#3D1B14; --on-main:#0F0E0D;
+  --accent:#7D8BEF; --accent-on:#0F0E0D; --accent-subtle:#14193D;
+  --success:#61D19D; --warning:#F0B44C; --danger:#F36871; --info:#68A4F3;
+  --ink:#6B615E; --pop:#000000; --on-success:#0F0E0D; --chalk:#FFFFFF;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:96px}
+body{margin:0;background:var(--bg);color:var(--text);font:400 16px/1.55 var(--font-body);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+svg{display:block}
+a{color:inherit}
+button{font:inherit;color:inherit;cursor:pointer}
+h1,h2,h3{margin:0;font-family:var(--font-display);font-weight:600;text-wrap:balance}
+h2{font-size:var(--f-h2);line-height:1.04;letter-spacing:-.01em}
+h3{font-size:var(--f-xl);line-height:1.2}
+p{margin:0;text-wrap:pretty}
+ul,ol{margin:0;padding:0;list-style:none}
+dl,dd{margin:0}
+::selection{background:var(--main-subtle);color:var(--text)}
+:focus-visible{outline:3px solid var(--main);outline-offset:3px}
+.wrap{width:100%;max-width:1160px;margin:0 auto;padding:0 24px}
+.ic{width:18px;height:18px;flex:none}
+.pt{display:block;width:100%;height:100%}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.skip{position:absolute;left:-9999px;top:12px;z-index:50;padding:10px 18px;border-radius:var(--r-pill);background:var(--surface);color:var(--text);border:2px solid var(--ink);font-weight:600;text-decoration:none}
+.skip:focus{left:16px}
+
+/* ---------- Nav ---------- */
+.nav{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:2px solid var(--ink)}
+.nav-in{display:flex;align-items:center;gap:18px;height:74px}
+.brand{display:inline-flex;align-items:center;gap:10px;min-height:44px;font-family:var(--font-display);font-weight:600;font-size:22px;line-height:1;text-decoration:none;transition:color .12s var(--ease-out)}
+.brand-mark{width:38px;height:38px;flex:none}
+.mark-bg{fill:var(--main);stroke:var(--ink);stroke-width:2.4}
+.mark-stroke{fill:none;stroke:var(--on-main);stroke-width:3.2;stroke-linecap:round}
+.nav-links{display:flex;align-items:center;gap:2px;margin-left:10px}
+.nav-links a{display:inline-flex;align-items:center;min-height:44px;font-size:var(--f-sm);font-weight:500;color:var(--text-muted);text-decoration:none;padding:0 12px;border-radius:var(--r-pill);transition:background-color .12s var(--ease-out),color .12s var(--ease-out)}
+.nav-actions{margin-left:auto;display:flex;align-items:center;gap:10px}
+
+/* ---------- Buttons ---------- */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:52px;padding:0 24px;border-radius:var(--r-pill);border:2px solid var(--ink);font-family:var(--font-body);font-size:var(--f-base);font-weight:600;line-height:1;text-decoration:none;cursor:pointer;white-space:nowrap;box-shadow:0 4px 0 var(--pop);transition:background-color .12s var(--ease-out),color .12s var(--ease-out),border-color .12s var(--ease-out),box-shadow .18s var(--ease-spring),transform .18s var(--ease-spring)}
+.btn:active{transform:translateY(3px);box-shadow:0 1px 0 var(--pop);transition-duration:.07s;transition-timing-function:ease-out}
+.btn--main{background:var(--main);color:var(--on-main)}
+.btn--quiet{background:var(--surface);color:var(--text)}
+.btn--on-band{background:var(--surface);color:var(--text)}
+.btn--sm{min-height:44px;padding:0 18px;font-size:var(--f-sm)}
+
+/* ---------- Hero ---------- */
+.hero{padding:56px 0 88px}
+.hero-copy{max-width:840px;margin:0 auto;text-align:center}
+.hero-copy > *{animation:riseIn .48s var(--ease-out) both}
+.hero-copy .lead{animation-delay:.06s}
+.hero-copy .hero-cta{animation-delay:.12s}
+.hero-copy .hero-note{animation-delay:.16s}
+.hero h1{font-size:var(--f-h1);line-height:1;letter-spacing:-.015em;margin-bottom:20px}
+.h1-line{display:block}
+.lead{font-size:var(--f-md);line-height:1.5;color:var(--text-muted);max-width:56ch;margin:0 auto 28px}
+.hero-cta{display:flex;flex-wrap:wrap;justify-content:center;gap:12px}
+.hero-note{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 20px;margin-top:20px;font-size:var(--f-sm);font-weight:500;color:var(--text-muted)}
+.hero-note span{display:inline-flex;align-items:center;gap:6px}
+.hero-note .ic{width:16px;height:16px;color:var(--main)}
+
+/* Soft field with paper cards */
+.playmat{--pm-pad:24px;margin-top:44px;background:var(--tone-light);border-radius:var(--r-m);padding:var(--pm-pad);animation:riseIn .52s var(--ease-out) .2s both}
+.scene-grid{display:grid;grid-template-columns:minmax(0,1.22fr) minmax(0,.96fr);gap:20px;align-items:start}
+.scene-col{display:grid;gap:20px;min-width:0}
+.card{min-width:0;background:var(--surface);color:var(--text);border:2px solid var(--ink);border-radius:var(--r-m);box-shadow:0 5px 0 var(--pop);padding:20px}
+
+/* Schedule card */
+.sched{--sched-pad:22px;padding:var(--sched-pad) 24px}
+.sched-top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:10px}
+.team-tag{font-size:var(--f-sm);font-weight:600;color:var(--text-muted);margin-bottom:2px}
+.sched-date{font-size:var(--f-xl);line-height:1.15}
+.day-chip{display:inline-flex;align-items:center;min-height:30px;padding:0 12px;border-radius:var(--r-pill);background:var(--main);color:var(--on-main);font-size:var(--f-xs);font-weight:600;white-space:nowrap;flex:none}
+.timeline li{display:grid;grid-template-columns:64px minmax(0,1fr);gap:14px;align-items:start;padding:12px 0;border-top:2px dashed var(--border)}
+.timeline li:first-child{border-top:0;padding-top:4px}
+.time-pill{display:inline-flex;justify-content:center;align-items:center;min-height:28px;border-radius:var(--r-pill);background:var(--accent-subtle);color:var(--accent);font-size:var(--f-sm);font-weight:600;font-variant-numeric:tabular-nums}
+.tl-what strong{display:block;font-size:var(--f-base);font-weight:600;line-height:1.3}
+.tl-what span{display:block;font-size:var(--f-sm);color:var(--text-muted);line-height:1.35;margin-top:1px}
+.sched-foot{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:8px;padding-top:14px;border-top:2px solid var(--border)}
+.avatars{display:flex;align-items:center;padding-left:8px}
+.av{width:34px;height:34px;border-radius:var(--r-pill);overflow:hidden;margin-left:-9px;border:2px solid var(--surface);flex:none;background:var(--surface-hover)}
+.av--more{display:grid;place-items:center;background:var(--surface-hover);color:var(--text-muted);font-size:var(--f-xs);font-weight:600}
+.roster-line strong{display:block;font-size:var(--f-sm);font-weight:600;line-height:1.3}
+.roster-line span{display:block;font-size:var(--f-sm);color:var(--text-muted);line-height:1.3}
+
+/* Snack card: accent header marks the signup highlight */
+.snack{padding:0;overflow:hidden}
+.snack-head{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:15px 20px;background:var(--accent);color:var(--accent-on)}
+.snack-head h3{font-size:var(--f-lg);color:inherit}
+.snack-count{display:inline-flex;align-items:center;min-height:28px;padding:0 11px;border-radius:var(--r-pill);background:var(--accent-on);color:var(--accent);font-size:var(--f-xs);font-weight:600;white-space:nowrap}
+.snack-progress{height:10px;background:var(--accent-subtle)}
+.snack-progress span{display:block;height:100%;background:var(--accent);transform-origin:0 50%;transform:scaleX(.3333);transition:transform .26s var(--ease-out),background-color .16s var(--ease-out)}
+.snack.is-done .snack-progress span{background:var(--success)}
+.snack-body{padding:6px 20px 18px}
+.slot{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:12px;padding:12px 10px;margin:0 -10px;border-radius:var(--r-s);transition:background-color .16s var(--ease-out)}
+.slot + .slot{border-top:2px dashed var(--border)}
+.slot.is-you{background:color-mix(in srgb,var(--success) 9%,var(--surface))}
+.slot-line{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.slot-what strong{font-size:var(--f-base);font-weight:600;line-height:1.3}
+.slot-what .slot-sub{display:block;font-size:var(--f-sm);color:var(--text-muted);line-height:1.35;margin-top:1px}
+.done-tag{display:inline-flex;align-items:center;gap:5px;min-height:32px;padding:0 12px;border-radius:var(--r-pill);background:color-mix(in srgb,var(--success) 12%,var(--surface));color:var(--text);font-size:var(--f-xs);font-weight:600;white-space:nowrap}
+.done-tag .ic{width:14px;height:14px;color:var(--success)}
+.claim{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 14px;border-radius:var(--r-pill);border:2px solid var(--accent);background:var(--accent-subtle);color:var(--accent);font-family:var(--font-body);font-size:var(--f-sm);font-weight:600;line-height:1;white-space:nowrap;box-shadow:0 3px 0 var(--accent);transition:background-color .12s var(--ease-out),color .12s var(--ease-out),border-color .12s var(--ease-out),box-shadow .18s var(--ease-spring),transform .18s var(--ease-spring)}
+.claim:active{transform:translateY(2px);box-shadow:0 1px 0 var(--accent);transition-duration:.07s;transition-timing-function:ease-out}
+.claim .claim-check{visibility:hidden;width:15px;height:15px}
+.claim-label{display:inline-block;min-width:76px;text-align:center}
+.claim[aria-pressed="true"]{background:var(--success);border-color:var(--ink);color:var(--on-success);box-shadow:0 3px 0 var(--pop)}
+.claim[aria-pressed="true"] .claim-check{visibility:visible}
+.stamp{display:inline-block;visibility:hidden;font-family:var(--font-display);font-size:var(--f-xs);font-weight:600;line-height:1.1;color:var(--success);border:2px solid currentColor;border-radius:var(--r-pill);padding:3px 8px;letter-spacing:.02em;white-space:nowrap;transform:rotate(-7deg)}
+.is-you .stamp{visibility:visible;animation:stampIn .3s var(--ease-spring) both}
+.snack-status{margin-top:8px;padding-top:12px;border-top:2px dashed var(--border);font-size:var(--f-sm);line-height:1.45;color:var(--text-muted);min-height:62px}
+
+/* Cheer crew mini card */
+.cheer{--cheer-pad:18px;padding:18px 20px}
+.mini-top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:6px}
+.mini-top h3{font-size:var(--f-lg)}
+.mini-chip{display:inline-flex;align-items:center;min-height:28px;padding:0 11px;border-radius:var(--r-pill);background:var(--accent-subtle);color:var(--accent);font-size:var(--f-xs);font-weight:600;white-space:nowrap}
+.mini-meta{font-size:var(--f-sm);line-height:1.45;color:var(--text-muted)}
+.mini-dots{display:flex;align-items:center;margin-top:12px;padding-left:9px}
+.mini-dot{width:34px;height:34px;border-radius:var(--r-pill);overflow:hidden;display:grid;place-items:center;font-size:var(--f-xs);font-weight:600;background:var(--surface-hover);color:var(--text-muted);border:2px solid var(--surface);margin-left:-9px;flex:none}
+.mini-dot.is-open{background:var(--surface);color:var(--text-muted);border:2px dashed var(--border-strong)}
+
+/* ---------- Hawk: huddle check (character) ---------- */
+.hawk{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:14px 20px;margin-bottom:20px;padding:14px 20px 14px 16px;background:var(--surface);border:2px solid var(--ink);border-radius:max(0px, calc(var(--r-m) - var(--pm-pad, 24px)));box-shadow:0 5px 0 var(--pop);transition:background-color .2s var(--ease-out)}
+.hawk[data-mood="win"]{background:color-mix(in srgb,var(--success) 8%,var(--surface))}
+.hawk-box{width:96px;height:96px;flex:none;display:grid;place-items:center;border-radius:var(--r-s);background:var(--accent-subtle);border:2px solid var(--ink);overflow:hidden}
+.hawk-fig{width:86px;height:86px;transform-origin:50% 88%;animation:hawk-idle 3.4s ease-in-out infinite}
+.hawk-face{display:none}
+.hawk[data-mood="worried"] .hawk-face--worried,
+.hawk[data-mood="happy"] .hawk-face--happy,
+.hawk[data-mood="win"] .hawk-face--win{display:block}
+.hawk-wings{display:none}
+.hawk[data-mood="win"] .hawk-wings{display:block}
+.hawk-rays{opacity:0;transform-box:fill-box;transform-origin:center}
+.hawk[data-mood="win"] .hawk-rays{opacity:1;animation:hawk-pop .5s var(--ease-spring) both}
+.hawk[data-mood="win"] .hawk-fig{animation:hawk-cheer .6s var(--ease-spring) 1}
+.hawk-body{min-width:0}
+.hawk-label{font-size:var(--f-xs);font-weight:600;color:var(--text-muted);margin-bottom:3px}
+.hawk-status{font-family:var(--font-display);font-size:var(--f-md);font-weight:600;line-height:1.3;min-height:2.6em}
+.hawk-jobs{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px;height:28px;min-height:28px;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;align-content:flex-start}
+.hawk-job{display:inline-flex;align-items:center;gap:7px;min-height:28px;padding:0 11px;border-radius:var(--r-pill);background:var(--accent-subtle);color:var(--accent);font-size:var(--f-xs);font-weight:600;line-height:1;white-space:nowrap}
+.hawk-job::before{content:"";width:7px;height:7px;border-radius:var(--r-pill);background:currentColor;flex:none}
+.hawk-empty{display:inline-flex;align-items:center;min-height:28px;padding:0 11px;border-radius:var(--r-pill);background:color-mix(in srgb,var(--success) 12%,var(--surface));color:var(--text);font-size:var(--f-xs);font-weight:600;line-height:1}
+.hawk-count{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:32px;min-width:112px;padding:0 12px;border-radius:var(--r-pill);background:var(--accent-subtle);color:var(--accent);font-size:var(--f-xs);font-weight:600;white-space:nowrap;flex:none;align-self:start}
+.hawk-count .ic{width:14px;height:14px;display:none}
+.hawk[data-mood="win"] .hawk-count{background:var(--success);color:var(--on-success)}
+.hawk[data-mood="win"] .hawk-count .ic{display:block}
+
+/* ---------- Shared section headers ---------- */
+.sec-head,.flow-head{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);gap:18px 40px;align-items:end;margin-bottom:36px}
+.sec-head > p,.flow-head > p{justify-self:end;max-width:44ch;font-size:var(--f-base);line-height:1.55}
+.sec-head > p{color:var(--text-muted)}
+.sec-kicker{display:inline-flex;align-items:center;gap:8px;padding:6px 14px;border-radius:var(--r-pill);border:2px solid var(--ink);background:var(--surface);font-size:var(--f-xs);font-weight:600;margin-bottom:14px;background-clip:padding-box}
+.sec-kicker .dot{width:8px;height:8px;border-radius:var(--r-pill);background:var(--main);flex:none}
+
+/* ---------- Flow band (chalk on deep brick) ---------- */
+.flow{background:var(--tone-dark);color:var(--chalk);padding:72px 0 80px}
+.flow-kicker{display:inline-block;padding:6px 14px;border-radius:var(--r-pill);border:2px solid color-mix(in srgb,var(--chalk) 45%,transparent);font-size:var(--f-xs);font-weight:600;margin-bottom:14px}
+.flow-head > p{color:color-mix(in srgb,var(--chalk) 80%,transparent)}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+.step{padding:0 28px;min-width:0}
+.step:first-child{padding-left:0}
+.step:last-child{padding-right:0}
+.step + .step{border-left:2px dashed color-mix(in srgb,var(--chalk) 32%,transparent)}
+.step-num{width:56px;height:56px;display:grid;place-items:center;border:3px solid currentColor;border-radius:48% 52% 50% 50% / 52% 48% 52% 48%;font-family:var(--font-display);font-size:var(--f-xl);font-weight:600;margin-bottom:18px;transform:rotate(-3deg)}
+.step-when{font-size:var(--f-sm);font-weight:500;color:color-mix(in srgb,var(--chalk) 74%,transparent);margin-bottom:6px}
+.step h3{margin-bottom:8px}
+.step p:last-child{font-size:var(--f-base);line-height:1.5;color:color-mix(in srgb,var(--chalk) 84%,transparent);max-width:36ch}
+
+/* ---------- Split view ---------- */
+.split-sec{padding:88px 0}
+.split{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,.88fr);gap:24px;align-items:start}
+.board{padding:24px}
+.board-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:12px}
+.who{display:flex;align-items:center;gap:12px;min-width:0}
+.avatar{width:46px;height:46px;border-radius:50%;overflow:hidden;border:2px solid var(--ink);flex:none;background:var(--surface-hover)}
+.who-name{min-width:0}
+.who-name strong{display:block;font-family:var(--font-display);font-size:var(--f-lg);font-weight:600;line-height:1.2}
+.who-name span{display:block;font-size:var(--f-sm);color:var(--text-muted);line-height:1.35}
+.team-pill{display:inline-flex;align-items:center;min-height:30px;padding:0 11px;border-radius:var(--r-pill);border:2px solid var(--ink);background:var(--bg-subtle);font-size:var(--f-xs);font-weight:600;white-space:nowrap;flex:none}
+.team-pill--accent{background:var(--accent-subtle);color:var(--accent)}
+.ledger-row{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 0;border-top:2px dashed var(--border)}
+.ledger-row:first-child{border-top:0;padding-top:4px}
+.ledger-row dt{font-size:var(--f-base);font-weight:600;line-height:1.3;min-width:0}
+.ledger-row dt span{display:block;font-weight:400;font-size:var(--f-sm);color:var(--text-muted);margin-top:2px}
+.ledger-row dd{font-size:var(--f-sm);font-weight:600;white-space:nowrap;font-variant-numeric:tabular-nums}
+.board-note{margin-top:10px;padding-top:14px;border-top:2px solid var(--border);font-size:var(--f-sm);line-height:1.45;color:var(--text-muted)}
+.slip{position:relative;margin-top:28px;padding:26px 24px 22px}
+.slip::before{content:"";position:absolute;top:-13px;left:34px;width:78px;height:24px;background:var(--tone-light);border:2px solid var(--ink);border-radius:0;transform:rotate(-4deg)}
+.slip-top{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:10px}
+.slip-item{display:grid;grid-template-columns:48px minmax(0,1fr);gap:10px;align-items:start;padding:12px 0;border-top:2px dashed var(--border)}
+.slip-item:first-child{border-top:0;padding-top:4px}
+.slip-item .t{font-size:var(--f-sm);font-weight:600;font-variant-numeric:tabular-nums;padding-top:1px}
+.slip-item strong{display:block;font-size:var(--f-base);font-weight:600;line-height:1.3}
+.slip-item .slip-sub{display:block;font-size:var(--f-sm);line-height:1.35;color:var(--text-muted);margin-top:1px}
+.slip-item.is-you{margin:6px -10px;padding:12px 10px;border-top:0;border-radius:var(--r-s);background:var(--accent-subtle)}
+.slip-item.is-you .t,.slip-item.is-you strong{color:var(--accent)}
+.slip-item.is-you .slip-sub{color:color-mix(in srgb,var(--accent) 72%,var(--text))}
+.slip-note{margin-top:12px;padding-top:14px;border-top:2px solid var(--border);font-size:var(--f-sm);line-height:1.45;color:var(--text-muted)}
+
+/* ---------- Carpool (tone-light field) ---------- */
+.carpool-sec{background:var(--tone-light);color:var(--tone-dark);padding:72px 0 80px}
+.carpool-grid{display:grid;grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);gap:32px 48px;align-items:center}
+.carpool-kicker{display:inline-flex;align-items:center;gap:8px;padding:6px 14px;border-radius:var(--r-pill);border:2px solid var(--tone-dark);font-size:var(--f-xs);font-weight:600;margin-bottom:14px}
+.carpool-kicker .dot{width:8px;height:8px;border-radius:var(--r-pill);background:var(--tone-dark);flex:none}
+.carpool-lead{margin-top:14px;font-size:var(--f-base);line-height:1.55;color:color-mix(in srgb,var(--tone-dark) 84%,transparent);max-width:42ch}
+.carpool-points{display:grid;gap:10px;margin-top:22px}
+.carpool-points li{display:grid;grid-template-columns:22px minmax(0,1fr);gap:10px;align-items:start;font-size:var(--f-base);font-weight:500;line-height:1.45}
+.carpool-points .ic{width:22px;height:22px;margin-top:1px}
+.carp-live{padding:24px}
+.carp-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:6px}
+.mini-label{font-size:var(--f-sm);font-weight:600;color:var(--text-muted);margin-bottom:2px}
+.carp-pickup{font-size:var(--f-sm);line-height:1.45;color:var(--text-muted);margin-bottom:14px}
+.seat-count{display:inline-flex;align-items:center;justify-content:center;min-height:32px;min-width:104px;padding:0 12px;border-radius:var(--r-pill);background:var(--accent-subtle);color:var(--accent);font-size:var(--f-xs);font-weight:600;white-space:nowrap;flex:none}
+.seat-list{display:grid;gap:10px}
+.seat{display:flex;align-items:center;gap:12px;width:100%;min-height:64px;padding:10px 12px;border-radius:var(--r-s);border:2px solid var(--border);background:var(--bg-subtle);color:var(--text);text-align:left;transition:background-color .14s var(--ease-out),border-color .14s var(--ease-out),transform .16s var(--ease-spring),box-shadow .16s var(--ease-spring)}
+.seat--open{border-color:var(--border-strong);background:var(--surface);box-shadow:0 3px 0 var(--pop);cursor:pointer}
+.seat--open:active{transform:translateY(2px);box-shadow:0 1px 0 var(--pop);transition-duration:.07s;transition-timing-function:ease-out}
+.seat--open[aria-pressed="true"]{background:color-mix(in srgb,var(--success) 12%,var(--surface));border-color:var(--success)}
+.seat-no{flex:none;width:36px;height:36px;border-radius:var(--r-pill);display:grid;place-items:center;font-family:var(--font-display);font-size:var(--f-base);font-weight:600;background:var(--tone-light);color:var(--tone-dark)}
+.seat-face{flex:none;width:36px;height:36px;border-radius:var(--r-pill);overflow:hidden;border:2px solid var(--ink);background:var(--surface-hover)}
+.seat--open[aria-pressed="true"] .seat-no{background:var(--success);color:var(--on-success)}
+.seat-what{display:block;flex:1;min-width:0}
+.seat-name{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.seat-what strong{font-size:var(--f-base);font-weight:600;line-height:1.25}
+.seat-sub{display:block;font-size:var(--f-sm);line-height:1.3;color:var(--text-muted);margin-top:1px}
+.seat-state,.seat-action{display:inline-flex;align-items:center;justify-content:center;gap:5px;flex:none;min-height:30px;padding:0 10px;border-radius:var(--r-pill);font-size:var(--f-xs);font-weight:600;white-space:nowrap}
+.seat-state{color:var(--text-muted);padding:0 2px}
+.seat-state .ic{width:15px;height:15px;color:var(--success)}
+.seat-action{background:var(--accent-subtle);color:var(--accent);min-width:104px}
+.seat--open .seat-check{visibility:hidden;width:14px;height:14px}
+.seat--open[aria-pressed="true"] .seat-action{background:var(--success);color:var(--on-success)}
+.seat--open[aria-pressed="true"] .seat-check{visibility:visible}
+.carp-status{margin-top:12px;font-size:var(--f-sm);line-height:1.45;color:var(--text-muted);min-height:41px}
+.carp-foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 16px;margin-top:10px;padding-top:12px;border-top:2px dashed var(--border);font-size:var(--f-sm);color:var(--text-muted)}
+.carp-foot strong{color:var(--text);font-weight:600}
+
+/* ---------- Pricing and CTA ---------- */
+.pricing{padding:88px 0 24px}
+.price-board{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));background:var(--surface);border:2px solid var(--ink);border-radius:var(--r-m);box-shadow:0 6px 0 var(--pop);overflow:hidden}
+.plan{display:flex;flex-direction:column;padding:30px 32px 28px;min-width:0}
+.plan + .plan{border-left:2px dashed var(--border-strong)}
+.plan-top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:10px}
+.plan-top h3{font-size:var(--f-xl)}
+.plan-tag{display:inline-flex;align-items:center;min-height:28px;padding:0 11px;border-radius:var(--r-pill);border:2px solid var(--ink);font-size:var(--f-xs);font-weight:600;white-space:nowrap}
+.plan-tag--quiet{background:var(--bg-subtle);color:var(--text-muted)}
+.plan-tag--main{background:var(--main);color:var(--on-main)}
+.price{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin:2px 0 10px}
+.price strong{font-family:var(--font-display);font-size:clamp(44px,4.4vw,60px);font-weight:600;line-height:1;letter-spacing:-.01em}
+.price span{font-size:var(--f-sm);font-weight:500;color:var(--text-muted)}
+.plan-desc{font-size:var(--f-sm);line-height:1.5;color:var(--text-muted);max-width:38ch;margin-bottom:18px}
+.plan ul{display:grid;gap:10px;margin-top:auto;padding-top:18px;border-top:2px dashed var(--border)}
+.plan li{display:grid;grid-template-columns:20px minmax(0,1fr);gap:8px;align-items:start;font-size:var(--f-sm);line-height:1.4;font-weight:500}
+.plan li .ic{width:20px;height:20px;color:var(--main)}
+.price-cta{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px 24px;margin-top:24px}
+.price-cta-left{display:flex;flex-wrap:wrap;align-items:center;gap:12px}
+.price-cta > p{font-size:var(--f-sm);color:var(--text-muted);max-width:40ch}
+.cta-band{margin-top:44px;padding:36px 40px;display:grid;grid-template-columns:minmax(0,1.02fr) minmax(0,.98fr);gap:24px 40px;align-items:center;background:var(--main);color:var(--on-main);border:2px solid var(--ink);border-radius:var(--r-m);box-shadow:0 6px 0 var(--pop)}
+.cta-band h2{font-size:clamp(28px,3.4vw,42px);line-height:1.05;letter-spacing:-.01em}
+.cta-band-text{margin-top:8px;font-size:var(--f-base);line-height:1.5;color:var(--on-main);max-width:36ch}
+.cta-band :focus-visible{outline-color:var(--on-main)}
+.start-form{min-width:0}
+.start-frame{display:grid;min-width:0}
+.start-frame > *{grid-area:1/1;align-self:start}
+.start-form[hidden]{display:block;visibility:hidden;pointer-events:none}
+.start-label{display:block;font-size:var(--f-sm);font-weight:600;margin-bottom:8px;color:var(--on-main)}
+.start-row{display:flex;flex-wrap:wrap;gap:12px}
+.start-input{flex:1 1 190px;min-width:0;height:52px;padding:0 18px;border-radius:var(--r-pill);border:2px solid var(--ink);background:var(--surface);color:var(--text);font-family:var(--font-body);font-size:var(--f-base);font-weight:500;line-height:1;transition:border-color .12s var(--ease-out),background-color .12s var(--ease-out)}
+.start-input::placeholder{color:var(--text-muted);opacity:1}
+.start-input[aria-invalid="true"]{border-color:var(--danger)}
+.start-row .btn{flex:0 0 auto}
+.start-help{margin-top:12px;font-size:var(--f-sm);line-height:1.45;color:var(--on-main);max-width:46ch}
+.start-msg{margin-top:12px;padding:6px 10px;border-radius:var(--r-s);min-height:54px;font-size:var(--f-sm);font-weight:500;line-height:1.4;color:var(--on-main);transition:background-color .15s var(--ease-out),color .15s var(--ease-out)}
+.start-msg[data-tone="error"]{background:var(--surface);color:var(--danger);font-weight:600}
+.start-msg[data-tone="ok"]{background:var(--surface);color:var(--text)}
+.start-done{display:flex;align-items:flex-start;gap:12px;padding:15px 16px;border:2px solid var(--ink);border-radius:var(--r-s);background:var(--surface);color:var(--text)}
+.start-done[hidden]{display:none}
+.start-done .ic{width:22px;height:22px;color:var(--success);margin-top:1px}
+.start-done p{font-size:var(--f-sm);line-height:1.45}
+.start-done strong{font-weight:600}
+
+/* ---------- Footer ---------- */
+.foot{margin-top:72px;padding:26px 0 34px;background:var(--bg-subtle);border-top:2px solid var(--ink)}
+.foot-in{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 24px}
+.foot-brand{display:inline-flex;align-items:center;gap:9px;min-height:44px;font-family:var(--font-display);font-weight:600;font-size:var(--f-lg);line-height:1;text-decoration:none;transition:color .12s var(--ease-out)}
+.foot-brand .brand-mark{width:30px;height:30px}
+.foot-links{display:flex;flex-wrap:wrap;gap:2px 4px}
+.foot-links a{display:inline-flex;align-items:center;min-height:44px;padding:0 12px;border-radius:var(--r-pill);font-size:var(--f-sm);font-weight:500;color:var(--text-muted);text-decoration:none;transition:background-color .12s var(--ease-out),color .12s var(--ease-out)}
+.foot-note{flex-basis:100%;margin-top:8px;padding-top:16px;border-top:2px dashed var(--border);font-size:var(--f-sm);line-height:1.45;color:var(--text-muted)}
+
+/* ---------- Hover: tone steps only ---------- */
+@media (hover:hover) and (pointer:fine){
+  .brand:hover,.foot-brand:hover{color:var(--main)}
+  .nav-links a:hover{background:var(--surface-hover);color:var(--text)}
+  .btn--main:hover{background:var(--main-hover)}
+  .btn--quiet:hover,.btn--on-band:hover{background:var(--surface-hover)}
+  .claim:hover{background:color-mix(in srgb,var(--accent) 14%,var(--accent-subtle))}
+  .claim[aria-pressed="true"]:hover{background:color-mix(in srgb,var(--success) 86%,var(--text))}
+  .seat--open:hover{background:var(--surface-hover);border-color:var(--accent)}
+  .seat--open[aria-pressed="true"]:hover{background:color-mix(in srgb,var(--success) 16%,var(--surface));border-color:var(--success)}
+  .foot-links a:hover{background:var(--surface-hover);color:var(--text)}
+  .start-input:hover{border-color:var(--main-hover)}
+}
+
+/* ---------- Motion ---------- */
+@keyframes riseIn{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+@keyframes stampIn{from{opacity:0;transform:scale(1.35) rotate(-16deg)}to{opacity:1;transform:scale(1) rotate(-7deg)}}
+@keyframes hawk-idle{0%,100%{transform:translateY(0) scaleY(1)}50%{transform:translateY(-1.5px) scaleY(1.015)}}
+@keyframes hawk-cheer{0%{transform:translateY(0) scale(1) rotate(0)}35%{transform:translateY(-7px) scale(1.05) rotate(-3deg)}70%{transform:translateY(1px) scale(.99) rotate(2deg)}100%{transform:translateY(0) scale(1) rotate(0)}}
+@keyframes hawk-pop{from{opacity:0;transform:scale(.6)}to{opacity:1;transform:scale(1)}}
+
+/* ---------- Responsive ---------- */
+@media (max-width:960px){
+  .scene-grid{grid-template-columns:minmax(0,1fr)}
+  .scene-col{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:880px){
+  .carpool-grid{grid-template-columns:minmax(0,1fr)}
+  .split{grid-template-columns:minmax(0,1fr)}
+  .slip{margin-top:0}
+}
+@media (max-width:800px){
+  .hawk-jobs{height:62px;min-height:62px}
+}
+@media (max-width:840px){
+  .nav-links{display:none}
+  .nav-in{height:66px}
+  .nav .btn--sm{min-height:44px;padding:0 18px}
+  .sec-head,.flow-head{grid-template-columns:minmax(0,1fr);align-items:start}
+  .sec-head > p,.flow-head > p{justify-self:start;max-width:46ch}
+  .steps{grid-template-columns:minmax(0,1fr);gap:0}
+  .step{padding:24px 0 0}
+  .step:first-child{padding-top:0}
+  .step + .step{border-left:0;border-top:2px dashed color-mix(in srgb,var(--chalk) 32%,transparent)}
+  .step p:last-child{max-width:46ch}
+  .cta-band{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:760px){
+  .price-board{grid-template-columns:minmax(0,1fr)}
+  .plan + .plan{border-left:0;border-top:2px dashed var(--border-strong)}
+}
+@media (max-width:600px){
+  .wrap{padding:0 20px}
+  .hero{padding:24px 0 44px}
+  .hero h1{margin-bottom:12px}
+  .lead{margin-bottom:18px}
+  .hero-note{margin-top:14px}
+  .hero-cta .btn{flex:1 1 100%}
+  .playmat{--pm-pad:14px;margin-top:22px;padding:var(--pm-pad)}
+  .playmat .card.cheer{border-radius:calc(var(--r-m) - var(--pm-pad))}
+  .card{padding:18px 16px}
+  .sched{--sched-pad:18px;padding:var(--sched-pad)}
+  .sched-top{flex-direction:column;gap:8px}
+  .snack-head{padding:14px 16px}
+  .snack-body{padding:6px 16px 16px}
+  .slot{padding:12px 8px;margin:0 -8px;gap:8px}
+  .cheer{--cheer-pad:16px;padding:var(--cheer-pad)}
+  .flow{padding:52px 0 56px}
+  .split-sec{padding:56px 0}
+  .carpool-sec{padding:52px 0 56px}
+  .pricing{padding:56px 0 16px}
+  .board,.slip,.carp-live{padding:20px 16px}
+  .slip{padding-top:26px}
+  .slip::before{left:22px}
+  .slip-item.is-you{margin-left:-8px;margin-right:-8px;padding:12px 8px}
+  .hawk{grid-template-columns:auto minmax(0,1fr);gap:8px 12px;padding:10px 12px}
+  .hawk-box{width:76px;height:76px}
+  .hawk-fig{width:68px;height:68px}
+  .hawk-status{font-size:var(--f-base);line-height:1.25;min-height:3.75em}
+  .hawk-jobs{gap:5px;margin-top:6px;height:57px;min-height:57px}
+  .hawk-job,.hawk-empty{min-height:26px;padding:0 9px}
+  .hawk-count{grid-column:2;justify-self:start}
+  .board-head,.slip-top,.carp-head{flex-wrap:wrap}
+  .board-head .team-pill,.slip-top .team-pill{order:3}
+  .seat{padding:10px;gap:10px;min-height:84px}
+  .snack-status{min-height:76px}
+  .carp-status{min-height:62px}
+  .carp-foot{flex-direction:column;align-items:flex-start}
+  .seat-action{padding:0 9px}
+  .plan{padding:24px 20px}
+  .price-cta-left .btn{flex:1 1 auto}
+  .cta-band{padding:26px 20px;margin-top:36px}
+  .start-row .btn{flex:1 1 100%}
+  .foot{margin-top:56px}
+}
+@media (max-width:380px){
+  .hawk-status{min-height:5em}
+  .sched{--sched-pad:14px;padding:16px var(--sched-pad)}
+  .timeline li{grid-template-columns:58px minmax(0,1fr);gap:10px}
+  .slot{grid-template-columns:minmax(0,1fr)}
+  .slot .claim,.slot .done-tag{justify-self:start}
+  .roster-line{min-width:0}
+}
+@media (max-width:420px){
+  .hawk-jobs{height:88px;min-height:88px}
+}
+@media (max-width:340px){
+  .hawk-jobs{height:119px;min-height:119px}
+}
+@media (prefers-reduced-motion: reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+  .hero-copy > *,.playmat{opacity:1;transform:none}
+  .btn:active,.claim:active,.seat--open:active{transform:none}
+  .is-you .stamp{transform:rotate(-7deg);opacity:1}
+  .hawk-fig,.hawk-rays{animation:none!important;transform:none}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to main content</a>
+
+<svg aria-hidden="true" focusable="false" style="position:absolute;width:0;height:0;overflow:hidden">
+  <symbol id="pf-noor" viewBox="0 0 40 40">
+    <rect width="40" height="40" fill="var(--accent-subtle)"/>
+    <path d="M10 22c0-8 4-14 10-14s10 6 10 14v6H10z" fill="var(--hair-1)"/>
+    <path d="M4 40c1-8 7-11.5 16-11.5s15 3.5 16 11.5z" fill="var(--main)"/>
+    <path d="M16.5 23h7v7h-7z" fill="var(--skin-2)"/>
+    <ellipse cx="20" cy="17" rx="7.6" ry="8.6" fill="var(--skin-2)"/>
+    <path d="M12.4 16c.8-5 3.7-8.6 7.6-8.6s6.8 3.6 7.6 8.6c-2-2.6-4.5-3.8-7.6-3.8s-5.6 1.2-7.6 3.8z" fill="var(--hair-1)"/>
+    <circle cx="17" cy="18" r="1.1" fill="var(--ink)"/><circle cx="23" cy="18" r="1.1" fill="var(--ink)"/>
+    <path d="M17.8 21.8c1.3 1.2 3.1 1.2 4.4 0" fill="none" stroke="var(--ink)" stroke-width="1.3" stroke-linecap="round"/>
+  </symbol>
+  <symbol id="pf-maya" viewBox="0 0 40 40">
+    <rect width="40" height="40" fill="var(--main-subtle)"/>
+    <path d="M10.5 21c0-8 4-13 9.5-13s9.5 5 9.5 13v5h-3.2v-6c-2.8 1.4-9.8 1.4-12.6 0v6h-3.2z" fill="var(--hair-3)"/>
+    <path d="M4 40c1-8 7-11.5 16-11.5s15 3.5 16 11.5z" fill="var(--accent)"/>
+    <path d="M16.5 23h7v7h-7z" fill="var(--skin-1)"/>
+    <ellipse cx="20" cy="17" rx="7.6" ry="8.6" fill="var(--skin-1)"/>
+    <path d="M12.6 15.6c1-5 3.8-8.2 7.4-8.2 4.2 0 6.8 3.4 7.4 8.2-2.4-2.8-5-2.2-8.2-4-2.2 1.8-4.4 2.6-6.6 4z" fill="var(--hair-3)"/>
+    <circle cx="17" cy="18" r="1.1" fill="var(--ink)"/><circle cx="23" cy="18" r="1.1" fill="var(--ink)"/>
+    <path d="M17.8 21.8c1.3 1.2 3.1 1.2 4.4 0" fill="none" stroke="var(--ink)" stroke-width="1.3" stroke-linecap="round"/>
+  </symbol>
+  <symbol id="pf-theo" viewBox="0 0 40 40">
+    <rect width="40" height="40" fill="var(--tone-light)"/>
+    <path d="M4 40c1-8 7-11.5 16-11.5s15 3.5 16 11.5z" fill="var(--tone-dark)"/>
+    <path d="M16.5 23h7v7h-7z" fill="var(--skin-3)"/>
+    <ellipse cx="20" cy="17" rx="7.6" ry="8.6" fill="var(--skin-3)"/>
+    <g fill="var(--hair-1)"><circle cx="13.6" cy="11" r="3.4"/><circle cx="20" cy="8.6" r="4.2"/><circle cx="26.4" cy="11" r="3.4"/><circle cx="12" cy="15.4" r="2.4"/><circle cx="28" cy="15.4" r="2.4"/></g>
+    <circle cx="17" cy="18.4" r="1.1" fill="var(--chalk)"/><circle cx="23" cy="18.4" r="1.1" fill="var(--chalk)"/>
+    <path d="M17.8 22c1.3 1.2 3.1 1.2 4.4 0" fill="none" stroke="var(--chalk)" stroke-width="1.3" stroke-linecap="round"/>
+  </symbol>
+  <symbol id="pf-remy" viewBox="0 0 40 40">
+    <rect width="40" height="40" fill="var(--accent-subtle)"/>
+    <path d="M4 40c1-8 7-11.5 16-11.5s15 3.5 16 11.5z" fill="var(--success)"/>
+    <path d="M16.5 23h7v7h-7z" fill="var(--skin-4)"/>
+    <ellipse cx="20" cy="17" rx="7.6" ry="8.6" fill="var(--skin-4)"/>
+    <path d="M11.6 18c-.4-7 3.2-11.5 8.4-11.5 5.4 0 8.8 4.5 8.4 11.5-2-1.2-3.2-2.4-3.6-4.6-2.8 1.8-7.6 1.8-10.2 0-.4 2.2-1.6 3.4-3 4.6z" fill="var(--hair-1)"/>
+    <circle cx="17" cy="18" r="1.1" fill="var(--ink)"/><circle cx="23" cy="18" r="1.1" fill="var(--ink)"/>
+    <path d="M17.8 21.8c1.3 1.2 3.1 1.2 4.4 0" fill="none" stroke="var(--ink)" stroke-width="1.3" stroke-linecap="round"/>
+  </symbol>
+  <symbol id="pf-ana" viewBox="0 0 40 40">
+    <rect width="40" height="40" fill="var(--main-subtle)"/>
+    <path d="M9 21c0-9 4.4-15 11-15s11 6 11 15v11h-4.2V19c-3 1.2-8.6 1.2-11.6 0v13H9z" fill="var(--hair-2)"/>
+    <path d="M4 40c1-8 7-11.5 16-11.5s15 3.5 16 11.5z" fill="var(--tone-dark)"/>
+    <path d="M16.5 23h7v7h-7z" fill="var(--skin-2)"/>
+    <ellipse cx="20" cy="17" rx="7.6" ry="8.6" fill="var(--skin-2)"/>
+    <path d="M12.6 15.6c.8-4.8 3.8-8.2 7.4-8.2s6.6 3.4 7.4 8.2c-2-2.6-4.4-3.4-7.4-3.4s-5.4.8-7.4 3.4z" fill="var(--hair-2)"/>
+    <circle cx="17" cy="18" r="1.1" fill="var(--ink)"/><circle cx="23" cy="18" r="1.1" fill="var(--ink)"/>
+    <path d="M17.8 21.8c1.3 1.2 3.1 1.2 4.4 0" fill="none" stroke="var(--ink)" stroke-width="1.3" stroke-linecap="round"/>
+  </symbol>
+  <symbol id="pf-sam" viewBox="0 0 40 40">
+    <rect width="40" height="40" fill="var(--tone-light)"/>
+    <path d="M4 40c1-8 7-11.5 16-11.5s15 3.5 16 11.5z" fill="var(--accent)"/>
+    <path d="M16.5 23h7v7h-7z" fill="var(--skin-4)"/>
+    <ellipse cx="20" cy="17" rx="7.6" ry="8.6" fill="var(--skin-4)"/>
+    <path d="M12 16c0-6 3.6-10 8-10s8 4 8 10c-1.8-2.2-4.4-3.4-8-3.4s-6.2 1.2-8 3.4z" fill="var(--hair-4)"/>
+    <g fill="none" stroke="var(--ink)" stroke-width="1.2"><circle cx="17" cy="18" r="2.7"/><circle cx="23" cy="18" r="2.7"/><path d="M19.7 18h.6" stroke-linecap="round"/></g>
+    <circle cx="17" cy="18" r="1" fill="var(--ink)"/><circle cx="23" cy="18" r="1" fill="var(--ink)"/>
+    <path d="M17.8 22.4c1.3 1.2 3.1 1.2 4.4 0" fill="none" stroke="var(--ink)" stroke-width="1.3" stroke-linecap="round"/>
+  </symbol>
+  <symbol id="pf-priya" viewBox="0 0 40 40">
+    <rect width="40" height="40" fill="var(--main-subtle)"/>
+    <circle cx="20" cy="6.8" r="3.4" fill="var(--hair-1)"/>
+    <path d="M10.5 21c0-8 4-13.5 9.5-13.5s9.5 5.5 9.5 13.5v5h-3.2v-6c-2.8 1.4-9.8 1.4-12.6 0v6h-3.2z" fill="var(--hair-1)"/>
+    <path d="M4 40c1-8 7-11.5 16-11.5s15 3.5 16 11.5z" fill="var(--accent)"/>
+    <path d="M16.5 23h7v7h-7z" fill="var(--skin-2)"/>
+    <ellipse cx="20" cy="17" rx="7.6" ry="8.6" fill="var(--skin-2)"/>
+    <path d="M12.6 15.6c.8-4.8 3.8-8.2 7.4-8.2s6.6 3.4 7.4 8.2c-2-2.6-4.4-3.4-7.4-3.4s-5.4.8-7.4 3.4z" fill="var(--hair-1)"/>
+    <circle cx="17" cy="18" r="1.1" fill="var(--ink)"/><circle cx="23" cy="18" r="1.1" fill="var(--ink)"/>
+    <path d="M17.8 21.8c1.3 1.2 3.1 1.2 4.4 0" fill="none" stroke="var(--ink)" stroke-width="1.3" stroke-linecap="round"/>
+  </symbol>
+  <symbol id="pf-dev" viewBox="0 0 40 40">
+    <rect width="40" height="40" fill="var(--accent-subtle)"/>
+    <path d="M4 40c1-8 7-11.5 16-11.5s15 3.5 16 11.5z" fill="var(--main)"/>
+    <path d="M16.5 23h7v7h-7z" fill="var(--skin-3)"/>
+    <ellipse cx="20" cy="17" rx="7.6" ry="8.6" fill="var(--skin-3)"/>
+    <path d="M12.2 15.6c.4-5.6 3.4-9.6 7.8-9.6s7.4 4 7.8 9.6c-2-1.6-4.6-2.6-7.8-2.6s-5.8 1-7.8 2.6z" fill="var(--hair-1)"/>
+    <circle cx="17" cy="18" r="1.1" fill="var(--chalk)"/><circle cx="23" cy="18" r="1.1" fill="var(--chalk)"/>
+    <path d="M17.8 21.8c1.3 1.2 3.1 1.2 4.4 0" fill="none" stroke="var(--chalk)" stroke-width="1.3" stroke-linecap="round"/>
+  </symbol>
+</svg>
+
+<header class="nav">
+  <div class="wrap nav-in">
+    <a class="brand" href="#top" aria-label="Huddle home">
+      <svg class="brand-mark" viewBox="0 0 36 36" aria-hidden="true">
+        <rect class="mark-bg" x="1.5" y="1.5" width="33" height="33" rx="11"/>
+        <path class="mark-stroke" d="M12 9.5v17M24 9.5v17M12 18h12"/>
+      </svg>
+      Huddle
+    </a>
+    <nav class="nav-links" aria-label="Sections">
+      <a href="#how">How it works</a>
+      <a href="#split">Coach and parent</a>
+      <a href="#carpool">Carpool</a>
+      <a href="#pricing">Pricing</a>
+    </nav>
+    <div class="nav-actions">
+      <a class="btn btn--main btn--sm" href="#start">Start a team</a>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero" id="weekend" aria-labelledby="hero-title">
+    <div class="wrap">
+      <div class="hero-copy">
+        <h1 id="hero-title"><span class="h1-line">Saturday morning,</span> <span class="h1-line">sorted.</span></h1>
+        <p class="lead">Rosters, snacks and carpool in one shared plan, so coaches watch the game instead of chasing the group chat.</p>
+        <div class="hero-cta">
+          <a class="btn btn--main" href="#start">Start a team</a>
+          <a class="btn btn--quiet" href="#weekend-plan">See a sample weekend</a>
+        </div>
+        <p class="hero-note">
+          <span><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 6.8"/></svg>Free for one team</span>
+          <span><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 6.8"/></svg>Parents join with one link</span>
+        </p>
+      </div>
+
+      <div class="playmat" id="weekend-plan" aria-label="Sample weekend plan for Hawks U10">
+        <article class="hawk" id="hawkPanel" data-mood="worried" aria-labelledby="hawk-title">
+          <div class="hawk-box">
+            <svg class="hawk-fig" viewBox="0 0 96 96" aria-hidden="true">
+              <g class="hawk-rays" stroke="var(--accent)" stroke-width="3" stroke-linecap="round" fill="none">
+                <path d="M10 28l7 5M86 28l-7 5M6 48h8M90 48h-8"/>
+              </g>
+              <path d="M20 96c1-15 11-23 28-23s27 8 28 23z" fill="var(--accent)" stroke="var(--ink)" stroke-width="2.6" stroke-linejoin="round"/>
+              <path d="M41 74l7 9 7-9" fill="none" stroke="var(--chalk)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+              <g class="hawk-wings">
+                <path d="M23 78C11 70 6 56 9 42c9 3 15 12 17 24z" fill="var(--main)" stroke="var(--ink)" stroke-width="2.6" stroke-linejoin="round"/>
+                <path d="M73 78c12-8 17-22 14-36-9 3-15 12-17 24z" fill="var(--main)" stroke="var(--ink)" stroke-width="2.6" stroke-linejoin="round"/>
+              </g>
+              <path d="M23 40c0-15 10-26 25-26s25 11 25 26c0 15-10 25-25 25S23 55 23 40z" fill="var(--main)" stroke="var(--ink)" stroke-width="2.6"/>
+              <path d="M38 17l5-9 5 9M51 16l6-8 4 10" fill="var(--main)" stroke="var(--ink)" stroke-width="2.4" stroke-linejoin="round"/>
+              <ellipse cx="48" cy="44" rx="18.5" ry="21" fill="var(--tone-light)" stroke="var(--ink)" stroke-width="2.2"/>
+              <g class="hawk-face hawk-face--worried">
+                <path d="M33 39l7-3M63 39l-7-3" fill="none" stroke="var(--ink)" stroke-width="2.4" stroke-linecap="round"/>
+                <circle cx="40" cy="44" r="3.2" fill="var(--ink)"/><circle cx="56" cy="44" r="3.2" fill="var(--ink)"/>
+                <circle cx="41" cy="43" r="1" fill="var(--chalk)"/><circle cx="57" cy="43" r="1" fill="var(--chalk)"/>
+                <path d="M44 62c2-1.6 3 1.6 4 0s2 1.6 4 0" fill="none" stroke="var(--ink)" stroke-width="2" stroke-linecap="round"/>
+              </g>
+              <g class="hawk-face hawk-face--happy">
+                <path d="M34 36l6 1M62 36l-6 1" fill="none" stroke="var(--ink)" stroke-width="2.2" stroke-linecap="round"/>
+                <circle cx="40" cy="44" r="3.2" fill="var(--ink)"/><circle cx="56" cy="44" r="3.2" fill="var(--ink)"/>
+                <circle cx="41" cy="43" r="1" fill="var(--chalk)"/><circle cx="57" cy="43" r="1" fill="var(--chalk)"/>
+                <path d="M43 61c3 3 7 3 10 0" fill="none" stroke="var(--ink)" stroke-width="2.2" stroke-linecap="round"/>
+              </g>
+              <g class="hawk-face hawk-face--win">
+                <path d="M34 43c2.5-3.5 6.5-3.5 9 0M53 43c2.5-3.5 6.5-3.5 9 0" fill="none" stroke="var(--ink)" stroke-width="2.4" stroke-linecap="round"/>
+                <circle cx="31" cy="51" r="3.4" fill="var(--main-hover)"/><circle cx="65" cy="51" r="3.4" fill="var(--main-hover)"/>
+                <path d="M43 60c2.5 4.5 7.5 4.5 10 0z" fill="var(--tone-dark)" stroke="var(--ink)" stroke-width="1.8" stroke-linejoin="round"/>
+              </g>
+              <path d="M42 48h12l-6 12z" fill="var(--beak)" stroke="var(--ink)" stroke-width="2.2" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          <div class="hawk-body">
+            <p class="hawk-label" id="hawk-title">Hawk's huddle check</p>
+            <p class="hawk-status" id="hawkStatus">Four jobs still open. Claim one below and I'll tell the sideline.</p>
+            <ul class="hawk-jobs" id="hawkJobs" aria-label="Jobs still open">
+              <li class="hawk-job">Banana halves</li>
+              <li class="hawk-job">Water jug</li>
+              <li class="hawk-job">Seat 3</li>
+              <li class="hawk-job">Seat 4</li>
+            </ul>
+          </div>
+          <span class="hawk-count"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 6.8"/></svg><span id="hawkCountText">4 open</span></span>
+        </article>
+        <div class="scene-grid">
+          <article class="card sched" aria-labelledby="sched-title">
+            <div class="sched-top">
+              <div>
+                <p class="team-tag">Hawks U10</p>
+                <h3 class="sched-date" id="sched-title">Saturday 19 December</h3>
+              </div>
+              <span class="day-chip">Game day</span>
+            </div>
+            <ul class="timeline">
+              <li>
+                <span class="time-pill">8:35</span>
+                <div class="tl-what"><strong>Carpool leaves Maple &amp; 3rd</strong><span>Dev driving, two seats still open</span></div>
+              </li>
+              <li>
+                <span class="time-pill">9:00</span>
+                <div class="tl-what"><strong>Kick-off vs Falcons</strong><span>Wheeler Park, pitch 3, bring both kits</span></div>
+              </li>
+              <li>
+                <span class="time-pill">10:15</span>
+                <div class="tl-what"><strong>Snack table at the bench</strong><span>Oranges covered, bananas and water open</span></div>
+              </li>
+              <li>
+                <span class="time-pill">10:45</span>
+                <div class="tl-what"><strong>Cheer crew photo</strong><span>Sideline parents, one quick shot before the walk back</span></div>
+              </li>
+            </ul>
+            <div class="sched-foot">
+              <div class="avatars" aria-hidden="true">
+                <span class="av"><svg class="pt" viewBox="0 0 40 40"><use href="#pf-noor"/></svg></span><span class="av"><svg class="pt" viewBox="0 0 40 40"><use href="#pf-maya"/></svg></span><span class="av"><svg class="pt" viewBox="0 0 40 40"><use href="#pf-theo"/></svg></span><span class="av"><svg class="pt" viewBox="0 0 40 40"><use href="#pf-remy"/></svg></span><span class="av"><svg class="pt" viewBox="0 0 40 40"><use href="#pf-ana"/></svg></span><span class="av av--more">+5</span>
+              </div>
+              <p class="roster-line"><strong>10 of 11 confirmed</strong><span>Remy hasn't replied yet</span></p>
+            </div>
+          </article>
+
+          <div class="scene-col">
+            <article class="card snack" id="snackCard" aria-labelledby="snack-title">
+              <div class="snack-head">
+                <h3 id="snack-title">Snack table</h3>
+                <span class="snack-count" id="snackCount">1 of 3 covered</span>
+              </div>
+              <div class="snack-progress" aria-hidden="true"><span id="snackBar"></span></div>
+              <div class="snack-body">
+                <ul class="slots">
+                  <li class="slot is-covered">
+                    <div class="slot-what">
+                      <div class="slot-line"><strong>Orange slices</strong></div>
+                      <span class="slot-sub">Priya N. brings a cooler</span>
+                    </div>
+                    <span class="done-tag"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 6.8"/></svg>Covered</span>
+                  </li>
+                  <li class="slot" data-snack>
+                    <div class="slot-what">
+                      <div class="slot-line"><strong>Banana halves</strong><span class="stamp" aria-hidden="true">yours</span></div>
+                      <span class="slot-sub">For 11 players, peeled at half-time</span>
+                    </div>
+                    <button class="claim" type="button" aria-pressed="false" data-claim="banana halves" data-hawk="banana">
+                      <svg class="ic claim-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 6.8"/></svg><span class="claim-label">I'll bring it</span>
+                    </button>
+                  </li>
+                  <li class="slot" data-snack>
+                    <div class="slot-what">
+                      <div class="slot-line"><strong>Water jug</strong><span class="stamp" aria-hidden="true">yours</span></div>
+                      <span class="slot-sub">Two litres plus cups, filled at home</span>
+                    </div>
+                    <button class="claim" type="button" aria-pressed="false" data-claim="the water jug" data-hawk="water">
+                      <svg class="ic claim-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 6.8"/></svg><span class="claim-label">I'll bring it</span>
+                    </button>
+                  </li>
+                </ul>
+                <p class="snack-status" id="snackStatus" aria-live="polite">Priya has oranges covered. Two slots are still open.</p>
+              </div>
+            </article>
+
+            <article class="card cheer" aria-labelledby="cheer-title">
+              <div class="mini-top">
+                <h3 id="cheer-title">Cheer crew</h3>
+                <span class="mini-chip">5 parents going</span>
+              </div>
+              <p class="mini-meta">Meet at the east sideline, 9:05. The chant card and cowbell are covered.</p>
+              <div class="mini-dots" aria-hidden="true">
+                <span class="mini-dot"><svg class="pt" viewBox="0 0 40 40"><use href="#pf-priya"/></svg></span><span class="mini-dot"><svg class="pt" viewBox="0 0 40 40"><use href="#pf-maya"/></svg></span><span class="mini-dot"><svg class="pt" viewBox="0 0 40 40"><use href="#pf-ana"/></svg></span><span class="mini-dot is-open">+2</span>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="flow" id="how" aria-labelledby="how-title">
+    <div class="wrap">
+      <div class="flow-head">
+        <div>
+          <p class="flow-kicker">How a weekend runs</p>
+          <h2 id="how-title">From Friday plan to Sunday hand-off.</h2>
+        </div>
+        <p>Every weekend follows the same short loop, so nobody has to ask what happens next in the group chat.</p>
+      </div>
+      <ol class="steps">
+        <li class="step">
+          <span class="step-num" aria-hidden="true">1</span>
+          <p class="step-when">By Friday, 8 pm</p>
+          <h3>Post the weekend plan</h3>
+          <p>Pick the roster, set the meet-up time and open the snack table and car seats. One link goes straight to the group chat.</p>
+        </li>
+        <li class="step">
+          <span class="step-num" aria-hidden="true">2</span>
+          <p class="step-when">Saturday morning</p>
+          <h3>Parents claim a job</h3>
+          <p>Tap for a snack or a car seat. Hawk marks what is still open, so every driver and sideline parent sees the plan update.</p>
+        </li>
+        <li class="step">
+          <span class="step-num" aria-hidden="true">3</span>
+          <p class="step-when">After the final whistle</p>
+          <h3>Close the loop</h3>
+          <p>Mark who played and who cheered, and note what is left for next week. The roster rolls forward with one tap.</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="split-sec" id="split" aria-labelledby="split-title">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <p class="sec-kicker"><span class="dot" aria-hidden="true"></span>Coach view and parent view</p>
+          <h2 id="split-title">One Saturday, two useful views.</h2>
+        </div>
+        <p>Coaches see the whole weekend at a glance. Parents see only the rides, snacks and times that involve their player.</p>
+      </div>
+      <div class="split">
+        <article class="card board" aria-labelledby="board-title">
+          <div class="board-head">
+            <div class="who">
+              <span class="avatar" aria-hidden="true"><svg class="pt" viewBox="0 0 40 40"><use href="#pf-sam"/></svg></span>
+              <div class="who-name"><strong id="board-title">Coach Sam's board</strong><span>Hawks U10, Saturday 19 December</span></div>
+            </div>
+            <span class="team-pill">Coach view</span>
+          </div>
+          <dl class="ledger">
+            <div class="ledger-row"><dt>Roster <span>Remy hasn't replied yet</span></dt><dd>10 of 11 in</dd></div>
+            <div class="ledger-row"><dt>Line-up <span>First half against Falcons</span></dt><dd>4-3-1</dd></div>
+            <div class="ledger-row"><dt>Cheer crew <span>Parents on the east sideline</span></dt><dd>5 going</dd></div>
+            <div class="ledger-row"><dt>Kit bag <span>First aid, balls, bibs</span></dt><dd>Coach Sam</dd></div>
+          </dl>
+          <p class="board-note">Sam can edit any row. Parents never see the line-up until it is posted.</p>
+        </article>
+
+        <article class="card slip" aria-labelledby="slip-title">
+          <div class="slip-top">
+            <div class="who">
+              <span class="avatar" aria-hidden="true"><svg class="pt" viewBox="0 0 40 40"><use href="#pf-priya"/></svg></span>
+              <div class="who-name"><strong id="slip-title">Noor's Saturday</strong><span>Priya, Noor's mom</span></div>
+            </div>
+            <span class="team-pill team-pill--accent">Parent view</span>
+          </div>
+          <ul class="slip-list">
+            <li class="slip-item"><span class="t">8:35</span><div><strong>Ride with Dev</strong><span class="slip-sub">Maple &amp; 3rd, front seat</span></div></li>
+            <li class="slip-item"><span class="t">9:00</span><div><strong>Kick-off vs Falcons</strong><span class="slip-sub">Wheeler Park, pitch 3</span></div></li>
+            <li class="slip-item is-you"><span class="t">10:15</span><div><strong>You bring orange slices</strong><span class="slip-sub">Cooler is already in the car</span></div></li>
+          </ul>
+          <p class="slip-note">A reminder text goes out Friday at 4. Swapping a job takes one tap and updates the whole list.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="carpool-sec" id="carpool" aria-labelledby="carpool-title">
+    <div class="wrap">
+      <div class="carpool-grid">
+        <div class="carpool-copy">
+          <p class="carpool-kicker"><span class="dot" aria-hidden="true"></span>Carpool demo</p>
+          <h2 id="carpool-title">Four seats, zero group chat.</h2>
+          <p class="carpool-lead">Open the seats in your car once, and parents take what they need. The roster updates for every driver without a single "who's bringing who?" message.</p>
+          <ul class="carpool-points">
+            <li><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 6.8"/></svg><span>One tap holds a seat, so drivers know how many players to expect.</span></li>
+            <li><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 6.8"/></svg><span>Pickup details sit next to the roster, not buried in a separate thread.</span></li>
+            <li><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 6.8"/></svg><span>Need to swap? Release the seat and the next parent can take it.</span></li>
+          </ul>
+        </div>
+
+        <article class="card carp-live" aria-labelledby="carp-live-title">
+          <div class="carp-head">
+            <div>
+              <p class="mini-label">Carpool, Saturday 19 December</p>
+              <h3 id="carp-live-title">Dev's car, leaves 8:35</h3>
+            </div>
+            <span class="seat-count" id="seatCount">2 seats open</span>
+          </div>
+          <p class="carp-pickup">Pickup is at Maple &amp; 3rd, with a 15-minute buffer before warm-up.</p>
+          <div class="seat-list" role="group" aria-label="Seats in Dev's car">
+            <div class="seat seat--taken">
+              <span class="seat-face" aria-hidden="true"><svg class="pt" viewBox="0 0 40 40"><use href="#pf-dev"/></svg></span>
+              <span class="seat-what"><strong>Dev</strong><span class="seat-sub">Driver, front left</span></span>
+              <span class="seat-state"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 6.8"/></svg>Driving</span>
+            </div>
+            <div class="seat seat--taken">
+              <span class="seat-face" aria-hidden="true"><svg class="pt" viewBox="0 0 40 40"><use href="#pf-noor"/></svg></span>
+              <span class="seat-what"><strong>Noor H.</strong><span class="seat-sub">Front seat, confirmed</span></span>
+              <span class="seat-state"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 6.8"/></svg>Riding</span>
+            </div>
+            <button class="seat seat--open" type="button" aria-pressed="false" data-label="seat 3" data-hawk="seat3">
+              <span class="seat-no" aria-hidden="true">3</span>
+              <span class="seat-what"><span class="seat-name"><strong>Seat 3</strong><span class="stamp" aria-hidden="true">yours</span></span><span class="seat-sub">Back seat, open for pickup</span></span>
+              <span class="seat-action"><svg class="ic seat-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 6.8"/></svg><span class="seat-action-label">Take seat</span></span>
+            </button>
+            <button class="seat seat--open" type="button" aria-pressed="false" data-label="seat 4" data-hawk="seat4">
+              <span class="seat-no" aria-hidden="true">4</span>
+              <span class="seat-what"><span class="seat-name"><strong>Seat 4</strong><span class="stamp" aria-hidden="true">yours</span></span><span class="seat-sub">Back seat, open for pickup</span></span>
+              <span class="seat-action"><svg class="ic seat-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 6.8"/></svg><span class="seat-action-label">Take seat</span></span>
+            </button>
+          </div>
+          <p class="carp-status" id="rideStatus" aria-live="polite">Two seats are open. Tap a seat and Dev gets the update.</p>
+          <div class="carp-foot">
+            <span>Riding: <strong id="riderList">Dev, Noor</strong></span>
+            <span>Pickup 8:35, Maple &amp; 3rd</span>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="pricing" id="pricing" aria-labelledby="pricing-title">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <p class="sec-kicker"><span class="dot" aria-hidden="true"></span>Simple pricing</p>
+          <h2 id="pricing-title">Free for your first team.</h2>
+        </div>
+        <p>No card to start, and no fees for parents. Clubs running several age groups pay once for the whole season.</p>
+      </div>
+
+      <div class="price-board">
+        <div class="plan">
+          <div class="plan-top"><h3>One team</h3><span class="plan-tag plan-tag--quiet">Always free</span></div>
+          <p class="price"><strong>$0</strong><span>for one team, every season</span></p>
+          <p class="plan-desc">Everything a volunteer coach needs to get through Saturday without a spreadsheet.</p>
+          <ul>
+            <li><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 6.8"/></svg>Roster and weekend plan</li>
+            <li><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 6.8"/></svg>Snack table and carpool claims</li>
+            <li><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 6.8"/></svg>Cheer crew signup</li>
+            <li><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 6.8"/></svg>Friday reminder text</li>
+          </ul>
+        </div>
+        <div class="plan">
+          <div class="plan-top"><h3>Whole club</h3><span class="plan-tag plan-tag--main">For clubs</span></div>
+          <p class="price"><strong>$45</strong><span>per season, all teams</span></p>
+          <p class="plan-desc">One pass covers every team in your club, from the U8s through to the U14s.</p>
+          <ul>
+            <li><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 6.8"/></svg>Everything in One team</li>
+            <li><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 6.8"/></svg>Every team and age group</li>
+            <li><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 6.8"/></svg>Season archive and coach hand-off</li>
+            <li><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 6.8"/></svg>One club contact list</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="price-cta">
+        <div class="price-cta-left">
+          <a class="btn btn--main" href="#start">Start a team</a>
+          <a class="btn btn--quiet" href="#how">See how a weekend runs</a>
+        </div>
+        <p>Free for one team. One link invites the whole sideline.</p>
+      </div>
+
+      <div class="cta-band" id="start" aria-labelledby="cta-title">
+        <div>
+          <h2 id="cta-title">Get Saturday out of the group chat.</h2>
+          <p class="cta-band-text">Post your first weekend plan in about four minutes.</p>
+        </div>
+        <div class="start-frame">
+          <form class="start-form" id="startForm" novalidate>
+            <label class="start-label" for="teamName">Team or club name</label>
+            <div class="start-row">
+              <input class="start-input" id="teamName" name="teamName" type="text" placeholder="Hawks U10" autocomplete="organization" aria-describedby="teamHelp startMsg">
+              <button class="btn btn--on-band" type="submit">Start a team</button>
+            </div>
+            <p class="start-help" id="teamHelp">This name appears on the invite link parents open. You can rename it later.</p>
+            <p class="start-msg" id="startMsg" role="status">Free for one team. One link invites the whole sideline.</p>
+          </form>
+          <div class="start-done" id="startDone" tabindex="-1" hidden>
+            <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 6.8"/></svg>
+            <p><strong id="doneName">Hawks U10</strong> is ready to plan. Hawk has the first weekend sheet, and in the live app the setup link would land in your inbox now.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-in">
+    <a class="foot-brand" href="#top" aria-label="Huddle home">
+      <svg class="brand-mark" viewBox="0 0 36 36" aria-hidden="true">
+        <rect class="mark-bg" x="1.5" y="1.5" width="33" height="33" rx="11"/>
+        <path class="mark-stroke" d="M12 9.5v17M24 9.5v17M12 18h12"/>
+      </svg>
+      Huddle
+    </a>
+    <nav class="foot-links" aria-label="Footer">
+      <a href="#how">How it works</a>
+      <a href="#split">Coach and parent</a>
+      <a href="#carpool">Carpool</a>
+      <a href="#pricing">Pricing</a>
+    </nav>
+    <p class="foot-note">Huddle is an illustrative demo. Teams, schedules and prices are made up.</p>
+  </div>
+</footer>
+
+<script>
+(function () {
+  "use strict";
+
+  /* Hawk: the huddle check. Its face, line and open-jobs list track every claim. */
+  var hawkPanel = document.getElementById("hawkPanel");
+  var hawkStatus = document.getElementById("hawkStatus");
+  var hawkJobs = document.getElementById("hawkJobs");
+  var hawkCountText = document.getElementById("hawkCountText");
+  var hawkJobsData = [
+    { id: "banana", label: "Banana halves" },
+    { id: "water", label: "Water jug" },
+    { id: "seat3", label: "Seat 3" },
+    { id: "seat4", label: "Seat 4" }
+  ];
+  var hawkLines = {
+    4: "Four jobs still open. Claim one below and I'll tell the sideline.",
+    3: "Three jobs still open. One is off my list.",
+    2: "Two jobs left. Almost a full sheet.",
+    1: "One job left. I can almost hear the whistle.",
+    0: "Every job covered. Saturday is sorted."
+  };
+
+  function updateHawk() {
+    if (!hawkPanel) return;
+    var open = hawkJobsData.filter(function (job) {
+      var el = document.querySelector('[data-hawk="' + job.id + '"]');
+      return el && el.getAttribute("aria-pressed") !== "true";
+    });
+    var count = open.length;
+    hawkPanel.dataset.mood = count >= 3 ? "worried" : count === 0 ? "win" : "happy";
+    hawkStatus.textContent = hawkLines[count];
+    hawkCountText.textContent = count === 0 ? "All covered" : count + " open";
+    hawkJobs.innerHTML = "";
+    if (count === 0) {
+      var all = document.createElement("li");
+      all.className = "hawk-empty";
+      all.textContent = "Nothing left to claim. Hawk is doing a lap of the pitch.";
+      hawkJobs.appendChild(all);
+      return;
+    }
+    open.forEach(function (job) {
+      var li = document.createElement("li");
+      li.className = "hawk-job";
+      li.textContent = job.label;
+      hawkJobs.appendChild(li);
+    });
+  }
+
+  /* Snack table claims: tap stamps the row and updates the count, bar and status. */
+  var snackRows = Array.prototype.slice.call(document.querySelectorAll("[data-snack]"));
+  var snackTotal = 3;
+  var snackBase = 1;
+  var snackCount = document.getElementById("snackCount");
+  var snackBar = document.getElementById("snackBar");
+  var snackStatus = document.getElementById("snackStatus");
+  var snackCard = document.getElementById("snackCard");
+
+  function claimedSnacks() {
+    return snackRows.filter(function (row) { return row.classList.contains("is-you"); });
+  }
+
+  function updateSnacks(message) {
+    var covered = snackBase + claimedSnacks().length;
+    snackCount.textContent = covered + " of " + snackTotal + " covered";
+    snackBar.style.transform = "scaleX(" + (covered / snackTotal) + ")";
+    snackCard.classList.toggle("is-done", covered === snackTotal);
+    if (message) snackStatus.textContent = message;
+    updateHawk();
+  }
+
+  snackRows.forEach(function (row) {
+    var btn = row.querySelector(".claim");
+    var label = btn.querySelector(".claim-label");
+    var name = btn.dataset.claim;
+    btn.addEventListener("click", function () {
+      var wasOn = btn.getAttribute("aria-pressed") === "true";
+      var next = !wasOn;
+      btn.setAttribute("aria-pressed", String(next));
+      label.textContent = next ? "You're on it" : "I'll bring it";
+      row.classList.toggle("is-you", next);
+      var message;
+      if (next) {
+        var coveredAfter = snackBase + claimedSnacks().length;
+        message = coveredAfter === snackTotal
+          ? "All three snacks covered. Friday reminders go to Priya and you."
+          : "Got it. You're bringing " + name + ". We'll remind you Friday at 4.";
+      } else {
+        message = name.charAt(0).toUpperCase() + name.slice(1) + " is open again. Tap a row to claim it.";
+      }
+      updateSnacks(message);
+    });
+  });
+  updateSnacks("");
+
+  /* Carpool seats: tap claims a seat, stamps it, and updates the seat count and rider list. */
+  var seatBtns = Array.prototype.slice.call(document.querySelectorAll(".seat--open"));
+  var seatCount = document.getElementById("seatCount");
+  var rideStatus = document.getElementById("rideStatus");
+  var riderList = document.getElementById("riderList");
+  var totalSeats = 4;
+  var baseTaken = 2;
+
+  function claimedSeats() {
+    return seatBtns.filter(function (b) { return b.getAttribute("aria-pressed") === "true"; });
+  }
+
+  function updateRide(message) {
+    var open = totalSeats - baseTaken - claimedSeats().length;
+    seatCount.textContent = open === 0 ? "Car full" : open + (open === 1 ? " seat open" : " seats open");
+    riderList.textContent = "Dev, Noor" + (claimedSeats().length ? ", you" : "");
+    if (message) rideStatus.textContent = message;
+    updateHawk();
+  }
+
+  seatBtns.forEach(function (btn) {
+    var actionLabel = btn.querySelector(".seat-action-label");
+    var label = btn.dataset.label;
+    btn.addEventListener("click", function () {
+      var wasOn = btn.getAttribute("aria-pressed") === "true";
+      var next = !wasOn;
+      btn.setAttribute("aria-pressed", String(next));
+      btn.classList.toggle("is-you", next);
+      actionLabel.textContent = next ? "Yours" : "Take seat";
+      var message;
+      if (next) {
+        var openAfter = totalSeats - baseTaken - claimedSeats().length;
+        message = openAfter === 0
+          ? "Car full. Dev has the list for the 8:35 pickup at Maple & 3rd."
+          : "You're in " + label + ". Dev sees you on the list, pickup 8:35 at Maple & 3rd.";
+      } else {
+        message = label.charAt(0).toUpperCase() + label.slice(1) + " is open again.";
+      }
+      updateRide(message);
+    });
+  });
+  updateRide("");
+
+  /* Start form: validates the team name and confirms in place. */
+  var startForm = document.getElementById("startForm");
+  var teamInput = document.getElementById("teamName");
+  var startMsg = document.getElementById("startMsg");
+  var startDone = document.getElementById("startDone");
+  var doneName = document.getElementById("doneName");
+  var defaultMsg = startMsg.textContent;
+
+  if (startForm) {
+    startForm.addEventListener("submit", function (event) {
+      event.preventDefault();
+      var name = teamInput.value.trim();
+      if (name.length < 2) {
+        teamInput.setAttribute("aria-invalid", "true");
+        startMsg.dataset.tone = "error";
+        startMsg.textContent = "Hawk needs a team name before the plan can go out.";
+        teamInput.focus();
+        return;
+      }
+      teamInput.removeAttribute("aria-invalid");
+      doneName.textContent = name;
+      startForm.hidden = true;
+      startDone.hidden = false;
+      startDone.focus();
+    });
+    teamInput.addEventListener("input", function () {
+      if (teamInput.getAttribute("aria-invalid") === "true" && teamInput.value.trim().length >= 2) {
+        teamInput.removeAttribute("aria-invalid");
+        startMsg.dataset.tone = "";
+        startMsg.textContent = defaultMsg;
+      }
+    });
+  }
+})();
+</script>
+</body>
+</html>

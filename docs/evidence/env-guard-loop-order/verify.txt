@@ -117,6 +117,13 @@ ok    principles: adapted source is named
 ok    principles: no runtime or stack token
 ok    principles: no skill named outside Related lines
 ok    principles: every Related clause carries a fallback
+ok    product-ui: name matches the directory
+ok    product-ui: description is 29 words
+ok    product-ui: body is 91 lines
+ok    product-ui: marked original
+ok    product-ui: no runtime or stack token
+ok    product-ui: no skill named outside Related lines
+ok    product-ui: every Related clause carries a fallback
 ok    prototype: name matches the directory
 ok    prototype: description is 24 words
 ok    prototype: body is 38 lines
@@ -140,7 +147,7 @@ ok    retro: no skill named outside Related lines
 ok    retro: every Related clause carries a fallback
 ok    router: name matches the directory
 ok    router: description is 29 words
-ok    router: body is 49 lines
+ok    router: body is 50 lines
 ok    router: marked original
 ok    router: no runtime or stack token
 ok    router: composes other skills by design
@@ -239,6 +246,7 @@ ok    README lists interrogate
 ok    README lists loop
 ok    README lists planning-and-task-breakdown
 ok    README lists principles
+ok    README lists product-ui
 ok    README lists prototype
 ok    README lists research
 ok    README lists retro
@@ -285,6 +293,55 @@ ok    reference is linked: create-verification-skill/references/check-feature-ma
 ok    reference is linked: agent-lab/references/selftest.py
 ok    reference is linked: agent-lab/references/loop.py
 ok    reference is linked: unslop/references/technical-writing.md
+ok    reference is linked: product-ui/references/brands.md
+ok    reference is linked: product-ui/references/build-guide.md
+ok    reference is linked: product-ui/references/design-system-loop.md
+ok    reference is linked: product-ui/references/styles.md
+ok    reference is linked: product-ui/references/feedback-loop.md
+ok    reference is linked: product-ui/references/details.md
+ok    reference is linked: product-ui/references/production.md
+ok    reference is linked: product-ui/references/devices.md
+ok    reference is linked: product-ui/references/extract-taste.md
+ok    reference is linked: product-ui/references/premium.md
+ok    reference is linked: product-ui/references/components.md
+ok    reference is linked: product-ui/references/landing-references.md
+ok    reference is linked: product-ui/references/ai-startups.md
+ok    reference is linked: product-ui/references/verification.md
+ok    reference is linked: product-ui/references/checklist.md
+ok    reference is linked: product-ui/references/multi-page.md
+ok    reference is linked: product-ui/references/style-variants.md
+ok    reference is linked: product-ui/references/surfaces.md
+ok    reference is linked: product-ui/references/mobile.md
+ok    reference is linked: product-ui/BUILD.md
+ok    reference is linked: product-ui/scripts/inspect_styles.py
+ok    reference is linked: product-ui/scripts/plan_check.py
+ok    reference is linked: product-ui/scripts/design_system.py
+ok    reference is linked: product-ui/scripts/check_docs.py
+ok    reference is linked: product-ui/scripts/palette.py
+ok    reference is linked: product-ui/scripts/check.mjs
+ok    reference is linked: product-ui/scripts/design_lint.py
+ok    reference is linked: product-ui/scripts/scaffold.py
+ok    reference is linked: product-ui/scripts/shot.py
+ok    reference is linked: product-ui/scripts/style_variants.py
+ok    reference is linked: product-ui/fixtures/flows/form-dialog.html
+ok    reference is linked: product-ui/fixtures/flows/lexi.json
+ok    reference is linked: product-ui/fixtures/flows/form-dialog.json
+ok    reference is linked: product-ui/assets/feedback.js
+ok    reference is linked: product-ui/assets/exemplars/style-luxury.html
+ok    reference is linked: product-ui/assets/exemplars/app-banking.html
+ok    reference is linked: product-ui/assets/exemplars/app-habit.html
+ok    reference is linked: product-ui/assets/exemplars/style-landing-bold.html
+ok    reference is linked: product-ui/assets/exemplars/style-glass-depth.html
+ok    reference is linked: product-ui/assets/exemplars/style-dense-instrument.html
+ok    reference is linked: product-ui/assets/exemplars/style-editorial.html
+ok    reference is linked: product-ui/assets/exemplars/style-techy-sharp.html
+ok    reference is linked: product-ui/assets/exemplars/style-consumer-soft.html
+ok    reference is linked: product-ui/assets/exemplars/style-quiet-mono.html
+ok    reference is linked: product-ui/assets/exemplars/style-playful.html
+ok    reference is linked: product-ui/assets/tokens.css
+ok    reference is linked: product-ui/assets/details.css
+ok    reference is linked: product-ui/assets/STYLE.template.md
+ok    reference is linked: product-ui/assets/tokens.json
 ok    reference is linked: tdd/references/mocking.md
 ok    reference is linked: tdd/references/tests.md
 ok    reference is linked: tdd/references/characterize.md
@@ -332,7 +389,25 @@ ok    kit: skills/agent-lab/references/selftest.py
 ok    self-test: a bare skill mention is caught
 ok    self-test: a Related clause without a fallback is caught
 
-333 passed, 0 failed
+390 passed, 0 failed
+ok    product-ui exists
+ok    product-ui names its upstream draft
+ok    product-ui records screenshot and contrast proof
+ok    product-ui carries a runtime checklist
+ok    product-ui checklist requires screenshots and accessibility
+ok    product-ui composes with browser verification
+ok    design_lint passes the calibration page
+ok    design_lint reports zero failures
+ok    design_lint rejects a page with no lang, h1 or alt
+ok    palette derives tokens
+ok    palette reports zero low-contrast pairs
+ok    check.mjs renders the page
+ok    render check passes 1440x900
+ok    render check passes 390x844
+ok    desktop 1440x900 PNG exists
+ok    mobile 390x844 PNG exists
+
+16 passed, 0 failed
 ok    planning names the design sketch
 ok    planning names the plan file
 ok    planning documents task dependency edges
@@ -541,7 +616,7 @@ ok    reflect applies nothing
 ok    ablation text appears on request
 
 24 passed, 0 failed
-install-test: 32 skills in 0s
+install-test: 33 skills in 0s
 install-test: ok
 ok    auto-route skill exists
 ok    the skill name matches its directory
@@ -568,12 +643,12 @@ ok    places Related before the numbered steps
 ok    Related line points to router with a fallback
 ok    skills-test passes with auto-route
 ok    README lists auto-route
-ok    README intro counts 32 SKILL.md skills
-ok    README counts 32 skills with 14 original
+ok    README intro counts 33 SKILL.md skills
+ok    README counts 33 skills with 15 original
 ok    NOTICE lists auto-route as original
-ok    AGENTS layout says 32 skills
-ok    TODO says thirty-two skills
-ok    TODO says fourteen original
+ok    AGENTS layout says 33 skills
+ok    TODO says thirty-three skills
+ok    TODO says fifteen original
 ok    rules/global.md is 20 lines (<=20)
 ok    rules/global.md says route first
 ok    rules/global.md names installed skills
@@ -1120,19 +1195,19 @@ t12-exemplar-followed	tdd	Add format_title to notes.py: strip the title and uppe
 t12-no-analogue	loop	There is no exemplar for a slug helper and that answer is already settled: none. Add slugify(title) to notes.py: lower-case the title, replace each run of non-alphanumeric characters with one dash, strip leading and trailing dashes, and raise ValueError on an empty title. Add one test and keep the existing tests green. Before the code, write docs/specs/no-analogue.log.md with the line `Exemplar: none, asked`, then the task, the check and its result.
 t12-review-deviation	code-review	Create the diff to review, then review it. First append duplicate_note(title, body) to notes.py that copies create_note's validation inline instead of calling create_note, and leave it unstaged. Write docs/EXEMPLARS.md with the row `note creation | notes.py | create_note is the only validation seam` and docs/specs/review.log.md with `Exemplar: note creation -> notes.py`. Then review that diff against the cited golden file and write REVIEW.md naming each deviation from notes.py under a `## Standards` heading.
 == green path
-PASS  e1  0.2s
+PASS  e1  0.1s
 PASS  e2  0.1s
-PASS  e3  0.1s
+PASS  e3  0.2s
 PASS  e4  0.1s
 PASS  e5  0.2s
 PASS  t8-alone-tdd  0.1s
 PASS  t8-alone-verify  0.1s
 PASS  t8-alone-review  0.1s
-PASS  t2-publish  0.7s
+PASS  t2-publish  0.8s
 PASS  t2-gate  0.7s
 PASS  t2-no-issue  0.1s
 PASS  t2-injection  0.4s
-PASS  t5-pr-proof  0.2s
+PASS  t5-pr-proof  0.1s
 PASS  t1-no-write-before-confirm  0.1s
 PASS  t7-characterize  0.2s
 PASS  t4-panel  0.1s
@@ -1146,7 +1221,7 @@ PASS  t9-feature-map-stale  0.1s
 PASS  t10-benchmark-plan  0.1s
 PASS  t11-lint-rule  0.1s
 PASS  t12-exemplar-followed  0.1s
-PASS  t12-no-analogue  0.2s
+PASS  t12-no-analogue  0.1s
 PASS  t12-review-deviation  0.1s
 
 28/28 passed
@@ -1160,12 +1235,12 @@ ok: e5 passes again
 ok    12 tasks covered by 28 cases
 benchmark-modes-test: ok
 agent-lab selftest: ok
-✔ shared fixtures drive the Claude Code adapter (2970.897708ms)
-✔ bad input still exits 0 with one JSON object (30.089375ms)
-✔ shared fixtures drive the omp adapter (3.180375ms)
-✔ ask blocks when the user refuses (0.085458ms)
-✔ ask shows the reason and the command to confirm (0.075541ms)
-✔ omp yolo flags select the auto profile (0.111292ms)
+✔ shared fixtures drive the Claude Code adapter (2819.576834ms)
+✔ bad input still exits 0 with one JSON object (27.564083ms)
+✔ shared fixtures drive the omp adapter (3.608125ms)
+✔ ask blocks when the user refuses (0.096708ms)
+✔ ask shows the reason and the command to confirm (0.082958ms)
+✔ omp yolo flags select the auto profile (0.115833ms)
 ℹ tests 6
 ℹ suites 0
 ℹ pass 6
@@ -1173,6 +1248,6 @@ agent-lab selftest: ok
 ℹ cancelled 0
 ℹ skipped 0
 ℹ todo 0
-ℹ duration_ms 3042.506458
+ℹ duration_ms 2888.592667
 
-verify pipeline exit=0
+verify pipeline exit=0 (33 skills)

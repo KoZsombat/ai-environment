@@ -6,12 +6,12 @@
 
 **Grill a vague request into a spec. Approve it. One loop builds, tests, reviews and proves it.**
 
-A portable operating kit for AI coding agents: 32 plain `SKILL.md` skills, a spec-first loop, `docs/` memory, a deterministic gate and a real benchmark. It works with omp, Claude Code or a plain Markdown skills directory. No network install, no runtime lock-in.
+A portable operating kit for AI coding agents: 33 plain `SKILL.md` skills, a spec-first loop, `docs/` memory, a deterministic gate and a real benchmark. It works with omp, Claude Code or a plain Markdown skills directory. No network install, no runtime lock-in.
 
 **[Quickstart](docs/QUICKSTART.md) · [GitHub](https://github.com/KoZsombat/ai-environment) · [Exemplars](docs/EXEMPLARS.md) · [Roadmap](TODO.md)**
 
-![skills](https://img.shields.io/badge/skills-32-3fb950?style=flat-square)
-![reference files](https://img.shields.io/badge/reference%20files-30-3fb950?style=flat-square)
+![skills](https://img.shields.io/badge/skills-33-3fb950?style=flat-square)
+![reference files](https://img.shields.io/badge/reference%20files-49-3fb950?style=flat-square)
 ![runtime](https://img.shields.io/badge/runtime-any%20agent%20CLI-3fb950?style=flat-square)
 ![verified](https://img.shields.io/badge/verified-sh%20verify.sh-1f6feb?style=flat-square)
 
@@ -45,7 +45,7 @@ Small change? Skip the loop and name `tdd`, `code-review` or `verify` directly.
 
 ## Start here: web app or open-source PR
 
-- **New web app:** run `workplace` to write the plan-only `docs/workplace-plan.md` (product surface, chosen stack and exact commands, trust-environment files, evidence plan) and hand it to `grill-me`/`loop`. `browser-verify` drives the real browser and captures 1440/390 screenshots, interaction video, console/network logs, accessibility tree, trace and Core Web Vitals; `check-evidence.sh --tier ui` refuses a claim without a visual plus log artifact.
+- **New web app:** run `workplace` to write the plan-only `docs/workplace-plan.md` (product surface, chosen stack and exact commands, trust-environment files, evidence plan) and hand it to `grill-me`/`loop`. `product-ui` runs the style question gate, derives tokens, lints slop and renders 1440×900 and 390×844 screenshot proof with contrast/accessibility checks; compose it with `browser-verify` for flow video, console/network logs, accessibility tree, trace and Core Web Vitals. `check-evidence.sh --tier ui` refuses a claim without a visual plus log artifact.
 - **External open-source PR:** run `contribute`: read `CONTRIBUTING`, the PR template, CI config and commit history; run the repo's baseline before editing; keep the diff inside the issue; prove with the repo's own checks and evidence; open in the repo's format; fix CI/review comments without scope creep. The first external push/PR asks the human in the normal profile; auto/yolo allows task-safe pushes and PRs. Use `ship` to watch an open PR and `handoff` to resume an old PR or branch with credit intact.
 - **Hosts:** omp is fully verified (skills, hooks, launchers, role routing). Claude Code install and guard smoke are verified; role routing is unverified. Other Markdown hosts use the plain-skills path and are unverified for role routing. Zero-network fallback stays `sh install.sh <dir>`.
 
@@ -114,10 +114,10 @@ That is the working psychology: your decisions are signed, the agent prepares an
 
 ## Skills
 
-32 skills: 18 adapted from four MIT-licensed packs, 14 original. No skill count cap; add a skill only for a distinct job with a test.
+33 skills: 18 adapted from four MIT-licensed packs, 15 original. No skill count cap; add a skill only for a distinct job with a test.
 
 - **Spec and build:** `grill-me`, `in-your-own-words`, `planning-and-task-breakdown`, `tdd`, `split-build`, `swarm`, `bootstrap`, `workplace`, `contribute`, `prototype`, `domain-modeling`.
-- **Review and prove:** `code-review`, `interrogate`, `debate`, `verify`, `browser-verify`, `security-review`, `diagnosing-bugs`, `retro`, `create-verification-skill`.
+- **Review and prove:** `code-review`, `interrogate`, `debate`, `verify`, `browser-verify`, `product-ui`, `security-review`, `diagnosing-bugs`, `retro`, `create-verification-skill`.
 - **Delivery and handoff:** `ship`, `handoff`.
 - **Learn and write:** `research`, `teach`, `socratic-tutor`, `unslop`, `writing-for-agents`, `principles`.
 - **Run:** `loop`, `router`, `auto-route`, `agent-lab`.
