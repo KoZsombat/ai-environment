@@ -1,0 +1,16 @@
+✔ shared fixtures drive the Claude Code adapter (2894.322917ms)
+✔ bad input still exits 0 with one JSON object (29.026792ms)
+✔ shared fixtures drive the omp adapter (3.178333ms)
+✔ ask blocks when the user refuses (0.09ms)
+✔ ask shows the reason and the command to confirm (0.067417ms)
+✔ omp yolo flags select the auto profile (0.114625ms)
+ℹ tests 6
+ℹ suites 0
+ℹ pass 6
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2964.727042
+
+exit=0

@@ -45,7 +45,7 @@ new dependency · schema change · touching CI · anything outside scope · irre
 
 ## Never
 
-edit tests to pass · widen owned paths or edit another worktree · commit secrets · read `.env*` or key files · suppress a check without a reason and an expiry.
+edit tests to pass · widen owned paths or edit another worktree · commit secrets · read `.env*` (except `.env.example`) or key files · suppress a check without a reason and an expiry.
 
 ## Autonomy
 

@@ -5,8 +5,8 @@
 // translate the decision into their runtime's hook protocol. An `ask` becomes
 // a `deny` here when the runtime cannot prompt, so headless blocking is policy.
 
-const SECRETS = /(^|[\\/])(\.env(\..*)?|[^\\/]*\.(pem|key)|id_rsa[^\\/]*|\.npmrc|\.netrc|credentials[^\\/]*)$/i;
-const SECRET_COMMAND = /(^|[\s"'=<>|;&(])\.env(\.[\w.-]+)?(?=$|[\s"'<>|;&)])/i;
+const SECRETS = /(^|[\\/])(\.env(?!\.example$)(\..*)?|[^\\/]*\.(pem|key)|id_rsa[^\\/]*|\.npmrc|\.netrc|credentials[^\\/]*)$/i;
+const SECRET_COMMAND = /(^|[\s"'=<>|;&(])\.env(?!\.example(?=$|[\s"'<>|;&)]))(\.[\w.-]+)?(?=$|[\s"'<>|;&)])/i;
 const LOCAL_DESTRUCTIVE =
   /(git\s+reset\s+--hard|drop\s+database|truncate\s+table|shutdown|format\s+[a-z]:)/i;
 const DESTRUCTIVE_CMD = /\b(rm|rmdir|del|erase|mv|dd|truncate|shred|format|mkfs|diskpart|Remove-Item)\b/i;
