@@ -1,9 +1,5 @@
-✔ shared fixtures drive the Claude Code adapter (2894.322917ms)
-✔ bad input still exits 0 with one JSON object (29.026792ms)
-✔ shared fixtures drive the omp adapter (3.178333ms)
-✔ ask blocks when the user refuses (0.09ms)
-✔ ask shows the reason and the command to confirm (0.067417ms)
-✔ omp yolo flags select the auto profile (0.114625ms)
+$ node --test extras/omp/hooks/pre/guard.test.mjs extras/claude-code/hooks/pre/guard.test.mjs
+✔ omp yolo flags select the auto profile (0.109833ms)
 ℹ tests 6
 ℹ suites 0
 ℹ pass 6
@@ -11,6 +7,80 @@
 ℹ cancelled 0
 ℹ skipped 0
 ℹ todo 0
-ℹ duration_ms 2964.727042
+ℹ duration_ms 2814.332792
+exit=0
 
+$ node docs/evidence/env-guard-loop-order/check-guard.mjs
+ok   repo policy secret-read-env -> deny
+ok   repo policy env-command -> deny
+ok   repo policy auto-eval-env -> deny
+ok   repo policy allow-env-example-read -> allow
+ok   repo policy allow-env-example-read-auto -> allow
+ok   repo policy allow-env-example-write -> allow
+ok   repo policy allow-env-example-edit -> allow
+ok   repo policy allow-env-example-grep -> allow
+ok   repo policy allow-env-example-bash-cat -> allow
+ok   repo policy allow-env-example-bash-cat-auto -> allow
+ok   repo policy deny-env-example-local-read -> deny
+ok   repo policy deny-env-example-local-read-auto -> deny
+ok   repo policy deny-env-production-read -> deny
+ok   repo policy deny-env-local-read -> deny
+ok   repo policy deny-env-local-grep -> deny
+ok   repo policy deny-env-example-local-bash -> deny
+ok   repo policy deny-env-production-bash -> deny
+ok   repo policy deny-env-local-bash-auto -> deny
+ok   repo policy deny-env-example-chained-env-bash -> deny
+ok   repo policy allow-env-example-glob -> allow
+ok   repo policy deny-env-local-glob -> deny
+ok   repo policy deny-env-relative-bash -> deny
+ok   repo policy deny-env-absolute-bash -> deny
+repo policy: 98/98 fixtures pass, 0 fail
+ok   installed omp policy secret-read-env -> deny
+ok   installed omp policy env-command -> deny
+ok   installed omp policy auto-eval-env -> deny
+ok   installed omp policy allow-env-example-read -> allow
+ok   installed omp policy allow-env-example-read-auto -> allow
+ok   installed omp policy allow-env-example-write -> allow
+ok   installed omp policy allow-env-example-edit -> allow
+ok   installed omp policy allow-env-example-grep -> allow
+ok   installed omp policy allow-env-example-bash-cat -> allow
+ok   installed omp policy allow-env-example-bash-cat-auto -> allow
+ok   installed omp policy deny-env-example-local-read -> deny
+ok   installed omp policy deny-env-example-local-read-auto -> deny
+ok   installed omp policy deny-env-production-read -> deny
+ok   installed omp policy deny-env-local-read -> deny
+ok   installed omp policy deny-env-local-grep -> deny
+ok   installed omp policy deny-env-example-local-bash -> deny
+ok   installed omp policy deny-env-production-bash -> deny
+ok   installed omp policy deny-env-local-bash-auto -> deny
+ok   installed omp policy deny-env-example-chained-env-bash -> deny
+ok   installed omp policy allow-env-example-glob -> allow
+ok   installed omp policy deny-env-local-glob -> deny
+ok   installed omp policy deny-env-relative-bash -> deny
+ok   installed omp policy deny-env-absolute-bash -> deny
+installed omp policy: 98/98 fixtures pass, 0 fail
+ok   installed claude policy secret-read-env -> deny
+ok   installed claude policy env-command -> deny
+ok   installed claude policy auto-eval-env -> deny
+ok   installed claude policy allow-env-example-read -> allow
+ok   installed claude policy allow-env-example-read-auto -> allow
+ok   installed claude policy allow-env-example-write -> allow
+ok   installed claude policy allow-env-example-edit -> allow
+ok   installed claude policy allow-env-example-grep -> allow
+ok   installed claude policy allow-env-example-bash-cat -> allow
+ok   installed claude policy allow-env-example-bash-cat-auto -> allow
+ok   installed claude policy deny-env-example-local-read -> deny
+ok   installed claude policy deny-env-example-local-read-auto -> deny
+ok   installed claude policy deny-env-production-read -> deny
+ok   installed claude policy deny-env-local-read -> deny
+ok   installed claude policy deny-env-local-grep -> deny
+ok   installed claude policy deny-env-example-local-bash -> deny
+ok   installed claude policy deny-env-production-bash -> deny
+ok   installed claude policy deny-env-local-bash-auto -> deny
+ok   installed claude policy deny-env-example-chained-env-bash -> deny
+ok   installed claude policy allow-env-example-glob -> allow
+ok   installed claude policy deny-env-local-glob -> deny
+ok   installed claude policy deny-env-relative-bash -> deny
+ok   installed claude policy deny-env-absolute-bash -> deny
+installed claude policy: 98/98 fixtures pass, 0 fail
 exit=0

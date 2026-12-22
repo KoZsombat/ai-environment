@@ -48,7 +48,7 @@ in_order() {
   shift
   prev=0
   for needle in "$@"; do
-    line=$(grep -nF -- "$needle" "$ROOT/$file" | head -n 1 | cut -d: -f1)
+    line=$(grep -nF -- "$needle" "$ROOT/$file" | awk -F: -v p="$prev" '$1 > p { print $1; exit }')
     [ -n "$line" ] && [ "$line" -gt "$prev" ] || return 1
     prev=$line
   done
@@ -84,7 +84,7 @@ truth "loop closeout: evidence, then PR body from spec, then cleanup before fina
 truth "loop deletes spec after PR creation only when the body needs spec content" has_all skills/loop/SKILL.md 'after PR creation' 'needs spec content'
 truth "loop has one explicit good gate" count_is skills/loop/SKILL.md 'explicit `good`' 1
 truth "loop waits for explicit good before PR" has_all skills/loop/SKILL.md 'explicit `good`'
-truth "loop defaults low budget for single-file/typo tasks" has_all skills/loop/SKILL.md 'single-file/typo' 'low'
+truth "loop defaults low budget for single-file/typo tasks" has_all skills/loop/SKILL.md 'Default `low` for a single-file/typo'
 truth "loop records cleanup consent and local-only docs" has_all skills/loop/SKILL.md 'Cleanup: preauthorized' 'local-only' 'untracked'
 truth "loop keeps evidence as the PR-proof exception" has_all skills/loop/SKILL.md 'docs/evidence/<slug>/' 'PR-proof exception'
 truth "loop removes worktrees, merged branches and evidence post-merge" has_all skills/loop/SKILL.md 'post-merge' 'merged branches'

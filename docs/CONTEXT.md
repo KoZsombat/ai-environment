@@ -26,7 +26,7 @@
 | seed spec | a ground-up spec that fixes only constraints, outcome and the first vertical slice, with later decisions under `## Deferred` tied to tasks | not a full architecture; `## Open questions` still stays empty before `ready` |
 | re-grill | one bounded, task-scoped `grill-me` round before a task marked `Re-grill` | not a second spec and not a re-run of the whole design tree |
 | first grill | the first interview round for a new feature/spec; it asks the model roles and records `Models:` and `Cleanup:` in `## Decided` | not a task re-grill; re-grills reuse the recorded models and cleanup consent |
-| local workflow docs | spec, log and scratch kept untracked in the worktree during the loop; show `## Evidence` before every commit; compose the PR body from the spec, then delete the local spec after an explicit `good` before push (after PR creation only if the body needs spec content); commits carry code, tests and the evidence exception | not git state after cleanup; the PR body is the resume |
+| local workflow docs | spec, log and scratch kept untracked during the loop; show `## Evidence` before every commit; compose the PR body, then delete local spec after explicit `good` before push (or after PR creation if the body needs spec content); commits carry code, tests and the evidence exception | not git state after cleanup; the PR body is the resume |
 | evidence exception | `docs/evidence/<slug>/` committed with the PR so raw URLs resolve, then removed in the post-merge cleanup commit | not local scratch; it is the one proof artifact kept until merge |
 
 ## Boundaries

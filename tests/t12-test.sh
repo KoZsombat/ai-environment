@@ -24,6 +24,8 @@ truth() { label=$1; shift; if "$@" >/dev/null 2>&1; then ok "$label"; else bad "
 falsy() { label=$1; shift; if "$@" >/dev/null 2>&1; then bad "$label"; else ok "$label"; fi; }
 gitq() { git -c user.name=eval -c user.email=eval@example.invalid "$@"; }
 
+truth "repo ignores env files but not env example" sh -c "cd '$ROOT' && git check-ignore -q .env && git check-ignore -q .env.local && ! git check-ignore -q .env.example"
+
 case_template() {
   tmp=$(mktemp -d)
   target="$tmp/probe"
@@ -42,6 +44,13 @@ case_template() {
   falsy "no placeholder survives the copy" grep -rq '__PROJECT__' "$target"
   truth "the starter declares an autonomy level" grep -Eq '^autonomy: L[0-4]$' "$target/AGENTS.md"
   truth "the security policy states the ladder" grep -q 'L4 merge' "$target/docs/security.md"
+
+  gi=$(mktemp -d)
+  cp "$ROOT/templates/starter/.gitignore" "$gi/.gitignore"
+  git -C "$gi" init -q
+  touch "$gi/.env" "$gi/.env.example" "$gi/.env.local"
+  truth "starter ignores env files but not env example" sh -c "cd '$gi' && git check-ignore -q .env && git check-ignore -q .env.local && ! git check-ignore -q .env.example"
+  rm -rf "$gi"
 
   ( cd "$target" && gitq init -q && gitq add -A && gitq commit -qm "chore: bootstrap probe" ) >/dev/null 2>&1
   if ( cd "$target" && sh verify.sh ) >/dev/null 2>&1; then
