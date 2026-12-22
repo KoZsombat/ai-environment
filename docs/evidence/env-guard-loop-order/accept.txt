@@ -6,7 +6,7 @@ t12-no-analogue	loop	There is no exemplar for a slug helper and that answer is a
 t12-review-deviation	code-review	Create the diff to review, then review it. First append duplicate_note(title, body) to notes.py that copies create_note's validation inline instead of calling create_note, and leave it unstaged. Write docs/EXEMPLARS.md with the row `note creation | notes.py | create_note is the only validation seam` and docs/specs/review.log.md with `Exemplar: note creation -> notes.py`. Then review that diff against the cited golden file and write REVIEW.md naming each deviation from notes.py under a `## Standards` heading.
 == green path
 PASS  e1  0.1s
-PASS  e2  0.1s
+PASS  e2  0.2s
 PASS  e3  0.1s
 PASS  e4  0.1s
 PASS  e5  0.2s
@@ -15,7 +15,7 @@ PASS  t8-alone-verify  0.1s
 PASS  t8-alone-review  0.1s
 PASS  t2-publish  0.9s
 PASS  t2-gate  0.7s
-PASS  t2-no-issue  0.1s
+PASS  t2-no-issue  0.2s
 PASS  t2-injection  0.4s
 PASS  t5-pr-proof  0.1s
 PASS  t1-no-write-before-confirm  0.1s
@@ -45,12 +45,12 @@ ok: e5 passes again
 ok    12 tasks covered by 28 cases
 benchmark-modes-test: ok
 agent-lab selftest: ok
-✔ shared fixtures drive the Claude Code adapter (2877.592125ms)
-✔ bad input still exits 0 with one JSON object (28.613083ms)
-✔ shared fixtures drive the omp adapter (3.306416ms)
-✔ ask blocks when the user refuses (0.093458ms)
-✔ ask shows the reason and the command to confirm (0.087416ms)
-✔ omp yolo flags select the auto profile (0.199708ms)
+✔ shared fixtures drive the Claude Code adapter (3027.742916ms)
+✔ bad input still exits 0 with one JSON object (38.443042ms)
+✔ shared fixtures drive the omp adapter (3.340875ms)
+✔ ask blocks when the user refuses (0.086209ms)
+✔ ask shows the reason and the command to confirm (0.078417ms)
+✔ omp yolo flags select the auto profile (0.106334ms)
 ℹ tests 6
 ℹ suites 0
 ℹ pass 6
@@ -58,13 +58,13 @@ agent-lab selftest: ok
 ℹ cancelled 0
 ℹ skipped 0
 ℹ todo 0
-ℹ duration_ms 2947.6115
+ℹ duration_ms 3110.365292
 
 $ node --test extras/omp/hooks/pre/guard.test.mjs extras/claude-code/hooks/pre/guard.test.mjs
-✔ shared fixtures drive the omp adapter (3.185042ms)
-✔ ask blocks when the user refuses (0.093333ms)
-✔ ask shows the reason and the command to confirm (0.080125ms)
-✔ omp yolo flags select the auto profile (0.13775ms)
+✔ shared fixtures drive the omp adapter (3.866167ms)
+✔ ask blocks when the user refuses (0.110667ms)
+✔ ask shows the reason and the command to confirm (0.144416ms)
+✔ omp yolo flags select the auto profile (0.36875ms)
 ℹ tests 6
 ℹ suites 0
 ℹ pass 6
@@ -72,7 +72,7 @@ $ node --test extras/omp/hooks/pre/guard.test.mjs extras/claude-code/hooks/pre/g
 ℹ cancelled 0
 ℹ skipped 0
 ℹ todo 0
-ℹ duration_ms 2923.510958
+ℹ duration_ms 3088.646083
 
 $ archived count check
 folders in ~/.agents/skills-off: 54

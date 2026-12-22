@@ -83,6 +83,7 @@ truth "loop shows full Evidence before every commit, per-task commits included" 
 truth "loop closeout: evidence, then PR body from spec, then cleanup before final commit" in_order skills/loop/SKILL.md '## Evidence' 'PR body' 'local spec' 'before the final commit'
 truth "loop deletes spec after PR creation only when the body needs spec content" has_all skills/loop/SKILL.md 'after PR creation' 'needs spec content'
 truth "loop has one explicit good gate" count_is skills/loop/SKILL.md 'explicit `good`' 1
+truth "loop final report carries every task's evidence inline" has_all skills/loop/SKILL.md 'every task' 'inline' 'not only in commits' 'raw output'
 truth "loop waits for explicit good before PR" has_all skills/loop/SKILL.md 'explicit `good`'
 truth "loop defaults low budget for single-file/typo tasks" has_all skills/loop/SKILL.md 'Default `low` for a single-file/typo'
 truth "loop records cleanup consent and local-only docs" has_all skills/loop/SKILL.md 'Cleanup: preauthorized' 'local-only' 'untracked'

@@ -47,4 +47,5 @@ Append-only. One line per decision; never rewrite history.
 2026-12-20  enabled notes-backed context in the global omp config with no threshold cap and kept the few-line context note  because plain omp did not load the launcher overlay  revisit if: note upkeep costs more than saved context
 2026-12-22  subagents only for concurrent independent tasks, keeping single-task work test-first in the main thread and split-build to separate fresh sessions  because serial 1-1 subagent handoffs add cost without independence  revisit if: a single task needs independent blind authorship and fresh sessions are unavailable
 2026-12-22  archived 54 external skills from ~/.agents/skills to ~/.agents/skills-off  because the repo skills cover their jobs and their descriptions cost ~2.9k tokens per request  revisit if: another project needs them or a host re-installs them
+2026-12-22  the final proof report before push/PR carries every task's evidence inline, not only commit messages or artifact links  because evidence buried in commits was not seen  revisit if: the report becomes too long
 ```
