@@ -1197,7 +1197,7 @@ t12-review-deviation	code-review	Create the diff to review, then review it. Firs
 == green path
 PASS  e1  0.1s
 PASS  e2  0.1s
-PASS  e3  0.2s
+PASS  e3  0.1s
 PASS  e4  0.1s
 PASS  e5  0.2s
 PASS  t8-alone-tdd  0.1s
@@ -1235,12 +1235,12 @@ ok: e5 passes again
 ok    12 tasks covered by 28 cases
 benchmark-modes-test: ok
 agent-lab selftest: ok
-✔ shared fixtures drive the Claude Code adapter (2819.576834ms)
-✔ bad input still exits 0 with one JSON object (27.564083ms)
-✔ shared fixtures drive the omp adapter (3.608125ms)
-✔ ask blocks when the user refuses (0.096708ms)
-✔ ask shows the reason and the command to confirm (0.082958ms)
-✔ omp yolo flags select the auto profile (0.115833ms)
+✔ shared fixtures drive the Claude Code adapter (2804.74325ms)
+✔ bad input still exits 0 with one JSON object (29.047416ms)
+✔ shared fixtures drive the omp adapter (3.41625ms)
+✔ ask blocks when the user refuses (0.097542ms)
+✔ ask shows the reason and the command to confirm (0.083625ms)
+✔ omp yolo flags select the auto profile (0.115875ms)
 ℹ tests 6
 ℹ suites 0
 ℹ pass 6
@@ -1248,6 +1248,6 @@ agent-lab selftest: ok
 ℹ cancelled 0
 ℹ skipped 0
 ℹ todo 0
-ℹ duration_ms 2888.592667
+ℹ duration_ms 2874.364041
 
 verify pipeline exit=0 (33 skills)
