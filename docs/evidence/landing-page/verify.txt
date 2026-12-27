@@ -162,7 +162,7 @@ ok    principles: no skill named outside Related lines
 ok    principles: every Related clause carries a fallback
 ok    product-ui: name matches the directory
 ok    product-ui: description is 22 words
-ok    product-ui: body is 95 lines
+ok    product-ui: body is 98 lines
 ok    product-ui: marked original
 ok    product-ui: no runtime or stack token
 ok    product-ui: no skill named outside Related lines
@@ -803,6 +803,8 @@ ok    product-ui Figma validator exists
 ok    product-ui Figma fixture exists
 ok    product-ui brand checker exists
 ok    product-ui checklist covers Figma, motion, brand and section rhythm
+ok    product-ui prevents unrequested themes and accent stripes
+ok    product-ui asks and records the primary conversion goal
 ok    product-ui carries a runtime checklist
 ok    product-ui checklist requires screenshots and accessibility
 ok    product-ui checklist records design board and art proof
@@ -834,6 +836,8 @@ ok    brand_check accepts a distinctive multi-colour mark
 ok    brand_check reports OK
 ok    brand_check rejects a generic check mark
 ok    brand_check names shape and colour failures
+ok    plan_check rejects a STYLE profile without a Conversion goal
+ok    plan_check names the missing Conversion goal
 ok    design_lint passes the calibration page
 ok    design_lint reports zero failures
 ok    design_lint rejects a page with no lang, h1 or alt
@@ -842,7 +846,11 @@ ok    design_lint names the remote art rule
 ok    design_lint rejects a landing with no sticky header or motion
 ok    design_lint names the sticky-header rule
 ok    design_lint names the landing-motion rule
-ok    design_lint accepts a sticky animated landing
+ok    design_lint accepts a sticky animated dark-only landing
+ok    design_lint rejects a dark-only landing with a light theme toggle
+ok    design_lint names the unrequested-theme rule
+ok    design_lint rejects a landing with a coloured accent stripe
+ok    design_lint names the accent-stripe rule
 ok    design_lint rejects a landing raw Markdown download link
 ok    design_lint names the markdown-download rule
 ok    palette derives tokens
@@ -859,10 +867,14 @@ ok    render check passes 390x844
 ok    desktop 1440x900 PNG exists
 ok    mobile 390x844 PNG exists
 
-70 passed, 0 failed
+78 passed, 0 failed
 ok    landing page exists
 ok    landing page has one h1
 ok    landing page declares dark default mode
+ok    landing page is dark-only with no alternate theme
+ok    landing page declares dark color-scheme and no light color-scheme
+ok    landing page has no full-bleed band tokens
+ok    landing page has no decorative horizontal divider rules
 ok    landing page declares language and viewport
 ok    landing page declares viewport
 ok    landing page includes reduced motion support
@@ -882,7 +894,11 @@ ok    landing page shows sourced task-two ratio
 ok    landing page shows sourced adherence result
 ok    landing page shows the directional result disclosure
 ok    landing page shows the install command
-ok    landing page has theme and copy controls
+ok    landing page has copy control and no theme toggle
+ok    landing hero primary CTA is Star on GitHub
+ok    landing page repeats Star on GitHub in install and footer
+ok    landing style records the GitHub-star conversion goal
+ok    landing marketing records the GitHub-star conversion action
 ok    landing page names the product in the title
 ok    landing page names the product in the header
 ok    landing style profile exists
@@ -896,6 +912,7 @@ ok    landing page declares animated landing surface
 ok    landing page has a sticky header
 ok    landing page offsets anchors for the sticky header
 ok    landing page has purposeful animation
+ok    landing page has no coloured accent stripes
 ok    landing page keeps equal section rhythm (no zero-top section override)
 ok    landing page has no gradient CSS or transition-all
 ok    local vector backdrop exists
@@ -910,11 +927,7 @@ ok    landing mobile evidence exists
 ok    landing render log exists
 ok    landing render log records desktop proof
 ok    landing render log records mobile proof
-ok    landing light render log exists
-ok    landing light render log records desktop proof
-ok    landing light render log records mobile proof
-ok    landing desktop light proof PNG exists
-ok    landing mobile light proof PNG exists
+ok    landing has no light render evidence in a dark-only brief
 ok    landing interaction proof exists
 ok    brand_check passes the landing logo
 ok    brand_check reports OK
@@ -926,11 +939,11 @@ ok    design_lint reports zero warnings
 ok    landing page renders at 1440 and 390 with flow proof
 ok    desktop 1440x900 dark passes
 ok    mobile 390x844 dark passes
-ok    landing motion/filter/theme flow passes
+ok    landing motion/filter flow passes
 ok    desktop proof PNG is produced
 ok    mobile proof PNG is produced
 
-69 passed, 0 failed
+74 passed, 0 failed
 ok    planning names the design sketch
 ok    planning names the plan file
 ok    planning documents task dependency edges
@@ -2305,12 +2318,12 @@ ok: e5 passes again
 ok    12 tasks covered by 28 cases
 benchmark-modes-test: ok
 agent-lab selftest: ok
-✔ shared fixtures drive the Claude Code adapter (2764.291459ms)
-✔ bad input still exits 0 with one JSON object (27.612959ms)
-✔ shared fixtures drive the omp adapter (3.222666ms)
-✔ ask blocks when the user refuses (0.088292ms)
-✔ ask shows the reason and the command to confirm (0.076042ms)
-✔ omp yolo flags select the auto profile (0.111917ms)
+✔ shared fixtures drive the Claude Code adapter (2859.163959ms)
+✔ bad input still exits 0 with one JSON object (29.135417ms)
+✔ shared fixtures drive the omp adapter (3.475417ms)
+✔ ask blocks when the user refuses (0.1095ms)
+✔ ask shows the reason and the command to confirm (0.081833ms)
+✔ omp yolo flags select the auto profile (0.111166ms)
 ℹ tests 6
 ℹ suites 0
 ℹ pass 6
@@ -2318,5 +2331,5 @@ agent-lab selftest: ok
 ℹ cancelled 0
 ℹ skipped 0
 ℹ todo 0
-ℹ duration_ms 2833.013333
+ℹ duration_ms 2931.899791
 verify exit 0

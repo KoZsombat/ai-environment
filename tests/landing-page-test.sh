@@ -21,6 +21,10 @@ trap 'rm -rf "$tmp"' EXIT INT TERM
 truth "landing page exists" test -s "$PAGE"
 truth "landing page has one h1" test "$(grep -c '<h1' "$PAGE")" -eq 1
 truth "landing page declares dark default mode" grep -q 'data-theme="dark"' "$PAGE"
+truth "landing page is dark-only with no alternate theme" sh -c "! grep -q 'data-theme=\"light\"' '$PAGE' && ! grep -q 'theme-toggle' '$PAGE' && ! grep -q 'prefers-color-scheme' '$PAGE' && ! grep -q 'Light mode' '$PAGE'"
+truth "landing page declares dark color-scheme and no light color-scheme" sh -c "grep -q 'name=\"color-scheme\" content=\"dark\"' '$PAGE' && ! grep -q 'content=\"dark light\"' '$PAGE'"
+truth "landing page has no full-bleed band tokens" sh -c "! grep -q -- '--band-' '$PAGE'"
+truth "landing page has no decorative horizontal divider rules" sh -c "! grep -Eq 'border-(top|bottom): *(1|2|3)px solid' '$PAGE'"
 truth "landing page declares language and viewport" grep -q '<html lang="en"' "$PAGE"
 truth "landing page declares viewport" grep -q 'name="viewport"' "$PAGE"
 truth "landing page includes reduced motion support" grep -q 'prefers-reduced-motion' "$PAGE"
@@ -44,7 +48,11 @@ truth "landing page shows sourced task-two ratio" grep -q '<td><strong>0.65</str
 truth "landing page shows sourced adherence result" grep -q '<td><strong>11/11</strong> answered every role</td>' "$PAGE"
 truth "landing page shows the directional result disclosure" grep -q 'directional' "$PAGE"
 truth "landing page shows the install command" grep -q 'sh install.sh ~/.omp/agent/skills' "$PAGE"
-truth "landing page has theme and copy controls" sh -c "grep -q 'id=\"theme-toggle\"' '$PAGE' && grep -q 'id=\"copy-install\"' '$PAGE' && grep -q 'id=\"copy-status\"' '$PAGE'"
+truth "landing page has copy control and no theme toggle" sh -c "grep -q 'id=\"copy-install\"' '$PAGE' && grep -q 'id=\"copy-status\"' '$PAGE' && ! grep -q 'theme-toggle' '$PAGE'"
+truth "landing hero primary CTA is Star on GitHub" grep -q 'class="button primary" href="https://github.com/KoZsombat/ai-environment" rel="noopener">Star on GitHub' "$PAGE"
+truth "landing page repeats Star on GitHub in install and footer" test "$(grep -c 'https://github.com/KoZsombat/ai-environment' "$PAGE")" -ge 3
+truth "landing style records the GitHub-star conversion goal" sh -c "grep -q 'Conversion goal' '$ROOT/website/STYLE.md' && grep -qi 'star.*GitHub' '$ROOT/website/STYLE.md'"
+truth "landing marketing records the GitHub-star conversion action" sh -c "grep -q 'Conversion action' '$ROOT/docs/product-marketing.md' && grep -qi 'GitHub repository' '$ROOT/docs/product-marketing.md'"
 truth "landing page names the product in the title" grep -q '<title>ai-environment' "$PAGE"
 truth "landing page names the product in the header" grep -q '<span>ai-environment</span>' "$PAGE"
 truth "landing style profile exists" test -s "$ROOT/website/STYLE.md"
@@ -58,6 +66,7 @@ truth "landing page declares animated landing surface" grep -q 'data-surface="la
 truth "landing page has a sticky header" sh -c "grep -q 'position: sticky' '$PAGE' && grep -q 'data-sticky-header' '$PAGE' && grep -q '\[data-stuck=\"true\"\]' '$PAGE'"
 truth "landing page offsets anchors for the sticky header" sh -c "grep -q 'scroll-padding-top' '$PAGE' && grep -q 'scroll-margin-top' '$PAGE'"
 truth "landing page has purposeful animation" sh -c "grep -q '@keyframes rise-in' '$PAGE' && grep -q '@keyframes orbit' '$PAGE' && grep -q 'animation: rise-in' '$PAGE'"
+truth "landing page has no coloured accent stripes" sh -c "! grep -Eq 'border-(left|right|top|bottom): *[2-9](px| ) solid.*var\\(--(accent|main|spark)' '$PAGE'"
 truth "landing page keeps equal section rhythm (no zero-top section override)" sh -c "! grep -q 'padding-top: 0' '$PAGE'"
 truth "landing page has no gradient CSS or transition-all" sh -c "! grep -Eq '(linear|radial)-gradient\\(|transition: *all' '$PAGE'"
 truth "local vector backdrop exists" test -s "$ROOT/website/assets/hero-field.svg"
@@ -72,11 +81,7 @@ truth "landing mobile evidence exists" test -s "$EVIDENCE/ui-check/mobile-dark.p
 truth "landing render log exists" test -s "$EVIDENCE/render.txt"
 truth "landing render log records desktop proof" grep -q 'desktop 1440x900 dark: ok' "$EVIDENCE/render.txt"
 truth "landing render log records mobile proof" grep -q 'mobile 390x844 dark: ok' "$EVIDENCE/render.txt"
-truth "landing light render log exists" test -s "$EVIDENCE/render-light.txt"
-truth "landing light render log records desktop proof" grep -q 'desktop 1440x900 light: ok' "$EVIDENCE/render-light.txt"
-truth "landing light render log records mobile proof" grep -q 'mobile 390x844 light: ok' "$EVIDENCE/render-light.txt"
-truth "landing desktop light proof PNG exists" test -s "$EVIDENCE/ui-check/desktop-light.png"
-truth "landing mobile light proof PNG exists" test -s "$EVIDENCE/ui-check/mobile-light.png"
+truth "landing has no light render evidence in a dark-only brief" sh -c "! test -e '$EVIDENCE/render-light.txt' && ! test -e '$EVIDENCE/ui-check/desktop-light.png' && ! test -e '$EVIDENCE/ui-check/mobile-light.png'"
 truth "landing interaction proof exists" test -s "$EVIDENCE/interactions.txt"
 
 if python3 "$SKILL/scripts/brand_check.py" "$ROOT/website/logo.svg" >"$tmp/brand.txt" 2>&1; then
@@ -112,7 +117,7 @@ if command -v bun >/dev/null 2>&1 && has_chrome; then
     ok "landing page renders at 1440 and 390 with flow proof"
     truth "desktop 1440x900 dark passes" grep -q 'desktop 1440x900 dark: ok' "$tmp/check.txt"
     truth "mobile 390x844 dark passes" grep -q 'mobile 390x844 dark: ok' "$tmp/check.txt"
-    truth "landing motion/filter/theme flow passes" grep -q 'flow landing motion and controls: ok' "$tmp/check.txt"
+    truth "landing motion/filter flow passes" grep -q 'flow landing motion and controls: ok' "$tmp/check.txt"
     truth "desktop proof PNG is produced" test -s "$tmp/ui/desktop-dark.png"
     truth "mobile proof PNG is produced" test -s "$tmp/ui/mobile-dark.png"
   else

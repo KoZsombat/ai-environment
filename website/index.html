@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="color-scheme" content="dark light">
+  <meta name="color-scheme" content="dark">
   <meta name="theme-color" content="#070A12">
   <meta name="description" content="ai-environment: a portable operating kit for AI coding agents. Grill a vague request into a spec, approve it, and one loop builds, tests, reviews and proves it.">
   <title>ai-environment: a real loop for coding agents</title>
@@ -51,50 +51,8 @@
       --hero-bg: #070A12;
       --hero-ink: #F7F9FF;
       --hero-muted: #B8C3DC;
-      --band-lime-bg: #C8F560;
-      --band-lime-ink: #0A1014;
-      --band-lime-muted: #27361D;
-      --band-warm-bg: #FF9B73;
-      --band-warm-ink: #1E110C;
-      --band-warm-muted: #4C2A1D;
-      --band-cobalt-bg: #0E2A63;
-      --band-cobalt-ink: #F5F8FF;
-      --band-cobalt-muted: #C7D6F4;
       --shadow: #000000;
       color-scheme: dark;
-    }
-
-    :root[data-theme="light"] {
-      --bg: #F6F7FB;
-      --bg-subtle: #EEF1F8;
-      --surface: #FFFFFF;
-      --surface-hover: #E9EDF7;
-      --surface-active: #DDE4F3;
-      --border-subtle: #E1E6F0;
-      --border: #CDD5E4;
-      --border-strong: #A3AFC6;
-      --text: #111522;
-      --text-muted: #505A70;
-      --text-faint: #6F7890;
-      --main: #1A6CEB;
-      --main-hover: #135ED4;
-      --main-subtle: #E7EFFF;
-      --on-main: #FFFFFF;
-      --accent: #72A00E;
-      --accent-hover: #5E8709;
-      --accent-on: #151719;
-      --accent-subtle: #F5F9EC;
-      --spark: #C95722;
-      --spark-strong: #9E3F14;
-      --spark-on: #FFFFFF;
-      --spark-subtle: #FFE8DE;
-      --tone-light: #C4CCD9;
-      --tone-dark: #082A5D;
-      --success: #1C8252;
-      --warning: #A46404;
-      --danger: #C7232E;
-      --info: #1B60BB;
-      color-scheme: light;
     }
 
     * { box-sizing: border-box; }
@@ -129,18 +87,16 @@
     }
     .skip-link:focus { transform: translateY(0); }
 
-    /* Sticky header sits in normal flow at rest and gains a hairline only after scroll. */
+    /* Sticky header sits in normal flow at rest and gains depth only after scroll. */
     .site-header {
       position: sticky; top: 0; z-index: 40;
       background: color-mix(in srgb, var(--bg) 94%, transparent);
       backdrop-filter: blur(16px); /* design-allow: slop/glass sticky header scrim */
-      border-bottom: 1px solid transparent;
-      transition: border-color 180ms ease-out, box-shadow 180ms ease-out, background-color 180ms ease-out;
+      transition: box-shadow 180ms ease-out, background-color 180ms ease-out;
     }
     .site-header[data-stuck="true"] {
-      border-bottom-color: var(--border);
       background: color-mix(in srgb, var(--bg) 98%, transparent);
-      box-shadow: 0 12px 32px color-mix(in srgb, var(--shadow) 24%, transparent);
+      box-shadow: 0 12px 32px color-mix(in srgb, var(--shadow) 30%, transparent);
     }
     .header-inner {
       min-height: var(--header-h);
@@ -161,16 +117,6 @@
     }
     .nav a:hover { background: var(--surface-hover); color: var(--text); }
     .nav a:active { background: var(--surface-active); }
-    .theme-toggle {
-      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
-      min-height: 44px; padding: 0 15px; border-radius: var(--radius-sm);
-      border: 1px solid var(--border); background: var(--surface); color: var(--text);
-      font: 500 14px/1 var(--font-sans); cursor: pointer;
-      transition: background-color 140ms ease-out, border-color 140ms ease-out;
-    }
-    .theme-toggle:hover { background: var(--surface-hover); border-color: var(--border-strong); }
-    .theme-toggle:active { background: var(--surface-active); }
-    .theme-dot { width: 9px; height: 9px; border-radius: 50%; background: var(--accent); }
 
     /* Hero: a committed dark field with moving orbit rings; header plus padding keeps art clear. */
     .hero {
@@ -180,7 +126,6 @@
       padding: 88px 24px 104px;
       background: var(--hero-bg);
       color: var(--hero-ink);
-      border-bottom: 1px solid var(--border-subtle);
     }
     .hero-art {
       position: absolute; inset: 0; z-index: -3; width: 100%; height: 100%;
@@ -257,7 +202,7 @@
     .trust-row li:nth-child(3)::before { background: var(--main); }
     .trust-row strong { color: var(--hero-ink); font-weight: 600; }
 
-    /* Shared section rhythm: equal top and bottom padding on every band. */
+    /* Shared section rhythm: equal top and bottom padding; sections reuse the dark ground. */
     .section { padding-block: var(--section-space); scroll-margin-top: calc(var(--header-h) + 24px); }
     .section-head {
       display: flex; flex-direction: column; align-items: center; text-align: center;
@@ -265,56 +210,32 @@
     }
     .section-head h2 { font-size: clamp(34px, 4.4vw, 54px); max-width: 820px; }
     .section-head p:not(.section-label) { max-width: 640px; color: var(--text-muted); font-size: 17px; line-height: 1.55; }
-    .section-label {
-      display: inline-flex; align-items: center; gap: 10px;
-      padding: 6px 12px; border-radius: var(--radius-sm);
-      background: var(--surface); border: 1px solid var(--border);
-      color: var(--text-muted); font: 500 12px/1.4 var(--font-mono);
-    }
-    .section-label::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--accent); }
+    .section-label { color: var(--text-faint); font: 500 12px/1.4 var(--font-mono); }
 
-    /* 01 / Loop: full lime band with ink type and colour-coded steps. */
-    .loop-band { background: var(--band-lime-bg); color: var(--band-lime-ink); }
-    .loop-band .section-head p:not(.section-label) { color: var(--band-lime-muted); }
-    .loop-band .section-label {
-      background: color-mix(in srgb, var(--band-lime-ink) 10%, transparent);
-      border-color: color-mix(in srgb, var(--band-lime-ink) 18%, transparent);
-      color: var(--band-lime-ink);
-    }
-    .loop-band .section-label::before { background: var(--band-cobalt-bg); }
-    .loop-steps { list-style: none; padding: 0; margin: 0 auto; max-width: 960px; border-bottom: 1px solid color-mix(in srgb, var(--band-lime-ink) 22%, transparent); }
-    .loop-steps li {
-      display: grid; grid-template-columns: 56px 1fr; gap: 24px; align-items: start;
-      padding: 26px 0; border-top: 1px solid color-mix(in srgb, var(--band-lime-ink) 22%, transparent);
-    }
-    .step-number {
-      display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%;
-      background: var(--band-lime-ink); color: var(--band-lime-bg);
-      font: 600 13px/1 var(--font-mono);
-    }
+    /* 01 / Loop: dark ground, restrained accent on code/numbers only. */
+    .loop-band { background: var(--bg); }
+    .loop-steps { list-style: none; padding: 0; margin: 0 auto; max-width: 960px; display: grid; gap: 28px; }
+    .loop-steps li { display: grid; grid-template-columns: 40px 1fr; gap: 24px; align-items: start; }
+    .step-number { font: 500 13px/1.4 var(--font-mono); color: var(--text-faint); padding-top: 6px; }
     .loop-steps h3 { font-size: 24px; letter-spacing: -0.02em; }
-    .loop-steps p { margin-top: 8px; color: var(--band-lime-muted); max-width: 700px; font-size: 16px; }
-    .loop-steps code, .kit-rows code {
+    .loop-steps p { margin-top: 8px; color: var(--text-muted); max-width: 700px; font-size: 16px; }
+    .loop-steps code, .kit-rows code, .quickstart-extra code {
       font-family: var(--font-mono); font-size: 0.9em;
-      padding: 2px 6px; border-radius: var(--radius);
+      padding: 2px 7px; border-radius: var(--radius-sm);
+      background: var(--surface); color: var(--text);
     }
-    .loop-steps code { background: color-mix(in srgb, var(--band-lime-ink) 10%, transparent); color: var(--band-lime-ink); }
 
-    /* 02 / Kit: quiet dark/light field with three coloured group rules. */
-    .kit-band { background: var(--bg); }
+    /* 02 / Kit: neutral tonal field with clean typographic rows. */
+    .kit-band { background: var(--bg-subtle); }
     .kit-grid { display: grid; grid-template-columns: minmax(0, 0.82fr) minmax(0, 1.18fr); gap: 64px; align-items: start; }
     .kit-intro .section-label { margin-bottom: 18px; }
     .kit-intro h2 { font-size: clamp(34px, 4vw, 48px); max-width: 460px; }
     .kit-intro p { color: var(--text-muted); margin-top: 18px; max-width: 430px; font-size: 16px; }
-    .kit-rows { border-bottom: 1px solid var(--border-subtle); }
-    .kit-row { display: grid; grid-template-columns: 200px 1fr; gap: 24px; padding: 24px 0; border-top: 1px solid var(--border-subtle); }
-    .kit-row h3 { display: flex; align-items: center; gap: 10px; font-size: 16px; letter-spacing: -0.01em; }
-    .kit-row h3::before { content: ""; width: 9px; height: 9px; border-radius: 50%; background: var(--main); flex: none; }
-    .kit-row:nth-child(2) h3::before { background: var(--accent); }
-    .kit-row:nth-child(3) h3::before { background: var(--spark); }
+    .kit-rows { display: grid; gap: 24px; }
+    .kit-row { display: grid; grid-template-columns: 200px 1fr; gap: 24px; }
+    .kit-row h3 { font-size: 16px; letter-spacing: -0.01em; }
     .kit-row p { color: var(--text-muted); font-size: 14px; }
-    .kit-rows code { background: var(--surface); border: 1px solid var(--border); color: var(--text); }
-    .skill-catalog-head { margin-top: 52px; padding-top: 28px; border-top: 1px solid var(--border-subtle); }
+    .skill-catalog-head { margin-top: 52px; }
     .skill-catalog-head .section-label { margin-bottom: 16px; }
     .skill-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
     .skill-search {
@@ -336,65 +257,46 @@
     .filter:hover { background: var(--surface-hover); color: var(--text); border-color: var(--border-strong); }
     .filter[aria-pressed="true"] { background: var(--main-subtle); border-color: var(--main); color: var(--text); }
     .skill-count { margin-top: 14px; color: var(--text-muted); font: 500 12px/1.4 var(--font-mono); }
-    .skill-catalog { list-style: none; padding: 0; margin: 20px 0 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 40px; border-bottom: 1px solid var(--border-subtle); }
-    .skill-row { display: grid; grid-template-columns: minmax(116px, 180px) 1fr; gap: 14px; padding: 12px 0; border-top: 1px solid var(--border-subtle); align-items: baseline; }
+    .skill-catalog { list-style: none; padding: 0; margin: 20px 0 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 40px; row-gap: 4px; }
+    .skill-row { display: grid; grid-template-columns: minmax(116px, 180px) 1fr; gap: 14px; padding: 7px 0; align-items: baseline; }
     .skill-row[hidden] { display: none; }
     .skill-row code { font-family: var(--font-mono); font-size: 13px; color: var(--text); font-weight: 500; overflow-wrap: anywhere; }
     .skill-row span { color: var(--text-muted); font-size: 13px; line-height: 1.5; }
     .skill-empty { margin-top: 18px; color: var(--text-muted); font-size: 14px; }
     .skill-empty button { min-height: 44px; padding: 0 12px; border: 1px solid var(--border); border-radius: var(--radius-sm); background: var(--surface); color: var(--text); font: 500 13px/1 var(--font-sans); cursor: pointer; }
 
-    /* 03 / Proof: warm colour band with the ruled benchmark ledger. */
-    .proof-band { background: var(--band-warm-bg); color: var(--band-warm-ink); }
-    .proof-band .section-head p:not(.section-label) { color: var(--band-warm-muted); }
-    .proof-band .section-label {
-      background: color-mix(in srgb, var(--band-warm-ink) 10%, transparent);
-      border-color: color-mix(in srgb, var(--band-warm-ink) 18%, transparent);
-      color: var(--band-warm-ink);
-    }
-    .proof-band .section-label::before { background: var(--band-cobalt-bg); }
+    /* 03 / Proof: dark surface ledger with tonal rows and one accent on ratio values. */
+    .proof-band { background: var(--bg); }
     .proof-layout { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); gap: 56px; align-items: start; }
     .proof-copy h2 { font-size: clamp(34px, 4vw, 48px); }
-    .proof-copy p { color: var(--band-warm-muted); margin-top: 18px; font-size: 16px; max-width: 430px; }
-    .proof-note {
-      margin-top: 26px; padding-top: 18px;
-      border-top: 1px solid color-mix(in srgb, var(--band-warm-ink) 24%, transparent);
-      color: var(--band-warm-muted); font-size: 14px; max-width: 440px;
-    }
-    .proof-band a { color: var(--band-warm-ink); }
-    .table-wrap { width: 100%; overflow-x: auto; }
+    .proof-copy p { color: var(--text-muted); margin-top: 18px; font-size: 16px; max-width: 430px; }
+    .proof-note { margin-top: 24px; color: var(--text-muted); font-size: 14px; max-width: 440px; }
+    .proof-band a { color: var(--main); }
+    .table-wrap { width: 100%; overflow-x: auto; background: var(--surface); border-radius: var(--radius); padding: 20px 24px; }
     .proof-table { width: 100%; border-collapse: collapse; min-width: 520px; font-size: 14px; }
     .proof-table caption {
-      text-align: left; color: var(--band-warm-ink); font: 600 14px/1.4 var(--font-mono);
-      padding: 0 0 16px;
+      text-align: left; color: var(--text); font: 600 14px/1.4 var(--font-mono);
+      padding: 0 0 14px;
     }
-    .proof-table th, .proof-table td { text-align: left; padding: 14px 12px; vertical-align: top; }
-    .proof-table tbody tr { border-top: 1px solid color-mix(in srgb, var(--band-warm-ink) 22%, transparent); }
+    .proof-table th, .proof-table td { text-align: left; padding: 12px; vertical-align: top; }
     .proof-table th:first-child, .proof-table td:first-child { padding-left: 0; }
     .proof-table th:last-child, .proof-table td:last-child { padding-right: 0; }
-    .proof-table thead th { color: var(--band-warm-muted); font-weight: 500; font-size: 12px; border-top: 0; }
-    .proof-table tbody th { font-weight: 600; color: var(--band-warm-ink); }
-    .proof-table tbody tr:last-child { border-bottom: 1px solid color-mix(in srgb, var(--band-warm-ink) 22%, transparent); }
-    .proof-table td { color: var(--band-warm-muted); }
-    .proof-table td strong { color: var(--band-warm-ink); font-weight: 600; }
+    .proof-table thead th { color: var(--text-faint); font-weight: 500; font-size: 12px; }
+    .proof-table tbody tr:nth-child(even) { background: color-mix(in srgb, var(--surface-hover) 55%, transparent); }
+    .proof-table tbody th { font-weight: 600; color: var(--text); }
+    .proof-table td { color: var(--text-muted); }
+    .proof-table td strong { color: var(--text); font-weight: 600; }
+    .proof-table td:last-child strong { color: var(--accent); }
 
-    /* 04 / Install: deep cobalt band with a dark command artifact. */
-    .install-band { background: var(--band-cobalt-bg); color: var(--band-cobalt-ink); }
-    .install-band .section-head p:not(.section-label) { color: var(--band-cobalt-muted); }
-    .install-band .section-label {
-      background: color-mix(in srgb, var(--band-cobalt-ink) 12%, transparent);
-      border-color: color-mix(in srgb, var(--band-cobalt-ink) 20%, transparent);
-      color: var(--band-cobalt-ink);
-    }
-    .install-band .section-label::before { background: var(--accent); }
+    /* 04 / Install: neutral tonal field with one surface command artifact. */
+    .install-band { background: var(--bg-subtle); }
     .install-head { margin-bottom: 36px; }
     .install-block {
       width: min(840px, 100%); margin: 0 auto; overflow: hidden;
-      border: 1px solid color-mix(in srgb, var(--band-cobalt-ink) 18%, transparent);
-      border-radius: var(--radius-lg); background: var(--hero-bg); color: var(--hero-ink);
+      border-radius: var(--radius-lg); background: var(--surface); color: var(--text);
     }
-    .install-bar { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 12px 16px 12px 24px; border-bottom: 1px solid color-mix(in srgb, var(--hero-ink) 14%, transparent); }
-    .install-label { color: var(--hero-muted); font: 500 13px/1.4 var(--font-mono); }
+    .install-bar { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 16px 20px 0 24px; }
+    .install-label { color: var(--text-faint); font: 500 13px/1.4 var(--font-mono); }
     .copy-button {
       display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 18px;
       border-radius: var(--radius-sm); border: 1px solid transparent;
@@ -405,46 +307,39 @@
     .copy-button:hover { background: var(--accent-hover); }
     .copy-button:active { transform: translateY(1px); }
     .copy-button[data-copied="true"] { background: var(--main); color: var(--on-main); }
-    .install-block pre { margin: 0; padding: 28px 24px; overflow-x: auto; color: var(--accent); font: 500 15px/1.55 var(--font-mono); }
+    .install-block pre { margin: 0; padding: 20px 24px 24px; overflow-x: auto; color: var(--text); font: 500 15px/1.55 var(--font-mono); }
     .install-block pre code { color: inherit; font: inherit; }
-    .install-foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; padding: 16px 24px; border-top: 1px solid color-mix(in srgb, var(--hero-ink) 14%, transparent); }
-    .install-foot p { color: var(--hero-muted); font-size: 14px; }
+    .install-foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; padding: 0 24px 20px; }
+    .install-foot p { color: var(--text-muted); font-size: 14px; }
     .copy-status { color: var(--accent); font: 500 12px/1.4 var(--font-mono); min-height: 1.4em; }
     .install-next { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 14px; margin-top: 28px; }
     .install-next .button { min-height: 48px; }
-    .install-next a:not(.button) { display: inline-flex; align-items: center; min-height: 44px; color: var(--band-cobalt-ink); font-size: 14px; font-weight: 500; }
-    .install-band :focus-visible { outline-color: var(--accent); }
+    .install-next a:not(.button) { display: inline-flex; align-items: center; min-height: 44px; color: var(--text); font-size: 14px; font-weight: 500; }
 
-    .quickstart-band { background: var(--bg-subtle); }
+    .quickstart-band { background: var(--bg); }
     .quickstart-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px; }
-    .quickstart-step { padding-top: 18px; border-top: 3px solid var(--main); }
-    .quickstart-step:nth-child(2) { border-top-color: var(--accent); }
-    .quickstart-step:nth-child(3) { border-top-color: var(--spark); }
-    .quickstart-step .step-number { background: var(--main); color: var(--on-main); }
-    .quickstart-step:nth-child(2) .step-number { background: var(--accent); color: var(--accent-on); }
-    .quickstart-step:nth-child(3) .step-number { background: var(--spark); color: var(--spark-on); }
-    .quickstart-step h3 { font-size: 21px; margin: 14px 0 8px; }
+    .quickstart-step .step-number { background: none; color: var(--text-faint); }
+    .quickstart-step h3 { font-size: 21px; margin: 8px 0 8px; }
     .quickstart-step p { color: var(--text-muted); font-size: 14px; margin-top: 10px; }
     .quickstart-step pre, .quickstart-prompt {
       margin: 14px 0 0; padding: 14px 16px; overflow-x: auto;
-      border: 1px solid var(--border); border-radius: var(--radius-sm);
+      border: 0; border-radius: var(--radius-sm);
       background: var(--surface); color: var(--text);
       font: 500 13px/1.6 var(--font-mono); white-space: pre-wrap; overflow-wrap: anywhere;
     }
-    .quickstart-prompt { border-left: 3px solid var(--accent); font-family: var(--font-sans); font-size: 14px; font-weight: 400; }
-    .quickstart-extra { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px 32px; margin-top: 36px; padding-top: 26px; border-top: 1px solid var(--border); }
+    .quickstart-prompt { font-family: var(--font-sans); font-size: 14px; font-weight: 400; }
+    .quickstart-extra { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px 32px; margin-top: 36px; }
     .quickstart-extra h3 { font-size: 16px; margin-bottom: 6px; }
     .quickstart-extra p { color: var(--text-muted); font-size: 14px; }
-    .quickstart-extra code { font-family: var(--font-mono); font-size: 0.92em; padding: 2px 6px; border-radius: var(--radius); background: var(--surface); border: 1px solid var(--border); color: var(--text); }
 
-    .site-footer { background: var(--bg); color: var(--text-muted); padding: 32px 0 48px; border-top: 1px solid var(--border-subtle); }
+    .site-footer { background: var(--bg); color: var(--text-muted); padding: 32px 0 48px; }
     .footer-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 24px; }
     .footer-brand { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; color: var(--text); font-family: var(--font-display); font-weight: 600; text-decoration: none; }
     .footer-brand img { display: block; width: 28px; height: 28px; }
     .footer-links { display: flex; flex-wrap: wrap; gap: 8px; }
     .footer-links a { display: inline-flex; align-items: center; justify-content: center; min-width: 44px; min-height: 44px; padding: 0 10px; border-radius: var(--radius-sm); color: var(--text-muted); text-decoration: none; font-size: 14px; }
     .footer-links a:hover { background: var(--surface-hover); color: var(--text); }
-    .footer-note { width: 100%; margin-top: 18px; padding-top: 18px; border-top: 1px solid var(--border-subtle); color: var(--text-muted); font-size: 13px; }
+    .footer-note { width: 100%; margin-top: 18px; color: var(--text-muted); font-size: 13px; }
 
     /* Motion: one hero rise/stagger, two slow orbit rings, one scroll-reveal system. */
     @keyframes rise-in { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: none; } }
@@ -476,7 +371,6 @@
       .nav a { display: none; }
       .brand { font-size: 16px; }
       .brand img { width: 32px; height: 32px; }
-      .theme-toggle { padding: 0 12px; }
       .hero { min-height: auto; padding: 56px 0 64px; }
       .hero h1 { font-size: clamp(42px, 12.4vw, 68px); }
       .hero-ring-a { width: 300px; height: 300px; margin: -150px 0 0 -150px; }
@@ -488,22 +382,22 @@
       .section-head { margin-bottom: 32px; gap: 14px; }
       .section-head h2 { font-size: clamp(32px, 10vw, 44px); }
       .section-head p:not(.section-label) { font-size: 16px; }
-      .loop-steps li { grid-template-columns: 44px 1fr; gap: 16px; padding: 22px 0; }
-      .step-number { width: 40px; height: 40px; }
+      .loop-steps li { grid-template-columns: 32px 1fr; gap: 16px; }
       .loop-steps h3 { font-size: 21px; }
-      .kit-row { grid-template-columns: 1fr; gap: 8px; padding: 18px 0; }
+      .kit-row { grid-template-columns: 1fr; gap: 8px; }
       .skill-catalog { grid-template-columns: 1fr; }
       .skill-row { grid-template-columns: 1fr; gap: 4px; }
       .skill-filters { width: 100%; }
       .proof-table { min-width: 0; font-size: 12px; }
       .proof-table th, .proof-table td { padding: 12px 8px; }
-      .table-wrap { margin-right: 0; padding-right: 0; }
+      .table-wrap { margin-right: 0; padding: 14px 12px; }
       .install-bar { padding: 12px 12px 12px 16px; }
       .install-block pre { font-size: 12.5px; padding: 20px 16px; }
       .install-foot { padding: 14px 16px; }
       .install-next { flex-direction: column; }
       .install-next .button { width: min(320px, 100%); }
       .site-footer { padding: 24px 0 36px; }
+      .quickstart-step .step-number { width: auto; height: auto; }
     }
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
@@ -526,7 +420,6 @@
         <a href="#kit">Kit</a>
         <a href="#proof">Proof</a>
         <a href="#install">Install</a>
-        <button class="theme-toggle" id="theme-toggle" type="button" aria-pressed="false"><span class="theme-dot" aria-hidden="true"></span>Light mode</button>
       </nav>
     </div>
   </header>
@@ -537,14 +430,14 @@
       <div class="hero-ring hero-ring-a" aria-hidden="true"></div>
       <div class="hero-ring hero-ring-b" aria-hidden="true"></div>
       <div class="wrap hero-inner">
-        <p class="eyebrow hero-rise rise-1">Portable operating kit for coding agents</p>
+        <p class="eyebrow hero-rise rise-1">Open-source operating kit for coding agents</p>
         <h1 id="hero-title" class="hero-rise rise-2"><span class="hero-line">A <span class="hl">real loop</span></span><span class="hero-line">for coding agents</span></h1>
-        <p class="lead hero-rise rise-3">Grill a vague request into a spec, approve it, and one loop builds, tests, reviews and proves it. Plain Markdown skills, deterministic gates and evidence in your repo.</p>
+        <p class="lead hero-rise rise-3">Open-source kit for coding agents: star it on GitHub, then turn a vague request into a spec, approve it, and let one loop build, test, review and prove the change. Plain Markdown skills, deterministic gates and evidence stay in your repo.</p>
         <div class="hero-actions hero-rise rise-4">
-          <a class="button primary" href="#install">Install the kit
-            <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M2.5 8h10M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <a class="button primary" href="https://github.com/KoZsombat/ai-environment" rel="noopener">Star on GitHub
+            <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M8 1.4l2 4.2 4.6.6-3.4 3.2.9 4.6L8 11.8 3.9 14l.9-4.6L1.4 6.2 6 5.6z" fill="currentColor"/></svg>
           </a>
-          <a class="button quiet" href="#quickstart">Read the quickstart</a>
+          <a class="button quiet" href="#install">Install the kit</a>
         </div>
         <ul class="trust-row hero-rise rise-5" aria-label="Kit facts" data-source="README.md">
           <li><strong>41</strong> skills</li>
@@ -759,7 +652,7 @@
         </figure>
         <div class="install-next reveal">
           <a class="button primary" href="#quickstart">Read the quickstart</a>
-          <a href="https://github.com/KoZsombat/ai-environment" rel="noopener">View on GitHub</a>
+          <a href="https://github.com/KoZsombat/ai-environment" rel="noopener">Star on GitHub</a>
         </div>
       </div>
     </section>
@@ -834,7 +727,7 @@ grep -E '^(Status:|ACCEPT:)' docs/specs/slug-limit.md</code></pre>
         <nav class="footer-links" aria-label="Footer">
           <a href="#quickstart">Quickstart</a>
           <a href="#kit">Kit</a>
-          <a href="https://github.com/KoZsombat/ai-environment" rel="noopener">GitHub</a>
+          <a href="https://github.com/KoZsombat/ai-environment" rel="noopener">Star on GitHub</a>
         </nav>
       </div>
       <p class="footer-note">Portable operating kit for AI coding agents, MIT, facts on this page come from README.md (2026-12-15 results) and docs/QUICKSTART.md.</p>
@@ -843,13 +736,10 @@ grep -E '^(Status:|ACCEPT:)' docs/specs/slug-limit.md</code></pre>
 
   <script>
     (() => {
-      const root = document.documentElement;
       const header = document.querySelector("[data-sticky-header]");
-      const toggle = document.getElementById("theme-toggle");
       const copy = document.getElementById("copy-install");
       const command = document.getElementById("install-command");
       const status = document.getElementById("copy-status");
-      const metaTheme = document.querySelector('meta[name="theme-color"]');
 
       const onScroll = () => { header.dataset.stuck = String(window.scrollY > 8); };
       onScroll();
@@ -914,16 +804,6 @@ grep -E '^(Status:|ACCEPT:)' docs/specs/slug-limit.md</code></pre>
         });
         renderSkills();
       }
-
-      const setTheme = (theme) => {
-        root.dataset.theme = theme;
-        const light = theme === "light";
-        toggle.setAttribute("aria-pressed", String(light));
-        if (metaTheme) metaTheme.content = light ? "#F6F7FB" : "#070A12";
-      };
-      const requested = new URLSearchParams(window.location.search).get("theme");
-      if (requested === "light" || requested === "dark") setTheme(requested);
-      toggle.addEventListener("click", () => setTheme(root.dataset.theme === "light" ? "dark" : "light"));
 
       const copyTimer = { id: 0 };
       const say = (message) => {

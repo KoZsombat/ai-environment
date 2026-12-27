@@ -3,6 +3,7 @@
 ## Product
 - What it is, who uses it, device and frequency:
 - Primary job (verb + object), and the success signal:
+- Conversion goal (primary conversion action asked in the gate: star on GitHub, install, sign up, buy, book a demo):
 - Platform and first viewport:
 - Flow spec (multi-screen only): entry → steps → per-step states → failure/exit → handoff/notification → return → first-session value and activation (core output in place + first observable value event)
 - Category trust conventions (2–3 buyer-expected proof/imagery cues; each present or deliberately replaced with reason):

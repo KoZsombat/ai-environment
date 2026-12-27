@@ -81,6 +81,14 @@ User review found the first page boring, static, generic-mark, non-sticky and in
 - **In-page data:** no `.md` hrefs; quickstart, 41-skill searchable catalog, install contract and proof ledger live in the page; `quality/markdown-download` lint gate and landing tests enforce it.
 - **Coherence:** the header stays clear of the hero (measured header bottom 73 == hero top 73 at 1440x900) and the dark hero field remains readable in both themes; all accepted items are implemented in revision 2. Still contested/non-goal: hosting/analytics and real-device accessibility testing.
 
+## Revisions 3-4 council (2026-12-28)
+
+- **Dark-only:** removed the light token block, meta `dark light`, theme toggle, theme JS, `?theme=light` switch, light screenshots and light render log. Landing lint `quality/unrequested-theme` rejects a dark-only page with an alternate theme/toggle/prefers-color-scheme; landing tests assert absence. Skill checklist/premium/verification state dark-only gets no second mode.
+- **Professional restraint:** kept the hero the user likes; moved every other section to the dark ground or neutral tonal step (`--bg-subtle`/`--surface`), removed full-bleed lime/warm/cobalt bands, removed coloured top/left borders, coloured step circles and pill labels. Colour remains on hero field/highlight/primary CTA/logo and small data accents (ratio values/copy status). `quality/accent-stripe` rejects coloured stripes; tests verify no band tokens and no thick border stripes.
+- **No decorative divider lines:** removed section/table/row horizontal rules and borders; grouping uses spacing and tonal surfaces; footer/table/code/prompt blocks use surface steps without lines. Skill guidance now says skip decorative horizontal rules/double dividers and doesn't rely on lint to judge adjacency aesthetics.
+- **GitHub-star conversion goal:** the question gate now explicitly asks the site's primary conversion action; `STYLE.md` records `Conversion goal:` and `plan_check.py --new` fails without it. Hero primary CTA is "Star on GitHub" linking the real repo; install/quickstart stay secondary. No invented star counts.
+- **Verification:** browser probe shows primaryText "Star on GitHub", primaryHref real GitHub URL, themeToggle false, lightCss false, accentStripes 0, mdLinks 0, header in flow (72 == 72), filters/search/copy working, console errors []; flow passes motion/reduced-motion/filter; dark 1440x900 and 390x844 pass. Light evidence removed.
+
 ## Unverified
 
 - I did not run a screen reader (VoiceOver/NVDA) or a full manual keyboard traversal because the environment exposes browser automation, not assistive technology; CSS/semantics and `check.mjs` are the evidence used instead.

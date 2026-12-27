@@ -552,6 +552,22 @@ def check_file(path):
                 if target.endswith(('.md', '.markdown')):
                     add('quality/markdown-download', 'fail', text[:lm.start()].count('\n') + 1,
                         'Landing page links a raw Markdown file. Embed quickstart/skills/proof data in the page or link rendered HTML/external repo; no .md downloads (references/build-guide.md).')
+        if landing:
+            mode_m = re.search(r'(?is)<html\b[^>]*\bdata-theme\s*=\s*["\'](dark|light)["\']', text)
+            if mode_m:
+                mode = mode_m.group(1).lower()
+                alt = 'light' if mode == 'dark' else 'dark'
+                alt_theme = re.search(r'(?is)data-theme\s*=\s*["\']' + alt + r'["\']', text)
+                auto_or_toggle = re.search(r'(?is)theme-toggle|prefers-color-scheme|content\s*=\s*["\']dark lig[ht]', text)
+                if alt_theme or auto_or_toggle:
+                    add('quality/unrequested-theme', 'fail', text[:mode_m.start()].count('\n') + 1,
+                        f'{mode}-only landing page includes an unrequested {alt} theme or theme switch. Build only the requested mode; remove the alternate theme CSS, toggle, query switch and prefers-color-scheme swap (references/premium.md).')
+            for sm in re.finditer(r'(?is)border-(?:left|right|top|bottom)\s*:\s*[2-9](?:\.\d+)?px\s+solid\s+([^;}\n]+)', text):
+                val = sm.group(1).strip()
+                if not re.search(r'(?is)var\(--border|transparent|currentcolor', val):
+                    add('quality/accent-stripe', 'fail', text[:sm.start()].count('\n') + 1,
+                        'Coloured accent stripe/border on a landing page. Use hairlines and put accent colour on type, CTA, links or data marks only (references/premium.md).')
+                    break
         hm = re.search(r'(?is)<header\b([^>]*)>', text)
         if hm and is_markup:
             header_line = text[:hm.start()].count('\n') + 1

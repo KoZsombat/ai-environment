@@ -31,6 +31,8 @@ truth "product-ui Figma validator exists" test -f "$SKILL/scripts/figma_handoff.
 truth "product-ui Figma fixture exists" test -f "$SKILL/fixtures/design/figma-handoff.json"
 truth "product-ui brand checker exists" test -f "$SKILL/scripts/brand_check.py"
 truth "product-ui checklist covers Figma, motion, brand and section rhythm" sh -c "grep -q 'Figma phase' '$SKILL/references/checklist.md' && grep -q 'Motion and shell' '$SKILL/references/checklist.md' && grep -q 'Brand mark' '$SKILL/references/checklist.md' && grep -q 'Section rhythm' '$SKILL/references/checklist.md'"
+truth "product-ui prevents unrequested themes and accent stripes" sh -c "grep -q 'Mode fidelity' '$SKILL/SKILL.md' && grep -q 'Colour discipline' '$SKILL/SKILL.md' && grep -q 'quality/unrequested-theme' '$SKILL/references/checklist.md' && grep -q 'quality/accent-stripe' '$SKILL/references/checklist.md'"
+truth "product-ui asks and records the primary conversion goal" sh -c "grep -q 'primary conversion action' '$SKILL/SKILL.md' && grep -q 'Conversion goal' '$SKILL/assets/STYLE.template.md' && grep -q 'Conversion goal' '$SKILL/references/checklist.md' && grep -q 'Conversion goal' '$SKILL/scripts/plan_check.py'"
 truth "product-ui carries a runtime checklist" test -f "$SKILL/references/checklist.md"
 truth "product-ui checklist requires screenshots and accessibility" grep -q 'accessibility/contrast' "$SKILL/references/checklist.md"
 truth "product-ui checklist records design board and art proof" grep -q 'design board' "$SKILL/references/checklist.md"
@@ -110,6 +112,15 @@ else
   truth "brand_check names shape and colour failures" sh -c "grep -q 'foreground shapes' '$tmp/bad-brand.txt' && grep -q 'chromatic brand colours' '$tmp/bad-brand.txt'"
 fi
 
+# plan_check requires the explicit conversion goal on new profiles.
+grep -v 'Conversion goal' "$ROOT/website/STYLE.md" > "$tmp/no-goal.md"
+if python3 "$SKILL/scripts/plan_check.py" "$tmp/no-goal.md" --new >"$tmp/no-goal-check.txt" 2>&1; then
+  bad "plan_check accepts a STYLE profile without a Conversion goal"
+else
+  ok "plan_check rejects a STYLE profile without a Conversion goal"
+  truth "plan_check names the missing Conversion goal" grep -q 'missing Conversion goal' "$tmp/no-goal-check.txt"
+fi
+
 # Static lint: the calibration page passes, a broken page fails.
 if python3 "$SKILL/scripts/design_lint.py" "$SKILL/assets/exemplars/style-editorial.html" >"$tmp/lint.txt" 2>&1; then
   ok "design_lint passes the calibration page"
@@ -143,12 +154,30 @@ else
   truth "design_lint names the landing-motion rule" grep -q 'quality/landing-motion' "$tmp/plain-lint.txt"
 fi
 cat >"$tmp/moving-landing.html" <<'EOF'
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Moving landing</title><style>:root{--ink:#18201f}body{margin:0;color:var(--ink)}.site-header{display:flex;position:sticky;top:0}button{min-height:44px}@keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}h1{animation:rise 500ms ease-out} :focus-visible{outline:2px solid var(--ink);outline-offset:3px}@media (prefers-reduced-motion: reduce){:root *{animation:none;transition:none}}</style></head><body data-surface="landing"><header class="site-header"><span>Moving</span></header><main><h1>Moving landing</h1><button type="button">Go</button></main></body></html>
+<!doctype html><html lang="en" data-theme="dark"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Moving landing</title><style>:root{--ink:#18201f}body{margin:0;color:var(--ink)}.site-header{display:flex;position:sticky;top:0}button{min-height:44px}@keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}h1{animation:rise 500ms ease-out} :focus-visible{outline:2px solid var(--ink);outline-offset:3px}@media (prefers-reduced-motion: reduce){:root *{animation:none;transition:none}}</style></head><body data-surface="landing"><header class="site-header"><span>Moving</span></header><main><h1>Moving landing</h1><button type="button">Go</button></main></body></html>
 EOF
 if python3 "$SKILL/scripts/design_lint.py" "$tmp/moving-landing.html" >"$tmp/moving-lint.txt" 2>&1; then
-  ok "design_lint accepts a sticky animated landing"
+  ok "design_lint accepts a sticky animated dark-only landing"
 else
-  bad "design_lint rejected a sticky animated landing: $(tail -n 1 "$tmp/moving-lint.txt")"
+  bad "design_lint rejected a sticky animated dark-only landing: $(tail -n 1 "$tmp/moving-lint.txt")"
+fi
+cat >"$tmp/toggle-landing.html" <<'EOF'
+<!doctype html><html lang="en" data-theme="dark"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Toggle landing</title><style>:root{--ink:#18201f}:root[data-theme="light"]{--ink:#fff}body{margin:0;color:var(--ink)}.site-header{display:flex;position:sticky;top:0}button{min-height:44px}@keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}h1{animation:rise 500ms ease-out}:focus-visible{outline:2px solid var(--ink);outline-offset:3px}@media (prefers-reduced-motion: reduce){:root *{animation:none;transition:none}}</style></head><body data-surface="landing"><header class="site-header"><span>Toggle</span><button id="theme-toggle" type="button">Light mode</button></header><main><h1>Toggle landing</h1><button type="button">Go</button></main></body></html>
+EOF
+if python3 "$SKILL/scripts/design_lint.py" "$tmp/toggle-landing.html" >"$tmp/toggle-lint.txt" 2>&1; then
+  bad "design_lint accepts a dark-only landing with a light theme toggle"
+else
+  ok "design_lint rejects a dark-only landing with a light theme toggle"
+  truth "design_lint names the unrequested-theme rule" grep -q 'quality/unrequested-theme' "$tmp/toggle-lint.txt"
+fi
+cat >"$tmp/stripe-landing.html" <<'EOF'
+<!doctype html><html lang="en" data-theme="dark"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Stripe landing</title><style>:root{--ink:#18201f;--accent:#c8f560}body{margin:0;color:var(--ink)}.site-header{display:flex;position:sticky;top:0}button{min-height:44px}.prompt{border-left:3px solid var(--accent);padding:8px}@keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}h1{animation:rise 500ms ease-out}:focus-visible{outline:2px solid var(--ink);outline-offset:3px}@media (prefers-reduced-motion: reduce){:root *{animation:none;transition:none}}</style></head><body data-surface="landing"><header class="site-header"><span>Stripe</span></header><main><h1>Stripe landing</h1><p class="prompt">Prompt copy</p><button type="button">Go</button></main></body></html>
+EOF
+if python3 "$SKILL/scripts/design_lint.py" "$tmp/stripe-landing.html" >"$tmp/stripe-lint.txt" 2>&1; then
+  bad "design_lint accepts a landing with a coloured accent stripe"
+else
+  ok "design_lint rejects a landing with a coloured accent stripe"
+  truth "design_lint names the accent-stripe rule" grep -q 'quality/accent-stripe' "$tmp/stripe-lint.txt"
 fi
 cat >"$tmp/md-landing.html" <<'EOF'
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Moving landing</title><style>:root{--ink:#18201f}body{margin:0;color:var(--ink)}.site-header{display:flex;position:sticky;top:0}button{min-height:44px}@keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}h1{animation:rise 500ms ease-out} :focus-visible{outline:2px solid var(--ink);outline-offset:3px}@media (prefers-reduced-motion: reduce){:root *{animation:none;transition:none}}</style></head><body data-surface="landing"><header class="site-header"><span>Moving</span></header><main><h1>Moving landing</h1><a href="../docs/QUICKSTART.md">Quickstart</a><button type="button">Go</button></main></body></html>

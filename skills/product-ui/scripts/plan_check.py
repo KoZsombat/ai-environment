@@ -30,6 +30,7 @@ RETENTION_RE = re.compile(
     re.I,
 )
 NEW_FIELD_RES = (
+    ("Conversion goal", re.compile(r"^\s*(?:[-*+]\s+)?(?:\*\*)?Conversion\s+goal(?:\s*\([^)]*\))?(?:\*\*)?\s*:\s*(.+?)\s*$", re.I)),
     ("Colour mode", re.compile(r"^\s*(?:[-*+]\s+)?(?:\*\*)?Colour\s+mode(?:\*\*)?\s*:\s*(.+?)\s*$", re.I)),
     ("Visual direction", re.compile(r"^\s*(?:[-*+]\s+)?(?:\*\*)?Visual\s+direction(?:\*\*)?\s*:\s*(.+?)\s*$", re.I)),
     ("Category conventions", re.compile(r"^\s*(?:[-*+]\s+)?(?:\*\*)?Category\s+(?:trust\s+)?conventions(?:\*\*)?\s*:\s*(.+?)\s*$", re.I)),
@@ -168,7 +169,7 @@ def check(path: Path, is_new: bool) -> list[str]:
                 errors.append(problem)
         for label, rx in NEW_FIELD_RES:
             values = [m.group(1).strip() for line in text.splitlines() for m in [rx.match(line)] if m]
-            values = [v for v in values if v and v not in ("—", "-", "...", "…")]
+            values = [v for v in values if v and v.lower() not in PLACEHOLDERS]
             if not values:
                 errors.append(f"missing {label}: line")
             elif label == "Colour mode":

@@ -63,3 +63,9 @@ User review asked for personality, colour, motion, a less generic logo, sticky h
 - Embedded all 41 skill names and concise one-sentence descriptions from each `skills/*/SKILL.md` frontmatter, with live group filters and search; counts match README's 12/13/3/8/5 grouping (41 total).
 - Proof ledger, install command and footer facts remain unchanged and sourced; the only external link points at the rendered GitHub repository, not a `.md` file.
 - Banned-word check: no `seamless`, `supercharge`, `unleash`, `elevate`, `effortless`, `cutting-edge`, `next-gen`, `game-changing`, `world-class`, `all-in-one`, `AI-powered`, `guaranteed`, `autonomous`, `magic` or `10x` in the page.
+
+## Revisions 3-4 (2026-12-28)
+
+- Revision 3: removed all light-theme language, toggle copy and light proof; removed multi-hue band copy references from STYLE/marketing. Section labels became plain text; quickstart prompts lost accent stripes. No factual claim changed.
+- Revision 4: user stated the site goal is **GitHub stars**. Hero eyebrow now says "Open-source operating kit for coding agents"; lead names the star goal ("Open-source kit for coding agents: star it on GitHub…"); hero primary CTA is "Star on GitHub" linking the real repository; secondary quiet CTA is "Install the kit"; install/footer repeat "Star on GitHub". No star count, review or social proof invented. All facts (41 skills, 41-skill catalog, 11/11, 0.80/0.65, 3/3, directional, install command, offline/no-network, quickstart, MIT) preserved.
+- Banned-word check rerun on the revised page: clean.

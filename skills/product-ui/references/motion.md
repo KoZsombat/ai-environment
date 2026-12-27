@@ -38,9 +38,9 @@ for an entrance; do not use pulsing, blinking or bouncing loops.
 .reveal-pending { opacity: 0; transform: translateY(20px); }
 .reveal.in { opacity: 1; transform: none; }
 
-/* Sticky header: translucent surface, hairline only when stuck */
-.site-header { position: sticky; top: 0; z-index: 30; transition: border-color 160ms ease-out, background-color 160ms ease-out; }
-.site-header[data-stuck="true"] { border-color: var(--border-strong); }
+/* Sticky header: translucent surface, depth/shadow only when stuck (a hairline is optional) */
+.site-header { position: sticky; top: 0; z-index: 30; transition: box-shadow 160ms ease-out, background-color 160ms ease-out; }
+.site-header[data-stuck="true"] { background: color-mix(in srgb, var(--bg) 98%, transparent); box-shadow: 0 12px 32px color-mix(in srgb, var(--shadow) 30%, transparent); }
 ```
 
 Sticky contract: `<header>` is `position: sticky` (or fixed), top 0, with a

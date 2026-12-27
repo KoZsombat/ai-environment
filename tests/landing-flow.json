@@ -1,6 +1,6 @@
 {
   "name": "landing motion and controls",
-  "description": "Sticky header, landing animation, reduced-motion still, skill filter/search and theme toggle.",
+  "description": "Sticky header, landing animation, reduced-motion still, and skill filter/search on the dark-only landing.",
   "viewport": "desktop",
   "steps": [
     {"action": "expect", "selector": "[data-sticky-header]", "visible": true},
@@ -14,8 +14,6 @@
     {"action": "click", "selector": ".filter[data-group=\"all\"]"},
     {"action": "fill", "selector": "#skill-search", "value": "tdd"},
     {"action": "expect", "selector": "#skill-count", "textEquals": "Showing 1 of 41 skills"},
-    {"action": "click", "selector": "#theme-toggle"},
-    {"action": "expect", "selector": "#theme-toggle", "attr": "aria-pressed", "equals": "true"},
     {"action": "expectNoConsoleErrors"}
   ]
 }

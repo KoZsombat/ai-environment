@@ -21,7 +21,7 @@ Creating a site or app is never started from guessed taste. Unless the user expl
 
 Ask in one batch, skipping answers already in `STYLE.md`, the brief or the codebase; give 2-4 concrete options with one recommendation where it is a choice:
 
-1. **What is it?** Surface, subject, audience, one job, real content/data. Mine footer/about/metadata for facts with a source (`fact | source | where`); ask once for missing facts.
+1. **What is it?** Surface, subject, audience, one job, real content/data, and **the goal of the site: the primary conversion action** (star on GitHub, install, sign up, buy, book a demo — ask it explicitly; never assume install/demo/star). Mine footer/about/metadata for facts with a source (`fact | source | where`); ask once for missing facts.
 2. **Main colour.** A hex the user picks; never choose silently. If none, propose 2-3 exact hexes labelled *Proposed* and wait.
 3. **Style question.** In words: "How should this feel and look? Give 3-5 adjectives, what to avoid, and any sites or brands you like and what you like in each." Never offer a preset menu or gallery. If they cannot answer, propose 2-3 concrete written directions (no names) and wait.
 4. **Mode and density.** Light/dark/system; compact/comfortable/large.
@@ -72,7 +72,7 @@ See `BUILD.md` and `references/build-guide.md`, and route by stack with `referen
 
 ## Floor rules (never bend)
 
-- Accessible contrast: body text 4.5:1, large text and UI boundaries 3:1; meaning never colour-only; light and dark both work; visible `:focus-visible` ring; keyboard operation end to end; `prefers-reduced-motion` handled; only opacity/transform animated.
+- Accessible contrast: body text 4.5:1, large text and UI boundaries 3:1; meaning never colour-only; the requested mode works (light, dark or both only when explicitly requested); visible `:focus-visible` ring; keyboard operation end to end; `prefers-reduced-motion` handled; only opacity/transform animated.
 - Semantic structure: one `<h1>`, labelled controls, real alt text, tables with headers, forms with visible labels above inputs and inline errors naming the fix.
 - States for everything: default, hover, press, focus, disabled, loading, empty, error, success. Fixed/reserved height across state swaps; disclosures animate open and close; loading skeletons shaped like the content; toasts name the action and offer undo where safe.
 - Real content and sourced numbers: every figure has a source, date or `data-pending`; no unsourced proof, streak guilt, random rewards, fake urgency or confirmshaming; no leaked build details or banned buzzwords.
@@ -80,6 +80,9 @@ See `BUILD.md` and `references/build-guide.md`, and route by stack with `referen
 - One system per product: one token source, at most four radii, three weights, no raw hex outside token blocks, no remote image URLs that will not load.
 - Brand mark: distinctive silhouette tied to the subject, deliberate background, 3+ foreground shapes and 2+ chromatic colours; passes `scripts/brand_check.py`; no generic blue-square check or copied asset.
 - Shell and rhythm: sticky header with `data-stuck`, `scroll-padding-top`/`scroll-margin-top`, equal section top/bottom padding, consistent label/caption spacing; header in normal flow/padded so it never covers hero art; show the logo once in the header (optional footer), not repeated in the hero; landing pages require purposeful keyframe/entrance motion plus reduced-motion still and keep their data in the page (no raw Markdown download links).
+- Mode fidelity: build only the requested mode; a dark-only brief has no light CSS, no theme toggle, no `prefers-color-scheme` swap and no second render evidence; ask before adding a second theme (landing lint `quality/unrequested-theme`).
+- Colour discipline: one ground per page; the hero or one atmospheric field may carry colour, other sections reuse the ground/neutral tone with accent on type, CTA, links and data marks only; never a new full-bleed hue or coloured left/top stripe, bar or pill per section (landing lint `quality/accent-stripe`).
+- Conversion goal: record the explicitly asked primary action in `STYLE.md` (`Conversion goal:`); the hero has one primary CTA matching it (GitHub-star goal = "Star on GitHub" linking the real repo; no fake star counts), with install/quickstart secondary and quiet.
 
 ## Slop audit
 
