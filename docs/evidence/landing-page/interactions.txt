@@ -1,25 +1,20 @@
-# Landing page browser proof
+$ browser probe (localhost preview http://127.0.0.1:8765/website/, 1440x900)
+initial {"title":"ai-environment: a real loop for coding agents","headerPosition":"sticky","headerBottom":73,"heroTop":73,"headerStuck":"false","heroRings":2,"logoImgs":["HEADER","FOOTER"],"skillRows":41,"keyframes":["rise-in","orbit","orbit-reverse"],"heroAnimation":"rise-in","hiddenReveals":20,"mdLinks":0,"quickstart":true,"scrollHeight":7185}
+scrolled_to_300 {"scrollY":300,"headerTop":0,"headerStuck":"true","headerBorder":"rgb(43, 53, 77)","visibleReveals":1}
+# Header stays in flow at rest (header bottom 73 == hero top 73; no art covered), becomes stuck at top with hairline after scroll.
 
-Environment: local `file://` page in omp headless Chromium; no network. Generated from the final page after review fixes.
+filter_review {"count":"Showing 13 of 41 skills","visible":13,"pressed":["review"]}
+filter_spec {"count":"Showing 12 of 41 skills","visible":12,"pressed":["spec"]}
+search_tdd {"count":"Showing 1 of 41 skills","visible":["tdd"]}
+search_empty {"count":"Showing 0 of 41 skills","emptyHidden":false}
+clear_filters {"count":"Showing 41 of 41 skills","visible":41}
+theme_toggle {"dataTheme":"light","pressed":"true","themeMeta":"#F6F7FB","headerBg":"oklab(0.163465 -0.001403 -0.013558 / 0.98)"}
+copy_click {"status":"Copied","copied":"true","command":"sh install.sh ~/.omp/agent/skills"}
+console {"entries":[],"nextSeq":0,"dropped":0}
 
-## Desktop 1440x900 (dark default)
-- title: `ai-environment: a real loop for coding agents`
-- theme: `dark`; body background `rgb(13, 14, 15)`; body text `rgb(239, 240, 240)`
-- viewport width: `1440`, document width: `1440` (no horizontal overflow); scroll height: `3615`
-- sections: `top`, `loop`, `kit`, `proof`, `install`
-- images loaded: `logo.svg=true`, `assets/hero-field.svg=true`, `logo.svg=true`, `logo.svg=true`
-- theme button initial: text `Light mode`, aria-pressed `false`
-- console errors: `[]`
-
-## Light toggle
-- theme: `light`; aria-pressed `true`; constant visible text `Light mode`; aria-label `null`
-- body background `rgb(251, 251, 251)`; body text `rgb(21, 23, 25)`; hero lead `rgb(21, 23, 25)`
-
-## Copy command
-- status: `Copied`; command: `sh install.sh ~/.omp/agent/skills`
-- install note: `Run from a checkout of the repo. Plain folders, no symlinks, no network; use any skills directory you own.`
-
-## Mobile 390x844
-- viewport width: `390`, document width: `390` (no horizontal overflow); scroll height: `4857`
-- hero h1 width: `358`; proof table width: `342`
-- check.mjs 1440x900 and 390x844 dark + light proofs in `render.txt`, `render-light.txt`, and `ui-check/*.png`
+$ bun skills/product-ui/scripts/check.mjs website/index.html --scheme dark --flows tests/landing-flow.json --out /tmp/landing-flow-ui
+desktop 1440x900 dark: ok
+mobile 390x844 dark: ok
+flow landing motion and controls: ok (14 steps)
+# Flow asserts: sticky header visible; h1 has motion by default; under reduced-motion h1 and hero rings report noMotion=true; review filter shows 13 of 41; search tdd shows 1 of 41; theme toggle aria-pressed=true; no console errors.
+exit=0

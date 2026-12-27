@@ -1,7 +1,6 @@
-$ bun skills/product-ui/scripts/check.mjs --url http://127.0.0.1:8877/index.html?theme=light --scheme light --out docs/evidence/landing-page/ui-check
+$ bun skills/product-ui/scripts/check.mjs --url "http://127.0.0.1:8765/website/?theme=light" --scheme light --out docs/evidence/landing-page/ui-check
 desktop halo report: primary=1 secondary=0 badges=0 chips=0 dots=0 nav=5
 desktop 1440x900 light: ok
-mobile halo report: primary=1 secondary=0 badges=0 chips=0 dots=0 nav=5
 mobile 390x844 light: ok
 shots: docs/evidence/landing-page/ui-check/desktop-light.png docs/evidence/landing-page/ui-check/mobile-light.png
-exit 0
+exit=0

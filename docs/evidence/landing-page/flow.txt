@@ -1,0 +1,7 @@
+$ bun skills/product-ui/scripts/check.mjs website/index.html --scheme dark --flows tests/landing-flow.json --out /tmp/landing-flow-ui
+desktop halo report: primary=1 secondary=0 badges=0 chips=0 dots=0 nav=5
+desktop 1440x900 dark: ok
+mobile 390x844 dark: ok
+flow landing motion and controls: ok (14 steps)
+shots: /tmp/landing-flow-ui/desktop-dark.png /tmp/landing-flow-ui/mobile-dark.png
+exit=0

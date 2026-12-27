@@ -1,0 +1,26 @@
+{
+  "source": "https://www.figma.com/design/example/ai-environment-landing?node-id=12-34",
+  "file": "ai-environment landing",
+  "frames": [
+    {"name": "Desktop hero", "width": 1440, "height": 900, "node": "12:34"},
+    {"name": "Mobile hero", "width": 390, "height": 844, "node": "12:56"}
+  ],
+  "tokens": {
+    "colors": {"main": "#1F6FEB", "accent": "#BDE85F", "ink": "#0D0E0F", "warm": "#FF8A5C"},
+    "fonts": ["Manrope", "ui-monospace"],
+    "spacing": [0, 4, 8, 12, 16, 24, 32, 48, 64, 96],
+    "radii": [18, 28]
+  },
+  "motion": {
+    "signature": "hero rise + slow orbit ring",
+    "durations": [140, 240, 560, 42000],
+    "easing": "cubic-bezier(.2,.7,.2,1)",
+    "reducedMotion": "static composition, all content visible"
+  },
+  "components": [
+    {"name": "site-header", "states": ["default", "hover", "focus", "scrolled"]},
+    {"name": "button.primary", "states": ["default", "hover", "press", "focus", "disabled"]},
+    {"name": "install-command", "states": ["default", "hover", "focus", "copied", "error"]}
+  ],
+  "notes": ["Tokens are mapped to palette.py; desktop/mobile frame links recorded in STYLE.md."]
+}

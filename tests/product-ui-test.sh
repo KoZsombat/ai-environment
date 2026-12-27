@@ -21,6 +21,16 @@ truth "product-ui names its upstream draft" grep -q 'KoZsombat/design-skill' "$S
 truth "product-ui names the updated source commit" grep -q 'e938069' "$SKILL/SKILL.md"
 truth "product-ui records screenshot and contrast proof" grep -qE '1440.*390|390.*1440' "$SKILL/SKILL.md"
 truth "product-ui keeps design board wiring" grep -q 'design_board.py' "$SKILL/SKILL.md"
+truth "product-ui requires a Figma handoff phase" grep -q 'figma_handoff.py' "$SKILL/SKILL.md"
+truth "product-ui requires a motion pass" grep -q 'references/motion.md' "$SKILL/SKILL.md"
+truth "product-ui requires brand mark checks" grep -q 'brand_check.py' "$SKILL/SKILL.md"
+truth "product-ui Figma reference exists" test -f "$SKILL/references/figma.md"
+truth "product-ui motion reference exists" test -f "$SKILL/references/motion.md"
+truth "product-ui brand-mark reference exists" test -f "$SKILL/references/brand-mark.md"
+truth "product-ui Figma validator exists" test -f "$SKILL/scripts/figma_handoff.py"
+truth "product-ui Figma fixture exists" test -f "$SKILL/fixtures/design/figma-handoff.json"
+truth "product-ui brand checker exists" test -f "$SKILL/scripts/brand_check.py"
+truth "product-ui checklist covers Figma, motion, brand and section rhythm" sh -c "grep -q 'Figma phase' '$SKILL/references/checklist.md' && grep -q 'Motion and shell' '$SKILL/references/checklist.md' && grep -q 'Brand mark' '$SKILL/references/checklist.md' && grep -q 'Section rhythm' '$SKILL/references/checklist.md'"
 truth "product-ui carries a runtime checklist" test -f "$SKILL/references/checklist.md"
 truth "product-ui checklist requires screenshots and accessibility" grep -q 'accessibility/contrast' "$SKILL/references/checklist.md"
 truth "product-ui checklist records design board and art proof" grep -q 'design board' "$SKILL/references/checklist.md"
@@ -56,6 +66,50 @@ else
   bad "design_board init failed: $(tail -n 1 "$tmp/board.txt")"
 fi
 
+# Figma handoff: valid fixture passes, an incomplete manifest fails.
+if python3 "$SKILL/scripts/figma_handoff.py" "$SKILL/fixtures/design/figma-handoff.json" >"$tmp/figma.txt" 2>&1; then
+  ok "figma_handoff validates the fixture manifest"
+  truth "figma_handoff reports OK" grep -q 'figma_handoff: OK' "$tmp/figma.txt"
+else
+  bad "figma_handoff failed on fixture: $(tail -n 1 "$tmp/figma.txt")"
+fi
+printf '{"source":"https://www.figma.com/design/x?node-id=1-2","frames":[]}\n' >"$tmp/bad-figma.json"
+if python3 "$SKILL/scripts/figma_handoff.py" "$tmp/bad-figma.json" >"$tmp/bad-figma.txt" 2>&1; then
+  bad "figma_handoff accepts a manifest without frames or tokens"
+else
+  ok "figma_handoff rejects an incomplete manifest"
+  truth "figma_handoff names missing frames" grep -q 'frames need at least 2' "$tmp/bad-figma.txt"
+fi
+
+# Brand mark: a multi-colour, multi-shape mark passes; a generic two-colour check fails.
+cat >"$tmp/good-logo.svg" <<'EOF'
+<svg xmlns="http://www.w3.org/2000/svg" width="96" height="96" viewBox="0 0 96 96" role="img" aria-label="Good mark">
+  <rect x="4" y="4" width="88" height="88" rx="24" fill="#C7F464"/>
+  <path d="M20 58c4-18 20-30 38-28 12 1 20 8 24 18" fill="none" stroke="#0B101A" stroke-width="8" stroke-linecap="round"/>
+  <circle cx="44" cy="48" r="11" fill="#1F6FEB"/>
+  <path d="M72 64l4 8 8 4-8 4-4 8-4-8-8-4 8-4z" fill="#FF8A5C"/>
+</svg>
+EOF
+cat >"$tmp/bad-logo.svg" <<'EOF'
+<svg xmlns="http://www.w3.org/2000/svg" width="96" height="96" viewBox="0 0 96 96" role="img" aria-label="Generic mark">
+  <rect x="4" y="4" width="88" height="88" rx="22" fill="#1F6FEB"/>
+  <circle cx="48" cy="48" r="30" fill="none" stroke="#FFFFFF" stroke-width="6"/>
+  <path d="M34 49l10 10 18-20" fill="none" stroke="#FFFFFF" stroke-width="6"/>
+</svg>
+EOF
+if python3 "$SKILL/scripts/brand_check.py" "$tmp/good-logo.svg" >"$tmp/brand.txt" 2>&1; then
+  ok "brand_check accepts a distinctive multi-colour mark"
+  truth "brand_check reports OK" grep -q 'brand_check: OK' "$tmp/brand.txt"
+else
+  bad "brand_check rejected the good mark: $(tail -n 1 "$tmp/brand.txt")"
+fi
+if python3 "$SKILL/scripts/brand_check.py" "$tmp/bad-logo.svg" >"$tmp/bad-brand.txt" 2>&1; then
+  bad "brand_check accepts a generic one-colour check mark"
+else
+  ok "brand_check rejects a generic check mark"
+  truth "brand_check names shape and colour failures" sh -c "grep -q 'foreground shapes' '$tmp/bad-brand.txt' && grep -q 'chromatic brand colours' '$tmp/bad-brand.txt'"
+fi
+
 # Static lint: the calibration page passes, a broken page fails.
 if python3 "$SKILL/scripts/design_lint.py" "$SKILL/assets/exemplars/style-editorial.html" >"$tmp/lint.txt" 2>&1; then
   ok "design_lint passes the calibration page"
@@ -77,6 +131,33 @@ if python3 "$SKILL/scripts/design_lint.py" "$tmp/remote-art.html" >"$tmp/art-lin
 else
   ok "design_lint rejects a remote image"
   truth "design_lint names the remote art rule" grep -q 'quality/art-remote' "$tmp/art-lint.txt"
+fi
+cat >"$tmp/plain-landing.html" <<'EOF'
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Plain landing</title><style>:root{--ink:#18201f}body{margin:0;color:var(--ink)}.site-header{display:flex}button{min-height:44px} :focus-visible{outline:2px solid var(--ink);outline-offset:3px}</style></head><body data-surface="landing"><header class="site-header"><span>Plain</span></header><main><h1>Plain landing</h1><button type="button">Go</button></main></body></html>
+EOF
+if python3 "$SKILL/scripts/design_lint.py" "$tmp/plain-landing.html" >"$tmp/plain-lint.txt" 2>&1; then
+  bad "design_lint accepts a landing with no sticky header or motion"
+else
+  ok "design_lint rejects a landing with no sticky header or motion"
+  truth "design_lint names the sticky-header rule" grep -q 'quality/sticky-header' "$tmp/plain-lint.txt"
+  truth "design_lint names the landing-motion rule" grep -q 'quality/landing-motion' "$tmp/plain-lint.txt"
+fi
+cat >"$tmp/moving-landing.html" <<'EOF'
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Moving landing</title><style>:root{--ink:#18201f}body{margin:0;color:var(--ink)}.site-header{display:flex;position:sticky;top:0}button{min-height:44px}@keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}h1{animation:rise 500ms ease-out} :focus-visible{outline:2px solid var(--ink);outline-offset:3px}@media (prefers-reduced-motion: reduce){:root *{animation:none;transition:none}}</style></head><body data-surface="landing"><header class="site-header"><span>Moving</span></header><main><h1>Moving landing</h1><button type="button">Go</button></main></body></html>
+EOF
+if python3 "$SKILL/scripts/design_lint.py" "$tmp/moving-landing.html" >"$tmp/moving-lint.txt" 2>&1; then
+  ok "design_lint accepts a sticky animated landing"
+else
+  bad "design_lint rejected a sticky animated landing: $(tail -n 1 "$tmp/moving-lint.txt")"
+fi
+cat >"$tmp/md-landing.html" <<'EOF'
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Moving landing</title><style>:root{--ink:#18201f}body{margin:0;color:var(--ink)}.site-header{display:flex;position:sticky;top:0}button{min-height:44px}@keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}h1{animation:rise 500ms ease-out} :focus-visible{outline:2px solid var(--ink);outline-offset:3px}@media (prefers-reduced-motion: reduce){:root *{animation:none;transition:none}}</style></head><body data-surface="landing"><header class="site-header"><span>Moving</span></header><main><h1>Moving landing</h1><a href="../docs/QUICKSTART.md">Quickstart</a><button type="button">Go</button></main></body></html>
+EOF
+if python3 "$SKILL/scripts/design_lint.py" "$tmp/md-landing.html" >"$tmp/md-lint.txt" 2>&1; then
+  bad "design_lint accepts a landing that downloads raw Markdown"
+else
+  ok "design_lint rejects a landing raw Markdown download link"
+  truth "design_lint names the markdown-download rule" grep -q 'quality/markdown-download' "$tmp/md-lint.txt"
 fi
 
 # Palette contrast check and theme bridge.

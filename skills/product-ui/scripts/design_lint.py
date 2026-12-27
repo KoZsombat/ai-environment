@@ -542,6 +542,40 @@ def check_file(path):
         has_motion = re.search(r'@keyframes|transition\s*:|animation\s*:|transition-|animate-', text)
         if has_motion and not re.search(r'prefers-reduced-motion|motion-reduce|motion-safe', text):
             add('quality/reduced-motion', 'fail', 1, 'Motion without a prefers-reduced-motion path.')
+        landing = bool(re.search(r'(?is)<body\b[^>]*\bdata-surface\s*=\s*["\']landing["\']', text))
+        if landing and not re.search(r'@keyframes\s+[\w-]+|animation\s*:', text):
+            add('quality/landing-motion', 'fail', 1, 'Landing page has no purposeful animation. Add one entrance/orbit/interaction motion and a reduced-motion path (references/motion.md).')
+        if landing and is_markup:
+            for lm in re.finditer(r'(?is)<a\b[^>]*\bhref\s*=\s*["\']([^"\']+)["\']', text):
+                href = lm.group(1).strip()
+                target = href.split('#', 1)[0].split('?', 1)[0].lower()
+                if target.endswith(('.md', '.markdown')):
+                    add('quality/markdown-download', 'fail', text[:lm.start()].count('\n') + 1,
+                        'Landing page links a raw Markdown file. Embed quickstart/skills/proof data in the page or link rendered HTML/external repo; no .md downloads (references/build-guide.md).')
+        hm = re.search(r'(?is)<header\b([^>]*)>', text)
+        if hm and is_markup:
+            header_line = text[:hm.start()].count('\n') + 1
+            cls_m = re.search(r'(?is)\bclass\s*=\s*["\']([^"\']+)', hm.group(1))
+            header_classes = cls_m.group(1).split() if cls_m else []
+            css_chunks = []
+            for sm in re.finditer(r'(?is)<style[^>]*>(.*?)</style>', text):
+                css_chunks.append(sm.group(1))
+            if ext in ('.css', '.scss'):
+                css_chunks.append(text)
+            sticky = False
+            for chunk in css_chunks:
+                for rule in re.finditer(r'(?s)([^{}]+)\{([^{}]*)\}', chunk):
+                    sel, body = rule.group(1), rule.group(2)
+                    if not re.search(r'position\s*:\s*(?:sticky|fixed)', body):
+                        continue
+                    if re.search(r'(?i)\bheader\b', sel) or any(re.search(r'(?<![\w-])\.' + re.escape(c) + r'(?![\w-])', sel) for c in header_classes):
+                        sticky = True
+                        break
+                if sticky:
+                    break
+            if not sticky:
+                add('quality/sticky-header', 'fail' if landing else 'warn', header_line,
+                    'Top header is not sticky/fixed. Add position:sticky with a stuck state and scroll-margin-top (references/motion.md).', advisory=not landing)
 
     if is_css:
         radii = set(re.findall(r'border-radius\s*:\s*([0-9.]+(?:px|rem))', text))

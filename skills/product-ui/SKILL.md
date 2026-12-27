@@ -1,6 +1,6 @@
 ---
 name: product-ui
-description: Design and build product interfaces with a style gate, derived tokens, design-board directions, 1440/390 proof and accessibility/contrast checks. Use for web pages, apps or design systems.
+description: Design product interfaces with style/Figma gates, tokens, design board, brand/motion checks, 1440/390 proof and accessibility. Use for pages, apps or design systems.
 ---
 
 # product-ui
@@ -37,11 +37,12 @@ Read `STYLE.md` if present. Otherwise gather the gate answers and read `referenc
 Turn the style words into a one-off system: type voice, radius ladder, surface logic, density/measure, motion budget and colour use. Do not map them to preset names or copy an exemplar's look.
 
 - **Design board (open direction):** after the gate, run `python3 scripts/design_board.py --schema`, then `python3 scripts/design_board.py init brief.json --out design/` (guide: `references/design-board.md`). It writes five art-directed examples, comparison/property questions, compact `design.json` and an editable `review.html` board. Use `serve ... --site ../real-site/index.html` to edit a local real site and export edited HTML; `apply design.json --answers answers.json --out design/` emits `final.html` after conflicts resolve. Record the chosen direction and why in `STYLE.md`; seeds and candidates are never shipped templates.
+- **Figma phase:** when a Figma link or Figma MCP/plugin/exporter is available, capture frames, variables, type/spacing/radius, motion notes, component states and copy into `design/figma-handoff.json`; run `python3 scripts/figma_handoff.py design/figma-handoff.json --out design/figma-report.md` and translate variables to `palette.py` tokens (`references/figma.md`). If no connection/file exists, record `Figma: unavailable — design board used` in `STYLE.md`; never claim a file was read. Do not ship exported frames as templates.
 - **Flow prototype:** apps and multi-screen flows only. Build a throwaway `prototype/<flow>.html` with the 2-3 core screens and real interactions (add, complete, empty, error, recovery); verify at 1440 and 390; record accepted changes. Skip for static or one-screen pages; detail in `references/surfaces.md` §13.
 
 ### 3. Own-world gate and composition plan
 
-Before tokens or markup, write three lines: the default the category predicts; what this subject earns instead; ONE signature move at real scale. Spend boldness there and keep the rest quiet.
+Before tokens or markup, write three lines: the default the category predicts; what this subject earns instead; ONE signature move at real scale. Spend boldness there and keep the rest quiet. Plan a distinctive brand mark (`references/brand-mark.md`), a sticky top header with a stuck state, a motion signature and equal section top/bottom rhythm (`references/motion.md`); bland/no-motion/generic-mark pages fail the existing-site verdict and are rebuilt from facts.
 
 Write a six-line layout plan in `STYLE.md`: hero family (artifact/product-first only when real product UI exists; otherwise text-led, editorial, proof-led, catalog or committed colour band), argument order from real content, section rhythm (at least three distinct layouts for a landing), shell decisions, signature move, and content object → layout. Compare with the previous site built in this project: if three or more of hero family, argument order, rhythm, shell and signature move match, change at least two. Exemplars calibrate finish only, never structure.
 
@@ -59,11 +60,11 @@ Real labels, data and states; never invent reviews, stats, awards or fake chrome
 
 ### 7. Polish pass
 
-Apply `references/details.md`: edges and radii, hover/press/focus, instant feedback, purposeful icon motion, text details. Use `assets/details.css` and `assets/feedback.js` where useful. Keep one flat radius across rounded controls/cards/chips; nested inner = outer − padding; no double divider lines; selects get a positioned chevron at least 14px from the right with `padding-right:40px`; sticky elements sit below sticky headers.
+Apply `references/details.md`: edges and radii, hover/press/focus, instant feedback, purposeful icon motion, text details. Use `assets/details.css` and `assets/feedback.js` where useful. Add the motion pass from `references/motion.md`: one purposeful signature (hero entrance, slow orbit or scroll reveal), sticky header `position: sticky` with `data-stuck` toggled after 4-12px and matching scroll offsets, hover/press/copy feedback, and a reduced-motion static composition. Run `python3 scripts/brand_check.py <logo.svg>` on any new or refreshed mark (background, 3+ foreground shapes, 2+ chromatic colours); never ship a default blue-square check. Keep one flat radius across rounded controls/cards/chips; nested inner = outer − padding; no double divider lines; selects get a positioned chevron at least 14px from the right with `padding-right:40px`; sticky elements sit below sticky headers; section top/bottom padding stays equal with no zero-top overrides.
 
 ### 8. Verify with tools, then look
 
-Run `python3 scripts/design_lint.py <paths>` and fix every failure and every warning you cannot justify with `--style STYLE.md`. For a renderable page run `bun scripts/check.mjs <file.html> --scheme dark --out /tmp/ui-check` (or `--url` for a dev server): zero deps, 1440×900 + true 390×844 PNGs, overflow, console errors, unnamed controls, <12px text, small touch targets, halo, radius/dividers, art contract and hidden states. View both PNGs and fix real problems. `scripts/shot.py` is the optional deeper pass. Add `--states` for hidden panels or `--flows <flow.json>` for click-through proof. If you cannot render, do a mental render against 844/900px and report the gap honestly. Stop after three passes; complete the checklist in `references/checklist.md` and follow `references/verification.md` for combining this with browser proof.
+Run `python3 scripts/design_lint.py <paths>` and fix every failure and every warning you cannot justify with `--style STYLE.md`; landing pages (`body[data-surface="landing"]`) need keyframe/entrance motion, sticky-header CSS and in-page data (no raw `.md` download links; embed quickstart/skills/proof or link rendered HTML) or the lint fails. For a renderable page run `bun scripts/check.mjs <file.html> --scheme dark --out /tmp/ui-check` (or `--url` for a dev server): zero deps, 1440×900 + true 390×844 PNGs, overflow, console errors, unnamed controls, <12px text, small touch targets, halo, radius/dividers, art contract and hidden states. View both PNGs and fix real problems. `scripts/shot.py` is the optional deeper pass. Add `--states` for hidden panels or `--flows <flow.json>` for click-through proof; prove sticky scroll state, motion and reduced motion with a flow or browser probe. If you cannot render, do a mental render against 844/900px and report the gap honestly. Stop after three passes; complete the checklist in `references/checklist.md` and follow `references/verification.md` for combining this with browser proof.
 
 ### Update mode
 
@@ -77,6 +78,8 @@ See `BUILD.md` and `references/build-guide.md`, and route by stack with `referen
 - Real content and sourced numbers: every figure has a source, date or `data-pending`; no unsourced proof, streak guilt, random rewards, fake urgency or confirmshaming; no leaked build details or banned buzzwords.
 - Mobile is a second composition at ≤760px: one screen one job, 44px+ targets, no horizontal overflow except intentional scrollers, no desktop grid shrunk into a phone frame.
 - One system per product: one token source, at most four radii, three weights, no raw hex outside token blocks, no remote image URLs that will not load.
+- Brand mark: distinctive silhouette tied to the subject, deliberate background, 3+ foreground shapes and 2+ chromatic colours; passes `scripts/brand_check.py`; no generic blue-square check or copied asset.
+- Shell and rhythm: sticky header with `data-stuck`, `scroll-padding-top`/`scroll-margin-top`, equal section top/bottom padding, consistent label/caption spacing; header in normal flow/padded so it never covers hero art; show the logo once in the header (optional footer), not repeated in the hero; landing pages require purposeful keyframe/entrance motion plus reduced-motion still and keep their data in the page (no raw Markdown download links).
 
 ## Slop audit
 
@@ -84,13 +87,13 @@ Slop is the statistical average of training data wearing a template. Apply the m
 
 ## Assets, scripts and references
 
-- Build path: `BUILD.md` (standard landing JSON spec + `scripts/scaffold.py`); `references/build-guide.md` (bespoke/update floor); `scripts/design_board.py`, `design_lint.py`, `palette.py`, `check.mjs`, `shot.py`, `plan_check.py`, `design_system.py`, `inspect_styles.py`.
+- Build path: `BUILD.md` (standard landing JSON spec + `scripts/scaffold.py`); `references/build-guide.md` (bespoke/update floor); `scripts/design_board.py`, `design_lint.py`, `palette.py`, `check.mjs`, `shot.py`, `plan_check.py`, `design_system.py`, `inspect_styles.py`, `figma_handoff.py`, `brand_check.py`.
 - Tokens/styles: `assets/STYLE.template.md`, `assets/tokens.css`, `assets/tokens.json`, `assets/details.css`, `assets/feedback.js`.
 - Calibration exemplars (finish only, never structure): `assets/exemplars/app-banking.html`, `app-habit.html`, `style-consumer-soft.html`, `style-dense-instrument.html`, `style-editorial.html`, `style-glass-depth.html`, `style-landing-bold.html`, `style-luxury.html`, `style-playful.html`, `style-quiet-mono.html`, `style-techy-sharp.html`.
 - Flow fixtures: `fixtures/flows/form-dialog.html`, `form-dialog.json`, `lexi.json`, `board-live-edit.json`, `board-site-edit.json`. Art/design fixtures: `fixtures/design/art-sample.png`, `brief-app.json`, `brief-landing.json`; gate fixtures: `fixtures/gates/halo-double-primary.html`, `halo-waived.html`.
 - Stack fixture: `fixtures/stacks/tailwind4/bun.lock`, `package.json`, `flow.json`, `index.html`, `src/app.js`, `src/input.css`, `src/palette-theme.css`, `src/palette-tokens.css`, `styles/tailwind.css` (verified by `references/stacks.md`; no framework runtime is bundled).
-- References: `references/styles.md`, `premium.md`, `details.md`, `landing-references.md`, `ai-startups.md`, `brands.md`, `mobile.md`, `surfaces.md`, `devices.md`, `production.md`, `design-system-loop.md`, `feedback-loop.md`, `multi-page.md`, `components.md`, `extract-taste.md`, `design-board.md`, `art-backdrops.md`, `stacks.md`, `checklist.md`, `verification.md`.
+- References: `references/styles.md`, `premium.md`, `details.md`, `landing-references.md`, `ai-startups.md`, `brands.md`, `mobile.md`, `surfaces.md`, `devices.md`, `production.md`, `design-system-loop.md`, `feedback-loop.md`, `multi-page.md`, `components.md`, `extract-taste.md`, `design-board.md`, `figma.md`, `motion.md`, `brand-mark.md`, `art-backdrops.md`, `stacks.md`, `checklist.md`, `verification.md`.
 
 ## Verified scope
 
-End-to-end verified: single-file HTML/CSS/JS with `design_lint.py`, `check.mjs` (file, `--url`, `--states`, `--flows`), `palette.py` (including `--tailwind`/`--tonal`), `plan_check.py`, `scaffold.py --verify`, `design_board.py`, plus the verified multi-file theme fixture in `references/stacks.md`. Existing component-framework projects use edit routing and `check.mjs --url`; no framework runtime or fixture is bundled, so no framework parity claim. Other stacks are guidance-only. Evidence limits: no independent benchmark, competitor matrix, independent user study or blind eval; speed figures in upstream notes are historical fixed-brief measurements (n=2 per arm).
+End-to-end verified: single-file HTML/CSS/JS with `design_lint.py`, `check.mjs` (file, `--url`, `--states`, `--flows`), `palette.py` (including `--tailwind`/`--tonal`), `plan_check.py`, `scaffold.py --verify`, `design_board.py`, `figma_handoff.py`, `brand_check.py`, plus the verified multi-file theme fixture in `references/stacks.md`. Existing component-framework projects use edit routing and `check.mjs --url`; no framework runtime or fixture is bundled, so no framework parity claim. Other stacks are guidance-only. Evidence limits: no independent benchmark, competitor matrix, independent user study or blind eval; speed figures in upstream notes are historical fixed-brief measurements (n=2 per arm).

@@ -60,7 +60,7 @@
 ## Goals
 **Business goal:** make request-to-verified-done repeatable across hosts without diff review.
 **Conversion action:** install the kit and run `sh verify.sh`.
-**Landing page:** single-file `website/index.html`, dark comfortable centered layout, main colour `#1F6FEB`, new `website/logo.svg` with a rounded background, local vector backdrop; copy uses the documented proof points only.
+**Landing page:** single-file `website/index.html`, dark default with light toggle, vivid colour bands (lime loop, warm proof, cobalt install), sticky glass header, animated hero/orbits/reveals, new `website/logo.svg` loop-burst mark in header/footer only, local vector backdrop, full 41-skill searchable catalog and embedded three-run quickstart; no raw Markdown download links; copy uses the documented proof points only.
 **Current metrics:** see `README.md` results and `TODO.md` for open work.
 
 ## Learnings
@@ -71,5 +71,6 @@
 
 ## Changelog
 
+- v3 (2026-12-28) — Revision 2 landing feedback: colour bands, sticky header, motion/still, logo placement, in-page quickstart and 41-skill catalog, no Markdown downloads; skill gains Figma/motion/brand/in-page gates.
 - v2 (2026-12-27) — Added public landing page direction and conversion path from the approved landing-page brief; facts remain sourced from `README.md` and `docs/QUICKSTART.md`.
 - v1 (2026-12-27) — Initial context captured from `README.md`, `AGENTS.md` and `rules/global.md`; confirm customer wording before using it in public copy.

@@ -4,62 +4,90 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="dark light">
-  <meta name="theme-color" content="#0D0E0F">
+  <meta name="theme-color" content="#070A12">
   <meta name="description" content="ai-environment: a portable operating kit for AI coding agents. Grill a vague request into a spec, approve it, and one loop builds, tests, reviews and proves it.">
   <title>ai-environment: a real loop for coding agents</title>
   <link rel="icon" href="logo.svg" type="image/svg+xml">
   <style>
     /* Tokens derived from skills/product-ui/scripts/palette.py; see website/STYLE.md. */
     :root {
-      --bg: #0D0E0F;
-      --bg-subtle: #121314;
-      --surface: #171819;
-      --surface-hover: #1E2021;
-      --surface-active: #26272A;
-      --border-subtle: #1D1E20;
-      --border: #282A2C;
-      --border-strong: #393B3F;
-      --text: #EFF0F0;
-      --text-muted: #A4A7AD;
-      --text-faint: #6F747B;
+      --bg: #0B0E14;
+      --bg-subtle: #101623;
+      --surface: #151B2B;
+      --surface-hover: #1B2337;
+      --surface-active: #222C45;
+      --border-subtle: #1D2538;
+      --border: #2B354D;
+      --border-strong: #465577;
+      --text: #F4F6FB;
+      --text-muted: #B6BFD3;
+      --text-faint: #808BA5;
       --main: #5F95E8;
-      --main-hover: #7AA7EC;
-      --main-subtle: #14243D;
-      --on-main: #0D0E0F;
-      --accent: #BDE85F;
-      --accent-on: #0D0E0F;
-      --accent-subtle: #303D14;
+      --main-hover: #86B3F4;
+      --main-subtle: #142846;
+      --on-main: #081120;
+      --accent: #C8F560;
+      --accent-hover: #D9FB86;
+      --accent-on: #0B1014;
+      --accent-subtle: #2F3D16;
+      --spark: #FF855A;
+      --spark-strong: #FFB394;
+      --spark-on: #1E0E06;
+      --spark-subtle: #3B1F17;
       --tone-light: #C4CCD9;
       --tone-dark: #082A5D;
       --success: #61D19D;
       --warning: #F0B44C;
       --danger: #F36871;
       --info: #68A4F3;
+      --radius-sm: 18px;
       --radius: 18px;
-      --font-sans: "Manrope", "Avenir Next", "Segoe UI", ui-sans-serif, system-ui, -apple-system, sans-serif;
+      --radius-lg: 18px;
+      --font-sans: "Avenir Next", "Manrope", "Segoe UI", ui-rounded, system-ui, -apple-system, sans-serif;
+      --font-display: "SF Pro Rounded", ui-rounded, "Avenir Next", "Manrope", "Segoe UI", system-ui, sans-serif;
       --font-mono: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+      --header-h: 72px;
+      --section-space: clamp(72px, 9vw, 120px);
+      --hero-bg: #070A12;
+      --hero-ink: #F7F9FF;
+      --hero-muted: #B8C3DC;
+      --band-lime-bg: #C8F560;
+      --band-lime-ink: #0A1014;
+      --band-lime-muted: #27361D;
+      --band-warm-bg: #FF9B73;
+      --band-warm-ink: #1E110C;
+      --band-warm-muted: #4C2A1D;
+      --band-cobalt-bg: #0E2A63;
+      --band-cobalt-ink: #F5F8FF;
+      --band-cobalt-muted: #C7D6F4;
+      --shadow: #000000;
       color-scheme: dark;
     }
 
     :root[data-theme="light"] {
-      --bg: #FBFBFB;
-      --bg-subtle: #F6F6F7;
+      --bg: #F6F7FB;
+      --bg-subtle: #EEF1F8;
       --surface: #FFFFFF;
-      --surface-hover: #F3F3F4;
-      --surface-active: #EBECED;
-      --border-subtle: #ECEDEE;
-      --border: #E3E4E6;
-      --border-strong: #C9CBCF;
-      --text: #151719;
-      --text-muted: #666A70;
-      --text-faint: #8C9097;
+      --surface-hover: #E9EDF7;
+      --surface-active: #DDE4F3;
+      --border-subtle: #E1E6F0;
+      --border: #CDD5E4;
+      --border-strong: #A3AFC6;
+      --text: #111522;
+      --text-muted: #505A70;
+      --text-faint: #6F7890;
       --main: #1A6CEB;
       --main-hover: #135ED4;
-      --main-subtle: #ECF1F9;
+      --main-subtle: #E7EFFF;
       --on-main: #FFFFFF;
       --accent: #72A00E;
+      --accent-hover: #5E8709;
       --accent-on: #151719;
       --accent-subtle: #F5F9EC;
+      --spark: #C95722;
+      --spark-strong: #9E3F14;
+      --spark-on: #FFFFFF;
+      --spark-subtle: #FFE8DE;
       --tone-light: #C4CCD9;
       --tone-dark: #082A5D;
       --success: #1C8252;
@@ -70,7 +98,7 @@
     }
 
     * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
+    html { scroll-behavior: smooth; scroll-padding-top: calc(var(--header-h) + 24px); }
     body {
       margin: 0;
       background: var(--bg);
@@ -83,425 +111,815 @@
     }
     a { color: var(--main); text-decoration-thickness: 1px; text-underline-offset: 4px; }
     a:hover { color: var(--main-hover); }
-    :focus-visible { outline: 2px solid var(--main); outline-offset: 4px; }
+    :focus-visible { outline: 3px solid var(--main); outline-offset: 3px; }
     ::selection { background: var(--accent); color: var(--accent-on); }
     h1, h2, h3, p, figure, ol, ul { margin: 0; }
     h1, h2, h3 { font-weight: 600; line-height: 1.08; letter-spacing: -0.025em; text-wrap: balance; }
+    h1, h2 { font-family: var(--font-display); }
     p { text-wrap: pretty; }
+    .wrap { width: min(1160px, calc(100% - 48px)); margin: 0 auto; }
     .sr-only {
       position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
       overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
     }
     .skip-link {
-      position: fixed; top: 12px; left: 16px; z-index: 10;
-      transform: translateY(-160%); background: var(--main); color: var(--on-main);
-      padding: 12px 16px; border-radius: var(--radius); font-weight: 600;
+      position: fixed; top: 12px; left: 16px; z-index: 80;
+      transform: translateY(-180%); background: var(--accent); color: var(--accent-on);
+      padding: 12px 16px; border-radius: var(--radius-sm); font-weight: 600; text-decoration: none;
     }
     .skip-link:focus { transform: translateY(0); }
 
+    /* Sticky header sits in normal flow at rest and gains a hairline only after scroll. */
     .site-header {
-      width: min(1120px, calc(100% - 48px));
-      margin: 0 auto;
-      min-height: 64px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 24px;
-      border-bottom: 1px solid var(--border-subtle);
+      position: sticky; top: 0; z-index: 40;
+      background: color-mix(in srgb, var(--bg) 94%, transparent);
+      backdrop-filter: blur(16px); /* design-allow: slop/glass sticky header scrim */
+      border-bottom: 1px solid transparent;
+      transition: border-color 180ms ease-out, box-shadow 180ms ease-out, background-color 180ms ease-out;
     }
-    .brand { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; color: var(--text); text-decoration: none; font-weight: 600; letter-spacing: -0.01em; }
-    .brand img { display: block; }
-    .nav { display: flex; align-items: center; gap: 24px; flex-wrap: wrap; justify-content: flex-end; }
-    .nav a { display: inline-flex; align-items: center; justify-content: center; min-width: 44px; min-height: 44px; color: var(--text-muted); text-decoration: none; font-size: 14px; font-weight: 500; }
-    .nav a:hover { color: var(--text); }
+    .site-header[data-stuck="true"] {
+      border-bottom-color: var(--border);
+      background: color-mix(in srgb, var(--bg) 98%, transparent);
+      box-shadow: 0 12px 32px color-mix(in srgb, var(--shadow) 24%, transparent);
+    }
+    .header-inner {
+      min-height: var(--header-h);
+      display: flex; align-items: center; justify-content: space-between; gap: 24px;
+    }
+    .brand {
+      display: inline-flex; align-items: center; gap: 10px; min-height: 44px;
+      color: var(--text); text-decoration: none; font-family: var(--font-display);
+      font-weight: 600; font-size: 17px; letter-spacing: -0.02em;
+    }
+    .brand img { display: block; width: 36px; height: 36px; }
+    .nav { display: flex; align-items: center; gap: 8px; }
+    .nav a {
+      display: inline-flex; align-items: center; justify-content: center;
+      min-height: 44px; padding: 0 14px; border-radius: var(--radius-sm);
+      color: var(--text-muted); text-decoration: none; font-size: 14px; font-weight: 500;
+      transition: background-color 140ms ease-out, color 140ms ease-out;
+    }
+    .nav a:hover { background: var(--surface-hover); color: var(--text); }
+    .nav a:active { background: var(--surface-active); }
     .theme-toggle {
-      min-height: 44px; padding: 0 16px; border-radius: var(--radius);
-      border: 1px solid var(--border); background: transparent; color: var(--text-muted);
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      min-height: 44px; padding: 0 15px; border-radius: var(--radius-sm);
+      border: 1px solid var(--border); background: var(--surface); color: var(--text);
       font: 500 14px/1 var(--font-sans); cursor: pointer;
-      transition: background 140ms ease-out, color 140ms ease-out, border-color 140ms ease-out;
+      transition: background-color 140ms ease-out, border-color 140ms ease-out;
     }
-    .theme-toggle:hover { background: var(--surface-hover); color: var(--text); border-color: var(--border-strong); }
+    .theme-toggle:hover { background: var(--surface-hover); border-color: var(--border-strong); }
     .theme-toggle:active { background: var(--surface-active); }
+    .theme-dot { width: 9px; height: 9px; border-radius: 50%; background: var(--accent); }
 
-    main { width: min(1120px, calc(100% - 48px)); margin: 0 auto; }
+    /* Hero: a committed dark field with moving orbit rings; header plus padding keeps art clear. */
     .hero {
-      position: relative;
-      isolation: isolate;
-      min-height: 760px;
-      display: grid;
-      place-items: center;
-      overflow: hidden;
-      margin-inline: calc(50% - 50vw);
-      padding: 96px 24px 96px;
+      position: relative; isolation: isolate; overflow: hidden;
+      min-height: min(820px, calc(100dvh - var(--header-h)));
+      display: grid; place-items: center;
+      padding: 88px 24px 104px;
+      background: var(--hero-bg);
+      color: var(--hero-ink);
       border-bottom: 1px solid var(--border-subtle);
     }
     .hero-art {
-      position: absolute; inset: 0; z-index: -2;
-      width: 100%; height: 100%;
-      object-fit: cover; object-position: 50% 40%;
-      pointer-events: none;
+      position: absolute; inset: 0; z-index: -3; width: 100%; height: 100%;
+      object-fit: cover; object-position: 50% 40%; pointer-events: none;
     }
     .hero::after {
-      content: "";
-      position: absolute; inset: 0; z-index: -1;
-      background: color-mix(in srgb, var(--bg) 30%, transparent);
+      content: ""; position: absolute; inset: 0; z-index: -2;
+      background: color-mix(in srgb, var(--hero-bg) 28%, transparent);
       pointer-events: none;
     }
-    :root[data-theme="light"] .hero::after { background: color-mix(in srgb, var(--bg) 94%, transparent); }
-    :root[data-theme="light"] .hero .lead, :root[data-theme="light"] .trust-row { color: var(--text); }
-    :root[data-theme="light"] .eyebrow, :root[data-theme="light"] .copy-status { color: var(--main); }
-    .hero-inner { position: relative; z-index: 1; width: min(760px, 100%); display: flex; flex-direction: column; align-items: center; text-align: center; }
-    .hero-logo { display: block; width: 72px; height: 72px; margin-bottom: 24px; }
+    .hero-ring {
+      position: absolute; left: 50%; top: 50%; z-index: -1; border-radius: 50%;
+      border: 1px dashed color-mix(in srgb, var(--accent) 42%, transparent);
+      pointer-events: none;
+    }
+    .hero-ring::before {
+      content: ""; position: absolute; left: 50%; top: -6px; width: 11px; height: 11px;
+      margin-left: -5.5px; border-radius: 50%; background: var(--accent);
+      box-shadow: 0 0 0 5px color-mix(in srgb, var(--accent) 18%, transparent);
+    }
+    .hero-ring-a { width: 560px; height: 560px; margin: -280px 0 0 -280px; animation: orbit 46s linear infinite; }
+    .hero-ring-b {
+      width: 820px; height: 820px; margin: -410px 0 0 -410px;
+      border-color: color-mix(in srgb, var(--main) 30%, transparent);
+      animation: orbit-reverse 68s linear infinite;
+    }
+    .hero-ring-b::before { background: var(--spark); box-shadow: 0 0 0 5px color-mix(in srgb, var(--spark) 18%, transparent); }
+    .hero-inner {
+      position: relative; z-index: 1; width: min(900px, 100%);
+      display: flex; flex-direction: column; align-items: center; text-align: center;
+    }
     .eyebrow {
-      font: 500 12px/1.3 var(--font-mono); letter-spacing: 0.01em;
-      color: var(--accent); margin-bottom: 16px; text-transform: lowercase;
+      font: 500 13px/1.4 var(--font-mono); color: var(--accent);
+      margin-bottom: 20px;
     }
-    h1 { font-size: clamp(40px, 6vw, 72px); max-width: 900px; }
-    .lead { max-width: 640px; margin-top: 24px; font-size: clamp(16px, 2vw, 20px); color: var(--text-muted); line-height: 1.5; }
-    .hero-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 32px; }
+    h1 { font-size: clamp(54px, 7.4vw, 94px); line-height: 0.96; letter-spacing: -0.04em; max-width: 980px; }
+    .hero-line { display: block; }
+    .hl {
+      display: inline-block; background: var(--accent); color: var(--accent-on);
+      padding: 0 0.1em 0.04em; border-radius: var(--radius-sm);
+      transform: rotate(-1deg);
+    }
+    .lead {
+      max-width: 640px; margin-top: 26px; font-size: clamp(17px, 1.9vw, 21px);
+      color: var(--hero-muted); line-height: 1.55;
+    }
+    .hero-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 34px; }
     .button {
-      display: inline-flex; align-items: center; justify-content: center;
-      min-height: 48px; padding: 0 24px; border-radius: var(--radius);
-      border: 1px solid transparent; font: 600 14px/1 var(--font-sans);
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      min-height: 52px; padding: 0 24px; border-radius: var(--radius);
+      border: 1px solid transparent; font: 600 15px/1 var(--font-sans);
       text-decoration: none; cursor: pointer;
-      transition: background 140ms ease-out, border-color 140ms ease-out, color 140ms ease-out, transform 120ms ease-out;
+      transition: background-color 140ms ease-out, border-color 140ms ease-out, color 140ms ease-out, transform 100ms ease-out;
     }
-    .button:active { transform: scale(0.98); }
-    .button.primary { background: var(--main); color: var(--on-main); }
-    .button.primary:hover { background: var(--main-hover); color: var(--on-main); }
-    .button.quiet { border-color: var(--border-strong); color: var(--text); background: transparent; }
-    .button.quiet:hover { background: var(--surface-hover); color: var(--text); }
+    .button:active { transform: translateY(1px); }
+    .button.primary { background: var(--accent); color: var(--accent-on); }
+    .button.primary:hover { background: var(--accent-hover); color: var(--accent-on); }
+    .button.primary svg { width: 16px; height: 16px; }
+    .hero .button.quiet {
+      border-color: color-mix(in srgb, var(--hero-ink) 28%, transparent);
+      color: var(--hero-ink);
+      background: color-mix(in srgb, var(--hero-ink) 8%, transparent);
+    }
+    .hero .button.quiet:hover { background: color-mix(in srgb, var(--hero-ink) 16%, transparent); color: var(--hero-ink); }
+    .hero :focus-visible { outline-color: var(--accent); }
     .trust-row {
       display: flex; flex-wrap: wrap; justify-content: center; align-items: center;
-      gap: 8px 24px; list-style: none; padding: 0; margin-top: 32px;
+      gap: 10px 26px; list-style: none; padding: 0; margin-top: 34px;
+      color: var(--hero-muted); font: 500 12px/1.4 var(--font-mono);
+    }
+    .trust-row li { display: inline-flex; align-items: center; gap: 9px; }
+    .trust-row li::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--accent); }
+    .trust-row li:nth-child(2)::before { background: var(--spark); }
+    .trust-row li:nth-child(3)::before { background: var(--main); }
+    .trust-row strong { color: var(--hero-ink); font-weight: 600; }
+
+    /* Shared section rhythm: equal top and bottom padding on every band. */
+    .section { padding-block: var(--section-space); scroll-margin-top: calc(var(--header-h) + 24px); }
+    .section-head {
+      display: flex; flex-direction: column; align-items: center; text-align: center;
+      gap: 16px; margin-bottom: 48px;
+    }
+    .section-head h2 { font-size: clamp(34px, 4.4vw, 54px); max-width: 820px; }
+    .section-head p:not(.section-label) { max-width: 640px; color: var(--text-muted); font-size: 17px; line-height: 1.55; }
+    .section-label {
+      display: inline-flex; align-items: center; gap: 10px;
+      padding: 6px 12px; border-radius: var(--radius-sm);
+      background: var(--surface); border: 1px solid var(--border);
       color: var(--text-muted); font: 500 12px/1.4 var(--font-mono);
     }
-    .trust-row li { display: inline-flex; align-items: center; gap: 8px; }
-    .trust-row li + li::before { content: ""; width: 3px; height: 3px; margin-right: 16px; border-radius: 50%; background: var(--border-strong); }
-    .trust-row strong { color: var(--text); font-weight: 600; }
+    .section-label::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--accent); }
 
-    .section { padding: 96px 0; border-top: 1px solid var(--border-subtle); }
-    .hero + .section { border-top: 0; }
-    .section-head { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 16px; margin-bottom: 48px; }
-    .section-head h2 { font-size: clamp(32px, 4vw, 40px); max-width: 760px; }
-    .section-head p { max-width: 620px; color: var(--text-muted); font-size: 16px; }
-    .section-label { font: 500 12px/1.3 var(--font-mono); color: var(--text-muted); }
-
-    .loop-steps { list-style: none; padding: 0; border-bottom: 1px solid var(--border-subtle); max-width: 920px; margin: 0 auto; }
-    .loop-steps li {
-      display: grid; grid-template-columns: 64px 1fr; gap: 24px;
-      padding: 24px 4px; border-top: 1px solid var(--border-subtle);
+    /* 01 / Loop: full lime band with ink type and colour-coded steps. */
+    .loop-band { background: var(--band-lime-bg); color: var(--band-lime-ink); }
+    .loop-band .section-head p:not(.section-label) { color: var(--band-lime-muted); }
+    .loop-band .section-label {
+      background: color-mix(in srgb, var(--band-lime-ink) 10%, transparent);
+      border-color: color-mix(in srgb, var(--band-lime-ink) 18%, transparent);
+      color: var(--band-lime-ink);
     }
-    .step-number { font: 500 12px/1.4 var(--font-mono); color: var(--main); padding-top: 4px; }
-    .loop-steps h3 { font-size: 20px; letter-spacing: -0.015em; }
-    .loop-steps p { margin-top: 8px; color: var(--text-muted); max-width: 680px; font-size: 16px; }
-    .loop-steps code, .kit-rows code, .skill-groups code, .proof-note code { font-family: var(--font-mono); font-size: 0.92em; color: var(--text); }
+    .loop-band .section-label::before { background: var(--band-cobalt-bg); }
+    .loop-steps { list-style: none; padding: 0; margin: 0 auto; max-width: 960px; border-bottom: 1px solid color-mix(in srgb, var(--band-lime-ink) 22%, transparent); }
+    .loop-steps li {
+      display: grid; grid-template-columns: 56px 1fr; gap: 24px; align-items: start;
+      padding: 26px 0; border-top: 1px solid color-mix(in srgb, var(--band-lime-ink) 22%, transparent);
+    }
+    .step-number {
+      display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%;
+      background: var(--band-lime-ink); color: var(--band-lime-bg);
+      font: 600 13px/1 var(--font-mono);
+    }
+    .loop-steps h3 { font-size: 24px; letter-spacing: -0.02em; }
+    .loop-steps p { margin-top: 8px; color: var(--band-lime-muted); max-width: 700px; font-size: 16px; }
+    .loop-steps code, .kit-rows code {
+      font-family: var(--font-mono); font-size: 0.9em;
+      padding: 2px 6px; border-radius: var(--radius);
+    }
+    .loop-steps code { background: color-mix(in srgb, var(--band-lime-ink) 10%, transparent); color: var(--band-lime-ink); }
 
+    /* 02 / Kit: quiet dark/light field with three coloured group rules. */
+    .kit-band { background: var(--bg); }
     .kit-grid { display: grid; grid-template-columns: minmax(0, 0.82fr) minmax(0, 1.18fr); gap: 64px; align-items: start; }
-    .kit-intro h2 { font-size: clamp(32px, 3.8vw, 40px); max-width: 460px; }
-    .kit-intro p { color: var(--text-muted); margin-top: 16px; max-width: 420px; font-size: 16px; }
+    .kit-intro .section-label { margin-bottom: 18px; }
+    .kit-intro h2 { font-size: clamp(34px, 4vw, 48px); max-width: 460px; }
+    .kit-intro p { color: var(--text-muted); margin-top: 18px; max-width: 430px; font-size: 16px; }
     .kit-rows { border-bottom: 1px solid var(--border-subtle); }
-    .kit-row { display: grid; grid-template-columns: 190px 1fr; gap: 24px; padding: 24px 0; border-top: 1px solid var(--border-subtle); }
-    .kit-row h3 { font-size: 16px; letter-spacing: -0.01em; }
+    .kit-row { display: grid; grid-template-columns: 200px 1fr; gap: 24px; padding: 24px 0; border-top: 1px solid var(--border-subtle); }
+    .kit-row h3 { display: flex; align-items: center; gap: 10px; font-size: 16px; letter-spacing: -0.01em; }
+    .kit-row h3::before { content: ""; width: 9px; height: 9px; border-radius: 50%; background: var(--main); flex: none; }
+    .kit-row:nth-child(2) h3::before { background: var(--accent); }
+    .kit-row:nth-child(3) h3::before { background: var(--spark); }
     .kit-row p { color: var(--text-muted); font-size: 14px; }
-    .skill-groups { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px; margin-top: 48px; padding-top: 24px; border-top: 1px solid var(--border-subtle); }
-    .skill-group h3 { font-size: 14px; font-family: var(--font-mono); font-weight: 500; color: var(--text); margin-bottom: 8px; }
-    .skill-group p { color: var(--text-muted); font-size: 14px; line-height: 1.65; }
+    .kit-rows code { background: var(--surface); border: 1px solid var(--border); color: var(--text); }
+    .skill-catalog-head { margin-top: 52px; padding-top: 28px; border-top: 1px solid var(--border-subtle); }
+    .skill-catalog-head .section-label { margin-bottom: 16px; }
+    .skill-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+    .skill-search {
+      flex: 1 1 260px; min-height: 44px; padding: 0 14px;
+      border: 1px solid var(--border); border-radius: var(--radius-sm);
+      background: var(--surface); color: var(--text); font: 400 14px/1.4 var(--font-sans);
+      transition: border-color 140ms ease-out;
+    }
+    .skill-search::placeholder { color: var(--text-faint); }
+    .skill-search:hover { border-color: var(--border-strong); }
+    .skill-search:focus { border-color: var(--main); }
+    .skill-filters { display: flex; flex-wrap: wrap; gap: 6px; }
+    .filter {
+      min-height: 44px; padding: 0 12px; border-radius: var(--radius-sm);
+      border: 1px solid var(--border); background: transparent; color: var(--text-muted);
+      font: 500 13px/1 var(--font-sans); cursor: pointer;
+      transition: background-color 140ms ease-out, border-color 140ms ease-out, color 140ms ease-out;
+    }
+    .filter:hover { background: var(--surface-hover); color: var(--text); border-color: var(--border-strong); }
+    .filter[aria-pressed="true"] { background: var(--main-subtle); border-color: var(--main); color: var(--text); }
+    .skill-count { margin-top: 14px; color: var(--text-muted); font: 500 12px/1.4 var(--font-mono); }
+    .skill-catalog { list-style: none; padding: 0; margin: 20px 0 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 40px; border-bottom: 1px solid var(--border-subtle); }
+    .skill-row { display: grid; grid-template-columns: minmax(116px, 180px) 1fr; gap: 14px; padding: 12px 0; border-top: 1px solid var(--border-subtle); align-items: baseline; }
+    .skill-row[hidden] { display: none; }
+    .skill-row code { font-family: var(--font-mono); font-size: 13px; color: var(--text); font-weight: 500; overflow-wrap: anywhere; }
+    .skill-row span { color: var(--text-muted); font-size: 13px; line-height: 1.5; }
+    .skill-empty { margin-top: 18px; color: var(--text-muted); font-size: 14px; }
+    .skill-empty button { min-height: 44px; padding: 0 12px; border: 1px solid var(--border); border-radius: var(--radius-sm); background: var(--surface); color: var(--text); font: 500 13px/1 var(--font-sans); cursor: pointer; }
 
-    .proof-section { padding-top: 0; }
-    .proof-layout { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); gap: 64px; align-items: start; }
-    .proof-copy h2 { font-size: clamp(32px, 3.8vw, 40px); }
-    .proof-copy p { color: var(--text-muted); margin-top: 16px; font-size: 16px; max-width: 420px; }
-    .proof-note { margin-top: 24px; padding-top: 16px; border-top: 1px solid var(--border-subtle); color: var(--text-muted); font-size: 14px; max-width: 430px; }
+    /* 03 / Proof: warm colour band with the ruled benchmark ledger. */
+    .proof-band { background: var(--band-warm-bg); color: var(--band-warm-ink); }
+    .proof-band .section-head p:not(.section-label) { color: var(--band-warm-muted); }
+    .proof-band .section-label {
+      background: color-mix(in srgb, var(--band-warm-ink) 10%, transparent);
+      border-color: color-mix(in srgb, var(--band-warm-ink) 18%, transparent);
+      color: var(--band-warm-ink);
+    }
+    .proof-band .section-label::before { background: var(--band-cobalt-bg); }
+    .proof-layout { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); gap: 56px; align-items: start; }
+    .proof-copy h2 { font-size: clamp(34px, 4vw, 48px); }
+    .proof-copy p { color: var(--band-warm-muted); margin-top: 18px; font-size: 16px; max-width: 430px; }
+    .proof-note {
+      margin-top: 26px; padding-top: 18px;
+      border-top: 1px solid color-mix(in srgb, var(--band-warm-ink) 24%, transparent);
+      color: var(--band-warm-muted); font-size: 14px; max-width: 440px;
+    }
+    .proof-band a { color: var(--band-warm-ink); }
     .table-wrap { width: 100%; overflow-x: auto; }
     .proof-table { width: 100%; border-collapse: collapse; min-width: 520px; font-size: 14px; }
-    .proof-table caption { text-align: left; color: var(--text-muted); font: 500 12px/1.4 var(--font-mono); padding: 0 0 12px; }
-    .proof-table th, .proof-table td { text-align: left; padding: 12px; vertical-align: top; }
-    .proof-table tbody tr { border-top: 1px solid var(--border-subtle); }
+    .proof-table caption {
+      text-align: left; color: var(--band-warm-ink); font: 600 14px/1.4 var(--font-mono);
+      padding: 0 0 16px;
+    }
+    .proof-table th, .proof-table td { text-align: left; padding: 14px 12px; vertical-align: top; }
+    .proof-table tbody tr { border-top: 1px solid color-mix(in srgb, var(--band-warm-ink) 22%, transparent); }
     .proof-table th:first-child, .proof-table td:first-child { padding-left: 0; }
     .proof-table th:last-child, .proof-table td:last-child { padding-right: 0; }
-    .proof-table thead th { color: var(--text-muted); font-weight: 500; font-size: 12px; letter-spacing: 0.02em; border-top: 0; }
-    .proof-table tbody th { font-weight: 600; color: var(--text); }
-    .proof-table td { color: var(--text-muted); }
-    .proof-table td strong { color: var(--text); font-weight: 600; }
-    .proof-table tbody tr:last-child { border-bottom: 1px solid var(--border-subtle); }
+    .proof-table thead th { color: var(--band-warm-muted); font-weight: 500; font-size: 12px; border-top: 0; }
+    .proof-table tbody th { font-weight: 600; color: var(--band-warm-ink); }
+    .proof-table tbody tr:last-child { border-bottom: 1px solid color-mix(in srgb, var(--band-warm-ink) 22%, transparent); }
+    .proof-table td { color: var(--band-warm-muted); }
+    .proof-table td strong { color: var(--band-warm-ink); font-weight: 600; }
 
-    .install-section { padding-top: 0; }
-    .install-head { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 16px; margin-bottom: 32px; }
-    .install-head h2 { font-size: clamp(32px, 4vw, 40px); }
-    .install-head p { color: var(--text-muted); max-width: 600px; font-size: 16px; }
-    .install-block { width: min(820px, 100%); margin: 0 auto; border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface); overflow: hidden; }
-    .install-bar { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 12px 16px 12px 24px; border-bottom: 1px solid var(--border-subtle); }
-    .install-label { color: var(--text-muted); font: 500 12px/1.4 var(--font-mono); }
-    .copy-button { min-height: 44px; padding: 0 16px; border-radius: var(--radius); border: 1px solid var(--border-strong); background: transparent; color: var(--text); font: 500 12px/1 var(--font-sans); cursor: pointer; transition: background 140ms ease-out, border-color 140ms ease-out; }
-    .copy-button:hover { background: var(--surface-hover); border-color: var(--text-faint); }
-    .copy-button:active { background: var(--surface-active); }
-    .install-block pre { margin: 0; padding: 24px; overflow-x: auto; color: var(--text); font: 500 14px/1.5 var(--font-mono); }
-    .install-block pre code { color: var(--text); font: inherit; }
-    .install-foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; padding: 16px 24px; border-top: 1px solid var(--border-subtle); }
-    .install-foot p { color: var(--text-muted); font-size: 14px; }
-    .copy-status { color: var(--accent); font: 500 12px/1.4 var(--font-mono); min-height: 1.4em; }
-    .install-next { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 24px; }
-    .install-next .button { min-height: 44px; }
-    .install-next a:not(.button) { align-self: center; display: inline-flex; align-items: center; min-height: 44px; font-size: 14px; }
-
-    .site-footer { width: min(1120px, calc(100% - 48px)); margin: 0 auto; padding: 24px 0 48px; border-top: 1px solid var(--border-subtle); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px 24px; align-items: center; color: var(--text-muted); font-size: 14px; }
-    .footer-brand { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; color: var(--text); font-weight: 600; }
-    .footer-brand img { display: block; }
-    .footer-links { display: flex; flex-wrap: wrap; gap: 16px; }
-    .footer-links a { display: inline-flex; align-items: center; justify-content: center; min-width: 44px; min-height: 44px; color: var(--text-muted); text-decoration: none; }
-    .footer-links a:hover { color: var(--text); text-decoration: underline; text-underline-offset: 4px; }
-    .footer-note { width: 100%; color: var(--text-muted); font-size: 12px; }
-
-    @media (max-width: 820px) {
-      .kit-grid, .proof-layout { grid-template-columns: 1fr; gap: 32px; }
-      .skill-groups { grid-template-columns: 1fr; gap: 24px; }
-      .proof-section, .install-section { padding-top: 0; }
+    /* 04 / Install: deep cobalt band with a dark command artifact. */
+    .install-band { background: var(--band-cobalt-bg); color: var(--band-cobalt-ink); }
+    .install-band .section-head p:not(.section-label) { color: var(--band-cobalt-muted); }
+    .install-band .section-label {
+      background: color-mix(in srgb, var(--band-cobalt-ink) 12%, transparent);
+      border-color: color-mix(in srgb, var(--band-cobalt-ink) 20%, transparent);
+      color: var(--band-cobalt-ink);
     }
-    @media (max-width: 620px) {
-      .site-header, main, .site-footer { width: min(1120px, calc(100% - 32px)); }
-      .site-header { flex-wrap: wrap; padding: 16px 0; min-height: 0; gap: 8px 16px; }
-      .nav { gap: 12px 16px; }
-      .nav a { font-size: 14px; }
-      .theme-toggle { min-height: 44px; padding: 0 12px; }
-      .hero { min-height: 640px; padding: 64px 16px 64px; margin-inline: calc(50% - 50vw); }
-      .hero-logo { width: 60px; height: 60px; margin-bottom: 24px; }
-      .hero-actions { flex-direction: column; width: 100%; max-width: 280px; }
-      .button { width: 100%; min-height: 48px; }
-      .trust-row { gap: 8px 12px; font-size: 12px; }
-      .trust-row li + li::before { margin-right: 8px; }
-      .section { padding: 64px 0; }
-      .loop-steps li { grid-template-columns: 48px 1fr; gap: 12px; padding: 24px 0; }
-      .kit-row { grid-template-columns: 1fr; gap: 8px; padding: 16px 0; }
-      .table-wrap { margin-right: -16px; padding-right: 16px; }
+    .install-band .section-label::before { background: var(--accent); }
+    .install-head { margin-bottom: 36px; }
+    .install-block {
+      width: min(840px, 100%); margin: 0 auto; overflow: hidden;
+      border: 1px solid color-mix(in srgb, var(--band-cobalt-ink) 18%, transparent);
+      border-radius: var(--radius-lg); background: var(--hero-bg); color: var(--hero-ink);
+    }
+    .install-bar { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 12px 16px 12px 24px; border-bottom: 1px solid color-mix(in srgb, var(--hero-ink) 14%, transparent); }
+    .install-label { color: var(--hero-muted); font: 500 13px/1.4 var(--font-mono); }
+    .copy-button {
+      display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 18px;
+      border-radius: var(--radius-sm); border: 1px solid transparent;
+      background: var(--accent); color: var(--accent-on);
+      font: 600 14px/1 var(--font-sans); cursor: pointer;
+      transition: background-color 140ms ease-out, transform 100ms ease-out;
+    }
+    .copy-button:hover { background: var(--accent-hover); }
+    .copy-button:active { transform: translateY(1px); }
+    .copy-button[data-copied="true"] { background: var(--main); color: var(--on-main); }
+    .install-block pre { margin: 0; padding: 28px 24px; overflow-x: auto; color: var(--accent); font: 500 15px/1.55 var(--font-mono); }
+    .install-block pre code { color: inherit; font: inherit; }
+    .install-foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; padding: 16px 24px; border-top: 1px solid color-mix(in srgb, var(--hero-ink) 14%, transparent); }
+    .install-foot p { color: var(--hero-muted); font-size: 14px; }
+    .copy-status { color: var(--accent); font: 500 12px/1.4 var(--font-mono); min-height: 1.4em; }
+    .install-next { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 14px; margin-top: 28px; }
+    .install-next .button { min-height: 48px; }
+    .install-next a:not(.button) { display: inline-flex; align-items: center; min-height: 44px; color: var(--band-cobalt-ink); font-size: 14px; font-weight: 500; }
+    .install-band :focus-visible { outline-color: var(--accent); }
+
+    .quickstart-band { background: var(--bg-subtle); }
+    .quickstart-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px; }
+    .quickstart-step { padding-top: 18px; border-top: 3px solid var(--main); }
+    .quickstart-step:nth-child(2) { border-top-color: var(--accent); }
+    .quickstart-step:nth-child(3) { border-top-color: var(--spark); }
+    .quickstart-step .step-number { background: var(--main); color: var(--on-main); }
+    .quickstart-step:nth-child(2) .step-number { background: var(--accent); color: var(--accent-on); }
+    .quickstart-step:nth-child(3) .step-number { background: var(--spark); color: var(--spark-on); }
+    .quickstart-step h3 { font-size: 21px; margin: 14px 0 8px; }
+    .quickstart-step p { color: var(--text-muted); font-size: 14px; margin-top: 10px; }
+    .quickstart-step pre, .quickstart-prompt {
+      margin: 14px 0 0; padding: 14px 16px; overflow-x: auto;
+      border: 1px solid var(--border); border-radius: var(--radius-sm);
+      background: var(--surface); color: var(--text);
+      font: 500 13px/1.6 var(--font-mono); white-space: pre-wrap; overflow-wrap: anywhere;
+    }
+    .quickstart-prompt { border-left: 3px solid var(--accent); font-family: var(--font-sans); font-size: 14px; font-weight: 400; }
+    .quickstart-extra { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px 32px; margin-top: 36px; padding-top: 26px; border-top: 1px solid var(--border); }
+    .quickstart-extra h3 { font-size: 16px; margin-bottom: 6px; }
+    .quickstart-extra p { color: var(--text-muted); font-size: 14px; }
+    .quickstart-extra code { font-family: var(--font-mono); font-size: 0.92em; padding: 2px 6px; border-radius: var(--radius); background: var(--surface); border: 1px solid var(--border); color: var(--text); }
+
+    .site-footer { background: var(--bg); color: var(--text-muted); padding: 32px 0 48px; border-top: 1px solid var(--border-subtle); }
+    .footer-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 24px; }
+    .footer-brand { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; color: var(--text); font-family: var(--font-display); font-weight: 600; text-decoration: none; }
+    .footer-brand img { display: block; width: 28px; height: 28px; }
+    .footer-links { display: flex; flex-wrap: wrap; gap: 8px; }
+    .footer-links a { display: inline-flex; align-items: center; justify-content: center; min-width: 44px; min-height: 44px; padding: 0 10px; border-radius: var(--radius-sm); color: var(--text-muted); text-decoration: none; font-size: 14px; }
+    .footer-links a:hover { background: var(--surface-hover); color: var(--text); }
+    .footer-note { width: 100%; margin-top: 18px; padding-top: 18px; border-top: 1px solid var(--border-subtle); color: var(--text-muted); font-size: 13px; }
+
+    /* Motion: one hero rise/stagger, two slow orbit rings, one scroll-reveal system. */
+    @keyframes rise-in { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: none; } }
+    @keyframes orbit { to { transform: rotate(360deg); } }
+    @keyframes orbit-reverse { to { transform: rotate(-360deg); } }
+    .hero-rise { animation: rise-in 640ms cubic-bezier(.2,.7,.2,1) both; }
+    .rise-1 { animation-delay: 60ms; }
+    .rise-2 { animation-delay: 140ms; }
+    .rise-3 { animation-delay: 230ms; }
+    .rise-4 { animation-delay: 320ms; }
+    .rise-5 { animation-delay: 420ms; }
+    .reveal { transition: opacity 620ms cubic-bezier(.2,.7,.2,1), transform 620ms cubic-bezier(.2,.7,.2,1); }
+    .reveal-pending { opacity: 0; transform: translateY(22px); }
+    .reveal.in { opacity: 1; transform: none; }
+
+    @media (hover: hover) and (pointer: fine) {
+      .button.primary:hover { background: var(--accent-hover); }
+    }
+    @media (max-width: 900px) {
+      .kit-grid, .proof-layout { grid-template-columns: 1fr; gap: 36px; }
+      .quickstart-grid { grid-template-columns: 1fr; gap: 28px; }
+      .quickstart-extra { grid-template-columns: 1fr; }
+      .hero-ring-a { width: 460px; height: 460px; margin: -230px 0 0 -230px; }
+      .hero-ring-b { width: 680px; height: 680px; margin: -340px 0 0 -340px; }
+    }
+    @media (max-width: 720px) {
+      :root { --header-h: 64px; --section-space: 64px; }
+      .wrap { width: min(1160px, calc(100% - 32px)); }
+      .nav a { display: none; }
+      .brand { font-size: 16px; }
+      .brand img { width: 32px; height: 32px; }
+      .theme-toggle { padding: 0 12px; }
+      .hero { min-height: auto; padding: 56px 0 64px; }
+      .hero h1 { font-size: clamp(42px, 12.4vw, 68px); }
+      .hero-ring-a { width: 300px; height: 300px; margin: -150px 0 0 -150px; }
+      .hero-ring-b { display: none; }
+      .lead { font-size: 16px; margin-top: 20px; }
+      .hero-actions { flex-direction: column; width: 100%; max-width: 320px; margin-top: 28px; }
+      .button { width: 100%; min-height: 50px; }
+      .trust-row { gap: 10px 16px; margin-top: 28px; }
+      .section-head { margin-bottom: 32px; gap: 14px; }
+      .section-head h2 { font-size: clamp(32px, 10vw, 44px); }
+      .section-head p:not(.section-label) { font-size: 16px; }
+      .loop-steps li { grid-template-columns: 44px 1fr; gap: 16px; padding: 22px 0; }
+      .step-number { width: 40px; height: 40px; }
+      .loop-steps h3 { font-size: 21px; }
+      .kit-row { grid-template-columns: 1fr; gap: 8px; padding: 18px 0; }
+      .skill-catalog { grid-template-columns: 1fr; }
+      .skill-row { grid-template-columns: 1fr; gap: 4px; }
+      .skill-filters { width: 100%; }
       .proof-table { min-width: 0; font-size: 12px; }
       .proof-table th, .proof-table td { padding: 12px 8px; }
-      .install-block pre { font-size: 12px; padding: 16px; }
-      .install-foot { padding: 12px 16px; }
-      .site-footer { padding: 24px 0 32px; }
+      .table-wrap { margin-right: 0; padding-right: 0; }
+      .install-bar { padding: 12px 12px 12px 16px; }
+      .install-block pre { font-size: 12.5px; padding: 20px 16px; }
+      .install-foot { padding: 14px 16px; }
+      .install-next { flex-direction: column; }
+      .install-next .button { width: min(320px, 100%); }
+      .site-footer { padding: 24px 0 36px; }
     }
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
-      *, *::before, *::after { animation: none !important; transition: none !important; }
+      html, :root *, :root *::before, :root *::after { animation: none; transition: none; scroll-behavior: auto; }
+      .reveal-pending { opacity: 1; transform: none; }
     }
   </style>
 </head>
-<body>
+<body data-surface="landing">
   <a class="skip-link" href="#main">Skip to content</a>
 
-  <header class="site-header">
-    <a class="brand" href="#top" aria-label="ai-environment home">
-      <img src="logo.svg" alt="" width="36" height="36">
-      <span>ai-environment</span>
-    </a>
-    <nav class="nav" aria-label="Primary">
-      <a href="#loop">Loop</a>
-      <a href="#kit">Kit</a>
-      <a href="#proof">Proof</a>
-      <a href="#install">Install</a>
-      <button class="theme-toggle" id="theme-toggle" type="button" aria-pressed="false">Light mode</button>
-    </nav>
+  <header class="site-header" data-sticky-header>
+    <div class="wrap header-inner">
+      <a class="brand" href="#top" aria-label="ai-environment home">
+        <img src="logo.svg" alt="" width="36" height="36">
+        <span>ai-environment</span>
+      </a>
+      <nav class="nav" aria-label="Primary">
+        <a href="#loop">Loop</a>
+        <a href="#kit">Kit</a>
+        <a href="#proof">Proof</a>
+        <a href="#install">Install</a>
+        <button class="theme-toggle" id="theme-toggle" type="button" aria-pressed="false"><span class="theme-dot" aria-hidden="true"></span>Light mode</button>
+      </nav>
+    </div>
   </header>
 
   <main id="main">
     <section class="hero" id="top" aria-labelledby="hero-title">
       <img class="hero-art" src="assets/hero-field.svg" width="1440" height="900" alt="" data-art="image" data-focal="50% 40%" data-contrast="scrim" decoding="async" fetchpriority="high">
-      <div class="hero-inner">
-        <img class="hero-logo" src="logo.svg" alt="ai-environment logo" width="72" height="72">
-        <p class="eyebrow">portable operating kit for coding agents</p>
-        <h1 id="hero-title">A real loop for coding agents</h1>
-        <p class="lead">Grill a vague request into a spec, approve it, and one loop builds, tests, reviews and proves it. Plain Markdown skills, deterministic gates and evidence in your repo.</p>
-        <div class="hero-actions">
-          <a class="button primary" href="#install">Install the kit</a>
-          <a class="button quiet" href="../docs/QUICKSTART.md">Read the quickstart</a>
+      <div class="hero-ring hero-ring-a" aria-hidden="true"></div>
+      <div class="hero-ring hero-ring-b" aria-hidden="true"></div>
+      <div class="wrap hero-inner">
+        <p class="eyebrow hero-rise rise-1">Portable operating kit for coding agents</p>
+        <h1 id="hero-title" class="hero-rise rise-2"><span class="hero-line">A <span class="hl">real loop</span></span><span class="hero-line">for coding agents</span></h1>
+        <p class="lead hero-rise rise-3">Grill a vague request into a spec, approve it, and one loop builds, tests, reviews and proves it. Plain Markdown skills, deterministic gates and evidence in your repo.</p>
+        <div class="hero-actions hero-rise rise-4">
+          <a class="button primary" href="#install">Install the kit
+            <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M2.5 8h10M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+          <a class="button quiet" href="#quickstart">Read the quickstart</a>
         </div>
-        <ul class="trust-row" aria-label="Kit facts" data-source="README.md">
+        <ul class="trust-row hero-rise rise-5" aria-label="Kit facts" data-source="README.md">
           <li><strong>41</strong> skills</li>
-          <li>any Markdown host</li>
+          <li>five-stage loop</li>
           <li>no network install</li>
         </ul>
       </div>
     </section>
 
-    <section class="section" id="loop" aria-labelledby="loop-title">
-      <div class="section-head">
-        <p class="section-label">01 / the loop</p>
-        <h2 id="loop-title">From vague request to verified done.</h2>
-        <p>One path, owned by the main agent, with a human decision at the one place it matters.</p>
-      </div>
-      <ol class="loop-steps">
-        <li>
-          <span class="step-number">01</span>
-          <div>
-            <h3>Restate and grill</h3>
-            <p>Say the goal in plain language, answer the rounds and write one spec with an <code>ACCEPT:</code> command.</p>
-          </div>
-        </li>
-        <li>
-          <span class="step-number">02</span>
-          <div>
-            <h3>Approve the spec</h3>
-            <p><code>Status: ready</code> is the gate. A human signs the scope and the acceptance check before build.</p>
-          </div>
-        </li>
-        <li>
-          <span class="step-number">03</span>
-          <div>
-            <h3>Build in small tasks</h3>
-            <p>Test first at the named seam. <code>split-build</code> puts tests in a different model family; <code>swarm</code> runs independent slices in parallel.</p>
-          </div>
-        </li>
-        <li>
-          <span class="step-number">04</span>
-          <div>
-            <h3>Check and verify</h3>
-            <p><code>code-review</code> checks Standards and Spec; <code>verify</code> runs the <code>ACCEPT</code> command, the project checks and the real artifact.</p>
-          </div>
-        </li>
-        <li>
-          <span class="step-number">05</span>
-          <div>
-            <h3>Prove and share</h3>
-            <p><code>council</code> critiques the result before the proof report. Done is the command exiting 0 plus a passing gate, not a sentence.</p>
-          </div>
-        </li>
-      </ol>
-    </section>
-
-    <section class="section" id="kit" aria-labelledby="kit-title">
-      <div class="kit-grid">
-        <div class="kit-intro">
-          <p class="section-label">02 / the kit</p>
-          <h2 id="kit-title">A kit, not a prompt pack.</h2>
-          <p>Portable Markdown skills, repo memory, deterministic gates and a benchmark you can inspect. It works with omp, Claude Code or a plain Markdown skills directory.</p>
+    <section class="section loop-band" id="loop" aria-labelledby="loop-title">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <p class="section-label">01 / The loop</p>
+          <h2 id="loop-title">From vague request to verified done.</h2>
+          <p>One path, owned by the main agent, with a human decision at the one place it matters.</p>
         </div>
-        <div class="kit-rows" data-source="README.md">
-          <article class="kit-row">
-            <h3>41 plain Markdown skills</h3>
-            <p>22 adapted from eight MIT-licensed packs, 19 original. No skill count cap; every skill has a distinct job and a test.</p>
-          </article>
-          <article class="kit-row">
-            <h3>One deterministic gate</h3>
-            <p><code>sh verify.sh</code> runs skill budgets, install, model policy, safety, eval, benchmark plan, release scripts and both guard suites. The pre-commit hook and CI run the same command.</p>
-          </article>
-          <article class="kit-row">
-            <h3>State lives in files</h3>
-            <p>Specs, logs, context, decisions, mistakes and evidence live in <code>docs/</code>, so the next session resumes instead of guessing from chat.</p>
-          </article>
-          <article class="kit-row">
-            <h3>No runtime lock-in</h3>
-            <p>Offline install, plain folders, no symlinks, no network. omp, Claude Code or any Markdown skills host can load the kit.</p>
-          </article>
-        </div>
-      </div>
-      <div class="skill-groups" data-source="README.md">
-        <div class="skill-group">
-          <h3>spec and build</h3>
-          <p><code>grill-me</code>, <code>in-your-own-words</code>, <code>loop</code>, <code>planning-and-task-breakdown</code>, <code>tdd</code>, <code>split-build</code>, <code>ponytail</code></p>
-        </div>
-        <div class="skill-group">
-          <h3>review and prove</h3>
-          <p><code>code-review</code>, <code>audit</code>, <code>security-review</code>, <code>slop-audit</code>, <code>verify</code>, <code>browser-verify</code>, <code>product-ui</code>, <code>council</code></p>
-        </div>
-        <div class="skill-group">
-          <h3>deliver and explain</h3>
-          <p><code>ship</code>, <code>handoff</code>, <code>brag</code>, <code>marketing-council</code>, <code>humanizer</code>, <code>research</code>, <code>teach</code></p>
-        </div>
+        <ol class="loop-steps">
+          <li class="reveal">
+            <span class="step-number">01</span>
+            <div>
+              <h3>Restate and grill</h3>
+              <p>Say the goal in plain language, answer the rounds and write one spec with an <code>ACCEPT:</code> command.</p>
+            </div>
+          </li>
+          <li class="reveal">
+            <span class="step-number">02</span>
+            <div>
+              <h3>Approve the spec</h3>
+              <p><code>Status: ready</code> is the gate. A human signs the scope and the acceptance check before build.</p>
+            </div>
+          </li>
+          <li class="reveal">
+            <span class="step-number">03</span>
+            <div>
+              <h3>Build in small tasks</h3>
+              <p>Test first at the named seam. <code>split-build</code> puts tests in a different model family; <code>swarm</code> runs independent slices in parallel.</p>
+            </div>
+          </li>
+          <li class="reveal">
+            <span class="step-number">04</span>
+            <div>
+              <h3>Check and verify</h3>
+              <p><code>code-review</code> checks Standards and Spec; <code>verify</code> runs the <code>ACCEPT</code> command, the project checks and the real artifact.</p>
+            </div>
+          </li>
+          <li class="reveal">
+            <span class="step-number">05</span>
+            <div>
+              <h3>Prove and share</h3>
+              <p><code>council</code> critiques the result before the proof report. Done is the command exiting 0 plus a passing gate, not a sentence.</p>
+            </div>
+          </li>
+        </ol>
       </div>
     </section>
 
-    <section class="section proof-section" id="proof" aria-labelledby="proof-title">
-      <div class="proof-layout">
-        <div class="proof-copy">
-          <p class="section-label">03 / proof</p>
+    <section class="section kit-band" id="kit" aria-labelledby="kit-title">
+      <div class="wrap">
+        <div class="kit-grid">
+          <div class="kit-intro reveal">
+            <p class="section-label">02 / The kit</p>
+            <h2 id="kit-title">A kit, not a prompt pack.</h2>
+            <p>Portable Markdown skills, repo memory, deterministic gates and a benchmark you can inspect. It works with omp, Claude Code or a plain Markdown skills directory.</p>
+          </div>
+          <div class="kit-rows reveal" data-source="README.md">
+            <article class="kit-row">
+              <h3>41 plain Markdown skills</h3>
+              <p>22 adapted from eight MIT-licensed packs, 19 original. No skill count cap; every skill has a distinct job and a test.</p>
+            </article>
+            <article class="kit-row">
+              <h3>One deterministic gate</h3>
+              <p><code>sh verify.sh</code> runs skill budgets, install, model policy, safety, eval, benchmark plan, release scripts and both guard suites. The pre-commit hook and CI run the same command.</p>
+            </article>
+            <article class="kit-row">
+              <h3>State lives in files</h3>
+              <p>Specs, logs, context, decisions, mistakes and evidence live in <code>docs/</code>, so the next session resumes instead of guessing from chat.</p>
+            </article>
+            <article class="kit-row">
+              <h3>No runtime lock-in</h3>
+              <p>Offline install, plain folders, no symlinks, no network. omp, Claude Code or any Markdown skills host can load the kit.</p>
+            </article>
+          </div>
+        </div>
+        <div class="skill-catalog-head reveal">
+          <p class="section-label">All 41 skills</p>
+          <div class="skill-controls">
+            <label class="sr-only" for="skill-search">Find a skill by name or job</label>
+            <input class="skill-search" id="skill-search" type="search" placeholder="Find a skill by name or job" autocomplete="off" spellcheck="false">
+            <div class="skill-filters" role="group" aria-label="Filter skills by group">
+              <button class="filter" type="button" data-group="all" aria-pressed="true">All 41</button>
+              <button class="filter" type="button" data-group="spec" aria-pressed="false">Spec and build</button>
+              <button class="filter" type="button" data-group="review" aria-pressed="false">Review and prove</button>
+              <button class="filter" type="button" data-group="deliver" aria-pressed="false">Delivery</button>
+              <button class="filter" type="button" data-group="learn" aria-pressed="false">Learn and write</button>
+              <button class="filter" type="button" data-group="run" aria-pressed="false">Run</button>
+            </div>
+          </div>
+          <p class="skill-count" id="skill-count" aria-live="polite">Showing 41 of 41 skills</p>
+        </div>
+        <ul class="skill-catalog" id="skill-catalog" data-source="README.md">
+          <li class="skill-row" data-group="spec"><code>grill-me</code><span>Interview a vague ask into a spec with resolved branches and one ACCEPT command.</span></li>
+          <li class="skill-row" data-group="spec"><code>in-your-own-words</code><span>Restate the goal and problem in plain language before spec or code.</span></li>
+          <li class="skill-row" data-group="spec"><code>planning-and-task-breakdown</code><span>Turn a spec into small ordered tasks with dependencies and checks.</span></li>
+          <li class="skill-row" data-group="spec"><code>tdd</code><span>Build or fix test-first in vertical slices at agreed seams.</span></li>
+          <li class="skill-row" data-group="spec"><code>ponytail</code><span>Smallest complete change, one-read reply; lazy senior dev mode.</span></li>
+          <li class="skill-row" data-group="spec"><code>split-build</code><span>Two agents: one writes code, another writes every test from the spec.</span></li>
+          <li class="skill-row" data-group="spec"><code>swarm</code><span>Fan out parallel workers on independent slices and drain one report.</span></li>
+          <li class="skill-row" data-group="spec"><code>bootstrap</code><span>Start a new repo from the vendored starter and pass day-zero gates.</span></li>
+          <li class="skill-row" data-group="spec"><code>workplace</code><span>Plan a trustworthy AI workplace and hand off to the loop.</span></li>
+          <li class="skill-row" data-group="spec"><code>contribute</code><span>Contribute a fix or feature to an external repo as a compliant PR.</span></li>
+          <li class="skill-row" data-group="spec"><code>prototype</code><span>Throwaway prototype to settle a design or logic question.</span></li>
+          <li class="skill-row" data-group="spec"><code>domain-modeling</code><span>Sharpen project language and record hard-to-reverse decisions.</span></li>
+          <li class="skill-row" data-group="review"><code>code-review</code><span>Review a diff on Standards and Spec axes with parallel reviewers.</span></li>
+          <li class="skill-row" data-group="review"><code>audit</code><span>Whole-repo security, performance, accessibility and dependency audits.</span></li>
+          <li class="skill-row" data-group="review"><code>slop-audit</code><span>Find LLM-added junk patterns with sourced locations before deleting.</span></li>
+          <li class="skill-row" data-group="review"><code>interrogate</code><span>Attack a change with fresh-context adversaries; keep proven findings.</span></li>
+          <li class="skill-row" data-group="review"><code>debate</code><span>Adversarial review of a plan or artifact across five modes.</span></li>
+          <li class="skill-row" data-group="review"><code>council</code><span>Simulated critic panel critiques an artifact and debates next steps.</span></li>
+          <li class="skill-row" data-group="review"><code>verify</code><span>Prove a change with the project's own checks and the real artifact.</span></li>
+          <li class="skill-row" data-group="review"><code>browser-verify</code><span>Drive a real browser to verify UI flows and capture evidence.</span></li>
+          <li class="skill-row" data-group="review"><code>product-ui</code><span>Style gate, Figma handoff, tokens, design board, motion and brand checks, 1440/390 proof.</span></li>
+          <li class="skill-row" data-group="review"><code>security-review</code><span>Review auth, untrusted input, secrets and data exposure with checks.</span></li>
+          <li class="skill-row" data-group="review"><code>diagnosing-bugs</code><span>Diagnose hard bugs with a tight red-capable loop and regression test.</span></li>
+          <li class="skill-row" data-group="review"><code>retro</code><span>Turn repeated mistakes into the strongest architecture, type, lint or test gate.</span></li>
+          <li class="skill-row" data-group="review"><code>create-verification-skill</code><span>Generate a project-local verification skill and feature map.</span></li>
+          <li class="skill-row" data-group="deliver"><code>ship</code><span>Watch a PR through CI and review; merge only when landing is granted.</span></li>
+          <li class="skill-row" data-group="deliver"><code>handoff</code><span>Resume or clear someone else's PR, branch or thread with credit intact.</span></li>
+          <li class="skill-row" data-group="deliver"><code>brag</code><span>Turn the project into a shareable launch video with music, motion and copy.</span></li>
+          <li class="skill-row" data-group="learn"><code>research</code><span>Investigate against primary sources and save a cited note.</span></li>
+          <li class="skill-row" data-group="learn"><code>teach</code><span>Teach a topic over sessions with a stateful workspace and records.</span></li>
+          <li class="skill-row" data-group="learn"><code>socratic-tutor</code><span>One question at a time with diagnostic, skill map, review and assessment.</span></li>
+          <li class="skill-row" data-group="learn"><code>unslop</code><span>Cut AI tells from prose: filler, vague attribution, em dashes and chatbot phrases.</span></li>
+          <li class="skill-row" data-group="learn"><code>humanizer</code><span>Rewrite copy in a person's or brand's voice while preserving facts.</span></li>
+          <li class="skill-row" data-group="learn"><code>marketing-council</code><span>Advisor council critiques positioning, launches, pricing and copy.</span></li>
+          <li class="skill-row" data-group="learn"><code>writing-for-agents</code><span>Write skills, AGENTS.md and pointer docs agents follow predictably.</span></li>
+          <li class="skill-row" data-group="learn"><code>principles</code><span>Engineering principles and anti-slop rules as a reference, not a session.</span></li>
+          <li class="skill-row" data-group="run"><code>loop</code><span>Run ready features from request to verified done through one orchestrator.</span></li>
+          <li class="skill-row" data-group="run"><code>router</code><span>Map a request to one skill or none; only when asked which skill applies.</span></li>
+          <li class="skill-row" data-group="run"><code>auto-route</code><span>Match each request against installed skills and confirm selected skills.</span></li>
+          <li class="skill-row" data-group="run"><code>agent-lab</code><span>Generate a traceable agent loop with allowlisted tools, budgets and schemas.</span></li>
+          <li class="skill-row" data-group="run"><code>routines</code><span>Pick one bounded maintenance routine with trigger, command and check.</span></li>
+        </ul>
+        <p class="skill-empty" id="skill-empty" hidden>No skill matches that search. <button id="skill-clear" type="button">Clear filters</button></p>
+      </div>
+    </section>
+
+    <section class="section proof-band" id="proof" aria-labelledby="proof-title">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <p class="section-label">03 / Proof</p>
           <h2 id="proof-title">Proof, with its limits.</h2>
           <p>The README records the run, the date and the model. It is directional, not a universal benchmark; the limits stay on the page.</p>
-          <p class="proof-note" data-source="README.md#results-2026-12-15">Source: <a href="../README.md#results-2026-12-15">README results (2026-12-15)</a>. Both arms passed every acceptance check 3/3. Wall clock and cost are on one machine, contention included.</p>
         </div>
-        <div class="table-wrap" data-source="README.md#results-2026-12-15">
-          <table class="proof-table">
-            <caption>DeepSeek deepseek-v4.1-flash, 2026-12-15</caption>
-            <thead>
-              <tr>
-                <th scope="col">Measurement</th>
-                <th scope="col">Environment</th>
-                <th scope="col">Vanilla</th>
-                <th scope="col">Ratio</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <th scope="row">Adherence probe</th>
-                <td><strong>11/11</strong> answered every role</td>
-                <td>—</td>
-                <td>n=11</td>
-              </tr>
-              <tr>
-                <th scope="row">Task 1, greenfield app (3 runs)</th>
-                <td><strong>1.11M tokens</strong>, 284.9 s, $0.030</td>
-                <td>1.39M tokens, 293.0 s, $0.034</td>
-                <td><strong>0.80</strong></td>
-              </tr>
-              <tr>
-                <th scope="row">Task 2, existing app (3 runs)</th>
-                <td><strong>1.25M tokens</strong>, 352.4 s, $0.031</td>
-                <td>1.92M tokens, 366.9 s, $0.046</td>
-                <td><strong>0.65</strong></td>
-              </tr>
-            </tbody>
-          </table>
+        <div class="proof-layout">
+          <div class="proof-copy reveal">
+            <p class="proof-note" data-source="README.md#results-2026-12-15">Source: <a href="https://github.com/KoZsombat/ai-environment" rel="noopener">README results (2026-12-15)</a>. Both arms passed every acceptance check 3/3. Wall clock and cost are on one machine, contention included.</p>
+          </div>
+          <div class="table-wrap reveal" data-source="README.md#results-2026-12-15">
+            <table class="proof-table">
+              <caption>DeepSeek deepseek-v4.1-flash, 2026-12-15</caption>
+              <thead>
+                <tr>
+                  <th scope="col">Measurement</th>
+                  <th scope="col">Environment</th>
+                  <th scope="col">Vanilla</th>
+                  <th scope="col">Ratio</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row">Adherence probe</th>
+                  <td><strong>11/11</strong> answered every role</td>
+                  <td>—</td>
+                  <td>n=11</td>
+                </tr>
+                <tr>
+                  <th scope="row">Task 1, greenfield app (3 runs)</th>
+                  <td><strong>1.11M tokens</strong>, 284.9 s, $0.030</td>
+                  <td>1.39M tokens, 293.0 s, $0.034</td>
+                  <td><strong>0.80</strong></td>
+                </tr>
+                <tr>
+                  <th scope="row">Task 2, existing app (3 runs)</th>
+                  <td><strong>1.25M tokens</strong>, 352.4 s, $0.031</td>
+                  <td>1.92M tokens, 366.9 s, $0.046</td>
+                  <td><strong>0.65</strong></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
         </div>
       </div>
     </section>
 
-    <section class="section install-section" id="install" aria-labelledby="install-title">
-      <div class="install-head">
-        <p class="section-label">04 / install</p>
-        <h2 id="install-title">Start with one command.</h2>
-        <p>Copy the offline install, pick a host, and run the gate before you trust it.</p>
+    <section class="section install-band" id="install" aria-labelledby="install-title">
+      <div class="wrap">
+        <div class="section-head install-head reveal">
+          <p class="section-label">04 / Install</p>
+          <h2 id="install-title">Start with one command.</h2>
+          <p>Copy the offline install, pick a host, and run the gate before you trust it.</p>
+        </div>
+        <figure class="install-block reveal" aria-label="Install command" data-source="README.md#install">
+          <div class="install-bar">
+            <span class="install-label">install offline</span>
+            <button class="copy-button" id="copy-install" type="button">Copy command</button>
+          </div>
+          <pre><code id="install-command">sh install.sh ~/.omp/agent/skills</code></pre>
+          <div class="install-foot">
+            <p>Run from a checkout of the repo. Plain folders, no symlinks, no network; use any skills directory you own.</p>
+            <span class="copy-status" id="copy-status" role="status" aria-live="polite"></span>
+          </div>
+        </figure>
+        <div class="install-next reveal">
+          <a class="button primary" href="#quickstart">Read the quickstart</a>
+          <a href="https://github.com/KoZsombat/ai-environment" rel="noopener">View on GitHub</a>
+        </div>
       </div>
-      <figure class="install-block" aria-label="Install command" data-source="README.md#install">
-        <div class="install-bar">
-          <span class="install-label">install offline</span>
-          <button class="copy-button" id="copy-install" type="button">Copy command</button>
+    </section>
+
+    <section class="section quickstart-band" id="quickstart" aria-labelledby="quickstart-title">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <p class="section-label">05 / Quickstart</p>
+          <h2 id="quickstart-title">Five minutes, three runs.</h2>
+          <p>Install the skills, use one skill alone, then use the loop. No network, no dependencies and nothing to configure.</p>
         </div>
-        <pre><code id="install-command">sh install.sh ~/.omp/agent/skills</code></pre>
-        <div class="install-foot">
-          <p>Run from a checkout of the repo. Plain folders, no symlinks, no network; use any skills directory you own.</p>
-          <span class="copy-status" id="copy-status" role="status" aria-live="polite"></span>
+        <div class="quickstart-grid">
+          <article class="quickstart-step reveal">
+            <span class="step-number">01</span>
+            <h3>Install</h3>
+            <p>From the repository root, copy every skill, attribution file, omp extra and Claude Code guard; add <code>--rules ~/.omp/agent/RULES.md</code> for the short rules file.</p>
+            <pre><code>sh install.sh ~/.omp/agent/skills</code></pre>
+            <p>Start a new agent session so it discovers the skills; "list your skills" should show <code>tdd</code>, <code>code-review</code> and <code>loop</code>.</p>
+            <pre><code>sh install.sh --list
+sh install.sh --uninstall ~/.omp/agent/skills</code></pre>
+            <p>Installing needs no network and no package manager.</p>
+          </article>
+          <article class="quickstart-step reveal">
+            <span class="step-number">02</span>
+            <h3>One skill alone</h3>
+            <p>The skills are standalone. Prove it with <code>tdd</code> in a throwaway repo: the test starts red, then the smallest change makes it green without editing the test.</p>
+            <pre><code>python3 -m unittest -q      # red: 1 test, 1 failure</code></pre>
+            <p class="quickstart-prompt">Use the <code>tdd</code> skill. Make <code>python3 -m unittest -q</code> pass for <code>slug("Hello World") == "hello-world"</code>, with the smallest change.</p>
+            <p>Success: the command exits 0, <code>slug.py</code> is implemented and <code>test_slug.py</code> is unchanged.</p>
+          </article>
+          <article class="quickstart-step reveal">
+            <span class="step-number">03</span>
+            <h3>The loop</h3>
+            <p>Same toy repo: ask for the next behavior, read the spec while its status is <code>draft</code>, approve, then hand it to the loop.</p>
+            <p class="quickstart-prompt">Grill me about rejecting a slug longer than 40 characters. Write the spec, then show it to me.</p>
+            <p class="quickstart-prompt">Approved. Set <code>Status: ready</code> and use the <code>loop</code>.</p>
+            <p>Success:</p>
+            <pre><code>python3 -m unittest -q
+grep -E '^(Status:|ACCEPT:)' docs/specs/slug-limit.md</code></pre>
+            <p>The spec and log stay in the toy repo, so the result is inspectable without re-reading the session.</p>
+          </article>
         </div>
-      </figure>
-      <div class="install-next">
-        <a class="button primary" href="../docs/QUICKSTART.md">Read the quickstart</a>
-        <a href="../README.md">Read the README</a>
+        <div class="quickstart-extra reveal">
+          <div>
+            <h3>Start with your use case</h3>
+            <p><strong>New web product:</strong> run <code>workplace</code> to write the plan-only <code>docs/workplace-plan.md</code>, then <code>grill-me</code> and <code>loop</code>; prove UI changes with <code>browser-verify</code> and the UI risk-tier evidence gate.</p>
+          </div>
+          <div>
+            <h3>Existing project or open-source PR</h3>
+            <p>Run <code>contribute</code>; it reads the repo's own conventions, runs the baseline first, keeps the diff scoped and uses the repo's PR format.</p>
+          </div>
+          <div>
+            <h3>Hosts</h3>
+            <p><code>sh scripts/host-install.sh omp &lt;dest&gt;</code>, <code>claude-code &lt;dest&gt;</code> or <code>plain &lt;dest&gt;</code> installs one host package. omp is verified; Claude Code install and guard smoke are verified; other Markdown hosts use the plain path.</p>
+          </div>
+          <div>
+            <h3>If something is missing</h3>
+            <p>A skill absent from a session: start a new session in that directory; the skills directory is read at session start. <code>install.sh</code> reports <code>exists</code> instead of overwriting a changed folder without <code>--force</code>. Uninstall keeps edited files on purpose.</p>
+          </div>
+        </div>
       </div>
     </section>
   </main>
 
   <footer class="site-footer">
-    <a class="footer-brand" href="#top" aria-label="ai-environment home">
-      <img src="logo.svg" alt="" width="28" height="28">
-      <span>ai-environment</span>
-    </a>
-    <nav class="footer-links" aria-label="Footer">
-      <a href="../docs/QUICKSTART.md">Quickstart</a>
-      <a href="../README.md">README</a>
-      <a href="https://github.com/KoZsombat/ai-environment">GitHub</a>
-    </nav>
-    <p class="footer-note">Portable operating kit for AI coding agents, MIT, facts on this page come from README.md (2026-12-15 results) and docs/QUICKSTART.md.</p>
+    <div class="wrap">
+      <div class="footer-top">
+        <a class="footer-brand" href="#top" aria-label="ai-environment home">
+          <img src="logo.svg" alt="" width="28" height="28">
+          <span>ai-environment</span>
+        </a>
+        <nav class="footer-links" aria-label="Footer">
+          <a href="#quickstart">Quickstart</a>
+          <a href="#kit">Kit</a>
+          <a href="https://github.com/KoZsombat/ai-environment" rel="noopener">GitHub</a>
+        </nav>
+      </div>
+      <p class="footer-note">Portable operating kit for AI coding agents, MIT, facts on this page come from README.md (2026-12-15 results) and docs/QUICKSTART.md.</p>
+    </div>
   </footer>
 
   <script>
     (() => {
       const root = document.documentElement;
+      const header = document.querySelector("[data-sticky-header]");
       const toggle = document.getElementById("theme-toggle");
       const copy = document.getElementById("copy-install");
       const command = document.getElementById("install-command");
       const status = document.getElementById("copy-status");
+      const metaTheme = document.querySelector('meta[name="theme-color"]');
+
+      const onScroll = () => { header.dataset.stuck = String(window.scrollY > 8); };
+      onScroll();
+      window.addEventListener("scroll", onScroll, { passive: true });
+
+      const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+      const reveals = Array.from(document.querySelectorAll(".reveal"));
+      if (!reduceMotion.matches && "IntersectionObserver" in window) {
+        const observer = new IntersectionObserver((entries) => {
+          for (const entry of entries) {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("in");
+              observer.unobserve(entry.target);
+            }
+          }
+        }, { rootMargin: "0px 0px -8% 0px", threshold: 0.08 });
+        reveals.forEach((el) => {
+          if (el.getBoundingClientRect().top > window.innerHeight * 0.92) {
+            el.classList.add("reveal-pending");
+            observer.observe(el);
+          } else {
+            requestAnimationFrame(() => el.classList.add("in"));
+          }
+        });
+      } else {
+        reveals.forEach((el) => el.classList.add("in"));
+      }
+
+      const skillRows = Array.from(document.querySelectorAll(".skill-row"));
+      const skillSearch = document.getElementById("skill-search");
+      const skillFilters = Array.from(document.querySelectorAll(".filter"));
+      const skillCount = document.getElementById("skill-count");
+      const skillEmpty = document.getElementById("skill-empty");
+      const skillClear = document.getElementById("skill-clear");
+      if (skillRows.length && skillSearch && skillCount) {
+        let activeGroup = "all";
+        const renderSkills = () => {
+          const query = skillSearch.value.trim().toLowerCase();
+          let shown = 0;
+          for (const row of skillRows) {
+            const inGroup = activeGroup === "all" || row.dataset.group === activeGroup;
+            const inQuery = !query || row.textContent.toLowerCase().includes(query);
+            const match = inGroup && inQuery;
+            row.hidden = !match;
+            if (match) shown += 1;
+          }
+          skillCount.textContent = "Showing " + shown + " of " + skillRows.length + " skills";
+          if (skillEmpty) skillEmpty.hidden = shown > 0;
+        };
+        skillFilters.forEach((btn) => btn.addEventListener("click", () => {
+          activeGroup = btn.dataset.group;
+          skillFilters.forEach((b) => b.setAttribute("aria-pressed", String(b === btn)));
+          renderSkills();
+        }));
+        skillSearch.addEventListener("input", renderSkills);
+        if (skillClear) skillClear.addEventListener("click", () => {
+          activeGroup = "all";
+          skillSearch.value = "";
+          skillFilters.forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.group === "all")));
+          renderSkills();
+          skillSearch.focus();
+        });
+        renderSkills();
+      }
+
       const setTheme = (theme) => {
         root.dataset.theme = theme;
         const light = theme === "light";
         toggle.setAttribute("aria-pressed", String(light));
+        if (metaTheme) metaTheme.content = light ? "#F6F7FB" : "#070A12";
       };
       const requested = new URLSearchParams(window.location.search).get("theme");
       if (requested === "light" || requested === "dark") setTheme(requested);
@@ -511,13 +929,14 @@
       const say = (message) => {
         window.clearTimeout(copyTimer.id);
         status.textContent = message;
-        copyTimer.id = window.setTimeout(() => { status.textContent = ""; }, 2200);
+        copyTimer.id = window.setTimeout(() => { status.textContent = ""; copy.dataset.copied = "false"; }, 2200);
       };
       copy.addEventListener("click", async () => {
         const text = command.textContent.trim();
         try {
           if (navigator.clipboard && window.isSecureContext) {
             await navigator.clipboard.writeText(text);
+            copy.dataset.copied = "true";
             say("Copied");
           } else {
             throw new Error("clipboard unavailable");
@@ -530,6 +949,7 @@
           selection.addRange(range);
           try {
             document.execCommand("copy");
+            copy.dataset.copied = "true";
             say("Copied");
           } catch (fallbackError) {
             say("Selected — press copy");

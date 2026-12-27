@@ -31,8 +31,13 @@ if grep -Eq '<(img|script|link)[^>]+(src|href)="https?://' "$PAGE"; then
 else
   ok "landing page has no remote image or script"
 fi
-truth "landing page links the quickstart" grep -q '../docs/QUICKSTART.md' "$PAGE"
-truth "landing page links the README" grep -q '../README.md' "$PAGE"
+truth "landing page links in-page quickstart" grep -q 'href="#quickstart"' "$PAGE"
+truth "landing page embeds the quickstart steps" grep -q 'Five minutes, three runs' "$PAGE"
+truth "landing page embeds install list and uninstall commands" sh -c "grep -q 'sh install.sh --list' '$PAGE' && grep -q 'sh install.sh --uninstall' '$PAGE'"
+truth "landing page embeds quickstart use-case and troubleshooting data" sh -c "grep -q 'Start with your use case' '$PAGE' && grep -q 'If something is missing' '$PAGE'"
+truth "landing page has no raw Markdown download links" sh -c "! grep -Eq 'href=\"[^\"]*\\.md([?#][^\"]*)?\"' '$PAGE'"
+truth "landing page embeds the full 41-skill catalog" test "$(grep -c 'class="skill-row"' "$PAGE")" -eq 41
+truth "landing page has skill catalog search and filters" sh -c "grep -q 'id=\"skill-search\"' '$PAGE' && grep -q 'id=\"skill-catalog\"' '$PAGE' && grep -q 'data-group=\"review\"' '$PAGE'"
 truth "landing page shows sourced skills fact" grep -q '41 plain Markdown skills' "$PAGE"
 truth "landing page shows sourced benchmark ratio" grep -q '<td><strong>0.80</strong></td>' "$PAGE"
 truth "landing page shows sourced task-two ratio" grep -q '<td><strong>0.65</strong></td>' "$PAGE"
@@ -47,6 +52,14 @@ truth "landing marketing context exists" test -s "$ROOT/docs/product-marketing.m
 truth "new landing logo exists" test -s "$ROOT/website/logo.svg"
 truth "new landing logo has a background rectangle" grep -q '<rect' "$ROOT/website/logo.svg"
 truth "landing page uses the new logo" grep -q 'src="logo.svg"' "$PAGE"
+truth "landing logo appears only in header and footer" test "$(grep -c 'src="logo.svg"' "$PAGE")" -eq 2
+truth "landing hero does not repeat the logo" sh -c "! sed -n '/<section class=\"hero\"/,/<\\/section>/p' '$PAGE' | grep -q 'logo.svg'"
+truth "landing page declares animated landing surface" grep -q 'data-surface="landing"' "$PAGE"
+truth "landing page has a sticky header" sh -c "grep -q 'position: sticky' '$PAGE' && grep -q 'data-sticky-header' '$PAGE' && grep -q '\[data-stuck=\"true\"\]' '$PAGE'"
+truth "landing page offsets anchors for the sticky header" sh -c "grep -q 'scroll-padding-top' '$PAGE' && grep -q 'scroll-margin-top' '$PAGE'"
+truth "landing page has purposeful animation" sh -c "grep -q '@keyframes rise-in' '$PAGE' && grep -q '@keyframes orbit' '$PAGE' && grep -q 'animation: rise-in' '$PAGE'"
+truth "landing page keeps equal section rhythm (no zero-top section override)" sh -c "! grep -q 'padding-top: 0' '$PAGE'"
+truth "landing page has no gradient CSS or transition-all" sh -c "! grep -Eq '(linear|radial)-gradient\\(|transition: *all' '$PAGE'"
 truth "local vector backdrop exists" test -s "$ROOT/website/assets/hero-field.svg"
 truth "landing page uses the local vector backdrop" grep -q 'assets/hero-field.svg' "$PAGE"
 truth "landing page vector backdrop has the art contract" grep -q 'data-art="image"' "$PAGE"
@@ -65,6 +78,13 @@ truth "landing light render log records mobile proof" grep -q 'mobile 390x844 li
 truth "landing desktop light proof PNG exists" test -s "$EVIDENCE/ui-check/desktop-light.png"
 truth "landing mobile light proof PNG exists" test -s "$EVIDENCE/ui-check/mobile-light.png"
 truth "landing interaction proof exists" test -s "$EVIDENCE/interactions.txt"
+
+if python3 "$SKILL/scripts/brand_check.py" "$ROOT/website/logo.svg" >"$tmp/brand.txt" 2>&1; then
+  ok "brand_check passes the landing logo"
+  truth "brand_check reports OK" grep -q 'brand_check: OK' "$tmp/brand.txt"
+else
+  bad "brand_check failed: $(tail -n 1 "$tmp/brand.txt")"
+fi
 
 if python3 "$SKILL/scripts/plan_check.py" "$ROOT/website/STYLE.md" --new >"$tmp/plan.txt" 2>&1; then
   ok "plan_check accepts the landing style profile"
@@ -88,10 +108,11 @@ has_chrome() {
 }
 
 if command -v bun >/dev/null 2>&1 && has_chrome; then
-  if bun "$SKILL/scripts/check.mjs" "$PAGE" --scheme dark --out "$tmp/ui" >"$tmp/check.txt" 2>&1; then
-    ok "landing page renders at 1440 and 390"
+  if bun "$SKILL/scripts/check.mjs" "$PAGE" --scheme dark --flows "$ROOT/tests/landing-flow.json" --out "$tmp/ui" >"$tmp/check.txt" 2>&1; then
+    ok "landing page renders at 1440 and 390 with flow proof"
     truth "desktop 1440x900 dark passes" grep -q 'desktop 1440x900 dark: ok' "$tmp/check.txt"
     truth "mobile 390x844 dark passes" grep -q 'mobile 390x844 dark: ok' "$tmp/check.txt"
+    truth "landing motion/filter/theme flow passes" grep -q 'flow landing motion and controls: ok' "$tmp/check.txt"
     truth "desktop proof PNG is produced" test -s "$tmp/ui/desktop-dark.png"
     truth "mobile proof PNG is produced" test -s "$tmp/ui/mobile-dark.png"
   else

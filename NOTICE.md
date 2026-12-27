@@ -115,7 +115,7 @@ If you redistribute this skill set or a substantial part of it, keep this notice
 - `bootstrap`, including the vendored `templates/starter/` and `templates/init.sh`
 - `workplace`, including `references/` and the starter gates it uses
 - `browser-verify`, including `references/scenarios.md` and `references/checklists.md`
-- `product-ui`, including references, design-board/art/stack fixtures, assets and scripts, integrated from the user's design-skill draft at https://github.com/KoZsombat/design-skill commit `e9380690d872bea8511340291fef069245dcd00b` (no upstream license file; first-party source); local edits condense `SKILL.md` to this repo's budget, keep stack-neutral skill rules, retain `references/checklist.md` and `references/verification.md`, and omit design-skill's repo-bound QA runners and tests
+- `product-ui`, including references, design-board/art/stack fixtures, assets and scripts, integrated from the user's design-skill draft at https://github.com/KoZsombat/design-skill commit `e9380690d872bea8511340291fef069245dcd00b` (no upstream license file; first-party source); local edits condense `SKILL.md` to this repo's budget, keep stack-neutral skill rules, add local Figma handoff (`references/figma.md`, `scripts/figma_handoff.py`), motion/sticky (`references/motion.md`), brand-mark (`references/brand-mark.md`, `scripts/brand_check.py`), landing sticky/motion lint gates, retain `references/checklist.md` and `references/verification.md`, and omit design-skill's repo-bound QA runners and tests
 - `contribute`
 - `security-review`, including `references/checklist.md` and `references/security_scan.py`
 - `audit`, including `references/security.md`, `references/performance.md`, `references/accessibility.md` and `references/data-dependencies.md`

@@ -1,18 +1,72 @@
 ok    product-ui exists
 ok    product-ui names its upstream draft
+ok    product-ui names the updated source commit
 ok    product-ui records screenshot and contrast proof
+ok    product-ui keeps design board wiring
+ok    product-ui requires a Figma handoff phase
+ok    product-ui requires a motion pass
+ok    product-ui requires brand mark checks
+ok    product-ui Figma reference exists
+ok    product-ui motion reference exists
+ok    product-ui brand-mark reference exists
+ok    product-ui Figma validator exists
+ok    product-ui Figma fixture exists
+ok    product-ui brand checker exists
+ok    product-ui checklist covers Figma, motion, brand and section rhythm
 ok    product-ui carries a runtime checklist
 ok    product-ui checklist requires screenshots and accessibility
+ok    product-ui checklist records design board and art proof
 ok    product-ui composes with browser verification
+ok    product-ui design board reference exists
+ok    product-ui art backdrop reference exists
+ok    product-ui stacks reference exists
+ok    product-ui design board script exists
+ok    product-ui design board fixture exists
+ok    product-ui art sample fixture exists
+ok    product-ui board flow fixture exists
+ok    product-ui stacks flow fixture exists
+ok    product-ui stack fixture lock exists
+ok    product-ui stack fixture flow exists
+ok    product-ui stack fixture package is pinned
+ok    product-ui has no vendored node_modules
+ok    design_board reports its schema
+ok    design_board schema lists init
+ok    design_board init writes the board
+ok    design_board writes design.json
+ok    design_board writes review.html
+ok    design_board writes five frames
+ok    design_board frame contains the editor canvas
+ok    figma_handoff validates the fixture manifest
+ok    figma_handoff reports OK
+ok    figma_handoff rejects an incomplete manifest
+ok    figma_handoff names missing frames
+ok    brand_check accepts a distinctive multi-colour mark
+ok    brand_check reports OK
+ok    brand_check rejects a generic check mark
+ok    brand_check names shape and colour failures
 ok    design_lint passes the calibration page
 ok    design_lint reports zero failures
 ok    design_lint rejects a page with no lang, h1 or alt
+ok    design_lint rejects a remote image
+ok    design_lint names the remote art rule
+ok    design_lint rejects a landing with no sticky header or motion
+ok    design_lint names the sticky-header rule
+ok    design_lint names the landing-motion rule
+ok    design_lint accepts a sticky animated landing
+ok    design_lint rejects a landing raw Markdown download link
+ok    design_lint names the markdown-download rule
 ok    palette derives tokens
 ok    palette reports zero low-contrast pairs
+ok    palette emits the theme bridge
+ok    theme bridge uses @theme inline
+ok    theme bridge maps main to a live variable
+ok    theme bridge has no raw hex
+ok    palette supports tonal mode with the theme bridge
+ok    palette rejects conflicting --tailwind and --json
 ok    check.mjs renders the page
 ok    render check passes 1440x900
 ok    render check passes 390x844
 ok    desktop 1440x900 PNG exists
 ok    mobile 390x844 PNG exists
 
-16 passed, 0 failed
+70 passed, 0 failed

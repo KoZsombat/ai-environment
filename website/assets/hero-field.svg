@@ -1,78 +1,88 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="900" viewBox="0 0 1440 900" fill="none" role="img" aria-label="Abstract orbital field">
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="900" viewBox="0 0 1440 900" fill="none" role="img" aria-label="Colourful orbital loop field">
   <defs>
-    <pattern id="dots" width="34" height="34" patternUnits="userSpaceOnUse">
-      <circle cx="2" cy="2" r="1" fill="#C4CCD9" fill-opacity="0.20"/>
+    <radialGradient id="blueBloom" cx="74%" cy="18%" r="62%">
+      <stop offset="0" stop-color="#2E7BFF" stop-opacity="0.82"/>
+      <stop offset="0.48" stop-color="#1F57D6" stop-opacity="0.34"/>
+      <stop offset="1" stop-color="#070A12" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="limeBloom" cx="12%" cy="86%" r="55%">
+      <stop offset="0" stop-color="#C8F560" stop-opacity="0.46"/>
+      <stop offset="0.55" stop-color="#79A82A" stop-opacity="0.12"/>
+      <stop offset="1" stop-color="#070A12" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="coralBloom" cx="92%" cy="88%" r="42%">
+      <stop offset="0" stop-color="#FF855A" stop-opacity="0.58"/>
+      <stop offset="0.52" stop-color="#F26A4C" stop-opacity="0.16"/>
+      <stop offset="1" stop-color="#070A12" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="ribbonBlue" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#5F95E8" stop-opacity="0.52"/>
+      <stop offset="1" stop-color="#1F6FEB" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="ribbonLime" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#C8F560" stop-opacity="0.34"/>
+      <stop offset="1" stop-color="#C8F560" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="ribbonCoral" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#FF855A" stop-opacity="0.44"/>
+      <stop offset="1" stop-color="#FF855A" stop-opacity="0"/>
+    </linearGradient>
+    <radialGradient id="copyScrim" cx="50%" cy="46%" r="54%">
+      <stop offset="0" stop-color="#070A12" stop-opacity="0.78"/>
+      <stop offset="0.58" stop-color="#070A12" stop-opacity="0.48"/>
+      <stop offset="1" stop-color="#070A12" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="microDots" width="28" height="28" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1" fill="#DCE6FF" fill-opacity="0.22"/>
     </pattern>
-    <radialGradient id="hero-glow" cx="50%" cy="38%" r="56%">
-      <stop offset="0" stop-color="#1F6FEB" stop-opacity="0.26"/>
-      <stop offset="0.55" stop-color="#1F6FEB" stop-opacity="0.08"/>
-      <stop offset="1" stop-color="#0D0E0F" stop-opacity="0"/>
-    </radialGradient>
-    <radialGradient id="accent-glow" cx="50%" cy="50%" r="50%">
-      <stop offset="0" stop-color="#BDE85F" stop-opacity="0.12"/>
-      <stop offset="1" stop-color="#BDE85F" stop-opacity="0"/>
-    </radialGradient>
-    <radialGradient id="text-scrim" cx="50%" cy="50%" r="50%">
-      <stop offset="0" stop-color="#0D0E0F" stop-opacity="0.82"/>
-      <stop offset="0.58" stop-color="#0D0E0F" stop-opacity="0.52"/>
-      <stop offset="1" stop-color="#0D0E0F" stop-opacity="0"/>
-    </radialGradient>
-    <clipPath id="field-clip"><rect width="1440" height="900"/></clipPath>
+    <clipPath id="fieldClip"><rect width="1440" height="900"/></clipPath>
   </defs>
-  <g clip-path="url(#field-clip)">
-    <rect width="1440" height="900" fill="#0D0E0F"/>
-    <rect width="1440" height="900" fill="url(#dots)"/>
-    <rect width="1440" height="900" fill="url(#hero-glow)"/>
-    <ellipse cx="720" cy="840" rx="560" ry="160" fill="url(#accent-glow)"/>
+  <g clip-path="url(#fieldClip)">
+    <rect width="1440" height="900" fill="#070A12"/>
+    <rect width="1440" height="900" fill="url(#blueBloom)"/>
+    <rect width="1440" height="900" fill="url(#limeBloom)"/>
+    <rect width="1440" height="900" fill="url(#coralBloom)"/>
+    <rect width="1440" height="900" fill="url(#microDots)"/>
 
-    <!-- quiet orbit field, traces request -> spec -> evidence -->
+    <!-- wide looping ribbons carry the request -> spec -> evidence motion -->
+    <path d="M-60 170C190 80 360 196 560 150 790 98 920 20 1130 40 1280 55 1390 120 1500 96L1500 190C1370 220 1260 150 1110 136 910 116 780 208 560 232 340 256 180 164-60 246Z" fill="url(#ribbonBlue)"/>
+    <path d="M-80 760C140 672 320 730 500 694 720 650 850 560 1030 510 1190 466 1310 476 1500 420L1500 530C1320 580 1200 570 1040 614 850 666 730 760 520 792 320 822 130 780-80 852Z" fill="url(#ribbonCoral)"/>
+    <path d="M-40 610C170 580 310 648 470 612 650 572 760 504 920 472 1110 434 1280 470 1480 350L1480 390C1300 500 1120 476 950 508 790 538 680 606 500 644 330 680 180 632-40 666Z" fill="url(#ribbonLime)"/>
+
+    <!-- orbital paths and nodes -->
     <g>
-      <circle cx="720" cy="320" r="430" stroke="#5F95E8" stroke-opacity="0.18" stroke-width="1"/>
-      <circle cx="720" cy="320" r="330" stroke="#5F95E8" stroke-opacity="0.34" stroke-width="1.2"/>
-      <circle cx="720" cy="320" r="238" stroke="#1F6FEB" stroke-opacity="0.62" stroke-width="1.4"/>
-      <circle cx="720" cy="320" r="148" stroke="#5F95E8" stroke-opacity="0.20" stroke-width="1"/>
-      <path d="M162 390c152-178 379-236 558-188 170 46 297 196 378 358" stroke="#5F95E8" stroke-opacity="0.56" stroke-width="1.5" stroke-linecap="round"/>
-      <path d="M246 456c112-127 286-179 437-118 138 55 236 176 288 298" stroke="#BDE85F" stroke-opacity="0.46" stroke-width="1.3" stroke-linecap="round" stroke-dasharray="3 10"/>
-      <ellipse cx="720" cy="320" rx="540" ry="176" stroke="#5F95E8" stroke-opacity="0.28" stroke-width="1" transform="rotate(-16 720 320)"/>
-      <ellipse cx="720" cy="320" rx="560" ry="208" stroke="#1F6FEB" stroke-opacity="0.36" stroke-width="1" transform="rotate(27 720 320)"/>
-      <path d="M1040 86c118 42 228 112 302 214" stroke="#5F95E8" stroke-opacity="0.22" stroke-width="1" stroke-linecap="round"/>
-      <path d="M104 704c150-90 290-116 426-102" stroke="#1F6FEB" stroke-opacity="0.38" stroke-width="1.2" stroke-linecap="round"/>
+      <circle cx="720" cy="338" r="476" stroke="#5F95E8" stroke-opacity="0.22" stroke-width="1.2" stroke-dasharray="4 12"/>
+      <circle cx="720" cy="338" r="368" stroke="#C8F560" stroke-opacity="0.34" stroke-width="1.4" stroke-dasharray="2 10"/>
+      <circle cx="720" cy="338" r="262" stroke="#5F95E8" stroke-opacity="0.52" stroke-width="1.6"/>
+      <ellipse cx="720" cy="338" rx="610" ry="210" stroke="#FF855A" stroke-opacity="0.42" stroke-width="1.5" transform="rotate(-14 720 338)"/>
+      <ellipse cx="720" cy="338" rx="590" ry="246" stroke="#5F95E8" stroke-opacity="0.42" stroke-width="1.2" transform="rotate(24 720 338)"/>
+      <path d="M86 330c170-190 422-220 624-148 230 82 358 244 438 432" stroke="#C8F560" stroke-opacity="0.42" stroke-width="2" stroke-linecap="round" stroke-dasharray="1 14"/>
+      <path d="M146 646c162-108 342-134 520-94 198 44 330 142 432 248" stroke="#5F95E8" stroke-opacity="0.46" stroke-width="1.6" stroke-linecap="round"/>
     </g>
-
-    <!-- connected nodes: request -> spec -> evidence -->
-    <g fill="#0D0E0F" stroke="#5F95E8" stroke-width="1.5">
-      <circle cx="334" cy="486" r="5" stroke-opacity="0.8"/>
-      <circle cx="612" cy="392" r="5" stroke-opacity="0.9"/>
-      <circle cx="914" cy="498" r="5" stroke-opacity="0.8"/>
-      <circle cx="1164" cy="360" r="5" stroke-opacity="0.65"/>
-    </g>
-    <g stroke="#5F95E8" stroke-opacity="0.40" stroke-width="1" stroke-linecap="round">
-      <path d="M340 482l265-88"/>
-      <path d="M618 396l291 98"/>
-      <path d="M919 493l239-129"/>
-    </g>
-    <g fill="#BDE85F" fill-opacity="0.78">
-      <circle cx="612" cy="392" r="2.5"/>
-      <circle cx="914" cy="498" r="2.5"/>
-    </g>
-
-    <!-- soft readability scrim behind the centered hero copy -->
-    <ellipse cx="720" cy="452" rx="560" ry="248" fill="url(#text-scrim)"/>
-
-    <!-- layered rounded terrain / material field at the fold -->
     <g>
-      <path d="M-80 820c214-122 382-116 580-78 236 46 376-42 566-58 156-13 293 17 462 76v140H-80V820z" fill="#082A5D" fill-opacity="0.38"/>
-      <path d="M-80 862c214-92 387-106 594-68 231 42 394-24 577-36 152-10 283 14 431 62v90H-80v-48z" fill="#14243D"/>
-      <path d="M-60 842c226-102 393-96 590-62 226 40 379-37 571-50 144-10 271 14 418 65" stroke="#5F95E8" stroke-opacity="0.54" stroke-width="1.3" stroke-linecap="round"/>
-      <path d="M-40 875c204-73 387-82 583-49 222 37 378-22 566-34 137-8 262 14 408 54" stroke="#1F6FEB" stroke-opacity="0.68" stroke-width="1.3" stroke-linecap="round"/>
-      <path d="M-20 898c196-49 379-59 567-31 225 33 393-16 588-24 137-6 272 15 419 49" stroke="#BDE85F" stroke-opacity="0.44" stroke-width="1.2" stroke-linecap="round" stroke-dasharray="2 8"/>
-      <path d="M-40 808c204-74 390-92 598-59 221 35 374-35 555-52 156-13 292 9 435 57" stroke="#5F95E8" stroke-opacity="0.16" stroke-width="1" stroke-linecap="round"/>
+      <circle cx="244" cy="512" r="9" fill="#C8F560"/>
+      <circle cx="244" cy="512" r="18" stroke="#C8F560" stroke-opacity="0.38" stroke-width="1.4"/>
+      <circle cx="556" cy="212" r="6" fill="#FF855A"/>
+      <circle cx="1148" cy="214" r="7" fill="#5F95E8"/>
+      <circle cx="1272" cy="556" r="8" fill="#FF855A"/>
+      <circle cx="1272" cy="556" r="18" stroke="#FF855A" stroke-opacity="0.4" stroke-width="1.4"/>
+      <circle cx="1018" cy="712" r="5" fill="#C8F560"/>
     </g>
 
-    <!-- quiet vertical rhythm lines at the edges, not behind body copy -->
-    <g stroke="#5F95E8" stroke-opacity="0.16" stroke-width="1">
-      <path d="M96 0v900"/>
-      <path d="M1344 0v900"/>
+    <!-- four-point sparkles -->
+    <g fill="#F7F9FF">
+      <path d="M196 132l4 14 14 4-14 4-4 14-4-14-14-4 14-4z" fill-opacity="0.82"/>
+      <path d="M1266 96l3 10 10 3-10 3-3 10-3-10-10-3 10-3z" fill-opacity="0.64"/>
+      <path d="M1110 700l3 9 9 3-9 3-3 9-3-9-9-3 9-3z" fill="#C8F560" fill-opacity="0.86"/>
     </g>
+
+    <!-- readability field behind centered copy -->
+    <ellipse cx="720" cy="390" rx="660" ry="330" fill="url(#copyScrim)"/>
+
+    <!-- horizon shapes at the fold -->
+    <path d="M-80 846c210-104 392-102 594-64 236 44 388-30 578-42 160-10 300 20 464 78v182H-80V846z" fill="#0F326B" fill-opacity="0.56"/>
+    <path d="M-60 868c222-80 390-82 590-48 228 38 382-28 574-38 150-8 286 18 436 68v150H-60v-132z" fill="#071226"/>
+    <path d="M-60 862c224-82 394-84 594-50 226 38 380-28 572-38 150-8 286 18 436 68" stroke="#C8F560" stroke-opacity="0.5" stroke-width="1.6" stroke-linecap="round"/>
+    <path d="M-40 892c202-56 386-62 580-34 222 32 378-24 570-24 142 0 278 24 426 62" stroke="#FF855A" stroke-opacity="0.46" stroke-width="1.4" stroke-linecap="round"/>
   </g>
 </svg>

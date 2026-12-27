@@ -72,6 +72,15 @@ The artifact holds up after two accepted low-cost fixes: the install context sen
 - **Tripwire:** if a future copy edit adds a customer count, "trusted by", rating, guarantee or urgency phrase, or changes a README number without updating the test, stop and re-run the landing test plus this council. Signal: a new `FAKE_STAT`/proof value on the page without `data-source`, or a `tests/landing-page-test.sh` mismatch.
 - **Next owner/check:** main loop thread owns final PR proof; `sh tests/landing-page-test.sh` and `sh verify.sh` are the confirming checks; a hosted page or analytics decision is a separate human call after merge.
 
+## Revision 2 council (2026-12-28)
+
+User review found the first page boring, static, generic-mark, non-sticky and inconsistent in padding, with Markdown download links and a repeated hero logo. Accepted changes:
+- **Design quality / personality:** committed lime loop band, warm proof band and cobalt install band; large lime-blocked "real loop" headline; vivid local vector hero; slow orbit rings; consistent 18px radius, equal section top/bottom padding and aligned labels/captions.
+- **Logo:** new loop-burst mark (lime squircle, ink loop arrow, cobalt core, coral spark) passes `brand_check.py`; shown only in sticky header and footer; hero has no repeat mark.
+- **Motion / shell:** sticky header in flow with `data-stuck` hairline/shadow, full-page anchors offset; hero rise/stagger, scroll reveals, hover/press/copy feedback and reduced-motion static; `landing-flow.json` verifies motion and reduced motion.
+- **In-page data:** no `.md` hrefs; quickstart, 41-skill searchable catalog, install contract and proof ledger live in the page; `quality/markdown-download` lint gate and landing tests enforce it.
+- **Coherence:** the header stays clear of the hero (measured header bottom 73 == hero top 73 at 1440x900) and the dark hero field remains readable in both themes; all accepted items are implemented in revision 2. Still contested/non-goal: hosting/analytics and real-device accessibility testing.
+
 ## Unverified
 
 - I did not run a screen reader (VoiceOver/NVDA) or a full manual keyboard traversal because the environment exposes browser automation, not assistive technology; CSS/semantics and `check.mjs` are the evidence used instead.

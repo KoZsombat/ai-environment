@@ -54,3 +54,12 @@ Changes made:
 Tells that survived: "A kit, not a prompt pack." is a deliberate positioning contrast, not an AI-tell; "real loop" is kept because it is the user's chosen headline and the page proves the loop immediately below. No em dashes remain in visible page copy; no "not just X, it's Y" construction, no buzzword stack, no invented social proof.
 
 Claim preservation: every fact, name, number and claim from the draft and `docs/product-marketing.md` survived: 41 skills (22 adapted from eight MIT packs, 19 original), 11/11 adherence (DeepSeek `deepseek-v4.1-flash`, 2026-12-15, n=11), 0.80 and 0.65 token ratios, 3/3 both arms, 3 replicates per arm, directional one-model disclosure, install command, offline/no-network install, works with omp, Claude Code or any Markdown skills directory, `sh verify.sh`, 1440/390 evidence, and MIT. No claim could not be preserved.
+
+## Revision 2 (2026-12-28)
+
+User review asked for personality, colour, motion, a less generic logo, sticky header, aligned padding, no duplicate hero logo, and all data kept in the page with no raw Markdown download links. Copy pass:
+- Hero framing kept the sourced loop sentence and "real loop" headline, adding only a lime highlight treatment and no new claims.
+- Embedded the three-run quickstart copy from `docs/QUICKSTART.md` (install, `--list`/`--uninstall`, `tdd` toy prompt, loop prompt, success commands, use-case routes, hosts and troubleshooting) so no reader is sent to a raw Markdown file.
+- Embedded all 41 skill names and concise one-sentence descriptions from each `skills/*/SKILL.md` frontmatter, with live group filters and search; counts match README's 12/13/3/8/5 grouping (41 total).
+- Proof ledger, install command and footer facts remain unchanged and sourced; the only external link points at the rendered GitHub repository, not a `.md` file.
+- Banned-word check: no `seamless`, `supercharge`, `unleash`, `elevate`, `effortless`, `cutting-edge`, `next-gen`, `game-changing`, `world-class`, `all-in-one`, `AI-powered`, `guaranteed`, `autonomous`, `magic` or `10x` in the page.

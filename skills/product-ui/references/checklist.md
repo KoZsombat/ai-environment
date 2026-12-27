@@ -10,6 +10,11 @@ Run the tools first (`scripts/design_lint.py`, `scripts/check.mjs`, `scripts/pal
 - [ ] Own-world gate passed: subject nameable with the logo removed; one signature move; not the category default.
 - [ ] Composition: six-line layout plan recorded; at least three distinct section layouts on a landing; no repeated three-card grid; differs from the previous site.
 - [ ] Open direction ran the design board after the gate: `python3 scripts/design_board.py init brief.json --out design/`; reviewed five examples + property questions, resolved conflicts with `apply`, and recorded the chosen direction in `STYLE.md`; candidates were not shipped as templates.
+- [ ] Figma phase: when a Figma file/connection exists, `design/figma-handoff.json` passes `figma_handoff.py`, tokens/motion/states map to project tokens and frames were compared at 1440/390; when unavailable, `STYLE.md` records the design-board fallback; no Figma export shipped as a template.
+- [ ] Brand mark: three directions considered; distinctive silhouette with background, 3+ foreground shapes and 2+ chromatic colours; `brand_check.py` exits 0; mark checked at 16/32/96px in dark/light; favicon/header/footer reuse it; not a generic blue-square check.
+- [ ] Motion and shell: landing (`body[data-surface="landing"]`) has a purposeful keyframe/entrance motion signature, a static reduced-motion composition and at least one scroll/interaction flow proof; header is sticky with `data-stuck`, matching `scroll-padding-top`/`scroll-margin-top`; hover/press/copy feedback responds within 100ms; no `transition:all` or pulsing loops.
+- [ ] Section rhythm: equal top/bottom section padding with no zero-top overrides; section labels and table captions align to the same left/center system and have consistent spacing; section top gap ≤ inner group gaps; design_lint/check pass after the last edit.
+- [ ] In-page data and mark-free hero: landing pages embed quickstart, skills, install/gate and proof data in the page; no `<a href="*.md">` downloads (`quality/markdown-download` fails); logo appears in the sticky header (optional footer) only, never repeated in the hero; header sits in normal flow/padded so hero art is not covered.
 - [ ] Optional art backdrop follows `references/art-backdrops.md`: brief-earned, local asset or deterministic scene, `data-art`/`data-layout`/`data-focal`/`data-contrast`, `aria-hidden`/`alt`/`role`; no remote images.
 - [ ] Affordance audit: grouping, selected, disabled, clickable and pressed states read without instructions.
 - [ ] Every state built: default, hover, press, focus, disabled, loading, empty, error, success; every control acknowledges within 100ms.
@@ -23,7 +28,7 @@ Run the tools first (`scripts/design_lint.py`, `scripts/check.mjs`, `scripts/pal
 - [ ] Copy: specific, sentence case, headline 3-7 words, sourced numbers, no banned phrases, no leaked build; claims audit matches every stat/review/logo/availability claim to a source or `data-pending`.
 - [ ] Polish checklist (`references/details.md`) and premium tests (`references/premium.md`) pass.
 - [ ] Money screens: locale-formatted figures, review step before irreversible actions, pending/failed states.
-- [ ] Slop audit passes including `references/premium.md` §9, no streak guilt/random rewards/unsourced community counts/manual paragraph breaks; rendered screenshots were actually viewed.
+- [ ] Slop audit passes including `references/premium.md` §9, no streak guilt/random rewards/unsourced community counts/manual paragraph breaks; rendered screenshots were actually viewed; clean wireframe-level/bland output fails the verdict even with zero lint warnings; compare against a calibration exemplar.
 - [ ] Pre-build record: new apps/flows ran the clickable prototype step; existing sites ran the design critique checklist and recorded the triage verdict.
 - [ ] Retention stance honored: `none` adds no points/streaks/leaderboards/notifications/community; enabled stances record the loop, anchor/cadence, natural return moment, payoff moment and peak-end ending (`plan_check.py` checks habit/social/combined lines).
 - [ ] Natural return moment and peak-end payoff screen named; return screen shows history/saved/totals; day-one import and one-tap export/delete in ≤2 taps.
@@ -31,4 +36,4 @@ Run the tools first (`scripts/design_lint.py`, `scripts/check.mjs`, `scripts/pal
 - [ ] App home is the populated used-weekly showcase, not a skeleton or generic list.
 - [ ] Copy and finish: progress/reward/reminder copy names real counts/actions; no loss/guilt or generic re-engagement copy; category trust conventions recorded; tonal mode recorded when hue kept.
 - [ ] Hidden states verified (`--states` or documented manual probe); click-through flows verified (`--flows` fixture or documented manual probe); measure 65-75ch with no manual `<br>` in paragraphs.
-- [ ] Runtime proof recorded: `design_lint.py` exit 0; `check.mjs` exits 0 with 1440×900 and 390×844 PNGs kept under `docs/evidence/<slug>/`; accessibility/contrast evidence names the node/ratio or browser failure.
+- [ ] Runtime proof recorded: `design_lint.py` exit 0; `check.mjs` exits 0 with 1440×900 and 390×844 PNGs kept under `docs/evidence/<slug>/`; scroll/motion flow verifies sticky header, animation and reduced motion; accessibility/contrast evidence names the node/ratio or browser failure.
