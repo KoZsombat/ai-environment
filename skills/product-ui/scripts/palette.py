@@ -6,6 +6,7 @@ Usage:
   python palette.py --main "#0A5CFF" --json          # JSON (maps onto assets/tokens.json colour block)
   python palette.py --main "#0A5CFF" --tonal         # same-hue tonal set (no golden-angle accent)
   python palette.py --main "#0A5CFF" --tonal --json  # tonal set as JSON
+  python palette.py --main "#0A5CFF" --tailwind      # Tailwind v4 @theme inline bridge (live semantic vars)
 
 Rules baked in (the golden-angle rule):
 - `--main` is the colour the user picked: identity, primary action, selection, focus, link.
@@ -210,14 +211,32 @@ def css(p):
             ':root[data-theme="dark"] {\n' + block(p['dark']) + '\n}')
 
 
+def tailwind_theme(p):
+    """Tailwind v4 bridge: each utility color resolves to the live semantic CSS variable."""
+    lines = [
+        '/* Tailwind v4 theme bridge from palette.py; values stay on the live CSS variables for light/dark. */',
+        '@theme inline {',
+    ]
+    for key in p['light'].keys():
+        lines.append(f'  --color-{key}: var(--{key});')
+    lines.append('}')
+    return '\n'.join(lines)
+
+
 if __name__ == '__main__':
     ap = argparse.ArgumentParser()
     ap.add_argument('--main', required=True)
     ap.add_argument('--tonal', action='store_true', help='keep accent/tone derivatives in the main hue (no golden-angle rotation)')
     ap.add_argument('--json', action='store_true')
+    ap.add_argument('--tailwind', action='store_true', help='emit a Tailwind v4 @theme inline bridge on the semantic variables')
     a = ap.parse_args()
+    if a.json and a.tailwind:
+        ap.error('--json and --tailwind cannot be combined')
     pal = build(a.main, tonal=a.tonal)
-    print(json.dumps(pal, indent=2) if a.json else css(pal))
+    if a.tailwind:
+        print(tailwind_theme(pal))
+    else:
+        print(json.dumps(pal, indent=2) if a.json else css(pal))
     rows = report(pal)
     low = [r for r in rows if r[4] == 'LOW']
     print(f"\n/* contrast: {len(rows) - len(low)} pairs ok, {len(low)} low */", file=sys.stderr)

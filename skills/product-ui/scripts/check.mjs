@@ -3,7 +3,7 @@
 // Usage: bun scripts/check.mjs <file.html> [--scheme dark|light] [--out /tmp/ui-check] [--states] [--flows flow.json ...] [--wait ms] [--wait-for selector] [--timeout ms]
 //        bun scripts/check.mjs --url http://127.0.0.1:3000/path [same options]
 // Checks 1440x900 desktop + true 390x844 mobile (CDP device metrics), writes PNGs, exits 1 on failure.
-// --flows runs opt-in click-through flows after the standard checks; see product-ui/fixtures/flows/*.json.
+// --flows runs opt-in click-through flows after the standard checks; see skills/product-ui/fixtures/flows/*.json.
 import { spawn } from "node:child_process";
 import { mkdtempSync, mkdirSync, writeFileSync, existsSync, rmSync, readFileSync } from "node:fs";
 import { resolve } from "node:path";
@@ -593,6 +593,40 @@ const probe = `(() => {
       if (top < h.height + 2 && out.stickyUnderHeader.length < 4) out.stickyUnderHeader.push(labelOf(el) + " top=" + top + "px under " + h.height + "px header");
     }
   }
+  // First-viewport halo: one marketing primary action; report competing badges/chips/dots/nav.
+  out.halo = { scope: "hero", primary: [], secondary: [], badges: [], chips: [], dots: [], nav: 0, waived: false };
+  const inFold = el => { const r = el.getBoundingClientRect(); return r.bottom > 0 && r.top < vh && r.right > 0 && r.left < vw; };
+  const haloSkip = el => !!el.closest(".skip, [aria-hidden='true'], [data-artifact], header, nav, footer, [role='tablist'], [role='tab'], .demo, .demo-bar, .console, .phone, [aria-label*='demo' i], [aria-label*='console' i], [aria-label*='walkthrough' i]");
+  const haloIsApp = isAppShell || !!document.querySelector(".demo-bar, .demo-btn, .m-tabbar, .tabbar, .side-nav");
+  out.halo.scope = haloIsApp ? "app" : "hero";
+  for (const el of document.querySelectorAll("a, button, [role='button'], input[type='submit'], input[type='button']")) {
+    if (!vis(el) || haloSkip(el) || !inFold(el)) continue;
+    const r = el.getBoundingClientRect();
+    if (r.width < 8 || r.height < 8) continue;
+    const cls = String(el.className || "");
+    const label = (el.getAttribute("aria-label") || el.innerText || el.value || "").replace(/\\s+/g, " ").trim().slice(0, 48);
+    const primaryClass = /(?:^|[-_ ])(primary|btn-primary|btn-solid|btn--main|btn-main|cta-primary)(?:$|[-_ ])/.test(cls);
+    if (primaryClass) {
+      if (out.halo.primary.length < 6) out.halo.primary.push((label || el.tagName.toLowerCase()) + " [" + cls.split(" ").slice(0, 2).join(".") + "]");
+    } else if (/(?:^|[-_ ])(btn-quiet|btn--quiet|quiet-link|btn-outline|btn-ghost|btn--ghost)(?:$|[-_ ])/.test(cls)) {
+      if (out.halo.secondary.length < 6) out.halo.secondary.push(label || el.tagName.toLowerCase());
+    }
+  }
+  for (const el of document.querySelectorAll(".badge, [class*='badge']")) {
+    if (vis(el) && !el.closest("[aria-hidden='true'], [data-artifact], .demo, .console, .phone") && inFold(el) && out.halo.badges.length < 6) out.halo.badges.push(labelOf(el));
+  }
+  for (const el of document.querySelectorAll(".chip, [class*='chip']")) {
+    if (vis(el) && !el.closest("[aria-hidden='true'], [data-artifact], .demo, .console, .phone") && inFold(el) && out.halo.chips.length < 6) out.halo.chips.push(labelOf(el));
+  }
+  for (const el of document.querySelectorAll("[class*='dot'], [class*='pagination'], [class*='indicator']")) {
+    if (vis(el) && !el.closest("[aria-hidden='true'], [data-artifact], .demo, .console, .phone") && inFold(el) && out.halo.dots.length < 6) out.halo.dots.push(labelOf(el));
+  }
+  const haloNav = document.querySelector("header nav, nav");
+  if (haloNav && vis(haloNav)) {
+    out.halo.nav = [...haloNav.querySelectorAll("a, button, [role='tab']")].filter(el => vis(el) && inFold(el)).length;
+  }
+  const waiveEl = document.querySelector("[data-hero-waiver]");
+  out.halo.waived = !!(waiveEl && (waiveEl.getAttribute("data-hero-waiver") || "").trim());
   return out;
 })()`;
 
@@ -643,6 +677,7 @@ const hardChecks = (p, errors) => {
   if (p.noname?.length) hard.push(`unnamed controls: ${p.noname.slice(0, 3).join(" | ")}`);
   if (p.tiny?.length) hard.push(`text <12px: ${p.tiny.join("; ")}`);
   if (p.broken?.length) hard.push(`broken images: ${p.broken.join(", ")}`);
+  if (p.halo?.primary?.length > 1 && !p.halo.waived && p.halo.scope === "hero") hard.push(`competing primary actions in first viewport: ${p.halo.primary.join(" | ")}`);
   if (p.offcenter?.length) hard.push(`icons off-centre: ${p.offcenter.slice(0, 4).join("; ")}`);
   if (p.snapNoPad?.length) hard.push(`snap scroller hides leading padding: ${p.snapNoPad.slice(0, 3).join("; ")}`);
   if (p.tightSelect?.length) hard.push(`select chevron lacks right gap (padding-right <40px): ${p.tightSelect.slice(0, 4).join("; ")}`);
@@ -671,6 +706,10 @@ for (const [name, width, height, mobile] of [["desktop", 1440, 900, false], ["mo
   const hard = hardChecks(p, errors);
   if (hard.length) failed = true;
   if (isSecondWave(p.wave)) secondWave = true;
+  if (p.halo?.waived && p.halo.primary?.length > 1) console.log(`${name}: halo waived (${p.halo.primary.length} primary actions; documented brief waiver)`);
+  else if (p.halo && !hard.some(h => h.startsWith("competing primary actions")) && p.halo.scope === "hero" && (p.halo.badges?.length || p.halo.chips?.length || p.halo.dots?.length || p.halo.nav > 3)) {
+    console.log(`${name} halo report: primary=${p.halo.primary.length} secondary=${p.halo.secondary.length} badges=${p.halo.badges.length} chips=${p.halo.chips.length} dots=${p.halo.dots.length} nav=${p.halo.nav}`);
+  }
   if (p.btnPad?.length) btnPadNotes.push(...p.btnPad.map(x => `${name}: ${x}`));
   results[name] = { ...p, errors, hard };
   console.log(`${name} ${width}x${height} ${scheme}: ` + (hard.length ? "FAIL " + hard.join(" | ") : "ok") + (p.overflowEls?.length ? ` (overflow els: ${p.overflowEls.join("; ")})` : "") + (p.small?.length ? ` (small targets: ${p.small.slice(0, 4).join("; ")})` : ""));

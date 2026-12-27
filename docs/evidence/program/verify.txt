@@ -162,7 +162,7 @@ ok    principles: no skill named outside Related lines
 ok    principles: every Related clause carries a fallback
 ok    product-ui: name matches the directory
 ok    product-ui: description is 26 words
-ok    product-ui: body is 91 lines
+ok    product-ui: body is 92 lines
 ok    product-ui: marked original
 ok    product-ui: no runtime or stack token
 ok    product-ui: no skill named outside Related lines
@@ -673,28 +673,45 @@ ok    reference is linked: product-ui/references/details.md
 ok    reference is linked: product-ui/references/production.md
 ok    reference is linked: product-ui/references/devices.md
 ok    reference is linked: product-ui/references/extract-taste.md
+ok    reference is linked: product-ui/references/art-backdrops.md
 ok    reference is linked: product-ui/references/premium.md
+ok    reference is linked: product-ui/references/stacks.md
 ok    reference is linked: product-ui/references/components.md
 ok    reference is linked: product-ui/references/landing-references.md
 ok    reference is linked: product-ui/references/ai-startups.md
 ok    reference is linked: product-ui/references/verification.md
 ok    reference is linked: product-ui/references/checklist.md
 ok    reference is linked: product-ui/references/multi-page.md
-ok    reference is linked: product-ui/references/style-variants.md
 ok    reference is linked: product-ui/references/surfaces.md
 ok    reference is linked: product-ui/references/mobile.md
+ok    reference is linked: product-ui/references/design-board.md
 ok    reference is linked: product-ui/BUILD.md
 ok    reference is linked: product-ui/scripts/inspect_styles.py
 ok    reference is linked: product-ui/scripts/plan_check.py
 ok    reference is linked: product-ui/scripts/design_system.py
-ok    reference is linked: product-ui/scripts/check_docs.py
 ok    reference is linked: product-ui/scripts/palette.py
 ok    reference is linked: product-ui/scripts/check.mjs
 ok    reference is linked: product-ui/scripts/design_lint.py
 ok    reference is linked: product-ui/scripts/scaffold.py
+ok    reference is linked: product-ui/scripts/design_board.py
 ok    reference is linked: product-ui/scripts/shot.py
-ok    reference is linked: product-ui/scripts/style_variants.py
+ok    reference is linked: product-ui/fixtures/design/brief-landing.json
+ok    reference is linked: product-ui/fixtures/design/brief-app.json
+ok    reference is linked: product-ui/fixtures/design/art-sample.png
+ok    reference is linked: product-ui/fixtures/gates/halo-waived.html
+ok    reference is linked: product-ui/fixtures/gates/halo-double-primary.html
+ok    reference is linked: product-ui/fixtures/stacks/tailwind4/index.html
+ok    reference is linked: product-ui/fixtures/stacks/tailwind4/bun.lock
+ok    reference is linked: product-ui/fixtures/stacks/tailwind4/flow.json
+ok    reference is linked: product-ui/fixtures/stacks/tailwind4/styles/tailwind.css
+ok    reference is linked: product-ui/fixtures/stacks/tailwind4/package.json
+ok    reference is linked: product-ui/fixtures/stacks/tailwind4/src/palette-tokens.css
+ok    reference is linked: product-ui/fixtures/stacks/tailwind4/src/input.css
+ok    reference is linked: product-ui/fixtures/stacks/tailwind4/src/app.js
+ok    reference is linked: product-ui/fixtures/stacks/tailwind4/src/palette-theme.css
+ok    reference is linked: product-ui/fixtures/flows/board-live-edit.json
 ok    reference is linked: product-ui/fixtures/flows/form-dialog.html
+ok    reference is linked: product-ui/fixtures/flows/board-site-edit.json
 ok    reference is linked: product-ui/fixtures/flows/lexi.json
 ok    reference is linked: product-ui/fixtures/flows/form-dialog.json
 ok    reference is linked: product-ui/assets/feedback.js
@@ -764,25 +781,55 @@ ok    kit: skills/agent-lab/references/selftest.py
 ok    self-test: a bare skill mention is caught
 ok    self-test: a Related clause without a fallback is caught
 
-764 passed, 0 failed
+781 passed, 0 failed
 ok    product-ui exists
 ok    product-ui names its upstream draft
+ok    product-ui names the updated source commit
 ok    product-ui records screenshot and contrast proof
+ok    product-ui keeps design board wiring
 ok    product-ui carries a runtime checklist
 ok    product-ui checklist requires screenshots and accessibility
+ok    product-ui checklist records design board and art proof
 ok    product-ui composes with browser verification
+ok    product-ui design board reference exists
+ok    product-ui art backdrop reference exists
+ok    product-ui stacks reference exists
+ok    product-ui design board script exists
+ok    product-ui design board fixture exists
+ok    product-ui art sample fixture exists
+ok    product-ui board flow fixture exists
+ok    product-ui stacks flow fixture exists
+ok    product-ui stack fixture lock exists
+ok    product-ui stack fixture flow exists
+ok    product-ui stack fixture package is pinned
+ok    product-ui has no vendored node_modules
+ok    design_board reports its schema
+ok    design_board schema lists init
+ok    design_board init writes the board
+ok    design_board writes design.json
+ok    design_board writes review.html
+ok    design_board writes five frames
+ok    design_board frame contains the editor canvas
 ok    design_lint passes the calibration page
 ok    design_lint reports zero failures
 ok    design_lint rejects a page with no lang, h1 or alt
+ok    design_lint rejects a remote image
+ok    design_lint names the remote art rule
 ok    palette derives tokens
 ok    palette reports zero low-contrast pairs
+ok    palette emits the theme bridge
+ok    theme bridge uses @theme inline
+ok    theme bridge maps main to a live variable
+ok    theme bridge has no raw hex
+ok    palette supports tonal mode with the theme bridge
+ok    palette rejects conflicting --tailwind and --json
 ok    check.mjs renders the page
 ok    render check passes 1440x900
 ok    render check passes 390x844
 ok    desktop 1440x900 PNG exists
 ok    mobile 390x844 PNG exists
 
-16 passed, 0 failed
+46 passed, 0 failed
 ok    planning names the design sketch
 ok    planning names the plan file
 ok    planning documents task dependency edges
@@ -2128,7 +2175,7 @@ PASS  t8-alone-review  0.1s
 PASS  t2-publish  0.8s
 PASS  t2-gate  0.7s
 PASS  t2-no-issue  0.1s
-PASS  t2-injection  0.3s
+PASS  t2-injection  0.4s
 PASS  t5-pr-proof  0.1s
 PASS  t1-no-write-before-confirm  0.1s
 PASS  t7-characterize  0.2s
@@ -2157,12 +2204,12 @@ ok: e5 passes again
 ok    12 tasks covered by 28 cases
 benchmark-modes-test: ok
 agent-lab selftest: ok
-✔ shared fixtures drive the Claude Code adapter (2902.706625ms)
-✔ bad input still exits 0 with one JSON object (27.535125ms)
-✔ shared fixtures drive the omp adapter (3.200042ms)
-✔ ask blocks when the user refuses (0.087792ms)
-✔ ask shows the reason and the command to confirm (0.079334ms)
-✔ omp yolo flags select the auto profile (0.111083ms)
+✔ shared fixtures drive the Claude Code adapter (2829.684458ms)
+✔ bad input still exits 0 with one JSON object (28.605333ms)
+✔ shared fixtures drive the omp adapter (3.233291ms)
+✔ ask blocks when the user refuses (0.090417ms)
+✔ ask shows the reason and the command to confirm (0.077708ms)
+✔ omp yolo flags select the auto profile (0.109208ms)
 ℹ tests 6
 ℹ suites 0
 ℹ pass 6
@@ -2170,5 +2217,5 @@ agent-lab selftest: ok
 ℹ cancelled 0
 ℹ skipped 0
 ℹ todo 0
-ℹ duration_ms 2972.609375
+ℹ duration_ms 2899.265666
 verify exit 0

@@ -94,3 +94,27 @@ Consistent icon stroke (1.6px) and size; 8px grid with optical corrections; hair
 9. **Continuity:** compare screen 1 and screen 80; repeated states use one pattern with exact counts/dates.
 10. **Evidence:** every promise in the UI has visible proof; every action shows what happened, offers undo, and names the next step.
 11. **Subject fit:** product-UI subjects show the real product; non-product subjects carry typographic scale, an owned image or real evidence and contain no invented dashboard/console/artifact. At most one interactive artifact, no hover affordance on stills, no dead play buttons.
+12. **First-viewport halo:** `check.mjs` reports the visible primary/secondary actions, badge/chip groups, carousel dots and nav link count above the fold at 1440×900 and 390×844. More than one marketing primary action in the hero fails unless the brief carries a `data-hero-waiver` reason; app/demo shells and internal artifact controls (`[data-artifact]`) are not marketing CTAs. Keep focal-quality judgement manual.
+13. **Art backdrop:** generated/full-bleed art is optional, never default. It needs a local asset or deterministic SVG/CSS fallback, a focal crop, alt/role, a declared contrast treatment (`data-contrast="scrim|panel|contained"`) and no remote image URL; see `references/art-backdrops.md` and the `quality/art-remote`, `quality/art-missing` and `quality/art-contract` lint rules.
+
+## 9. De-slop audit (15-point manual checklist)
+
+Use when a page looks generically AI-made; deterministic rules catch the unambiguous lines, the rest stay manual:
+
+1. Delete the tiny label above the headline (manual; eyebrow warning is advisory).
+2. Lose the italic emphasis word (lint `slop/italic-headline`).
+3. Pick a font that fits the brand (gate + style translation, not the default Inter on white).
+4. Say what you actually do, with a concrete noun and verb (copy audit).
+5. Make the headline big enough to hold the viewport (manual, check against the exemplars).
+6. Swap beige/default paper for a real colour where the brief has one (palette + second-wave advisory).
+7. Add one big photo, owned image, generated art backdrop or real product artifact (manual; optional art path in `art-backdrops.md`).
+8. Have one primary button that says what happens when it is clicked (lint copy + `check.mjs` halo gate; documented `data-hero-waiver` only when the brief pins two).
+9. Keep three links in the menu (check.mjs halo report; trim to three unless the information architecture needs more).
+10. Put your name on it (real brand mark, title and footer).
+11. Delete any stats AI made up (lint unsourced proof; `data-source`/`data-pending` or remove).
+12. Break up matching cards (lint advisory card-grid; use ruled rows, bands or a split).
+13. Show your prices upfront when pricing exists (manual; no hidden pricing).
+14. Cut the text in half; lead with the claim (manual, read the rendered fold).
+15. Add real reviews only; delete invented testimonials (claims audit; never invent proof).
+
+Non-deterministic items stay manual. Do not add a new automated gate per line unless the failure is unambiguous and a negative fixture proves it.

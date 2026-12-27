@@ -1,0 +1,23 @@
+$ sh tests/product-ui-test.sh
+ok    design_lint passes the calibration page
+ok    design_lint reports zero failures
+ok    design_lint rejects a page with no lang, h1 or alt
+ok    design_lint rejects a remote image
+ok    design_lint names the remote art rule
+ok    palette derives tokens
+ok    palette reports zero low-contrast pairs
+ok    palette emits the theme bridge
+ok    theme bridge uses @theme inline
+ok    theme bridge maps main to a live variable
+ok    theme bridge has no raw hex
+ok    palette supports tonal mode with the theme bridge
+ok    palette rejects conflicting --tailwind and --json
+ok    check.mjs renders the page
+ok    render check passes 1440x900
+ok    render check passes 390x844
+ok    desktop 1440x900 PNG exists
+ok    mobile 390x844 PNG exists
+
+46 passed, 0 failed
+exit 0
+full verify: sh verify.sh -> exit 0; output docs/evidence/program/verify.txt

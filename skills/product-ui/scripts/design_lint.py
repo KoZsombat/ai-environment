@@ -306,6 +306,9 @@ LINE_RULES = [
     ('slop/eyebrow', 'warn', r'tracking-(wider|widest)|letter-spacing\s*:\s*0?\.(1[2-9]|[2-9]\d*)em', 'Wide-tracked label. Uppercase eyebrows above headings are a template tell.'),
     ('slop/uppercase', 'warn', r'text-transform\s*:\s*uppercase|\buppercase\b', 'Uppercase text. Sentence case by default; only tiny status tokens.'),
     ('slop/tiny-text', 'fail', r'font-size\s*:\s*(?:[0-9]|1[01])(?:\.\d+)?px|text-\[(?:[0-9]|1[01])px\]', 'Text under 12px.'),
+    ('stack/tailwind-raw-color', 'fail', r'\b(?:bg|text|border(?:-[trblxy])?|ring|fill|stroke|from|via|to)-\[(?:#|rgb\(|hsl\(|oklch\()', 'Tailwind arbitrary raw colour. Use a theme token utility from @theme.'),
+    ('stack/tailwind-arbitrary-value', 'warn', r'\b[a-z][a-z0-9-]*-\[[^\]\s]+(?:\([^)]*\)[^\]\s]*)?\]', 'Tailwind arbitrary value; use a theme token or scale utility (documented exception only).'),
+    ('stack/tailwind-default-palette', 'warn', r'\b(?:bg|text|border(?:-[trblxy])?|ring|fill|stroke|from|via|to|divide)-(?:slate|gray|zinc|neutral|stone|red|orange|amber|yellow|lime|green|emerald|teal|cyan|sky|blue|indigo|violet|purple|fuchsia|pink|rose)-\d{2,3}\b', 'Default Tailwind palette class; use the project token utility from @theme.'),
     ('slop/fake-stat', 'fail', FAKE_STAT_RE, PROOF_MSG),
     ('slop/streak-guilt', 'fail', STREAK_GUILT_RE, 'Loss-framed streak copy. State what happens plainly without guilt or threat.'),
     ('slop/random-reward', 'warn', RANDOM_REWARD_RE, 'Random reward mechanic. Show what the user earns, not a lottery.'),
@@ -351,6 +354,74 @@ def waived(lines, idx, rule):
     return False
 
 
+CSS_URL_RE = re.compile(r"(?is)(?<![\w-])url\(\s*(?:\"([^\"]{1,500})\"|'([^']{1,500})'|([^)\"'\s]{1,500}))\s*\)")
+
+
+def _check_art_assets(path, text, add):
+    base = os.path.dirname(os.path.abspath(path))
+
+    def check_ref(value, line, what='art asset'):
+        value = (value or '').strip()
+        if not value or value.startswith(('data:', '#', 'var(', '{{')):
+            return
+        if re.match(r'^(?:https?:)?//', value, re.I):
+            add('quality/art-remote', 'fail', line, f'Remote image URL is refused for {what}: {value[:80]}')
+            return
+        candidate = value.split('?', 1)[0].split('#', 1)[0].replace('\\', '/')
+        if not os.path.isfile(os.path.join(base, candidate)):
+            add('quality/art-missing', 'fail', line, f'Local {what} not found: {value[:80]}')
+
+    for m in re.finditer(r'(?is)<img\b[^>]*>', text):
+        tag = m.group(0)
+        line = text[:m.start()].count('\n') + 1
+        for attr in ('src', 'srcset'):
+            am = re.search(r'(?is)\b' + attr + r'\s*=\s*["\']([^"\']+)["\']', tag)
+            if not am:
+                continue
+            if attr == 'srcset':
+                for part in am.group(1).split(','):
+                    bits = part.strip().split()
+                    if bits:
+                        check_ref(bits[0], line, 'image')
+            else:
+                check_ref(am.group(1), line, 'image')
+
+    for m in re.finditer(r'(?is)<[a-z][^>]*\bdata-art\s*=\s*["\'](scene|image|generate)["\'][^>]*>', text):
+        tag = m.group(0)
+        line = text[:m.start()].count('\n') + 1
+        mode = m.group(1).lower()
+        if not re.search(r'(?is)\bdata-focal\s*=\s*["\']\d{1,3}%\s+\d{1,3}%["\']', tag):
+            add('quality/art-contract', 'fail', line, 'Art backdrop needs data-focal="50% 40%" so the crop has a focal point.')
+        if not re.search(r'(?is)\bdata-contrast\s*=\s*["\'](?:scrim|panel|contained)["\']', tag):
+            add('quality/art-contract', 'fail', line, 'Art backdrop needs data-contrast="scrim|panel|contained" to state how text stays readable.')
+        has_role = bool(
+            re.search(r'(?is)\baria-hidden\s*=\s*["\']true["\']', tag)
+            or (re.search(r'(?is)\brole\s*=\s*["\']img["\']', tag) and re.search(r'(?is)\baria-label\s*=\s*["\'][^"\']+["\']', tag))
+        )
+        if not has_role:
+            following = text[m.end():m.end() + 900]
+            has_decorative_image = mode == 'image' and bool(
+                re.search(r'(?is)^<img\b', tag) and re.search(r'(?is)\balt\s*=', tag)
+                or re.search(r'(?is)<img\b[^>]*\balt\s*=', following)
+            )
+            if not has_decorative_image:
+                add('quality/art-role', 'fail', line, 'Art backdrop needs aria-hidden="true", role="img" + aria-label, or a local <img> with alt.')
+
+    ext = os.path.splitext(path)[1].lower()
+    css_chunks = []
+    if ext in ('.css', '.scss'):
+        css_chunks.append((text, 0))
+    else:
+        for sm in re.finditer(r'(?is)<style[^>]*>(.*?)</style>', text):
+            css_chunks.append((sm.group(1), text[:sm.start(1)].count('\n')))
+    for chunk, base_line in css_chunks:
+        for m in CSS_URL_RE.finditer(chunk):
+            value = next((g for g in m.groups() if g is not None), '').strip()
+            if not value or value.startswith(('data:', '#')):
+                continue
+            check_ref(value, base_line + chunk[:m.start()].count('\n') + 1, 'background asset')
+
+
 def check_file(path):
     out = []
     try:
@@ -371,6 +442,8 @@ def check_file(path):
     for n, line in enumerate(lines, 1):
         for rid, sev, rx, msg in COMPILED:
             if rid in ('quality/clickable-div', 'quality/img-alt', 'quality/img-size', 'quality/placeholder-label') and not is_markup:
+                continue
+            if rid.startswith('stack/tailwind-') and not is_markup:
                 continue
             if rid == 'slop/fake-stat':
                 if is_html:
@@ -399,6 +472,8 @@ def check_file(path):
         for pm in re.finditer(r'(?is)<p\b[^>]*>(.*?)</p>', text):
             if re.search(r'(?i)<br\b', pm.group(1)):
                 add('copy/manual-break', 'fail', text[:pm.start()].count('\n') + 1, MANUAL_BREAK_MSG)
+    if is_markup or is_css:
+        _check_art_assets(path, text, add)
 
     # arrow in more than one label -> escalate
     arrows = [o for o in out if o['rule'] == 'slop/arrow-label']
@@ -525,6 +600,7 @@ def main():
 
     # floor rules can never be waived by a style profile
     FLOOR = {'quality/img-alt', 'quality/focus', 'quality/reduced-motion', 'quality/clickable-div', 'quality/viewport', 'quality/lang',
+             'quality/art-remote', 'quality/art-missing', 'quality/art-contract', 'quality/art-role',
              'slop/fake-stat', 'slop/unsourced-proof', 'slop/fake-urgency', 'slop/confirmshaming', 'slop/prechecked-upsell', 'slop/placeholder-copy', 'slop/tiny-text',
              'slop/streak-guilt', 'slop/unsourced-community'}
     ignored = sorted(allowed & FLOOR)

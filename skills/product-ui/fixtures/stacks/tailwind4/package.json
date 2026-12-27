@@ -1,0 +1,12 @@
+{
+  "name": "product-ui-tailwind4-fixture",
+  "private": true,
+  "scripts": {
+    "build": "python3 ../../../scripts/palette.py --main \"#0A5CFF\" > src/palette-tokens.css && python3 ../../../scripts/palette.py --main \"#0A5CFF\" --tailwind > src/palette-theme.css && tailwindcss -i ./src/input.css -o ./styles/tailwind.css --minify",
+    "check": "bun ../../../scripts/check.mjs index.html --scheme light --flows flow.json --out /tmp/ui-check-tailwind"
+  },
+  "devDependencies": {
+    "@tailwindcss/cli": "4.3.5",
+    "tailwindcss": "4.3.5"
+  }
+}
