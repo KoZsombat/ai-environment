@@ -1,0 +1,5 @@
+$ sh scripts/usage.sh tests/fixtures/usage-session.jsonl | grep -qx 'tokens 65 cost 0.004000 wall 600.000' && sh verify.sh
+tokens 65 cost 0.004000 wall 600.000
+usage-grep exit 0
+verify exit 0
+ACCEPT exit 0
