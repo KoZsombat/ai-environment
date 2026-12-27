@@ -25,6 +25,8 @@ truth "landing page is dark-only with no alternate theme" sh -c "! grep -q 'data
 truth "landing page declares dark color-scheme and no light color-scheme" sh -c "grep -q 'name=\"color-scheme\" content=\"dark\"' '$PAGE' && ! grep -q 'content=\"dark light\"' '$PAGE'"
 truth "landing page has no full-bleed band tokens" sh -c "! grep -q -- '--band-' '$PAGE'"
 truth "landing page has no decorative horizontal divider rules" sh -c "! grep -Eq 'border-(top|bottom): *(1|2|3)px solid' '$PAGE'"
+truth "landing page uses plain unnumbered section labels" sh -c "! grep -Eq '>0?[0-9]+ *(/|·|\\.) *[A-Za-z]' '$PAGE' && ! grep -q 'step-number' '$PAGE'"
+truth "landing quickstart uses spacious equal copy/artifact rows, not a compressed grid" sh -c "grep -q 'quickstart-step { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr))' '$PAGE' && ! grep -q 'repeat(3, minmax(0, 1fr)); gap: 32px' '$PAGE' && grep -q 'quickstart-artifact' '$PAGE'"
 truth "landing page declares language and viewport" grep -q '<html lang="en"' "$PAGE"
 truth "landing page declares viewport" grep -q 'name="viewport"' "$PAGE"
 truth "landing page includes reduced motion support" grep -q 'prefers-reduced-motion' "$PAGE"
@@ -49,8 +51,9 @@ truth "landing page shows sourced adherence result" grep -q '<td><strong>11/11</
 truth "landing page shows the directional result disclosure" grep -q 'directional' "$PAGE"
 truth "landing page shows the install command" grep -q 'sh install.sh ~/.omp/agent/skills' "$PAGE"
 truth "landing page has copy control and no theme toggle" sh -c "grep -q 'id=\"copy-install\"' '$PAGE' && grep -q 'id=\"copy-status\"' '$PAGE' && ! grep -q 'theme-toggle' '$PAGE'"
-truth "landing hero primary CTA is Star on GitHub" grep -q 'class="button primary" href="https://github.com/KoZsombat/ai-environment" rel="noopener">Star on GitHub' "$PAGE"
-truth "landing page repeats Star on GitHub in install and footer" test "$(grep -c 'https://github.com/KoZsombat/ai-environment' "$PAGE")" -ge 3
+truth "landing hero primary CTA is Star on GitHub" grep -q 'class="button primary" href="https://github.com/KoZsombat/ai-environment" target="_blank" rel="noopener noreferrer">Star on GitHub' "$PAGE"
+truth "landing page links the real GitHub repo from hero, proof, install and footer" test "$(grep -c 'https://github.com/KoZsombat/ai-environment' "$PAGE")" -eq 4
+truth "every external link opens in a new tab" sh -c "test \$(grep -c '<a [^>]*href=\"https?://[^>]*>' '$PAGE') -eq \$(grep -c '<a [^>]*href=\"https?://[^>]*target=\"_blank\"' '$PAGE')"
 truth "landing style records the GitHub-star conversion goal" sh -c "grep -q 'Conversion goal' '$ROOT/website/STYLE.md' && grep -qi 'star.*GitHub' '$ROOT/website/STYLE.md'"
 truth "landing marketing records the GitHub-star conversion action" sh -c "grep -q 'Conversion action' '$ROOT/docs/product-marketing.md' && grep -qi 'GitHub repository' '$ROOT/docs/product-marketing.md'"
 truth "landing page names the product in the title" grep -q '<title>ai-environment' "$PAGE"

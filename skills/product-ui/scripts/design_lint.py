@@ -553,6 +553,18 @@ def check_file(path):
                     add('quality/markdown-download', 'fail', text[:lm.start()].count('\n') + 1,
                         'Landing page links a raw Markdown file. Embed quickstart/skills/proof data in the page or link rendered HTML/external repo; no .md downloads (references/build-guide.md).')
         if landing:
+            numbered = re.search(r'(?is)>\s*0?\d{1,2}\s*(?:/|·|\.)\s*[A-Za-z][^<]{0,40}<', text)
+            for am in re.finditer(r'(?is)<a\b[^>]*\bhref\s*=\s*["\']https?://[^"\']+["\'][^>]*>', text):
+                tag = am.group(0)
+                if not re.search(r'(?is)\btarget\s*=\s*["\']_blank["\']', tag):
+                    add('quality/external-link-target', 'fail', text[:am.start()].count('\n') + 1,
+                        'External link does not open in a new tab. Add target="_blank" and rel="noopener noreferrer" (references/premium.md).')
+                    break
+            numbered_step = re.search(r'(?is)\bclass\s*=\s*["\'][^"\']*\b(?:step-number|section-number|section-index)\b[^"\']*["\'][^>]*>\s*0?\d', text)
+            if numbered or numbered_step:
+                m = numbered or numbered_step
+                add('quality/numbered-section-label', 'fail', text[:m.start()].count('\n') + 1,
+                    'Numbered section/step label on a landing page. Use plain short names like "Quickstart" and let headings carry order; reserve numbers for real data (references/premium.md).')
             mode_m = re.search(r'(?is)<html\b[^>]*\bdata-theme\s*=\s*["\'](dark|light)["\']', text)
             if mode_m:
                 mode = mode_m.group(1).lower()

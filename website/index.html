@@ -212,20 +212,19 @@
     .section-head p:not(.section-label) { max-width: 640px; color: var(--text-muted); font-size: 17px; line-height: 1.55; }
     .section-label { color: var(--text-faint); font: 500 12px/1.4 var(--font-mono); }
 
-    /* 01 / Loop: dark ground, restrained accent on code/numbers only. */
+    /* Loop: dark ground, restrained accent on code/data marks only. */
     .loop-band { background: var(--bg); }
-    .loop-steps { list-style: none; padding: 0; margin: 0 auto; max-width: 960px; display: grid; gap: 28px; }
-    .loop-steps li { display: grid; grid-template-columns: 40px 1fr; gap: 24px; align-items: start; }
-    .step-number { font: 500 13px/1.4 var(--font-mono); color: var(--text-faint); padding-top: 6px; }
+    .loop-steps { list-style: none; padding: 0; margin: 0 auto; max-width: 900px; display: grid; gap: 40px; }
+    .loop-steps li { display: block; }
     .loop-steps h3 { font-size: 24px; letter-spacing: -0.02em; }
-    .loop-steps p { margin-top: 8px; color: var(--text-muted); max-width: 700px; font-size: 16px; }
+    .loop-steps p { margin-top: 10px; color: var(--text-muted); max-width: 700px; font-size: 16px; line-height: 1.65; }
     .loop-steps code, .kit-rows code, .quickstart-extra code {
       font-family: var(--font-mono); font-size: 0.9em;
       padding: 2px 7px; border-radius: var(--radius-sm);
       background: var(--surface); color: var(--text);
     }
 
-    /* 02 / Kit: neutral tonal field with clean typographic rows. */
+    /* Kit: neutral tonal field with clean typographic rows. */
     .kit-band { background: var(--bg-subtle); }
     .kit-grid { display: grid; grid-template-columns: minmax(0, 0.82fr) minmax(0, 1.18fr); gap: 64px; align-items: start; }
     .kit-intro .section-label { margin-bottom: 18px; }
@@ -265,7 +264,7 @@
     .skill-empty { margin-top: 18px; color: var(--text-muted); font-size: 14px; }
     .skill-empty button { min-height: 44px; padding: 0 12px; border: 1px solid var(--border); border-radius: var(--radius-sm); background: var(--surface); color: var(--text); font: 500 13px/1 var(--font-sans); cursor: pointer; }
 
-    /* 03 / Proof: dark surface ledger with tonal rows and one accent on ratio values. */
+    /* Proof: dark surface ledger with tonal rows and one accent on ratio values. */
     .proof-band { background: var(--bg); }
     .proof-layout { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); gap: 56px; align-items: start; }
     .proof-copy h2 { font-size: clamp(34px, 4vw, 48px); }
@@ -288,7 +287,7 @@
     .proof-table td strong { color: var(--text); font-weight: 600; }
     .proof-table td:last-child strong { color: var(--accent); }
 
-    /* 04 / Install: neutral tonal field with one surface command artifact. */
+    /* Install: neutral tonal field with one surface command artifact. */
     .install-band { background: var(--bg-subtle); }
     .install-head { margin-bottom: 36px; }
     .install-block {
@@ -317,20 +316,22 @@
     .install-next a:not(.button) { display: inline-flex; align-items: center; min-height: 44px; color: var(--text); font-size: 14px; font-weight: 500; }
 
     .quickstart-band { background: var(--bg); }
-    .quickstart-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px; }
-    .quickstart-step .step-number { background: none; color: var(--text-faint); }
-    .quickstart-step h3 { font-size: 21px; margin: 8px 0 8px; }
-    .quickstart-step p { color: var(--text-muted); font-size: 14px; margin-top: 10px; }
-    .quickstart-step pre, .quickstart-prompt {
-      margin: 14px 0 0; padding: 14px 16px; overflow-x: auto;
+    .quickstart-grid { display: grid; grid-template-columns: 1fr; gap: 40px; max-width: 1060px; margin: 0 auto; }
+    .quickstart-step { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 48px; align-items: start; }
+    .quickstart-copy { display: flex; flex-direction: column; gap: 12px; }
+    .quickstart-copy h3 { font-size: 24px; margin: 0; }
+    .quickstart-copy p { color: var(--text-muted); font-size: 16px; line-height: 1.65; margin: 0; }
+    .quickstart-artifact { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+    .quickstart-artifact pre, .quickstart-prompt {
+      margin: 0; padding: 16px 20px; overflow-x: auto;
       border: 0; border-radius: var(--radius-sm);
       background: var(--surface); color: var(--text);
-      font: 500 13px/1.6 var(--font-mono); white-space: pre-wrap; overflow-wrap: anywhere;
+      font: 500 13.5px/1.65 var(--font-mono); white-space: pre-wrap; overflow-wrap: anywhere;
     }
-    .quickstart-prompt { font-family: var(--font-sans); font-size: 14px; font-weight: 400; }
-    .quickstart-extra { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px 32px; margin-top: 36px; }
-    .quickstart-extra h3 { font-size: 16px; margin-bottom: 6px; }
-    .quickstart-extra p { color: var(--text-muted); font-size: 14px; }
+    .quickstart-prompt { font-family: var(--font-sans); font-size: 14px; font-weight: 400; line-height: 1.6; }
+    .quickstart-extra { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px 56px; max-width: 1060px; margin: 52px auto 0; }
+    .quickstart-extra h3 { font-size: 17px; margin-bottom: 10px; }
+    .quickstart-extra p { color: var(--text-muted); font-size: 15px; line-height: 1.65; }
 
     .site-footer { background: var(--bg); color: var(--text-muted); padding: 32px 0 48px; }
     .footer-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 24px; }
@@ -360,8 +361,9 @@
     }
     @media (max-width: 900px) {
       .kit-grid, .proof-layout { grid-template-columns: 1fr; gap: 36px; }
-      .quickstart-grid { grid-template-columns: 1fr; gap: 28px; }
-      .quickstart-extra { grid-template-columns: 1fr; }
+      .quickstart-grid { grid-template-columns: 1fr; gap: 36px; }
+      .quickstart-step { grid-template-columns: 1fr; gap: 18px; }
+      .quickstart-extra { grid-template-columns: 1fr; gap: 28px; margin-top: 44px; }
       .hero-ring-a { width: 460px; height: 460px; margin: -230px 0 0 -230px; }
       .hero-ring-b { width: 680px; height: 680px; margin: -340px 0 0 -340px; }
     }
@@ -397,7 +399,6 @@
       .install-next { flex-direction: column; }
       .install-next .button { width: min(320px, 100%); }
       .site-footer { padding: 24px 0 36px; }
-      .quickstart-step .step-number { width: auto; height: auto; }
     }
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
@@ -434,7 +435,7 @@
         <h1 id="hero-title" class="hero-rise rise-2"><span class="hero-line">A <span class="hl">real loop</span></span><span class="hero-line">for coding agents</span></h1>
         <p class="lead hero-rise rise-3">Open-source kit for coding agents: star it on GitHub, then turn a vague request into a spec, approve it, and let one loop build, test, review and prove the change. Plain Markdown skills, deterministic gates and evidence stay in your repo.</p>
         <div class="hero-actions hero-rise rise-4">
-          <a class="button primary" href="https://github.com/KoZsombat/ai-environment" rel="noopener">Star on GitHub
+          <a class="button primary" href="https://github.com/KoZsombat/ai-environment" target="_blank" rel="noopener noreferrer">Star on GitHub
             <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M8 1.4l2 4.2 4.6.6-3.4 3.2.9 4.6L8 11.8 3.9 14l.9-4.6L1.4 6.2 6 5.6z" fill="currentColor"/></svg>
           </a>
           <a class="button quiet" href="#install">Install the kit</a>
@@ -450,41 +451,36 @@
     <section class="section loop-band" id="loop" aria-labelledby="loop-title">
       <div class="wrap">
         <div class="section-head reveal">
-          <p class="section-label">01 / The loop</p>
+          <p class="section-label">The loop</p>
           <h2 id="loop-title">From vague request to verified done.</h2>
           <p>One path, owned by the main agent, with a human decision at the one place it matters.</p>
         </div>
         <ol class="loop-steps">
           <li class="reveal">
-            <span class="step-number">01</span>
             <div>
               <h3>Restate and grill</h3>
               <p>Say the goal in plain language, answer the rounds and write one spec with an <code>ACCEPT:</code> command.</p>
             </div>
           </li>
           <li class="reveal">
-            <span class="step-number">02</span>
             <div>
               <h3>Approve the spec</h3>
               <p><code>Status: ready</code> is the gate. A human signs the scope and the acceptance check before build.</p>
             </div>
           </li>
           <li class="reveal">
-            <span class="step-number">03</span>
             <div>
               <h3>Build in small tasks</h3>
               <p>Test first at the named seam. <code>split-build</code> puts tests in a different model family; <code>swarm</code> runs independent slices in parallel.</p>
             </div>
           </li>
           <li class="reveal">
-            <span class="step-number">04</span>
             <div>
               <h3>Check and verify</h3>
               <p><code>code-review</code> checks Standards and Spec; <code>verify</code> runs the <code>ACCEPT</code> command, the project checks and the real artifact.</p>
             </div>
           </li>
           <li class="reveal">
-            <span class="step-number">05</span>
             <div>
               <h3>Prove and share</h3>
               <p><code>council</code> critiques the result before the proof report. Done is the command exiting 0 plus a passing gate, not a sentence.</p>
@@ -498,7 +494,7 @@
       <div class="wrap">
         <div class="kit-grid">
           <div class="kit-intro reveal">
-            <p class="section-label">02 / The kit</p>
+            <p class="section-label">The kit</p>
             <h2 id="kit-title">A kit, not a prompt pack.</h2>
             <p>Portable Markdown skills, repo memory, deterministic gates and a benchmark you can inspect. It works with omp, Claude Code or a plain Markdown skills directory.</p>
           </div>
@@ -587,13 +583,13 @@
     <section class="section proof-band" id="proof" aria-labelledby="proof-title">
       <div class="wrap">
         <div class="section-head reveal">
-          <p class="section-label">03 / Proof</p>
+          <p class="section-label">Proof</p>
           <h2 id="proof-title">Proof, with its limits.</h2>
           <p>The README records the run, the date and the model. It is directional, not a universal benchmark; the limits stay on the page.</p>
         </div>
         <div class="proof-layout">
           <div class="proof-copy reveal">
-            <p class="proof-note" data-source="README.md#results-2026-12-15">Source: <a href="https://github.com/KoZsombat/ai-environment" rel="noopener">README results (2026-12-15)</a>. Both arms passed every acceptance check 3/3. Wall clock and cost are on one machine, contention included.</p>
+            <p class="proof-note" data-source="README.md#results-2026-12-15">Source: <a href="https://github.com/KoZsombat/ai-environment" target="_blank" rel="noopener noreferrer">README results (2026-12-15)</a>. Both arms passed every acceptance check 3/3. Wall clock and cost are on one machine, contention included.</p>
           </div>
           <div class="table-wrap reveal" data-source="README.md#results-2026-12-15">
             <table class="proof-table">
@@ -635,7 +631,7 @@
     <section class="section install-band" id="install" aria-labelledby="install-title">
       <div class="wrap">
         <div class="section-head install-head reveal">
-          <p class="section-label">04 / Install</p>
+          <p class="section-label">Install</p>
           <h2 id="install-title">Start with one command.</h2>
           <p>Copy the offline install, pick a host, and run the gate before you trust it.</p>
         </div>
@@ -652,7 +648,7 @@
         </figure>
         <div class="install-next reveal">
           <a class="button primary" href="#quickstart">Read the quickstart</a>
-          <a href="https://github.com/KoZsombat/ai-environment" rel="noopener">Star on GitHub</a>
+          <a href="https://github.com/KoZsombat/ai-environment" target="_blank" rel="noopener noreferrer">Star on GitHub</a>
         </div>
       </div>
     </section>
@@ -660,39 +656,47 @@
     <section class="section quickstart-band" id="quickstart" aria-labelledby="quickstart-title">
       <div class="wrap">
         <div class="section-head reveal">
-          <p class="section-label">05 / Quickstart</p>
+          <p class="section-label">Quickstart</p>
           <h2 id="quickstart-title">Five minutes, three runs.</h2>
           <p>Install the skills, use one skill alone, then use the loop. No network, no dependencies and nothing to configure.</p>
         </div>
         <div class="quickstart-grid">
           <article class="quickstart-step reveal">
-            <span class="step-number">01</span>
-            <h3>Install</h3>
-            <p>From the repository root, copy every skill, attribution file, omp extra and Claude Code guard; add <code>--rules ~/.omp/agent/RULES.md</code> for the short rules file.</p>
-            <pre><code>sh install.sh ~/.omp/agent/skills</code></pre>
-            <p>Start a new agent session so it discovers the skills; "list your skills" should show <code>tdd</code>, <code>code-review</code> and <code>loop</code>.</p>
-            <pre><code>sh install.sh --list
+            <div class="quickstart-copy">
+              <h3>Install</h3>
+              <p>From the repository root, copy every skill, attribution file, omp extra and Claude Code guard; add <code>--rules ~/.omp/agent/RULES.md</code> for the short rules file.</p>
+              <p>Start a new agent session so it discovers the skills; "list your skills" should show <code>tdd</code>, <code>code-review</code> and <code>loop</code>.</p>
+              <p>Installing needs no network and no package manager.</p>
+            </div>
+            <div class="quickstart-artifact">
+              <pre><code>sh install.sh ~/.omp/agent/skills</code></pre>
+              <pre><code>sh install.sh --list
 sh install.sh --uninstall ~/.omp/agent/skills</code></pre>
-            <p>Installing needs no network and no package manager.</p>
+            </div>
           </article>
           <article class="quickstart-step reveal">
-            <span class="step-number">02</span>
-            <h3>One skill alone</h3>
-            <p>The skills are standalone. Prove it with <code>tdd</code> in a throwaway repo: the test starts red, then the smallest change makes it green without editing the test.</p>
-            <pre><code>python3 -m unittest -q      # red: 1 test, 1 failure</code></pre>
-            <p class="quickstart-prompt">Use the <code>tdd</code> skill. Make <code>python3 -m unittest -q</code> pass for <code>slug("Hello World") == "hello-world"</code>, with the smallest change.</p>
-            <p>Success: the command exits 0, <code>slug.py</code> is implemented and <code>test_slug.py</code> is unchanged.</p>
+            <div class="quickstart-copy">
+              <h3>One skill alone</h3>
+              <p>The skills are standalone. Prove it with <code>tdd</code> in a throwaway repo: the test starts red, then the smallest change makes it green without editing the test.</p>
+              <p>Success: the command exits 0, <code>slug.py</code> is implemented and <code>test_slug.py</code> is unchanged.</p>
+            </div>
+            <div class="quickstart-artifact">
+              <p class="quickstart-prompt">Use the <code>tdd</code> skill. Make <code>python3 -m unittest -q</code> pass for <code>slug("Hello World") == "hello-world"</code>, with the smallest change.</p>
+              <pre><code>python3 -m unittest -q      # red: 1 test, 1 failure</code></pre>
+            </div>
           </article>
           <article class="quickstart-step reveal">
-            <span class="step-number">03</span>
-            <h3>The loop</h3>
-            <p>Same toy repo: ask for the next behavior, read the spec while its status is <code>draft</code>, approve, then hand it to the loop.</p>
-            <p class="quickstart-prompt">Grill me about rejecting a slug longer than 40 characters. Write the spec, then show it to me.</p>
-            <p class="quickstart-prompt">Approved. Set <code>Status: ready</code> and use the <code>loop</code>.</p>
-            <p>Success:</p>
-            <pre><code>python3 -m unittest -q
+            <div class="quickstart-copy">
+              <h3>The loop</h3>
+              <p>Same toy repo: ask for the next behavior, read the spec while its status is <code>draft</code>, approve, then hand it to the loop.</p>
+              <p>The spec and log stay in the toy repo, so the result is inspectable without re-reading the session.</p>
+            </div>
+            <div class="quickstart-artifact">
+              <p class="quickstart-prompt">Grill me about rejecting a slug longer than 40 characters. Write the spec, then show it to me.</p>
+              <p class="quickstart-prompt">Approved. Set <code>Status: ready</code> and use the <code>loop</code>.</p>
+              <pre><code>python3 -m unittest -q
 grep -E '^(Status:|ACCEPT:)' docs/specs/slug-limit.md</code></pre>
-            <p>The spec and log stay in the toy repo, so the result is inspectable without re-reading the session.</p>
+            </div>
           </article>
         </div>
         <div class="quickstart-extra reveal">
@@ -727,7 +731,7 @@ grep -E '^(Status:|ACCEPT:)' docs/specs/slug-limit.md</code></pre>
         <nav class="footer-links" aria-label="Footer">
           <a href="#quickstart">Quickstart</a>
           <a href="#kit">Kit</a>
-          <a href="https://github.com/KoZsombat/ai-environment" rel="noopener">Star on GitHub</a>
+          <a href="https://github.com/KoZsombat/ai-environment" target="_blank" rel="noopener noreferrer">Star on GitHub</a>
         </nav>
       </div>
       <p class="footer-note">Portable operating kit for AI coding agents, MIT, facts on this page come from README.md (2026-12-15 results) and docs/QUICKSTART.md.</p>

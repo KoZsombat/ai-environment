@@ -15,6 +15,8 @@ ok    product-ui brand checker exists
 ok    product-ui checklist covers Figma, motion, brand and section rhythm
 ok    product-ui prevents unrequested themes and accent stripes
 ok    product-ui asks and records the primary conversion goal
+ok    product-ui forbids numbered section labels and compressed how-to blocks
+ok    product-ui requires external links to open in a new tab
 ok    product-ui carries a runtime checklist
 ok    product-ui checklist requires screenshots and accessibility
 ok    product-ui checklist records design board and art proof
@@ -61,6 +63,10 @@ ok    design_lint rejects a dark-only landing with a light theme toggle
 ok    design_lint names the unrequested-theme rule
 ok    design_lint rejects a landing with a coloured accent stripe
 ok    design_lint names the accent-stripe rule
+ok    design_lint rejects a numbered section label
+ok    design_lint names the numbered-section-label rule
+ok    design_lint rejects an external link without target=_blank
+ok    design_lint names the external-link-target rule
 ok    design_lint rejects a landing raw Markdown download link
 ok    design_lint names the markdown-download rule
 ok    palette derives tokens
@@ -77,4 +83,4 @@ ok    render check passes 390x844
 ok    desktop 1440x900 PNG exists
 ok    mobile 390x844 PNG exists
 
-78 passed, 0 failed
+84 passed, 0 failed

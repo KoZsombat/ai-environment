@@ -33,6 +33,8 @@ truth "product-ui brand checker exists" test -f "$SKILL/scripts/brand_check.py"
 truth "product-ui checklist covers Figma, motion, brand and section rhythm" sh -c "grep -q 'Figma phase' '$SKILL/references/checklist.md' && grep -q 'Motion and shell' '$SKILL/references/checklist.md' && grep -q 'Brand mark' '$SKILL/references/checklist.md' && grep -q 'Section rhythm' '$SKILL/references/checklist.md'"
 truth "product-ui prevents unrequested themes and accent stripes" sh -c "grep -q 'Mode fidelity' '$SKILL/SKILL.md' && grep -q 'Colour discipline' '$SKILL/SKILL.md' && grep -q 'quality/unrequested-theme' '$SKILL/references/checklist.md' && grep -q 'quality/accent-stripe' '$SKILL/references/checklist.md'"
 truth "product-ui asks and records the primary conversion goal" sh -c "grep -q 'primary conversion action' '$SKILL/SKILL.md' && grep -q 'Conversion goal' '$SKILL/assets/STYLE.template.md' && grep -q 'Conversion goal' '$SKILL/references/checklist.md' && grep -q 'Conversion goal' '$SKILL/scripts/plan_check.py'"
+truth "product-ui forbids numbered section labels and compressed how-to blocks" sh -c "grep -q 'No numbered section labels' '$SKILL/references/premium.md' && grep -q 'quality/numbered-section-label' '$SKILL/references/checklist.md' && grep -q 'How-to spacing' '$SKILL/references/checklist.md' && grep -q 'quality/numbered-section-label' '$SKILL/scripts/design_lint.py'"
+truth "product-ui requires external links to open in a new tab" sh -c "grep -q 'External links leave the page' '$SKILL/references/premium.md' && grep -q 'target=\"_blank\"' '$SKILL/references/checklist.md' && grep -q 'quality/external-link-target' '$SKILL/scripts/design_lint.py'"
 truth "product-ui carries a runtime checklist" test -f "$SKILL/references/checklist.md"
 truth "product-ui checklist requires screenshots and accessibility" grep -q 'accessibility/contrast' "$SKILL/references/checklist.md"
 truth "product-ui checklist records design board and art proof" grep -q 'design board' "$SKILL/references/checklist.md"
@@ -178,6 +180,24 @@ if python3 "$SKILL/scripts/design_lint.py" "$tmp/stripe-landing.html" >"$tmp/str
 else
   ok "design_lint rejects a landing with a coloured accent stripe"
   truth "design_lint names the accent-stripe rule" grep -q 'quality/accent-stripe' "$tmp/stripe-lint.txt"
+fi
+cat >"$tmp/numbered-landing.html" <<'EOF'
+<!doctype html><html lang="en" data-theme="dark"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Numbered landing</title><style>:root{--ink:#18201f}body{margin:0;color:var(--ink)}.site-header{display:flex;position:sticky;top:0}button{min-height:44px}@keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}h1{animation:rise 500ms ease-out}:focus-visible{outline:2px solid var(--ink);outline-offset:3px}@media (prefers-reduced-motion: reduce){:root *{animation:none;transition:none}}</style></head><body data-surface="landing"><header class="site-header"><span>Numbered</span></header><main><h1>Numbered landing</h1><p class="section-label">05 / Quickstart</p><button type="button">Go</button></main></body></html>
+EOF
+if python3 "$SKILL/scripts/design_lint.py" "$tmp/numbered-landing.html" >"$tmp/numbered-lint.txt" 2>&1; then
+  bad "design_lint accepts a numbered section label"
+else
+  ok "design_lint rejects a numbered section label"
+  truth "design_lint names the numbered-section-label rule" grep -q 'quality/numbered-section-label' "$tmp/numbered-lint.txt"
+fi
+cat >"$tmp/external-link.html" <<'EOF'
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>External link</title><style>:root{--ink:#18201f}body{margin:0;color:var(--ink)}:focus-visible{outline:2px solid var(--ink);outline-offset:3px}</style></head><body data-surface="landing"><header><span>External</span></header><main><h1>External link</h1><a href="https://example.com">Outside</a></main></body></html>
+EOF
+if python3 "$SKILL/scripts/design_lint.py" "$tmp/external-link.html" >"$tmp/external-lint.txt" 2>&1; then
+  bad "design_lint accepts an external link without target=_blank"
+else
+  ok "design_lint rejects an external link without target=_blank"
+  truth "design_lint names the external-link-target rule" grep -q 'quality/external-link-target' "$tmp/external-lint.txt"
 fi
 cat >"$tmp/md-landing.html" <<'EOF'
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Moving landing</title><style>:root{--ink:#18201f}body{margin:0;color:var(--ink)}.site-header{display:flex;position:sticky;top:0}button{min-height:44px}@keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}h1{animation:rise 500ms ease-out} :focus-visible{outline:2px solid var(--ink);outline-offset:3px}@media (prefers-reduced-motion: reduce){:root *{animation:none;transition:none}}</style></head><body data-surface="landing"><header class="site-header"><span>Moving</span></header><main><h1>Moving landing</h1><a href="../docs/QUICKSTART.md">Quickstart</a><button type="button">Go</button></main></body></html>
