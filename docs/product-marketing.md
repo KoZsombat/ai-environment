@@ -1,6 +1,6 @@
 # Product Marketing Context
 
-**Document version:** v1
+**Document version:** v2
 **Last updated:** 2026-12-27
 
 > Adapted from [coreyhaines31/marketingskills product-marketing](https://github.com/coreyhaines31/marketingskills/blob/52e78c716af775e50b80f72025413872aa0b09b5/skills/product-marketing/SKILL.md), MIT, (c) 2025 Corey Haines. Changes: path moved from `.agents/product-marketing.md` to `docs/product-marketing.md`, compressed to this repo's state convention. The skill reads this file first and can create or update it; never invent quotes, proof or endorsements.
@@ -60,6 +60,7 @@
 ## Goals
 **Business goal:** make request-to-verified-done repeatable across hosts without diff review.
 **Conversion action:** install the kit and run `sh verify.sh`.
+**Landing page:** single-file `website/index.html`, dark comfortable centered layout, main colour `#1F6FEB`, new `website/logo.svg` with a rounded background, local vector backdrop; copy uses the documented proof points only.
 **Current metrics:** see `README.md` results and `TODO.md` for open work.
 
 ## Learnings
@@ -70,4 +71,5 @@
 
 ## Changelog
 
+- v2 (2026-12-27) — Added public landing page direction and conversion path from the approved landing-page brief; facts remain sourced from `README.md` and `docs/QUICKSTART.md`.
 - v1 (2026-12-27) — Initial context captured from `README.md`, `AGENTS.md` and `rules/global.md`; confirm customer wording before using it in public copy.

@@ -1,0 +1,4 @@
+$ python3 skills/product-ui/scripts/design_lint.py website/index.html
+
+1 files, 0 failures, 0 warnings
+exit 0

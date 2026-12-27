@@ -1,0 +1,25 @@
+# Landing page browser proof
+
+Environment: local `file://` page in omp headless Chromium; no network. Generated from the final page after review fixes.
+
+## Desktop 1440x900 (dark default)
+- title: `ai-environment: a real loop for coding agents`
+- theme: `dark`; body background `rgb(13, 14, 15)`; body text `rgb(239, 240, 240)`
+- viewport width: `1440`, document width: `1440` (no horizontal overflow); scroll height: `3615`
+- sections: `top`, `loop`, `kit`, `proof`, `install`
+- images loaded: `logo.svg=true`, `assets/hero-field.svg=true`, `logo.svg=true`, `logo.svg=true`
+- theme button initial: text `Light mode`, aria-pressed `false`
+- console errors: `[]`
+
+## Light toggle
+- theme: `light`; aria-pressed `true`; constant visible text `Light mode`; aria-label `null`
+- body background `rgb(251, 251, 251)`; body text `rgb(21, 23, 25)`; hero lead `rgb(21, 23, 25)`
+
+## Copy command
+- status: `Copied`; command: `sh install.sh ~/.omp/agent/skills`
+- install note: `Run from a checkout of the repo. Plain folders, no symlinks, no network; use any skills directory you own.`
+
+## Mobile 390x844
+- viewport width: `390`, document width: `390` (no horizontal overflow); scroll height: `4857`
+- hero h1 width: `358`; proof table width: `342`
+- check.mjs 1440x900 and 390x844 dark + light proofs in `render.txt`, `render-light.txt`, and `ui-check/*.png`
