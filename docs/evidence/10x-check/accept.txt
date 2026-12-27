@@ -1,0 +1,23 @@
+$ sh tests/tenx-test.sh
+ok    verify skill names: Can this be at least 10x faster? If not, prove the ceiling
+ok    verify skill names: measured baseline
+ok    verify skill names: limiting fact
+ok    verify skill scopes the check as optional outside performance-sensitive changes
+ok    verification ladder names: Can this be at least 10x faster? If not, prove the ceiling
+ok    verification ladder names: measured baseline
+ok    verification ladder names: limiting fact
+ok    verification ladder scopes the check as optional outside performance-sensitive changes
+ok    code-review skill names: Can this be at least 10x faster? If not, prove the ceiling
+ok    code-review skill names: measured baseline
+ok    code-review skill names: limiting fact
+ok    code-review skill scopes the check as optional outside performance-sensitive changes
+ok    code-review evidence names: before and after number
+ok    no new 10x skill directory or skill
+ok    verify.sh runs tests/tenx-test.sh
+ok    check fails with the 10x question removed from verify
+ok    check fails with the ceiling proof removed from code-review
+ok    check fails with the optional scope removed from the ladder
+
+18 passed, 0 failed
+exit 0
+full verify: sh verify.sh -> exit 0; output docs/evidence/program/verify.txt

@@ -6,12 +6,12 @@
 
 **Grill a vague request into a spec. Approve it. One loop builds, tests, reviews and proves it.**
 
-A portable operating kit for AI coding agents: 33 plain `SKILL.md` skills, a spec-first loop, `docs/` memory, a deterministic gate and a real benchmark. It works with omp, Claude Code or a plain Markdown skills directory. No network install, no runtime lock-in.
+A portable operating kit for AI coding agents: 41 plain `SKILL.md` skills, a spec-first loop, `docs/` memory, a deterministic gate and a real benchmark. It works with omp, Claude Code or a plain Markdown skills directory. No network install, no runtime lock-in.
 
 **[Quickstart](docs/QUICKSTART.md) · [GitHub](https://github.com/KoZsombat/ai-environment) · [Exemplars](docs/EXEMPLARS.md) · [Roadmap](TODO.md)**
 
-![skills](https://img.shields.io/badge/skills-33-3fb950?style=flat-square)
-![reference files](https://img.shields.io/badge/reference%20files-49-3fb950?style=flat-square)
+![skills](https://img.shields.io/badge/skills-41-3fb950?style=flat-square)
+![reference files](https://img.shields.io/badge/reference%20files-398-3fb950?style=flat-square)
 ![runtime](https://img.shields.io/badge/runtime-any%20agent%20CLI-3fb950?style=flat-square)
 ![verified](https://img.shields.io/badge/verified-sh%20verify.sh-1f6feb?style=flat-square)
 
@@ -30,7 +30,8 @@ flowchart LR
   F --> G[code-review]
   G --> H[verify]
   H -->|ACCEPT fails| F
-  H -->|ACCEPT passes| I[done + PR]
+  H -->|ACCEPT passes| I[council]
+  I --> J[done + PR]
 ```
 
 1. **`in-your-own-words`** restates the goal in plain language and waits for a yes. Then **`grill-me`** interviews you in rounds, shows a plain four-line change brief, then writes `docs/specs/<slug>.md` with one `ACCEPT:` command.
@@ -39,7 +40,8 @@ flowchart LR
 4. **`loop`** builds one task at a time with `tdd`. `split-build` puts the tests in a different model family; `swarm` fans out independent slices.
 5. **`code-review`** checks the diff on standards and spec; run `interrogate` or `debate` when the change warrants. A human reviews the stake-dependent subset.
 6. **`verify`** runs the `ACCEPT` command, the project's checks, then the real artifact.
-7. Done is `ACCEPT` exiting 0 plus a passing `verify`, not the agent saying so. The PR body is the proof; the loop stops at opening it unless you hand post-PR watching or an explicitly granted merge to `ship`.
+7. **`council`** seats 3-5 simulated critics with conflicting lenses and at least one dissenter, grounds every take in artifact evidence, maps disagreement and debates your challenges before the chair synthesis and next steps.
+8. Done is `ACCEPT` exiting 0 plus a passing `verify`, not the agent saying so. The PR body is the proof; the loop stops at opening it unless you hand post-PR watching or an explicitly granted merge to `ship`.
 
 Small change? Skip the loop and name `tdd`, `code-review` or `verify` directly.
 
@@ -80,7 +82,7 @@ Say **grill me about \<feature\>**, answer the rounds, approve the spec, say **b
 
 On a normal request, `auto-route` checks the installed skills, shows the matching skill(s) with a one-line reason, waits for your yes unless you named the skills, then applies them. Every skill also runs when you name it:
 
-`grill me about X` -> `grill-me` · `plan this spec` -> `planning-and-task-breakdown` · `build task 2 test-first` -> `tdd` · `review this branch` -> `code-review` · `try to break this diff` -> `interrogate` · `does this work?` -> `verify` · `why is this failing?` -> `diagnosing-bugs` · `watch and finish this PR` -> `ship` · `pick up or close an old PR or thread` -> `handoff` · `clean this prose` -> `unslop` · `this keeps happening` -> `retro` · `which skill do I use?` -> `router` · `plan a workplace for this repo for agents` -> `workplace`.
+`grill me about X` -> `grill-me` · `plan this spec` -> `planning-and-task-breakdown` · `build task 2 test-first` -> `tdd` · `review this branch` -> `code-review` · `audit this repo for security` -> `audit` · `try to break this diff` -> `interrogate` · `does this work?` -> `verify` · `run a maintenance chore` -> `routines` · `critique this artifact and debate it` -> `council` · `why is this failing?` -> `diagnosing-bugs` · `watch and finish this PR` -> `ship` · `pick up or close an old PR or thread` -> `handoff` · `clean this prose` -> `unslop` · `make this copy sound human` -> `humanizer` · `plan or critique marketing copy` -> `marketing-council` · `this keeps happening` -> `retro` · `which skill do I use?` -> `router` · `plan a workplace for this repo for agents` -> `workplace`.
 
 ### Start helpers
 
@@ -114,15 +116,15 @@ That is the working psychology: your decisions are signed, the agent prepares an
 
 ## Skills
 
-33 skills: 18 adapted from four MIT-licensed packs, 15 original. No skill count cap; add a skill only for a distinct job with a test.
+41 skills: 22 adapted from eight MIT-licensed packs, 19 original. No skill count cap; add a skill only for a distinct job with a test.
 
-- **Spec and build:** `grill-me`, `in-your-own-words`, `planning-and-task-breakdown`, `tdd`, `split-build`, `swarm`, `bootstrap`, `workplace`, `contribute`, `prototype`, `domain-modeling`.
-- **Review and prove:** `code-review`, `interrogate`, `debate`, `verify`, `browser-verify`, `product-ui`, `security-review`, `diagnosing-bugs`, `retro`, `create-verification-skill`.
-- **Delivery and handoff:** `ship`, `handoff`.
-- **Learn and write:** `research`, `teach`, `socratic-tutor`, `unslop`, `writing-for-agents`, `principles`.
-- **Run:** `loop`, `router`, `auto-route`, `agent-lab`.
+- **Spec and build:** `grill-me`, `in-your-own-words`, `planning-and-task-breakdown`, `tdd`, `ponytail`, `split-build`, `swarm`, `bootstrap`, `workplace`, `contribute`, `prototype`, `domain-modeling`.
+- **Review and prove:** `code-review`, `audit`, `slop-audit`, `interrogate`, `debate`, `council`, `verify`, `browser-verify`, `product-ui`, `security-review`, `diagnosing-bugs`, `retro`, `create-verification-skill`.
+- **Delivery and handoff:** `ship`, `handoff`, `brag` (short shareable launch video with music, motion and copy; Hyperframes, FFmpeg and Node 22 are required only when invoked).
+- **Learn and write:** `research`, `teach`, `socratic-tutor`, `unslop`, `humanizer`, `marketing-council`, `writing-for-agents`, `principles`.
+- **Run:** `loop`, `router`, `auto-route`, `agent-lab`, `routines`.
 
-Adapted copies with local edits: `code-review`, `create-verification-skill`, `diagnosing-bugs`, `domain-modeling`, `grill-me`, `in-your-own-words`, `interrogate`, `planning-and-task-breakdown`, `research`, `retro`, `tdd`, `teach`, `writing-for-agents`. The other five adapted copies are unmodified; [`NOTICE.md`](NOTICE.md) lists every source and the change policy.
+Adapted copies with local edits: `brag`, `code-review`, `create-verification-skill`, `diagnosing-bugs`, `domain-modeling`, `grill-me`, `humanizer`, `in-your-own-words`, `interrogate`, `marketing-council`, `planning-and-task-breakdown`, `ponytail`, `research`, `retro`, `tdd`, `teach`, `writing-for-agents`. The other five adapted copies are unmodified; [`NOTICE.md`](NOTICE.md) lists every source and the change policy.
 
 ## What it writes
 

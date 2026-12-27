@@ -60,6 +60,10 @@ if [ -f "$SKILL" ]; then
   truth "workplace skill stops and shows the handoff prompt" grep -q 'Grill me about docs/workplace-plan.md. Read that file first and turn it into a spec.' "$SKILL"
   truth "workplace skill hands off to the loop" grep -qiE 'normal loop|hands off' "$SKILL"
   truth "workplace skill hands create to seed spec and re-grill" grep -qiE 'seed spec.*re-grill|re-grill.*seed spec' "$SKILL"
+  truth "workplace skill mentions the preview contract" grep -qi 'Preview contract' "$SKILL"
+  truth "workplace skill names the preview command or URL" grep -qi 'preview command or URL' "$SKILL"
+  truth "workplace skill names the CI preview job" grep -qi 'CI preview job' "$SKILL"
+  truth "workplace skill keeps the preview contract host-neutral" grep -qi 'host-neutral' "$SKILL"
   falsy "workplace skill has no creation or orchestration stages" grep -qiE '^## [2-8]\. (Idea|Interview|Plan|Distribute|Build|Lock|Orchestrate)|build the workplace|lock rules, skills|orchestrate single' "$SKILL"
   falsy "workplace skill links no removed references" grep -qE 'pipeline\.md|environment\.md|orchestration\.md|refactor\.md' "$SKILL"
 fi
@@ -89,6 +93,14 @@ if [ -f "$PLAN" ]; then
   truth "start loop prompt includes grill-me" grep -qiE 'grill(-| )me' "$PLAN"
   truth "start loop prompt includes docs/workplace-plan.md" grep -q 'docs/workplace-plan.md' "$PLAN"
   truth "start loop says no edits before approval" grep -qiE 'before .*approv|without .*approv|until .*approv|not (edit|create|write)|never (edit|create|write)|no (app|workplace|files|edits)|only .*plan|stop.*plan|stops.*plan' "$PLAN"
+  truth "workplace plan has heading ## Preview" grep -q '^## Preview$' "$PLAN"
+  truth "workplace plan names preview command or URL" grep -qi 'preview command or URL' "$PLAN"
+  truth "workplace plan names CI preview job" grep -qi 'CI preview job' "$PLAN"
+  truth "workplace plan names preview evidence path" grep -q 'docs/evidence/<slug>/' "$PLAN"
+  truth "workplace plan records none with a reason" grep -qiE 'none[^.]*reason|reason[^.]*none' "$PLAN"
+  truth "workplace plan create track carries the preview contract" sed -n '/## Create track/,/## Refactor track/p' "$PLAN" | grep -qi 'Preview contract'
+  truth "workplace plan refactor track carries the preview contract" sed -n '/## Refactor track/,/## Operate track/p' "$PLAN" | grep -qi 'preview contract'
+  truth "workplace plan operate track carries the preview contract" sed -n '/## Operate track/,/## Start the loop/p' "$PLAN" | grep -qi 'preview contract'
 fi
 
 truth "README lists workplace" grep -q '`workplace`' "$ROOT/README.md"

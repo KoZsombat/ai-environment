@@ -116,7 +116,7 @@ for dir in "$SKILLS"/*/; do
   fi
 
   if grep -q '^> Adapted from' "$file"; then
-    if grep -qE 'mattpocock|addyosmani|pstack|janestreet' "$file"; then
+    if grep -qE 'mattpocock|addyosmani|pstack|janestreet|blader|DietrichGebert|latent-spaces|coreyhaines31' "$file"; then
       ok "$name: adapted source is named"
     else
       bad "$name: adapted source does not name the upstream"
@@ -224,7 +224,7 @@ else
   bad "missing rules/global.md"
 fi
 
-for f in NOTICE.md licenses/mattpocock-skills.txt licenses/addyosmani-agent-skills.txt licenses/pstack.txt licenses/janestreet-agent-skills.txt; do
+for f in NOTICE.md licenses/mattpocock-skills.txt licenses/addyosmani-agent-skills.txt licenses/pstack.txt licenses/janestreet-agent-skills.txt licenses/blader-humanizer.txt licenses/dietrichgebert-ponytail.txt licenses/latent-spaces-brag.txt licenses/coreyhaines31-marketingskills.txt; do
   if [ -f "$ROOT/$f" ]; then
     ok "attribution: $f"
   else

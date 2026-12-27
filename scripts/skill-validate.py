@@ -38,6 +38,13 @@ def linked(text, name):
     return name in text
 
 
+def text_of(path):
+    try:
+        return path.read_text(encoding="utf-8")
+    except (UnicodeDecodeError, OSError):
+        return ""
+
+
 def validate(skills_dir, readme):
     errors = []
     skills_dir = Path(skills_dir)
@@ -77,13 +84,10 @@ def validate(skills_dir, readme):
                     # A reference may be linked from another reference in the skill.
                     for other in folder.rglob("*"):
                         if other.is_file() and other != ref and "__pycache__" not in other.parts:
-                            try:
-                                if ref.name in other.read_text(encoding="utf-8"):
-                                    linked(text, ref.name)
-                            except UnicodeDecodeError:
-                                continue
+                            if ref.name in text_of(other):
+                                linked(text, ref.name)
                 if not linked(body, ref.name) and not any(
-                    ref.name in f.read_text(encoding="utf-8")
+                    ref.name in text_of(f)
                     for f in folder.rglob("*")
                     if f.is_file() and f != ref and "__pycache__" not in f.parts
                 ):

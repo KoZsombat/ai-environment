@@ -1,6 +1,6 @@
 ---
 name: socratic-tutor
-description: Tutor a topic by asking one question at a time, with a diagnostic, a level 0-5 skill map, spaced review and a final assessment. Use when I say tutor me, quiz me, or drill me.
+description: Tutor one question at a time with a diagnostic, level 0-5 map, spaced review and final assessment. Use for tutor me, quiz me or drill me.
 ---
 
 # socratic-tutor

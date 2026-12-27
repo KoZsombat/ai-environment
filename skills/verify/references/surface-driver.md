@@ -42,3 +42,7 @@ python3 references/check-surface.py <adapter> [--workdir <dir>] [--evidence-dir 
 - Before reporting done, confirm the retained files with `sh references/check-evidence.sh <evidence...>`; it exits non-zero with `no runtime evidence` when no non-empty artifact is present.
 
 The source repo's fixtures under `tests/fixtures/surfaces/` show a CLI adapter and a request/response API adapter passing the same conformance check. Never assume a browser or a single surface; a missing adapter reports `no driver` instead of passing silently.
+
+## Configured PR preview
+
+When the project plan names a preview command or URL and a CI preview job, run the same adapter and conformance fixture against the running PR preview on the latest head. The adapter stays stack-specific while the skill rules stay host-neutral: no provider-specific adapter or stack rule. Capture screenshots and logs against the preview URL into the evidence directory (typically `docs/evidence/<slug>/`), and report the preview evidence row with that path. When the plan records `none`, report that no preview was configured and never claim a preview check.

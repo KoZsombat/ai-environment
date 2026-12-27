@@ -174,12 +174,12 @@ record_test() {
   cat > "$TMP/valid.md" <<'EOF'
 # Mistakes
 
-| mistake | enforcer | level | replay proof | status |
-| --- | --- | --- | --- | --- |
-| debug print | `scripts/retro/no-print.sh` | lint | `sh scripts/retro/no-print.sh` | active |
+| mistake | enforcer | level | replay proof | status | eval |
+| --- | --- | --- | --- | --- | --- |
+| debug print | `scripts/retro/no-print.sh` | lint | `sh scripts/retro/no-print.sh` | active | no-eval: fixture has no eval runner |
 EOF
   if "$PYTHON" "$TOOL" record --file "$TMP/valid.md" > /dev/null 2>&1; then
-    ok "a row with all five columns validates"
+    ok "a row with all six columns validates"
   else
     bad "a valid row was rejected"
   fi
@@ -189,6 +189,48 @@ EOF
     bad "an empty replay proof cell was accepted"
   else
     ok "an empty replay proof is rejected"
+  fi
+
+  cat > "$TMP/old.md" <<'EOF'
+# Mistakes
+
+| mistake | enforcer | level | replay proof | status |
+| --- | --- | --- | --- | --- |
+| debug print | `scripts/retro/no-print.sh` | lint | `sh scripts/retro/no-print.sh` | active |
+EOF
+  if "$PYTHON" "$TOOL" record --file "$TMP/old.md" > /dev/null 2>&1; then
+    bad "a row without the eval column was accepted"
+  else
+    ok "a missing eval column is rejected"
+  fi
+
+  sed 's/no-eval: fixture has no eval runner/not an eval case/' "$TMP/valid.md" > "$TMP/malformed.md"
+  if "$PYTHON" "$TOOL" record --file "$TMP/malformed.md" > /dev/null 2>&1; then
+    bad "an active row with a malformed eval value was accepted"
+  else
+    ok "a malformed eval value is rejected"
+  fi
+
+  sed 's/no-eval: fixture has no eval runner/no-eval:/' "$TMP/valid.md" > "$TMP/empty-reason.md"
+  if "$PYTHON" "$TOOL" record --file "$TMP/empty-reason.md" > /dev/null 2>&1; then
+    bad "an empty no-eval reason was accepted"
+  else
+    ok "an empty no-eval reason is rejected"
+  fi
+
+  mkdir -p "$TMP/repo/docs" "$TMP/repo/eval"
+  printf '{"id":"t6-enforce","task":"T6","check":"true"}\n' > "$TMP/repo/eval/cases.jsonl"
+  sed 's/no-eval: fixture has no eval runner/t6-enforce/' "$TMP/valid.md" > "$TMP/repo/docs/mistakes.md"
+  if "$PYTHON" "$TOOL" record --file "$TMP/repo/docs/mistakes.md" > /dev/null 2>&1; then
+    ok "an active row with a known eval case id validates"
+  else
+    bad "a known eval case id was rejected"
+  fi
+  sed 's/no-eval: fixture has no eval runner/no-such-case/' "$TMP/valid.md" > "$TMP/repo/docs/mistakes.md"
+  if "$PYTHON" "$TOOL" record --file "$TMP/repo/docs/mistakes.md" > /dev/null 2>&1; then
+    bad "an active row with an unknown eval case id was accepted"
+  else
+    ok "an unknown eval case id is rejected"
   fi
 
   if "$PYTHON" "$TOOL" record --file "$TMP/missing.md" > /dev/null 2>&1; then
@@ -212,9 +254,9 @@ reflect_test() {
   cat > "$repo/docs/mistakes.md" <<'EOF'
 # Mistakes
 
-| mistake | enforcer | level | replay proof | status |
-| --- | --- | --- | --- | --- |
-| debug print | `scripts/retro/no-print.sh` | lint | `sh scripts/retro/no-print.sh` | active |
+| mistake | enforcer | level | replay proof | status | eval |
+| --- | --- | --- | --- | --- | --- |
+| debug print | `scripts/retro/no-print.sh` | lint | `sh scripts/retro/no-print.sh` | active | no-eval: fixture has no eval runner |
 EOF
   printf '# demo\n\nAlways run the full test suite before every commit.\n' > "$repo/skills/demo/SKILL.md"
   commit "$repo" baseline

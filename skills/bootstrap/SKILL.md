@@ -1,6 +1,6 @@
 ---
 name: bootstrap
-description: Start a new repo from the vendored golden starter: copy it, name the project, commit once and pass the day-zero gates. Use for an empty directory, not an existing codebase.
+description: Start a new repo from the vendored starter: copy it, name the project, commit once and pass day-zero gates. Use for an empty directory.
 ---
 
 # bootstrap

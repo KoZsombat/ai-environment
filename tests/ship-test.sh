@@ -31,6 +31,18 @@ for token in 'grants no permissions' 'ready' 'merge' 'pr_state.py' '--force-with
     bad "ship missing: $token"
   fi
 done
+for token in 'preview URL' 'CI preview job' 'screenshots and logs' 'latest head' 'docs/evidence/<slug>/' 'do not pretend' '## Preview'; do
+  if grep -qF -- "$token" "$SKILL"; then
+    ok "ship names: $token"
+  else
+    bad "ship missing: $token"
+  fi
+done
+if grep -qF "Never merge without the user's explicit request" "$SKILL" && grep -qF 'ready mode never merges' "$SKILL"; then
+  ok "ship keeps the explicit-only merge rule"
+else
+  bad "ship dropped the explicit-only merge rule"
+fi
 
 if [ -f "$SCRIPT" ]; then
   ok "pr_state.py exists"

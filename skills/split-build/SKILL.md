@@ -1,6 +1,6 @@
 ---
 name: split-build
-description: Build with two different agents: one writes the code, the other writes every test and static check from the spec alone. Use when self-written tests would hide a misunderstanding.
+description: Build with two agents: one writes code, the other every test and static check from the spec alone. Use when self-written tests hide misunderstanding.
 ---
 
 # split-build

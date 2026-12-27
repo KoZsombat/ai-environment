@@ -1,6 +1,6 @@
 ---
 name: browser-verify
-description: Drive a real browser to verify web UI flows and capture visible evidence for verification. Use when a UI or web flow change needs runtime proof.
+description: Drive a real browser to verify web UI flows and capture visible evidence. Use for UI or web flow runtime proof.
 ---
 
 # browser-verify

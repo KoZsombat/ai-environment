@@ -1,6 +1,6 @@
 ---
 name: code-review
-description: Review a diff on two axes, standards and spec, with parallel subagents when available. Use for a branch, PR, WIP, or review since a fixed point.
+description: Review a diff on two axes, standards and spec, with parallel subagents. Use on a branch, PR, WIP or fixed-point review.
 ---
 
 # code-review
@@ -87,6 +87,8 @@ The full procedure is [blast-radius.md](../interrogate/references/blast-radius.m
 3. Look where a symbol search stops: a wire format, a database column, a config flag, a second process reading the same bytes, code three hops downstream.
 4. Report each risk with how it breaks, the `file:line`, and how to check it. Write `unproven` when you could not prove the safety fact.
 
+**Finding bar.** Every finding names the concrete failure path (what input or event reaches what breaks), a severity (`critical`, `high`, `medium`, `low`), a `file:line`, and the cheapest proving check (command, test or repro). A finding without a failure path is downgraded to a question or dropped, with the reason stated.
+
 ## 6. Run the axes
 
 **Standards brief:** include both diff commands, the commit list, the standards files, the exemplar table, and the smell baseline. Report per file or hunk: (a) every documented-standard violation, citing the standard; (b) every baseline smell, named, with the hunk quoted; (c) every deviation from the golden file the change cites: name the pattern, the file and what differs. Mark documented breaches as hard; baseline smells and exemplar deviations are judgment calls, never hard failures. A change that cites no exemplar is not a finding. Under 400 words.
@@ -101,7 +103,7 @@ A diff is not proof. Check the evidence the change carries:
 - Static checks ran: lint, typecheck, build. A green unit test does not cover a type error or a broken build.
 - An API or MCP tool change has a contract test or one real client call.
 - A UI change has a screenshot, video or end-to-end check, and a named user path. If `docs/feature-map.md` exists, the path is from it.
-- A performance change has a before and after number.
+- A performance-sensitive change has a before and after number and answers the 10x question: "Can this be at least 10x faster? If not, prove the ceiling", recording the measured baseline and the limiting fact. Optional outside performance-sensitive changes.
 - A security-sensitive change names the threat and the check.
 - No check was skipped, weakened or deleted to get green.
 
@@ -109,7 +111,7 @@ A missing check is a finding, not a reason to run the whole suite inside review.
 
 ## 8. Aggregate
 
-Present the two reports under `## Standards` and `## Spec`, then the evidence findings under `## Evidence`. Do not merge or rerank the two axes; the separation is the point. End with one line: total findings per axis and the worst issue within each axis.
+Present the two reports under `## Standards` and `## Spec`, then the evidence findings under `## Evidence`. Do not merge or rerank the two axes; the separation is the point. Every finding carries its failure path, severity, `file:line` and proving check; an unproven finding is marked `unproven`. End with one line: total findings per axis and the worst issue within each axis.
 
 ## 9. Human review
 

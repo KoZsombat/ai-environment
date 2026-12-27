@@ -100,7 +100,7 @@ message and a fresh proof; without both, treat the growth as a new violation.
 `docs/mistakes.md` has exactly these columns:
 
 ```markdown
-| mistake | enforcer | level | replay proof | status |
+| mistake | enforcer | level | replay proof | status | eval |
 ```
 
 - `mistake`: one class, in one line.
@@ -108,10 +108,11 @@ message and a fresh proof; without both, treat the growth as a new violation.
 - `level`: `architecture`, `types`, `lint`, `test`, `ci` or `docs`.
 - `replay proof`: the command that reproduces the proof, inside backticks.
 - `status`: `active`, `proposed` or `dropped`.
+- `eval`: an existing `eval/cases.jsonl` id, or `no-eval: <reason>` for an active row.
 
 A row with an empty cell is rejected. `record --file docs/mistakes.md` exits 1
-on a missing file, a missing header, or an empty replay proof cell. Deleting a
-rule needs the same replay proof as adding it.
+on a missing file, a missing header, an empty replay proof cell, or a missing or
+unknown `eval` value. Deleting a rule needs the same replay proof as adding it.
 
 ## Reflect
 

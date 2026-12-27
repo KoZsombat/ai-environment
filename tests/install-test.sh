@@ -11,9 +11,19 @@ START=$(date +%s)
 
 HOME="$TMP" OMP_HOME="" OMP_BIN="" sh "$ROOT/install.sh" "$TMP/skills" >/dev/null
 [ -f "$TMP/skills/split-build/SKILL.md" ]
+[ -f "$TMP/skills/brag/SKILL.md" ]
+[ -f "$TMP/skills/brag/slim.md" ]
+[ -f "$TMP/skills/brag/assets/MANIFEST.md" ]
+[ -f "$TMP/skills/brag/assets/music/README.md" ]
+[ -s "$TMP/skills/brag/assets/music/happy-beats-business-moves-vol-1-by-ende-dot-app.mp3" ]
+[ -f "$TMP/skills/brag/assets/sfx/sfx-analysis.md" ]
+[ -x "$TMP/skills/brag/scripts/check-tools.sh" ]
+[ -f "$TMP/skills/_attribution/licenses/latent-spaces-brag.txt" ]
 [ -f "$TMP/skills/loop/models.md" ]
 [ -f "$TMP/skills/loop/references/dispatch.md" ]
 [ -f "$TMP/skills/_attribution/NOTICE.md" ]
+[ -f "$TMP/skills/_attribution/licenses/blader-humanizer.txt" ]
+grep -q 'blader/humanizer' "$TMP/skills/_attribution/NOTICE.md"
 [ -f "$TMP/.omp/profiles/auto.yml" ]
 [ -f "$TMP/.omp/profiles/context.yml" ]
 [ -f "$TMP/.omp/agent/hooks/pre/guard.js" ]
@@ -46,6 +56,7 @@ echo "install-test: $INSTALLED_COUNT skills in $(( $(date +%s) - START ))s"
 
 HOME="$TMP/nomp" OMP_HOME="" OMP_BIN="" sh "$ROOT/install.sh" "$TMP/nomp/skills" --no-omp >/dev/null
 [ -f "$TMP/nomp/skills/split-build/SKILL.md" ]
+[ -f "$TMP/nomp/skills/brag/SKILL.md" ]
 [ ! -e "$TMP/nomp/.omp/profiles" ]
 [ ! -e "$TMP/nomp/.local/bin/omp-auto" ]
 

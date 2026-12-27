@@ -1,6 +1,6 @@
 ---
 name: interrogate
-description: Attack a change with fresh-context adversaries and keep only findings a run proves. Use for adversarial review, stress-testing a diff, or finding blind spots.
+description: Attack a change with fresh-context adversaries and keep only findings a run proves. Use for adversarial review, stress-testing or blind spots.
 ---
 
 # interrogate

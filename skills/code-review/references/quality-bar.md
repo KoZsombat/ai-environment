@@ -82,12 +82,22 @@ A bar made only of the third kind is worth less than one with an outside opinion
 
 Do not invent a target the codebase fails today. Record today's value and refuse to get worse. A ratchet needs no argument and catches the regression that matters.
 
+## Finding bar
+
+Every finding carries four fields. A missing failure path means downgrade to a question or drop with the reason.
+
+- **Failure path:** the concrete input or event, the code it reaches and the broken result.
+- **Severity:** `critical`, `high`, `medium` or `low`, from impact and reach, not tone.
+- **Location:** `file:line` for the code to change.
+- **Proving check:** the cheapest command, test or repro that fails before the fix and passes after.
+
 ## Review output
 
 Add to `code-review`'s evidence findings:
 
 ```text
 ## Bar        unchanged | tightened | weakened (list the move and file:line)
+## Findings   severity, file:line, failure path, proving check; dropped ones and why
 ## Slop       deletions made, or the dead weight left and why
 ## Checks     floor, types, lint, tests: ran or missing
 ## Exceptions new rows, owners, expiry

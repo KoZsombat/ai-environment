@@ -1,6 +1,6 @@
 ---
 name: research
-description: Investigate a question against primary sources and save a cited note. Use for API or docs facts, version behavior, or delegated reading.
+description: Investigate a question against primary sources and save a cited note. Use for API or docs facts, version behavior or reading.
 ---
 
 # research

@@ -1,0 +1,23 @@
+$ sh tests/marketing-council-test.sh
+ok    marketing-council: all 32 app-relevant subset areas are present
+ok    marketing-council: council defines simulation, 3-5 seats, dissenter, disagreement map, chair synthesis and critique-only role
+ok    marketing-council: council forbids fabricated quotes and invented endorsements and grounds takes
+ok    marketing-council: compressed bench names all 12 advisors
+ok    marketing-council: docs/product-marketing.md carries product, audience, positioning, customer language, brand voice and proof
+ok    marketing-council: reads and can create docs/product-marketing.md without the old .agents path
+ok    marketing-council: Related names humanizer with the required fallback
+ok    marketing-council: every Related clause carries a fallback
+ok    marketing-council: copy path runs the humanizer embedded pass with brand voice, customer language and claim preservation
+ok    marketing-council: other skills are named only on the Related line
+ok    humanizer: Related names marketing-council and unslop with fallbacks
+ok    humanizer: states the fallback in the body
+ok    marketing-council: README lists the skill
+ok    marketing-council: router maps a matching request
+ok    marketing-council: verify.sh runs the test
+ok    marketing-council: skills-test allows the pinned MIT source and license
+ok    marketing-council: no forbidden token in SKILL.md
+ok    marketing-council: no forbidden token in references
+
+42 passed, 0 failed
+exit 0
+full verify: sh verify.sh -> exit 0; output docs/evidence/program/verify.txt

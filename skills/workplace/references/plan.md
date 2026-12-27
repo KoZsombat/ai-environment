@@ -30,6 +30,11 @@ create | refactor | operate — one sentence of evidence
 ## Audit
 what was inspected; findings, gaps and risks
 
+## Preview
+preview command or URL: <exact command or URL> | none — <reason no preview exists>
+CI preview job: <CI job that deploys the preview> | none — <reason>
+preview evidence: docs/evidence/<slug>/ — screenshots and logs captured against the preview URL
+
 ## Steps
 numbered, concrete paths and commands
 
@@ -45,23 +50,24 @@ Write the plan for the product; do not scaffold or initialise the repo here.
 
 1. **Product surface.** Name the product, its users, its primary surface, the key routes and flows, and the first vertical slice.
 2. **Chosen stack.** Record the recommended stack and why (one option with the tradeoff), with the exact commands the repo will use for `run`, `build`, `test`, `lint`, `format` and type check. Leave the stack as a decision for the loop; do not write framework files or an init step.
-3. **Trust environment.** List the exact files and steps to reach trust: `AGENTS.md` (layout, commands, autonomy, stop rules), `docs/security.md`, `docs/CONSTRAINTS.md`, `docs/CONTEXT.md`, `docs/decisions.md`, `docs/EXEMPLARS.md`, `docs/specs/README.md`, `docs/feature-map.md`, `docs/mistakes.md`, `docs/program.md`, the one `verify.sh` gate and one `.github/workflows/` CI job running lint, types, tests and acceptance.
-4. **Evidence plan.** Map each user flow to its risk tier and runtime proof: browser screenshots at 1440 and 390, short interaction video, console/network logs, accessibility and Core Web Vitals evidence, and the `check-evidence.sh` tier gate. No feature is done without its artifact.
-5. **Loop handoff.** State the first seed spec, its first vertical slice and `ACCEPT:` command; the spec may carry `## Deferred` entries for task-scoped re-grill. Hand off with the `grill-me` prompt below. The loop creates the files after the human approves the spec; 0-to-prod scaffolding stays out of scope.
+3. **Preview contract.** Name the preview command or URL, the CI preview job and the evidence path `docs/evidence/<slug>/` for preview screenshots and logs; record `none` with the reason when the project has no preview. Keep it host-neutral: no provider-specific commands or adapters.
+4. **Trust environment.** List the exact files and steps to reach trust: `AGENTS.md` (layout, commands, autonomy, stop rules), `docs/security.md`, `docs/CONSTRAINTS.md`, `docs/CONTEXT.md`, `docs/decisions.md`, `docs/EXEMPLARS.md`, `docs/specs/README.md`, `docs/feature-map.md`, `docs/mistakes.md`, `docs/program.md`, the one `verify.sh` gate and one `.github/workflows/` CI job running lint, types, tests and acceptance.
+5. **Evidence plan.** Map each user flow to its risk tier and runtime proof: browser screenshots at 1440 and 390, short interaction video, console/network logs, accessibility and Core Web Vitals evidence, and the `check-evidence.sh` tier gate. No feature is done without its artifact.
+6. **Loop handoff.** State the first seed spec, its first vertical slice and `ACCEPT:` command; the spec may carry `## Deferred` entries for task-scoped re-grill. Hand off with the `grill-me` prompt below. The loop creates the files after the human approves the spec; 0-to-prod scaffolding stays out of scope.
 
 ## Refactor track (existing project)
 
 1. Audit first: dead code, god files, duplicate conventions, lint/type rules off or failing, missing tests, missing verify command. Write the findings into `## Audit` (or a linked `docs/audit.md`) and have a human read it before any rule or threshold is locked.
 2. Freeze oracle tests before touching implementation: existing end-to-end and contract tests are read-only; a test change is a spec decision with a cited clause.
 3. Make the baseline green: project builds, lint, types and tests pass on `main` under the frozen oracle. Do not start refactoring or lock rules before this gate.
-4. Add what the workplace lacks, one step at a time: `AGENTS.md`, `docs/security.md`, `docs/CONSTRAINTS.md`, `verify.sh`, hooks, `.github/workflows/` CI, `docs/feature-map.md`, `docs/mistakes.md`.
+4. Add what the workplace lacks, one step at a time: `AGENTS.md`, `docs/security.md`, `docs/CONSTRAINTS.md`, `verify.sh`, hooks, `.github/workflows/` CI, the preview contract (preview command or URL, CI preview job, `docs/evidence/<slug>/`, or `none` with the reason), `docs/feature-map.md`, `docs/mistakes.md`.
 5. Refactor in-place in small slices: one component per change, `main` stays green at every commit, old code deleted in the same change as its replacement. Freeze existing end-to-end and contract tests as the oracle; a test change is a spec decision with a cited clause. Preserve behavior until the old implementation and scaffolding are gone, then redesign.
 6. Confirm a fresh clone passes `doctor`, base checks and `verify.sh`, and `main` is green.
 
 ## Operate track (already high-trust)
 
 1. Confirm the evidence: fresh clone passes `doctor`, base checks and `verify.sh`; `main` is green.
-2. List only the remaining gaps against `docs/CONSTRAINTS.md` and the current `docs/feature-map.md`; propose additions only where a check is missing.
+2. List only the remaining gaps against `docs/CONSTRAINTS.md`, the preview contract and the current `docs/feature-map.md`; propose additions only where a check is missing.
 3. Keep the plan short: steps that verify and refresh state, not rebuilds.
 
 ## Start the loop

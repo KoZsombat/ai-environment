@@ -1,6 +1,6 @@
 ---
 name: create-verification-skill
-description: Generate a project-local verification skill and a feature map that drive the real app as a user. Use when a repo has no scripted way to prove behavior.
+description: Generate a project-local verification skill and feature map driving the app as a user. Use when a repo lacks scripted proof.
 ---
 
 # create-verification-skill

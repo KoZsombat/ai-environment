@@ -1,0 +1,23 @@
+$ sh tests/ponytail-test.sh
+ok    no runtime slash command
+ok    ponytail Related clauses carry fallbacks
+ok    loop Related points at ponytail with a fallback
+ok    tdd Related points at ponytail with a fallback
+ok    README index lists ponytail
+ok    router maps the least-code phrases to ponytail
+ok    router row names be lazy
+ok    router row names yagni
+ok    router row names over-engineering
+ok    install copies the license texts
+ok    skills-test checks the ponytail license
+ok    skills-test accepts the ponytail source
+ok    verify.sh runs the ponytail test
+ok    no extra suite skill: ponytail-review
+ok    no extra suite skill: ponytail-audit
+ok    no extra suite skill: ponytail-gain
+ok    no extra suite skill: ponytail-debt
+ok    no extra suite skill: ponytail-help
+
+74 passed, 0 failed
+exit 0
+full verify: sh verify.sh -> exit 0; output docs/evidence/program/verify.txt

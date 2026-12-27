@@ -19,13 +19,19 @@ if [ -f "$SKILL" ] && grep -q 'name: security-review' "$SKILL" && grep -q '^> Or
 else
   bad "security-review skill missing"
 fi
-for token in 'untrusted input' 'secrets' 'data exposure' 'authentication' 'authorization' 'checklist.md' 'security_scan.py'; do
+for token in 'untrusted input' 'secrets' 'data exposure' 'authentication' 'authorization' 'checklist.md' 'security_scan.py' 'failure path' 'severity' 'file:line' 'proving check'; do
   if grep -q "$token" "$SKILL"; then
     ok "security-review names: $token"
   else
     bad "security-review missing: $token"
   fi
 done
+
+if grep -q 'finding bar' "$SKILL" && grep -qiE 'downgraded|dropped' "$SKILL"; then
+  ok "security-review downgrades or drops findings without a failure path"
+else
+  bad "security-review does not downgrade or drop findings without a failure path"
+fi
 
 out=$("$PYTHON" "$SCAN" "$BAD" 2>&1)
 status=$?

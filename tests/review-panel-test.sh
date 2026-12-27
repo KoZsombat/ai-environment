@@ -9,6 +9,7 @@ MODELS="$ROOT/models.md"
 CASES="$ROOT/eval/cases.jsonl"
 VERIFY="$ROOT/verify.sh"
 CODE_REVIEW="$ROOT/skills/code-review/SKILL.md"
+QUALITY_BAR="$ROOT/skills/code-review/references/quality-bar.md"
 INTERROGATE="$ROOT/skills/interrogate/SKILL.md"
 LOOP="$ROOT/skills/loop/SKILL.md"
 SINGLE="$ROOT/eval/fixture/models-single-family.md"
@@ -145,6 +146,20 @@ else
   bad "loop does not name docs/specs/<slug>.log.md"
 fi
 
+# --- code-review carries the senior finding bar on both surfaces.
+for term in 'failure path' 'severity' 'file:line' 'proving check'; do
+  if grep -qiF "$term" "$CODE_REVIEW" 2>/dev/null && grep -qiF "$term" "$QUALITY_BAR" 2>/dev/null; then
+    ok "code-review finding bar names: $term"
+  else
+    bad "code-review finding bar missing: $term"
+  fi
+done
+if grep -qF 'without a failure path' "$CODE_REVIEW" 2>/dev/null && grep -qiE 'downgrad|dropped' "$CODE_REVIEW" 2>/dev/null; then
+  ok "code-review downgrades or drops findings without a failure path"
+else
+  bad "code-review does not downgrade or drop findings without a failure path"
+fi
+
 # --- code-review links the bounded review loop after fixes.
 REVIEW_LOOP="$ROOT/skills/code-review/references/review-loop.md"
 if [ -f "$REVIEW_LOOP" ] && grep -qF 'review-loop.md' "$CODE_REVIEW" 2>/dev/null; then
@@ -204,6 +219,17 @@ if [ "${REVIEW_PANEL_MUTATE:-1}" = 1 ]; then
     bad "check passes with both families set to one value"
   else
     ok "check fails with both families set to one value"
+  fi
+
+  copy
+  grep -vi 'Finding bar' "$tmp/skills/code-review/SKILL.md" >"$tmp/mutant" &&
+    mv "$tmp/mutant" "$tmp/skills/code-review/SKILL.md"
+  grep -vi 'proving check' "$tmp/skills/code-review/SKILL.md" >"$tmp/mutant" &&
+    mv "$tmp/mutant" "$tmp/skills/code-review/SKILL.md"
+  if run_mutant; then
+    bad "check passes with the finding bar removed"
+  else
+    ok "check fails with the finding bar removed"
   fi
 fi
 

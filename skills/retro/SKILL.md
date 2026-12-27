@@ -1,6 +1,6 @@
 ---
 name: retro
-description: Turn repeated agent mistakes into the strongest gate that prevents them: architecture, type, lint, test, then docs. Use after a session, a correction, or a long run.
+description: Turn repeated agent mistakes into the strongest gate: architecture, type, lint, test, then docs. Use after a session, correction or long run.
 ---
 
 # retro
@@ -24,7 +24,7 @@ Prefer a deterministic gate over another prose line every time. A checker the ag
 
 ## 3. Prove it
 
-Fix the most frequent classes now, one commit each. Prove each new check fails on a real past mistake, then passes on the fixed code: reverse-apply the bad diff in a scratch copy and require a non-zero exit, then require zero on the fixed tree. Run the same command locally and in CI. Record the class in `docs/mistakes.md` with its replay-proof command; a row without one is rejected.
+Fix the most frequent classes now, one commit each. Prove each new check fails on a real past mistake, then passes on the fixed code: reverse-apply the bad diff in a scratch copy and require a non-zero exit, then require zero on the fixed tree. Run the same command locally and in CI. Record the class in `docs/mistakes.md` with its replay-proof command and an `eval` value: every new active agent-behavior row adds a case to `eval/cases.jsonl` with its deterministic offline check, or records `no-eval: <reason>`; a row without one is rejected.
 
 Exceptions go on the offending line with a reason, an expiry date, and an owner.
 
@@ -53,7 +53,7 @@ Keep one table in `AGENTS.md` pairing each rule with what enforces it. Add a rul
 
 Classify the lesson before you edit, then follow its path:
 
-- **Agent behavior** (a rule an agent skipped, a doc it misread, a skill step it invented): fix the instruction where the agent reads it. Add or reword the step in the owning `SKILL.md`, or add or update a reference file it links. Then add or update the test that would catch the regression: a check in `tests/`, a line in the reference check, or a case in the skill test suite. A skill edit without a check is a proposal, not a gate.
+- **Agent behavior** (a rule an agent skipped, a doc it misread, a skill step it invented): fix the instruction where the agent reads it. Add or reword the step in the owning `SKILL.md`, or add or update a reference file it links. Then add or update the test that would catch the regression: a check in `tests/`, a line in the reference check, or a case in the skill test suite. Also add a case to `eval/cases.jsonl` with its deterministic offline check, or record `no-eval: <reason>` in `docs/mistakes.md` when no eval can run. A skill edit without a check is a proposal, not a gate.
 - **Code behavior** (a bug, a broken test, a wrong default): stay on the gate ladder in step 2. Architecture, then types or lint, then a test, then docs.
 
 Route to exactly one owner file. Do not restate the same rule in both a skill and `AGENTS.md`; the skill holds agent behavior, `AGENTS.md` holds the repo rule it points to. Name the file, the line and the check in the `## Route` output line so the next agent can verify the edit landed.
@@ -63,7 +63,7 @@ Route to exactly one owner file. Do not restate the same rule in both a skill an
 ```text
 ## Classes   each with evidence, the level chosen, why a higher level failed
 ## Gates     file, command, replay proof, baseline, fails-before / proves-after
-## Record    docs/mistakes.md rows added or dropped
+## Record    docs/mistakes.md rows added or dropped, active rows with their eval case id or no-eval reason
 ## Reflect   proposals, approved or waiting
 ## Prose     deleted, converted, kept
 ## Table     rules added or dropped

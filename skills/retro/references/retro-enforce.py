@@ -17,6 +17,7 @@ usage:
 from __future__ import annotations
 
 import argparse
+import json
 import os
 import pathlib
 import re
@@ -333,11 +334,53 @@ def cmd_prove(args: argparse.Namespace) -> int:
     return 0 if ok else 1
 
 
-HEADER = ("mistake", "enforcer", "level", "replay proof", "status")
+HEADER = ("mistake", "enforcer", "level", "replay proof", "status", "eval")
+CASE_ID = re.compile(r"^[a-z0-9][a-z0-9-]*$")
+NO_EVAL = re.compile(r"^no-eval:\s*(\S.*)$")
 
 
 def cells(line: str) -> list[str]:
     return [cell.strip() for cell in line.strip().strip("|").split("|")]
+
+
+def case_ids(path: pathlib.Path) -> set[str] | None:
+    """Load eval case ids from the nearest eval/cases.jsonl, if any."""
+    cases = None
+    for parent in (path.resolve().parent, *path.resolve().parent.parents):
+        candidate = parent / "eval" / "cases.jsonl"
+        if candidate.is_file():
+            cases = candidate
+            break
+    if cases is None:
+        return None
+    ids: set[str] = set()
+    for line in cases.read_text(encoding="utf-8").splitlines():
+        line = line.strip()
+        if not line:
+            continue
+        try:
+            case = json.loads(line)
+        except json.JSONDecodeError:
+            continue
+        case_id = case.get("id")
+        if isinstance(case_id, str):
+            ids.add(case_id)
+    return ids
+
+
+def check_eval(value: str, ids: set[str] | None) -> str | None:
+    """Return an error message when an active row's eval value is invalid."""
+    match = NO_EVAL.fullmatch(value)
+    if match:
+        reason = match.group(1).strip()
+        if len(reason.split()) < 2:
+            return f"no-eval reason must be specific: {value!r}"
+        return None
+    if CASE_ID.fullmatch(value):
+        if ids is not None and value not in ids:
+            return f"unknown eval case id {value!r}"
+        return None
+    return f"eval must be an eval/cases.jsonl id or 'no-eval: <reason>': {value!r}"
 
 
 def cmd_record(args: argparse.Namespace) -> int:
@@ -345,6 +388,7 @@ def cmd_record(args: argparse.Namespace) -> int:
     if not path.is_file():
         print(f"record: missing {path}", file=sys.stderr)
         return 1
+    ids = case_ids(path)
     lines = path.read_text(encoding="utf-8").splitlines()
     rows = 0
     header_at = -1
@@ -366,6 +410,11 @@ def cmd_record(args: argparse.Namespace) -> int:
         for name, cell in zip(HEADER, row):
             if not cell:
                 print(f"record: line {number}: empty {name} cell", file=sys.stderr)
+                return 1
+        if row[4].lower() == "active":
+            problem = check_eval(row[5], ids)
+            if problem:
+                print(f"record: line {number}: {problem}", file=sys.stderr)
                 return 1
     if header_at < 0:
         print(f"record: {path}: missing header: | {' | '.join(HEADER)} |", file=sys.stderr)

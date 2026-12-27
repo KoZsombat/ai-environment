@@ -1,0 +1,23 @@
+$ sh tests/council-test.sh
+ok    council refuses invented evidence and marks unchecked gaps
+ok    council output has every required section
+ok    council synthesis carries next steps
+ok    council invites the user to challenge and debates
+ok    council stays out of marketing copy review
+ok    council cannot bypass review, verification or one-way changes
+ok    council forbids network and fabricated endorsements
+ok    loop places council after verify
+ok    loop runs council after verify passes before the proof report
+ok    loop council keeps dissenter, challenge round and chair synthesis
+ok    loop council cannot override review or verification
+ok    loop keeps one explicit good gate
+ok    loop keeps the existing loop-trust assertions
+ok    README lists council in the skills index
+ok    README flow places council after verify before done
+ok    README names council in the review group
+ok    router maps a multi-persona critique artifact to council
+ok    verify.sh runs the council test
+
+39 passed, 0 failed
+exit 0
+full verify: sh verify.sh -> exit 0; output docs/evidence/program/verify.txt

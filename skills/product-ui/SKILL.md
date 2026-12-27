@@ -1,6 +1,6 @@
 ---
 name: product-ui
-description: Design and build product interfaces with a style gate, real content, derived tokens, 1440/390 rendered screenshot proof and accessibility/contrast checks. Use for web pages, app screens and design systems.
+description: Design and build product interfaces with a style gate, real content, derived tokens, 1440/390 proof and accessibility/contrast checks. Use for web pages, apps or design systems.
 ---
 
 # product-ui

@@ -1,6 +1,6 @@
 ---
 name: principles
-description: Apply pstack's engineering principles and Dex Horthy's anti-slop rules when designing, building, reviewing or writing. Use as a reference, not a session.
+description: Apply pstack's engineering principles and Dex Horthy's anti-slop rules while designing, building, reviewing or writing. Reference, not a session.
 ---
 
 # principles

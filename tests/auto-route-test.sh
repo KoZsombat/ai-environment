@@ -71,12 +71,12 @@ if [ -f "$SKILL" ]; then
 fi
 
 truth "README lists auto-route" grep -qF '`auto-route`' "$README"
-truth "README intro counts 33 SKILL.md skills" grep -qF '33 plain `SKILL.md` skills' "$README"
-truth "README counts 33 skills with 15 original" grep -qF '33 skills: 18 adapted from four MIT-licensed packs, 15 original' "$README"
+truth "README intro counts 41 SKILL.md skills" grep -qF '41 plain `SKILL.md` skills' "$README"
+truth "README counts 41 skills with 19 original" grep -qF '41 skills: 22 adapted from eight MIT-licensed packs, 19 original' "$README"
 truth "NOTICE lists auto-route as original" grep -q '^- `auto-route`' "$NOTICE"
-truth "AGENTS layout says 33 skills" grep -q '33 skills' "$AGENTS"
-truth "TODO says thirty-three skills" grep -qi 'thirty-three skills' "$FUTURE"
-truth "TODO says fifteen original" grep -qi 'fifteen original' "$FUTURE"
+truth "AGENTS layout says 41 skills" grep -q '41 skills' "$AGENTS"
+truth "TODO says forty-one skills" grep -qi 'forty-one skills' "$FUTURE"
+truth "TODO says nineteen original" grep -qi 'nineteen original' "$FUTURE"
 
 if [ -f "$RULES" ]; then
   rule_lines=$(wc -l < "$RULES" | tr -d ' ')

@@ -10,7 +10,7 @@ Feature addition from request to verified done in a high-trust workplace, with n
 
 ## Now
 
-Thirty-three skills: eighteen adapted from four MIT-licensed packs and fifteen original. The set has no skill count cap; each skill still needs one job and a test. `product-ui` now installs the incoming design skill with a style gate, token derivation, 1440/390 rendered screenshot proof and contrast/accessibility checks; `ship` and `handoff` now cover post-PR watching/merge-gate and old-work takeover/cleanup; the bounded review loop lives in `code-review` and PR filing/comment rules in `loop/references/pr.md` and `contribute`.
+Forty-one skills: twenty-two adapted from eight MIT-licensed packs and nineteen original. The set has no skill count cap; each skill still needs one job and a test. `product-ui` now installs the incoming design skill with a style gate, token derivation, 1440/390 rendered screenshot proof and contrast/accessibility checks; `ship` and `handoff` now cover post-PR watching/merge-gate and old-work takeover/cleanup; the bounded review loop lives in `code-review` and PR filing/comment rules in `loop/references/pr.md` and `contribute`.
 
 Shipped operating kit: the request-to-verified loop (`grill-me` → spec → `planning-and-task-breakdown` → `tdd`/`split-build`/`swarm` → `code-review` → `verify` → PR), `loop`, `auto-route`, notes-backed context, `workplace` plan-only generation, tracked specs, release automation, pre-commit + CI gate, eval harness, benchmark v2, guards and the starter.
 

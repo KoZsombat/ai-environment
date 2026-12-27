@@ -1,6 +1,6 @@
 ---
 name: planning-and-task-breakdown
-description: Turn a spec into small, ordered, verifiable tasks with acceptance criteria and dependencies. Use when a task feels too large or work can be parallelized.
+description: Turn a spec into small, ordered, verifiable tasks with acceptance criteria and dependencies. Use when a task is large or parallelizable.
 ---
 
 # planning-and-task-breakdown

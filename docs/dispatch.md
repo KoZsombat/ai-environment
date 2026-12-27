@@ -58,15 +58,7 @@ Roles with `diversity_required: false` are panels, not hard splits: run them, re
 
 ## Budget
 
-`loop` picks one budget per task from `models.md` and records it in the spec log. The work reads it before dispatch.
-
-| Budget | Panel size | Effort | Reviewers per axis |
-| --- | --- | --- | --- |
-| low | 1 | low | 1 |
-| standard | 2 | high | 1 |
-| high | 4 | high | 2 |
-
-Panel size is the reviewer count. Reviewers per axis is how many take each review brief. The default is standard. After each task, `loop` appends `budget`, `panel`, `tokens` and `wall` to `docs/specs/<slug>.log.md`; the reviewer count is the `panel` size and is recorded even when tokens are hidden; anything the host hides is written as `not measured`.
+`loop` picks one budget per task from `models.md`, which owns the budget table, panel sizes, effort and reviewers per axis; the work reads it before dispatch. After each task, `loop` appends `budget`, `panel`, `tokens` and `wall` to `docs/specs/<slug>.log.md`; the reviewer count is the `panel` size and is recorded even when tokens are hidden; anything the host hides is written as `not measured`.
 
 ## Host capability matrix
 

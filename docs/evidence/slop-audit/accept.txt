@@ -1,0 +1,23 @@
+$ sh tests/slop-audit-test.sh
+ok    skill labels estimates
+ok    skill forbids fabricated evidence
+ok    skill asks for the list before deleting
+ok    skill never deletes in the audit pass
+ok    skill keeps deletion as a separate confirmed step
+ok    skill requires confirmation before deletion
+ok    Related line names product-ui with a fallback
+ok    Related line names unslop with a fallback
+ok    skill does not name product-ui or unslop outside Related
+ok    skill has no runtime or stack token
+ok    criteria has no runtime or stack token
+ok    README index lists slop-audit
+ok    router maps a slop audit request to slop-audit
+ok    NOTICE credits the Instagram post idea
+ok    NOTICE names the post author
+ok    NOTICE lists slop-audit as original
+ok    verify.sh runs slop-audit-test.sh
+ok    slop-audit-test.sh is wired into verify.sh
+
+44 passed, 0 failed
+exit 0
+full verify: sh verify.sh -> exit 0; output docs/evidence/program/verify.txt
