@@ -70,19 +70,12 @@ The kit must work for any project (compiler, library, CLI/TUI, API, desktop, mob
 
 Goal: one brief + one stack declaration produces working UI in that stack with the same tokens, style gate, design floor and honest verification. Verified end to end in this repo: single-file HTML/CSS/JS, the Tailwind v4 plain multi-file fixture, and the design-board pipeline. Existing React/Next/Astro/Svelte/Vue projects get edit routing plus their own checks and `check.mjs --url`; Tailwind v3, Vue/Svelte runtimes, React Native, Jetpack Compose, SwiftUI and Flutter stay guidance-only until fixtures and evidence exist.
 
-Verdict: strong style/verification skill for static HTML and Tailwind v4, not yet a proven universal/comparative best. Revision 2 (2026-12-27) closed the obvious quality gaps found by the landing-page review: Figma handoff phase, motion/sticky-header rules, brand-mark checker, landing motion and sticky-header lint gates, and section rhythm guidance. Revisions 3-4 (2026-12-28) added explicit conversion-goal questioning/plan gate, dark-only mode fidelity, colour restraint, removal of accent stripes/decorative horizontal rules, and in-page data/markdown-download enforcement.
+Verdict: strong style/verification skill for static HTML and Tailwind v4, not yet a proven universal/comparative best. Recent revisions closed skill-level gaps: Figma handoff phase, motion/sticky-header rules, brand-mark checker, conversion-goal plan gate, mode fidelity, colour restraint, numbered-label and external-link gates, and matching tests/fixtures.
 
-### Now / done (2026-12-27)
+### Now / done (2026-12-28)
 
-- [x] Figma handoff phase: `references/figma.md`, `scripts/figma_handoff.py`, `fixtures/design/figma-handoff.json`, validator test and fallback rule when no Figma connection exists.
-- [x] Motion pass: `references/motion.md`, required motion signature for `body[data-surface="landing"]`, sticky header with scroll state, reduced-motion path and interactions proof.
-- [x] Brand mark standard: `references/brand-mark.md`, `scripts/brand_check.py` (background, 3+ foreground shapes, 2+ chromatic colours), negative fixture test.
-- [x] Landing gates in `design_lint.py`: sticky-header check when `<header>` exists; landing motion check; existing-site verdict treats bland/no-motion/generic-mark pages as rebuild candidates.
-- [x] Mode fidelity and colour restraint: dark-only briefs have no light CSS/toggle/`prefers-color-scheme` (`quality/unrequested-theme`); hero/one field carries colour, other sections reuse ground/neutral tone with accent on type/CTA/links/data only; no coloured stripes/pills (`quality/accent-stripe`); skip decorative horizontal rules and double dividers as default grouping.
-- [x] Conversion goal gate: the first-turn questions explicitly ask the site goal/primary action (e.g. star on GitHub); `STYLE.md` records `Conversion goal:`; `plan_check.py --new` requires it; hero has one primary CTA matching it; update/checklist/premium templates carry the rule.
-- [x] Unnumbered labels and spacious how-to: landing pages reject ordinal section/step labels (`01 / The loop`, step-number classes; `quality/numbered-section-label`), use plain names (`The loop`, `Proof`, `Quickstart`), and give quickstart/instruction sections spacious equal copy/artifact rows (consistent widths, 40px rows, 48px columns, 16-20px code padding, not a tall stack or 3 compressed columns); skill checklist/premium/build-guide and TODO updated.
-- [x] External links open in a new tab: every `http(s)` link uses `target="_blank"` + `rel="noopener noreferrer"` with an external cue; landing lint `quality/external-link-target` rejects a missing target; checklist/premium/build-guide updated.
-- [x] Product-ui tests cover the new phases and negative cases; landing review uses the updated gates (revision 2 and 3).
+- [x] Product-ui gates landed with tests and negative fixtures: Figma handoff (`references/figma.md`, `scripts/figma_handoff.py`), motion/sticky (`references/motion.md`), brand mark (`references/brand-mark.md`, `scripts/brand_check.py`), landing lint gates (`sticky-header`, `landing-motion`, `markdown-download`, `unrequested-theme`, `accent-stripe`, `numbered-section-label`, `external-link-target`), conversion-goal `plan_check.py --new` requirement, and updated checklist/template/premium/build-guide docs.
+- [x] Skill contract/docs/TODO/README/NOTICE updated; `tests/product-ui-test.sh` proves the new phases and negative cases.
 
 ### Stack contract and parity (P0)
 

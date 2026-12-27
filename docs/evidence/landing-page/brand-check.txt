@@ -1,3 +1,0 @@
-$ python3 skills/product-ui/scripts/brand_check.py website/logo.svg
-brand_check: OK (7 shapes, 3 chromatic colours, background present)
-exit=0

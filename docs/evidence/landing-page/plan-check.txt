@@ -1,3 +1,0 @@
-$ python3 skills/product-ui/scripts/plan_check.py website/STYLE.md --new
-plan_check: OK (new)
-exit=0

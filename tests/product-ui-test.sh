@@ -115,7 +115,56 @@ else
 fi
 
 # plan_check requires the explicit conversion goal on new profiles.
-grep -v 'Conversion goal' "$ROOT/website/STYLE.md" > "$tmp/no-goal.md"
+cat >"$tmp/valid-style.md" <<'EOF'
+# Style profile
+
+## Product
+- Primary job (verb + object), and the success signal: evaluate and adopt the kit
+- Conversion goal (primary conversion action asked in the gate): install the kit
+- Retention stance (from gate/brief): none
+
+## Stack
+- Framework / language: single-file HTML/CSS/JS
+- Figma source: unavailable — design board used
+
+## Style source
+- Visual direction: quiet compact data
+- Category trust conventions: real command and dated ledger
+
+## Composition plan
+- Hero family: centered launch
+- Argument order: promise, proof, install
+- Section rhythm: hero, ledger, install
+- Shell decisions: sticky header and compact footer
+- Signature move: live command artifact
+- Content object -> layout: ratio values in a ledger
+
+## Tokens
+- Colour mode: golden-angle
+- Secondary colour role: accent on CTA and data marks
+
+## Style lock
+| Scale | Values |
+| --- | --- |
+| Spacing | 0, 4, 8, 16 |
+
+## Decisions log
+| Decision | Options (recommended marked) | Tradeoffs | Stakes | Chosen | Why others lost |
+| --- | --- | --- | --- | --- | --- |
+| Ground | dark (recommended) / light | dark fits the tool | clear answer | dark | light adds unrequested surface |
+
+## Open decisions
+- none
+
+## Terms
+- kit — portable skill folder
+EOF
+if python3 "$SKILL/scripts/plan_check.py" "$tmp/valid-style.md" --new >"$tmp/goal-check.txt" 2>&1; then
+  ok "plan_check accepts a valid STYLE profile with Conversion goal"
+else
+  bad "plan_check rejected the valid STYLE fixture: $(tail -n 1 "$tmp/goal-check.txt")"
+fi
+grep -v 'Conversion goal' "$tmp/valid-style.md" > "$tmp/no-goal.md"
 if python3 "$SKILL/scripts/plan_check.py" "$tmp/no-goal.md" --new >"$tmp/no-goal-check.txt" 2>&1; then
   bad "plan_check accepts a STYLE profile without a Conversion goal"
 else
