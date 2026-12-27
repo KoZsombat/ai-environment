@@ -11,7 +11,7 @@ One agent writes the code. A different agent writes every test, lint rule and st
 
 Roles: `test-author`, `implementer`.
 
-The roles run on **different model families** (`models.md` Build panel): the test author on the review family (Claude/Anthropic), the implementer on the code family (DeepSeek). One family for both roles shares the blind spot the split exists to remove. Both roles are `diversity_required: true`; resolution follows `docs/dispatch.md`, and each role's model and family prints before spawning. If fewer than two families resolve, refuse before spawning: print `refused: diversity_required, <n> family/families`, do not run a same-family split, and build test-first instead.
+The roles run on **different model families** (`models.md` Build panel): the test author on the review family (Claude/Anthropic), the implementer on the code family (DeepSeek). One family for both roles shares the blind spot the split exists to remove. Both roles are `diversity_required: true`; resolution follows `docs/dispatch.md` (beside the installed loop skill in a target repo; at the root here), and each role's model and family prints before spawning. If fewer than two families resolve, refuse before spawning: print `refused: diversity_required, <n> family/families`, do not run a same-family split, and build test-first instead.
 
 > Original to this repo. The split follows separation-of-duties practice: the party that produces work does not decide whether it is correct.
 

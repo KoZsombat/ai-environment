@@ -96,7 +96,7 @@ truth "loop sends every ready wave task to a worker" has_all skills/loop/SKILL.m
 truth "loop batches review fixes with one ACCEPT" has_all skills/loop/SKILL.md 'one batch' 'one `ACCEPT:`'
 truth "loop refreshes the context note at task boundaries" has_all skills/loop/SKILL.md 'task boundary' 'context note'
 truth "loop records the reviewer count from the panel" has_all skills/loop/SKILL.md 'reviewer count is the `panel` size'
-truth "dispatch documents interactive transcripts and the refresh rule" has_all docs/dispatch.md 'interactive sessions write `message`' 'stale installed copy is not authority' 'Split-build collapsing to one family'
+truth "dispatch documents interactive transcripts and the refresh rule" has_all docs/dispatch.md 'interactive sessions write `message`' 'stale copy is not authority' 'One-family split-build cause'
 
 # pr.md: cleanup consent persisted in the PR body and evidence exception rule.
 truth "pr.md records cleanup consent" has_all skills/loop/references/pr.md 'Cleanup: preauthorized'
