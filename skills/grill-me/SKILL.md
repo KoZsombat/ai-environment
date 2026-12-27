@@ -21,7 +21,7 @@ Map the work as a design tree: every decision branches into the decisions that d
 - Number every question.
 - Give every question a recommended answer, worded so "yes" accepts it.
 - When the host exposes a structured question form, call it in every round: one form per round, one field per question, recommended option preselected. Never print the numbered block alongside it. Only a host with no form uses the numbered block.
-- The first round of a feature's first grill (not a task re-grill) includes Q1 for models: which models fill `implementer`, `test-author`, `reviewer-a` and `reviewer-b`, with resolved defaults from `models.md` and an override option. Record the answer in `## Decided` as `Models: implementer -> <model> (<family>); test-author -> ...; reviewer-a -> ...; reviewer-b -> ...`; task re-grills reuse it unless scope changes the roles.
+- The first round of a feature's first grill (not a task re-grill) includes Q1 for models: which models fill `implementer`, `test-author`, `reviewer-a` and `reviewer-b`, with resolved defaults from `models.md` (the root copy in this repo or beside the installed loop skill in a target repo) and an override option. Record the answer in `## Decided` as `Models: implementer -> <model> (<family>); test-author -> ...; reviewer-a -> ...; reviewer-b -> ...`; task re-grills reuse it unless scope changes the roles.
 - A question whose answer depends on another open question belongs to a later round.
 
 ```text
