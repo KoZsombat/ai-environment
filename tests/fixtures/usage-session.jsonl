@@ -1,0 +1,2 @@
+{"type":"message","timestamp":"2026-01-01T00:00:00.000Z","message":{"role":"assistant","content":[{"type":"text","text":"done"}],"usage":{"input":20,"output":15,"cacheRead":0,"cacheWrite":0,"totalTokens":35,"cost":{"total":0.001}},"timestamp":1767225600000}}
+{"type":"message","timestamp":"2026-01-01T00:10:00.000Z","message":{"role":"assistant","content":[{"type":"text","text":"done"}],"usage":{"input":10,"output":20,"cacheRead":0,"cacheWrite":0,"totalTokens":30,"cost":{"total":0.003}},"timestamp":1767226200000}}
