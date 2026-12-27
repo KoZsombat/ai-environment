@@ -11,6 +11,8 @@ START=$(date +%s)
 
 HOME="$TMP" OMP_HOME="" OMP_BIN="" sh "$ROOT/install.sh" "$TMP/skills" >/dev/null
 [ -f "$TMP/skills/split-build/SKILL.md" ]
+[ -f "$TMP/skills/loop/models.md" ]
+[ -f "$TMP/skills/loop/references/dispatch.md" ]
 [ -f "$TMP/skills/_attribution/NOTICE.md" ]
 [ -f "$TMP/.omp/profiles/auto.yml" ]
 [ -f "$TMP/.omp/profiles/context.yml" ]
@@ -69,11 +71,15 @@ HOME="$TMP" OMP_HOME="" OMP_BIN="" sh "$ROOT/install.sh" --uninstall "$TMP/skill
 [ ! -e "$TMP/.claude/guard/policy.js" ]
 [ ! -e "$TMP/.local/bin/omp-auto" ]
 [ ! -e "$TMP/skills/split-build" ]
+[ ! -e "$TMP/skills/loop/models.md" ]
+[ ! -e "$TMP/skills/loop/references/dispatch.md" ]
 
 # A fresh HOME ends empty after install --uninstall: nothing left behind.
 CLEAN="$TMP/clean"
 HOME="$CLEAN" OMP_HOME="" OMP_BIN="" sh "$ROOT/install.sh" "$CLEAN/.omp/agent/skills" --rules "$CLEAN/.omp/agent/RULES.md" >/dev/null
 [ -f "$CLEAN/.omp/agent/skills/tdd/SKILL.md" ]
+[ -f "$CLEAN/.omp/agent/skills/loop/models.md" ]
+[ -f "$CLEAN/.omp/agent/skills/loop/references/dispatch.md" ]
 [ -f "$CLEAN/.omp/agent/hooks/pre/guard.js" ]
 [ -f "$CLEAN/.omp/agent/RULES.md" ]
 HOME="$CLEAN" OMP_HOME="" OMP_BIN="" sh "$ROOT/install.sh" --uninstall "$CLEAN/.omp/agent/skills" --rules "$CLEAN/.omp/agent/RULES.md" >/dev/null

@@ -281,6 +281,8 @@ if [ "$SKILLS_INSTALL" -eq 1 ]; then
     installed=$((installed + 1))
   done
 
+  put "$ROOT/models.md" "$TARGET/loop/models.md"
+  put "$ROOT/docs/dispatch.md" "$TARGET/loop/references/dispatch.md"
   attribution
   echo "installed _attribution/NOTICE.md and licenses"
 else
