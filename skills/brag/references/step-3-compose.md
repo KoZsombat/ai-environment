@@ -59,7 +59,7 @@ Scene summary:
 - Audio arc: [how sound changes across the video]
 - Music: [filename, or none only if disabled, missing, or intentionally silent]
 - Music treatment: [volume posture, fade-in/out intent, beat/swell notes; e.g. fade under final logo]
-- Music cue guidance: [cue source — bundled preset path, or "detect at composition via analyze_music_cues.py / hyperframes beats" — plus concise optional timing hints; or unavailable]
+- Music cue guidance: [cue source — bundled preset path, or "detect at composition via hyperframes beats" — plus concise optional timing hints; or unavailable]
 - Audio-reactive treatment: [none / subtle / expressive; what visual qualities may respond to RMS/frequency energy]
 - Audio-coupled moments:
   - [scene/moment] — [typing / beat reveal / counter / card sequence / simulated interaction / final logo]
@@ -152,7 +152,7 @@ If extraction is unavailable (no helper, or ffmpeg missing), note it in the brie
 
 ## Beat sync (when a cue source is available)
 
-Get a cue source first (see `audio.md` → "Beat and cue sources"): a bundled preset, `analyze_music_cues.py` on any track (needs Python; run via `uv`), or `npx hyperframes beats` (no Python; needs Hyperframes ≥ 0.6.99). The rich sources provide a beat grid and strong cues; new analyses also include `windowStrongCues` for the requested planning window. `hyperframes beats` gives one beat array.
+Get a cue source first (see `audio.md` → "Beat and cue sources"): a bundled preset or `npx hyperframes beats` (no Python; needs Hyperframes ≥ 0.6.99). Bundled presets provide a beat grid and strong cues; `hyperframes beats` gives one beat array.
 
 - **`strongCues`** — high-intensity beats (drops, swells, accents). Use for **major moments**: scene transitions, hero reveals, match payoff, logo landing. Lock 1–3 per video. With `hyperframes beats` (no `strongCues`), take the highest-`strength` beats instead.
 - **`beats`** — the full beat grid. Use to **snap small sequential events** into the music's pulse: cards arriving one by one, stats popping in, sequenced SFX hits.

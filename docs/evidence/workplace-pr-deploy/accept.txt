@@ -3,7 +3,7 @@ ok    verify captures preview screenshots and logs
 ok    verify routes preview proof through the surface contract
 ok    verify mentions the preview evidence row
 ok    verify uses docs/evidence/<slug>/ for preview evidence
-ok    verify reports none preview as skipped
+ok    verify reports none preview as no preview configured
 ok    surface driver has a configured PR preview section
 ok    surface driver names the preview URL
 ok    surface driver names the CI preview job

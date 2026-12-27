@@ -247,7 +247,7 @@ If the music file doesn't exist, skip it and notify the user after rendering.
 
 ### Beat and cue sources
 
-Beat sync needs a cue source. Three are available — use the richest one the environment supports. Beat sync now works on **any** track, not just bundled ones. The two any-track methods (2 and 3) have orthogonal requirements — option 2 needs Python, option 3 needs a recent Hyperframes — so when one is unavailable the other usually covers it.
+Beat sync needs a cue source. Two are available — use the richest one the environment supports. Bundled tracks ship with precomputed presets; custom tracks use `npx hyperframes beats`.
 
 1. **Bundled track → precomputed preset (richest, instant, no deps).** The bundled tracks ship with cue metadata. Read the matching markdown summary, and pass the JSON path in `composition-brief.md`:
 
@@ -256,26 +256,15 @@ Beat sync needs a cue source. Three are available — use the richest one the en
 <skill-dir>/assets/music/cues/<track-stem>.music-cues.json
 ```
 
-2. **Any track → extended analysis (richest for custom tracks; needs Python, any Hyperframes version).** For a custom track — or to refresh a bundled one — run `analyze_music_cues.py` on the audio file. It produces the same rich cue JSON/Markdown for any track. Run it via `uv`, which auto-provisions the deps (`librosa`, `numpy`, `scipy`, `soundfile`) from `<skill-dir>/scripts/pyproject.toml` — no manual `pip install` needed:
-
-```bash
-uv run --project <skill-dir>/scripts \
-  python <skill-dir>/scripts/analyze_music_cues.py <track>.mp3 \
-  --output-json <output-dir>/composition/assets/music/cues/<stem>.music-cues.json \
-  --output-md  <output-dir>/composition/assets/music/cues/<stem>.music-cues.md
-```
-
-This is the fallback when `hyperframes beats` (option 3) is unavailable — e.g. an older pinned Hyperframes. If neither `uv` nor the Python deps are available, use option 3 instead.
-
-3. **Any track → `hyperframes beats` (simple, no Python; needs Hyperframes ≥ 0.6.99).** After the music is wired into the composition, run:
+2. **Any track → `hyperframes beats` (simple, no Python; needs Hyperframes ≥ 0.6.99).** After the music is wired into the composition, run:
 
 ```bash
 npx hyperframes beats <output-dir>/composition
 ```
 
-It writes a per-track beat file: a beat grid with per-beat timing and a normalized `strength` (0-1), but no separate `strongCues` array — so derive "strong" beats by taking the highest-`strength` ones. (See the current hyperframes-cli `beats` guidance for the exact output path.) `beats` was added in Hyperframes 0.6.99; on an older pinned install it won't exist — fall back to option 2 (the script), or to the `unavailable` note below.
+It writes a per-track beat file: a beat grid with per-beat timing and a normalized `strength` (0-1), but no separate `strongCues` array — so derive "strong" beats by taking the highest-`strength` ones. (See the current hyperframes-cli `beats` guidance for the exact output path.) `beats` was added in Hyperframes 0.6.99; on an older pinned install it won't exist — use the `unavailable` note below.
 
-The preset and `analyze_music_cues.py` share the rich schema:
+The preset schema is:
 
 - `duration`, `tempo`
 - `beats`: beat-grid points with `time` and normalized `intensity`
@@ -283,7 +272,7 @@ The preset and `analyze_music_cues.py` share the rich schema:
 - `windowStrongCues` (newer analyses only): the strongest cues inside the requested window, strongest first, up to `--top-cues` (default 10). The Markdown's "Strong Cues In Window" shows the same list.
 - `scoring`: feature and normalization metadata
 
-For a section of the track, pass `--window-start` and `--window-duration` (defaults 0 and 25). `windowStrongCues` then lists that section's strongest cues, picked before the 64-cue cap. Older presets don't have it: filter `strongCues` to the window, and rerun the analyzer if that leaves nothing useful.
+For a section of the track, window the `strongCues` / `beats` yourself; presets ship precomputed cues.
 
 `hyperframes beats` is the simpler floor: a plain beat grid with a per-beat strength, no strong-cue array.
 

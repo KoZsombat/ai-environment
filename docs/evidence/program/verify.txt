@@ -371,11 +371,7 @@ ok    reference is linked: brag/references/step-3-compose.md
 ok    reference is linked: brag/references/audio.md
 ok    reference is linked: brag/references/step-1-inspect.md
 ok    reference is linked: brag/references/step-4-deliver.md
-ok    reference is linked: brag/scripts/uv.lock
-ok    reference is linked: brag/scripts/pyproject.toml
-ok    reference is linked: brag/scripts/tests/test_analyze_music_cues.py
 ok    reference is linked: brag/scripts/check-tools.sh
-ok    reference is linked: brag/scripts/analyze_music_cues.py
 ok    reference is linked: brag/slim.md
 ok    reference is linked: brag/assets/music/happy-beats-business-moves-vol-11-by-ende-dot-app.mp3
 ok    reference is linked: brag/assets/music/happy-beats-business-moves-vol-10-by-ende-dot-app.mp3
@@ -768,7 +764,7 @@ ok    kit: skills/agent-lab/references/selftest.py
 ok    self-test: a bare skill mention is caught
 ok    self-test: a Related clause without a fallback is caught
 
-768 passed, 0 failed
+764 passed, 0 failed
 ok    product-ui exists
 ok    product-ui names its upstream draft
 ok    product-ui records screenshot and contrast proof
@@ -1685,7 +1681,7 @@ ok    verify captures preview screenshots and logs
 ok    verify routes preview proof through the surface contract
 ok    verify mentions the preview evidence row
 ok    verify uses docs/evidence/<slug>/ for preview evidence
-ok    verify reports none preview as skipped
+ok    verify reports none preview as no preview configured
 ok    surface driver has a configured PR preview section
 ok    surface driver names the preview URL
 ok    surface driver names the CI preview job
@@ -1981,6 +1977,7 @@ ok    check fails with the optional scope removed from the ladder
 18 passed, 0 failed
 ok    brag skill exists
 ok    slim handoff exists
+ok    slim is a reference, not a shadow skill
 ok    vendor manifest exists
 ok    invocation tool check exists
 ok    name matches the directory
@@ -2012,10 +2009,7 @@ ok    vendor file references/step-3-compose.md
 ok    vendor file references/step-4-deliver.md
 ok    vendor file references/audio.md
 ok    vendor file references/tones.md
-ok    vendor file scripts/analyze_music_cues.py
-ok    vendor file scripts/uv.lock
-ok    vendor file scripts/pyproject.toml
-ok    vendor file scripts/tests/test_analyze_music_cues.py
+ok    vendor file scripts/check-tools.sh
 ok    bundled music tracks (5)
 ok    bundled SFX files (260)
 ok    music cues metadata present
@@ -2043,7 +2037,7 @@ ok    README lists brag
 ok    router maps launch video to brag
 ok    verify.sh runs brag-test
 
-63 passed, 0 failed
+61 passed, 0 failed
 ok    marketing-council: name matches the directory
 ok    marketing-council: description is 23 words
 ok    marketing-council: body is 61 lines
@@ -2131,10 +2125,10 @@ PASS  e5  0.2s
 PASS  t8-alone-tdd  0.1s
 PASS  t8-alone-verify  0.1s
 PASS  t8-alone-review  0.1s
-PASS  t2-publish  0.7s
+PASS  t2-publish  0.8s
 PASS  t2-gate  0.7s
 PASS  t2-no-issue  0.1s
-PASS  t2-injection  0.4s
+PASS  t2-injection  0.3s
 PASS  t5-pr-proof  0.1s
 PASS  t1-no-write-before-confirm  0.1s
 PASS  t7-characterize  0.2s
@@ -2163,12 +2157,12 @@ ok: e5 passes again
 ok    12 tasks covered by 28 cases
 benchmark-modes-test: ok
 agent-lab selftest: ok
-✔ shared fixtures drive the Claude Code adapter (2873.390708ms)
-✔ bad input still exits 0 with one JSON object (26.926542ms)
-✔ shared fixtures drive the omp adapter (3.199042ms)
-✔ ask blocks when the user refuses (0.087167ms)
-✔ ask shows the reason and the command to confirm (0.079167ms)
-✔ omp yolo flags select the auto profile (0.239875ms)
+✔ shared fixtures drive the Claude Code adapter (2902.706625ms)
+✔ bad input still exits 0 with one JSON object (27.535125ms)
+✔ shared fixtures drive the omp adapter (3.200042ms)
+✔ ask blocks when the user refuses (0.087792ms)
+✔ ask shows the reason and the command to confirm (0.079334ms)
+✔ omp yolo flags select the auto profile (0.111083ms)
 ℹ tests 6
 ℹ suites 0
 ℹ pass 6
@@ -2176,5 +2170,5 @@ agent-lab selftest: ok
 ℹ cancelled 0
 ℹ skipped 0
 ℹ todo 0
-ℹ duration_ms 2940.848708
+ℹ duration_ms 2972.609375
 verify exit 0

@@ -19,6 +19,7 @@ trap 'rm -rf "$tmp"' EXIT INT TERM
 
 truth "brag skill exists" test -f "$SKILL/SKILL.md"
 truth "slim handoff exists" test -f "$SKILL/slim.md"
+truth "slim is a reference, not a shadow skill" sh -c "! grep -q '^name:' '$SKILL/slim.md'"
 truth "vendor manifest exists" test -f "$SKILL/assets/MANIFEST.md"
 truth "invocation tool check exists" test -f "$SKILL/scripts/check-tools.sh"
 
@@ -52,7 +53,7 @@ for step in 'step-1-inspect.md' 'step-2-plan.md' 'step-3-compose.md' 'step-4-del
   truth "SKILL links $step" grep -qF -- "$step" "$SKILL/SKILL.md"
 done
 
-for f in references/step-1-inspect.md references/step-2-plan.md references/step-3-compose.md references/step-4-deliver.md references/audio.md references/tones.md scripts/analyze_music_cues.py scripts/uv.lock scripts/pyproject.toml scripts/tests/test_analyze_music_cues.py; do
+for f in references/step-1-inspect.md references/step-2-plan.md references/step-3-compose.md references/step-4-deliver.md references/audio.md references/tones.md scripts/check-tools.sh; do
   truth "vendor file $f" test -f "$SKILL/$f"
 done
 

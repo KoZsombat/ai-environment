@@ -82,7 +82,7 @@ if [ -f "$VERIFY" ]; then
   truth "verify routes preview proof through the surface contract" grep -qF 'surface contract' "$VERIFY"
   truth "verify mentions the preview evidence row" grep -qF 'preview evidence row' "$VERIFY"
   truth "verify uses docs/evidence/<slug>/ for preview evidence" grep -qF 'docs/evidence/<slug>/' "$VERIFY"
-  truth "verify reports none preview as skipped" grep -qF 'none' "$VERIFY"
+  truth "verify reports none preview as no preview configured" grep -qF 'no preview configured' "$VERIFY"
 fi
 
 if [ -f "$DRIVER" ]; then

@@ -18,6 +18,6 @@ ok    README lists brag
 ok    router maps launch video to brag
 ok    verify.sh runs brag-test
 
-63 passed, 0 failed
+61 passed, 0 failed
 exit 0
 full verify: sh verify.sh -> exit 0; output docs/evidence/program/verify.txt
