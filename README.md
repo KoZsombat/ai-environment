@@ -8,7 +8,7 @@
 
 A portable operating kit for AI coding agents: 41 plain `SKILL.md` skills, a spec-first loop, `docs/` memory, a deterministic gate and a real benchmark. It works with omp, Claude Code or a plain Markdown skills directory. No network install, no runtime lock-in.
 
-**[Quickstart](docs/QUICKSTART.md) · [GitHub](https://github.com/KoZsombat/ai-environment) · [Exemplars](docs/EXEMPLARS.md) · [Roadmap](TODO.md)**
+**[Landing page](https://kozsombat.github.io/ai-environment/) · [Quickstart](docs/QUICKSTART.md) · [GitHub](https://github.com/KoZsombat/ai-environment) · [Exemplars](docs/EXEMPLARS.md) · [Roadmap](TODO.md)**
 
 ![skills](https://img.shields.io/badge/skills-41-3fb950?style=flat-square)
 ![reference files](https://img.shields.io/badge/reference%20files-398-3fb950?style=flat-square)

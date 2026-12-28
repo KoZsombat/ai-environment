@@ -875,36 +875,81 @@ ok    mobile 390x844 PNG exists
 
 85 passed, 0 failed
 ok    landing page exists
-ok    landing page style brief exists
-ok    landing logo exists
-ok    landing split-kite mark exists
-ok    perspective park path scene exists
-ok    brand horizon scene exists
-ok    runner frame 0 exists
-ok    runner frame 1 exists
-ok    runner frame 2 exists
-ok    runner frame 3 exists
-ok    runner kite exists
-ok    star overlay exists
-ok    self-hosted Archivo font exists
-ok    Archivo OFL licence exists
+ok    landing page declares lang
+ok    landing style brief exists
 ok    landing style brief passes plan_check
 ok    landing page passes design_lint
-ok    landing logo passes brand_check
-ok    landing records the GitHub-star conversion goal
-ok    landing records the neon-lime accent
-ok    landing cites the real skill count
-ok    landing cites the recorded adherence result
-ok    landing cites both recorded token ratios
-ok    landing cites its sources
-ok    landing keeps install facts in the page
-ok    landing states dark-only brief
-ok    landing has no theme toggle or light CSS
-ok    landing uses one background with no grass or bench overlay layers
-ok    landing star lives as an overlay in the story
-ok    landing links the real repo externally
-ok    landing loads no remote font or image
-30 passed, 0 failed
+ok    landing brand badge passes brand_check
+ok    landing logo exists
+ok    landing favicon exists
+ok    landing split-kite mark exists
+ok    self-hosted Archivo font exists
+ok    Archivo OFL licence exists
+ok    cinematic hero art exists
+ok    cinematic mobile hero art exists
+ok    cinematic story plates exist
+ok    old park page assets removed
+ok    duplicate website-cinematic directory removed
+ok    README states 41 plain skills
+ok    README states 22 adapted from eight MIT packs and 19 original
+ok    README records 11/11 adherence
+ok    README records the 0.80 and 0.65 token ratios
+ok    README links the sole landing page
+ok    QUICKSTART names the three task skills
+ok    repo has 41 skill folders with SKILL.md
+ok    page cites the repo skill count (41)
+ok    page states 22 adapted from eight MIT packs
+ok    page states 19 original skills
+ok    page states eight source packs
+ok    page names the MIT licence
+ok    page states 5 loop moves
+ok    page states 1 verify gate
+ok    page records 11/11 adherence
+ok    page records the 0.80 ratio
+ok    page records the 0.65 ratio
+ok    page names the three task skills tdd, code-review, loop
+ok    page carries the install command
+ok    install command matches QUICKSTART
+ok    page declares canonical landing URL
+ok    page declares og:type website
+ok    page declares og:title and og:description
+ok    page declares og:url landing URL
+ok    page declares absolute og:image
+ok    page declares og:image dimensions 1200x630
+ok    page declares Twitter summary_large_image card
+ok    page declares Twitter image and alt
+ok    page links the favicon
+ok    page preloads desktop hero
+ok    page preloads mobile hero
+ok    page marks hero image high priority
+ok    og social image exists
+ok    og social image is a 1200x630 PNG
+ok    404 page exists
+ok    404 page links back to the landing page
+ok    404 page links the GitHub repo
+ok    404 page loads no remote asset
+ok    page keeps reduced-motion composed static scenes
+ok    page reflows schematics at <=760px
+ok    page marks two mobile schematic containers (data-mobile-schematic)
+ok    page has a skip link
+ok    page has the copy-install control
+ok    41-name wall is collapsed (<=15 skill names on page, found 9)
+ok    page links all 41 skills on GitHub
+ok    page links the GitHub repo
+ok    external GitHub links open in a new tab
+ok    landing Pages workflow uploads website/
+ok    every referenced local asset exists (missing: 0)
+ok    page loads no remote script, style, font, image or CSS url
+ok    page has no WebGL
+ok    page has no duplicate website-cinematic or waterpaint references
+ok    static initial request bytes <= 2.5 MB (got 1371209)
+ok    check.mjs renders the page
+ok    render check passes 1440x900
+ok    render check passes 390x844
+ok    desktop 1440x900 PNG exists
+ok    mobile 390x844 PNG exists
+
+74 passed, 0 failed
 ok    planning names the design sketch
 ok    planning names the plan file
 ok    planning documents task dependency edges
@@ -2243,14 +2288,14 @@ PASS  e1  0.1s
 PASS  e2  0.1s
 PASS  e3  0.1s
 PASS  e4  0.1s
-PASS  e5  0.2s
+PASS  e5  0.1s
 PASS  t8-alone-tdd  0.1s
 PASS  t8-alone-verify  0.1s
 PASS  t8-alone-review  0.1s
-PASS  t2-publish  0.7s
+PASS  t2-publish  0.9s
 PASS  t2-gate  0.7s
 PASS  t2-no-issue  0.1s
-PASS  t2-injection  0.3s
+PASS  t2-injection  0.4s
 PASS  t5-pr-proof  0.1s
 PASS  t1-no-write-before-confirm  0.1s
 PASS  t7-characterize  0.2s
@@ -2279,12 +2324,12 @@ ok: e5 passes again
 ok    12 tasks covered by 28 cases
 benchmark-modes-test: ok
 agent-lab selftest: ok
-✔ shared fixtures drive the Claude Code adapter (2899.147667ms)
-✔ bad input still exits 0 with one JSON object (34.238042ms)
-✔ shared fixtures drive the omp adapter (3.369709ms)
-✔ ask blocks when the user refuses (0.095459ms)
-✔ ask shows the reason and the command to confirm (0.080834ms)
-✔ omp yolo flags select the auto profile (0.114041ms)
+✔ shared fixtures drive the Claude Code adapter (2773.361333ms)
+✔ bad input still exits 0 with one JSON object (26.269333ms)
+✔ shared fixtures drive the omp adapter (3.198166ms)
+✔ ask blocks when the user refuses (0.099208ms)
+✔ ask shows the reason and the command to confirm (0.086875ms)
+✔ omp yolo flags select the auto profile (0.151667ms)
 ℹ tests 6
 ℹ suites 0
 ℹ pass 6
@@ -2292,4 +2337,5 @@ agent-lab selftest: ok
 ℹ cancelled 0
 ℹ skipped 0
 ℹ todo 0
-ℹ duration_ms 2978.843375
+ℹ duration_ms 2840.676042
+verify_exit=0

@@ -27,7 +27,7 @@
 **Differentiation:** One small portable set covering the whole request-to-done loop with deterministic checks and recorded evidence.
 **Market context:** A portable operating layer for agent-driven software work, not a framework or hosted service. Evaluate against ecc.tools: the repo and site must feel more impressive, carry more explanation, real data and story, and make the star action obvious.
 **Why customers choose it:** It works with any Markdown skills host, installs offline, and gates claims with checks instead of prose.
-**Visual direction:** Dark-only, comfortable density, neon-lime accent `#D3F064` over a sepia painterly park; one continuous perspective path story (scroll pushes the camera down a receding park path, benches pass on both sides, the kid runs away down the path in perspective, the kite climbs and sways, the star grows in the same sky and the kid jumps to touch it); only the AI-ENVIRONMENT brand section crossfades to a plain horizon lockup with no benches or flowers; no cards, borders, numbered labels, dots or decorative lines. Display type is self-hosted expanded Archivo (SIL OFL). Full brief and tokens live in `website/STYLE.md`.
+**Visual direction:** Dark-only, comfortable density, neon-lime accent `#D3F064` over a sepia and deep-teal watercolor world; one continuous scroll-film chase (the kid runs with a red kite across a painted meadow, the wind and sky shift, and the story lands on a glowing star with the GitHub action and install command); transparent wordmark header, no cards, numbered steps, dots or decorative lines. Display type is self-hosted expanded Archivo (SIL OFL). Full brief and tokens live in `website/STYLE.md`.
 
 ## Customer Language
 **How they describe the problem:**
