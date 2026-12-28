@@ -1,6 +1,6 @@
 ---
 name: swarm
-description: Fan out parallel workers on independent slices or races, drain them, and return one report. Use for parallel coverage, exploration, or verifying many packages.
+description: Fan out parallel workers on independent slices or races, drain them, return one report. Use for parallel coverage, exploration or verifying many packages.
 ---
 
 # swarm

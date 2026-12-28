@@ -1,6 +1,6 @@
 ---
 name: tdd
-description: Build features or fix bugs test-first in vertical slices at pre-agreed seams. Use for red-green-refactor, integration tests, or locking down behavior.
+description: Build features or fix bugs test-first in vertical slices at agreed seams. Use for red-green-refactor, integration tests or locking behavior.
 ---
 
 # tdd
@@ -9,7 +9,7 @@ TDD is the red -> green loop. This skill makes that loop produce tests worth kee
 
 > Adapted from [mattpocock/skills](https://github.com/mattpocock/skills/blob/7dd7987c1ed67ba8703b93955830fc755546ec21/skills/engineering/tdd/SKILL.md), MIT. Changes: no `codebase-design` dependency, local `docs/CONTEXT.md`, language-neutral examples.
 
-Related: `principles` (fallback: reason in deep-module terms yourself), `code-review` (fallback: do the refactor in a separate review pass)
+Related: `principles` (fallback: reason in deep-module terms yourself), `code-review` (fallback: do the refactor in a separate review pass), `ponytail` (fallback: keep to the smallest complete change yourself)
 
 Read the context so test names match the project's domain language: the longest matching row in `docs/CONTEXT-MAP.md` when it exists, otherwise `docs/CONTEXT.md`.
 

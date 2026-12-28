@@ -1,0 +1,17 @@
+[
+  {
+    "name": "receipt row states",
+    "steps": [
+      {"action": "click", "selector": "[data-set-state='loading']"},
+      {"action": "expect", "selector": "[data-panel='loading']", "visible": true},
+      {"action": "expect", "selector": "[data-panel='default']", "hidden": true},
+      {"action": "click", "selector": "[data-set-state='empty']"},
+      {"action": "expect", "selector": "[data-panel='empty']", "visible": true},
+      {"action": "click", "selector": "[data-set-state='error']"},
+      {"action": "expect", "selector": "[data-panel='error']", "visible": true},
+      {"action": "click", "selector": "[data-set-state='default']"},
+      {"action": "expect", "selector": "[data-panel='default']", "visible": true},
+      {"action": "expectNoConsoleErrors"}
+    ]
+  }
+]

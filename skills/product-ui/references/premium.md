@@ -6,7 +6,7 @@ The benchmark showed what removing slop alone produces: clean, correct and gener
 
 From Sam Crawford, "The Psychology of Premium Websites" (15 Feb 2026, https://www.youtube.com/watch?v=f2mGqlLLqok; 50 ms claim traces to Lindgaard et al. 2006): perception is mostly set before the visitor reads, so build three gates rather than adding decoration.
 
-- **First 50 ms — one halo (hero effect):** one focal idea in the first viewport, one primary pill action plus at most one quiet action, real product/owned image/evidence, weight-500 display type, no competing badges, chips, carousel dots or a saturated second CTA above the fold. Near-monochrome committed grounds are valid when the owned render/material carries the single warm accent (Revolut Business).
+- **First 50 ms — one halo (hero effect):** one focal idea in the first viewport, one primary pill action matching the brief's recorded **Conversion goal** plus at most one quiet action, real product/owned image/evidence, weight-500 display type, no competing badges, chips, carousel dots or a saturated second CTA above the fold. A GitHub-star goal makes "Star on GitHub" (real repo link, no fake counts) the primary action; install/quickstart stays quiet. Near-monochrome committed grounds are valid when the owned render/material carries the single warm accent (Revolut Business).
 - **Cognitive fluency — reduce load:** one claim per section, one short paragraph, at most six short bullets, one CTA; repeated vertical rhythm, generous gutters, muted proof strip, plain labels; no nested cards or decoration competing with the task. Ease of parsing reads as quality.
 - **Peak-end — micro-feedback and a clear ending:** hover tone step (80-140 ms), press `scale(.98)`/translate, visible focus ring, one real product moment or state transition, and an immediate in-place confirmation at the end of every flow with the next action named. In product loops, the highest-value delivery (recap, report, receipt) is the peak-end surface: frame it as the real artifact, reveal real data, and place the next real ask at the peak. Reduced motion shows the end state instantly; no fake loops or dead play buttons.
 
@@ -52,6 +52,11 @@ Never border plus blurred shadow on the same edge.
 - Derive the set from the user's main colour with `scripts/palette.py --main "#HEX"` (golden-angle mode: accent = main hue - 137.5°, tone-light = saturation - 61.8 points at 81% L, tone-dark = lightness x 0.382) or, for an existing brand colour the client keeps, `scripts/palette.py --main "#HEX" --tonal` (tonal mode: same hue ±10°, no golden-angle rotation; tints/shades and desaturated same-hue values), then add one committed field colour from `--tone-dark` or `--tone-light` if the surface calls for it.
 - **Tonal mode (existing brand colour):** hero/atmosphere colour stays on the kept hue; soften only when the existing hue fights the category or mood, golden-angle otherwise. In tonal mode a committed `--tone-light`/`--tone-dark` field replaces the 15–35% accent-area rule. Record `Colour mode: golden-angle | tonal` in `STYLE.md`.
 - A page has: ground, panel, tone, ink (3 steps), one main colour, one derived accent used at most once as a named emphasis, soft status colours as chips (soft fill, strong text, never colour alone).
+- **Colour restraint on marketing sections:** the hero or one atmospheric field can carry the signature colour; every other section reuses the page ground or neutral tone with accent only on type, CTA, links and data marks. Do not give each section its own full-bleed hue, gradient band, coloured left/top stripe or pill label; that mixing reads childish and generic. Match the configured calibration exemplar's restraint.
+- **No numbered section labels or step badges:** `01 / The loop`, `05 / Quickstart`, "Step 01" and index pills read as template/AI scaffolding. Use plain short section names ("The loop", "Proof", "Quickstart") and let heading hierarchy carry order; reserve numbers for real data (`41 skills`, `0.80`). `quality/numbered-section-label` fails landing pages with these labels.
+- **External links leave the page:** every `http(s)` link (GitHub star, docs site, social) opens in a new tab with `target="_blank"` and `rel="noopener noreferrer"` plus a visible external cue/icon or label; in-page anchors and internal links stay in the tab. `quality/external-link-target` fails a missing target.
+- **How-to sections need room:** a quickstart or instruction block is not a 3-column compression exercise and not a 3-screen single-column scroll either. Use spacious equal copy + artifact rows on wide screens (or 1-2 columns), 72-120px section padding, 32-44px between rows, 16-20px in code/prompt blocks and 14-16px text; keep widths consistent inside a row — all shared columns or all full-width, never a mix; if a screenshot shows text or code boxes touching, add space before adding content; if the last section is disproportionately tall, switch to copy/artifact rows rather than shrinking every gap.
+- **Mode fidelity:** implement only the mode the brief asked for. A dark-only brief gets no light CSS block, no theme switch, no `prefers-color-scheme` auto-swap and no light screenshots; ask before building a second theme. Unrequested theme switching is slop, not extra craft.
 - Alternate two grounds down a long page; don't use pure white or pure black pages; tint neutrals toward the brand hue.
 - Data colours (charts, category bars) come from the main ramp plus neutrals, not a rainbow.
 
@@ -80,7 +85,7 @@ The subject decides what "real" means; never substitute decoration for either br
 - **Photo/visual sourcing:** prefer user-owned or commissioned assets; never stock-people illustrations, generic AI orbs or decorative 3D renders. If using generated assets, record prompts/seeds in the project so the set can be reproduced, and keep a B&W/colour mix as a deliberate rhythm.
 
 ## 7. Finish details that read expensive
-Consistent icon stroke (1.6px) and size; 8px grid with optical corrections; hairline structure instead of boxes; selected state with a soft accent fill; numbers formatted by locale and aligned; one focus ring style; matching control heights; `::selection` and caret tinted; transitions on the properties that change; skeletons shaped like content; empty states with one action; a favicon, title, meta description and theme-color; dark mode designed, not inverted. Hover is a quiet one-step tone change on interactive pills, rows, cards and copy boxes, never on static stills; no dead play buttons; proof carries dates, names/roles or sources. See `details.md` for the full list.
+Consistent icon stroke (1.6px) and size; 8px grid with optical corrections; spacing and tonal surfaces instead of boxes and decorative horizontal rules; selected state with a soft accent fill; numbers formatted by locale and aligned; one focus ring style; matching control heights; `::selection` and caret tinted; transitions on the properties that change; skeletons shaped like content; empty states with one action; a favicon, title, meta description and theme-color; dark mode designed, not inverted. Hover is a quiet one-step tone change on interactive pills, rows, cards and copy boxes, never on static stills; no dead play buttons; proof carries dates, names/roles or sources. See `details.md` for the full list.
 
 ## 8. Premium tests (run before delivering)
 1. **Squint:** one dominant shape or type mass, 2-3 tonal levels.
@@ -94,3 +99,28 @@ Consistent icon stroke (1.6px) and size; 8px grid with optical corrections; hair
 9. **Continuity:** compare screen 1 and screen 80; repeated states use one pattern with exact counts/dates.
 10. **Evidence:** every promise in the UI has visible proof; every action shows what happened, offers undo, and names the next step.
 11. **Subject fit:** product-UI subjects show the real product; non-product subjects carry typographic scale, an owned image or real evidence and contain no invented dashboard/console/artifact. At most one interactive artifact, no hover affordance on stills, no dead play buttons.
+12. **First-viewport halo:** `check.mjs` reports the visible primary/secondary actions, badge/chip groups, carousel dots and nav link count above the fold at 1440×900 and 390×844. More than one marketing primary action in the hero fails unless the brief carries a `data-hero-waiver` reason; app/demo shells and internal artifact controls (`[data-artifact]`) are not marketing CTAs. Keep focal-quality judgement manual.
+13. **Art backdrop:** generated/full-bleed art is optional, never default. It needs a local asset or deterministic SVG/CSS fallback, a focal crop, alt/role, a declared contrast treatment (`data-contrast="scrim|panel|contained"`) and no remote image URL; see `references/art-backdrops.md` and the `quality/art-remote`, `quality/art-missing` and `quality/art-contract` lint rules.
+
+## 9. De-slop audit (15-point manual checklist)
+
+Use when a page looks generically AI-made; deterministic rules catch the unambiguous lines, the rest stay manual:
+
+1. Delete the tiny label above the headline (manual; eyebrow warning is advisory).
+2. Lose the italic emphasis word (lint `slop/italic-headline`).
+3. Pick a font that fits the brand (gate + style translation, not the default Inter on white).
+4. Say what you actually do, with a concrete noun and verb (copy audit).
+5. Make the headline big enough to hold the viewport (manual, check against the exemplars).
+6. Swap beige/default paper for a real colour where the brief has one (palette + second-wave advisory).
+7. Add one big photo, owned image, generated art backdrop or real product artifact (manual; optional art path in `art-backdrops.md`).
+8. Have one primary button that says what happens when it is clicked (lint copy + `check.mjs` halo gate; documented `data-hero-waiver` only when the brief pins two).
+9. Keep three links in the menu (check.mjs halo report; trim to three unless the information architecture needs more).
+10. Put your name on it (real brand mark, title and footer).
+11. Delete any stats AI made up (lint unsourced proof; `data-source`/`data-pending` or remove).
+12. Break up matching cards (lint advisory card-grid; use ruled rows, bands or a split).
+13. Show your prices upfront when pricing exists (manual; no hidden pricing).
+14. Cut the text in half; lead with the claim (manual, read the rendered fold).
+15. Add real reviews only; delete invented testimonials (claims audit; never invent proof).
+16. Delete ordinal section labels and step badges ("01 / The loop", "05 / Quickstart") and compressed multi-column how-to blocks (manual + `quality/numbered-section-label`; plain section names and roomy single-column instructions).
+
+Non-deterministic items stay manual. Do not add a new automated gate per line unless the failure is unambiguous and a negative fixture proves it.

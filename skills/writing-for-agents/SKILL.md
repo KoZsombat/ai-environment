@@ -1,6 +1,6 @@
 ---
 name: writing-for-agents
-description: Write skill, AGENTS.md and pointer docs that agents follow predictably: context pointers, progressive disclosure, completion criteria and pruning. Use when editing agent docs.
+description: Write skill, AGENTS.md and pointer docs agents follow predictably: context pointers, progressive disclosure, completion criteria and pruning. Use for agent docs.
 ---
 
 # writing-for-agents

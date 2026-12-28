@@ -1,6 +1,6 @@
 ---
 name: ship
-description: Watch an open PR through CI and review, fix real findings, and stop ready, merging only when the user explicitly granted landing.
+description: Watch an open PR through CI and review, fix real findings, merge only when the user explicitly granted landing.
 ---
 
 # ship
@@ -18,7 +18,7 @@ Related: `loop` (fallback: follow the spec and log yourself), `verify` (fallback
 
 ## Procedure
 
-1. **Snapshot the PR.** Record number, URL, author, head SHA, base branch, title/body, checks, review decision, mergeability and the last pushed time. Put the PR link, head SHA and mode in the spec log's `## Resume` block when the spec exists.
+1. **Snapshot the PR.** Record number, URL, author, head SHA, base branch, title/body, checks, review decision, mergeability and the last pushed time. Record the plan's preview contract (preview command or URL, CI preview job, `docs/evidence/<slug>/`, or `none` with the reason). Put the PR link, head SHA and mode in the spec log's `## Resume` block when the spec exists.
 2. **Watch one state at a time.** Use the status helper from this skill's directory:
 
    ```sh
@@ -33,13 +33,15 @@ Related: `loop` (fallback: follow the spec and log yourself), `verify` (fallback
 5. **Push and re-check.** Commit the fix, verify, push the branch, then rerun the state helper. Use `--force-with-lease` against the recorded remote head only on this task's branch after a rebase; never force-push a shared or default branch. After a behavior-changing fix, rerun the review loop from the code-review review-loop reference before merging.
 6. **Handle base drift.** Run `git fetch` and compare the PR's base and merge-base. Rebase onto the fetched base when the state is `BEHIND`/`DIRTY` or when new base commits touch the same files; resolve only mechanical conflicts. If a conflict reveals a product or architecture disagreement, stop and ask. Re-verify and push with `--force-with-lease` tied to the pre-rebase head SHA.
 7. **Keep comments honest.** When replying on the PR, use the attribution and secret-preview rules from this repo's PR/contribution guidance. Lead with the conclusion, cite the commit SHA and the check result, and reply once per finding. Resolve a review thread only after the fix is pushed and green; never post a "fixed" comment before the commit exists.
-8. **Stop or merge.** In `ready` mode report the gate and stop; if the user pushes back or asks for changes, mark the PR draft with a `WIP:` title, confirm auto-merge is off, and keep it that way until resolved and green. In `merge` mode, merge only when every merge-gate item is true on the latest head; otherwise report the blocker.
+8. **Check the PR preview.** When the plan configures a preview, deploy or confirm the PR preview through its CI preview job on the latest head, then capture screenshots and logs against the preview URL and keep them under `docs/evidence/<slug>/`. Deploying is an externally visible action: ask first in the normal profile. When the plan records `none`, say no preview is configured and do not pretend it was checked. Ready mode still stops here; never merge.
+9. **Stop or merge.** In `ready` mode report the gate and stop; if the user pushes back or asks for changes, mark the PR draft with a `WIP:` title, confirm auto-merge is off, and keep it that way until resolved and green. In `merge` mode, merge only when every merge-gate item is true on the latest head; otherwise report the blocker.
 
 ## Merge gate
 
 All of these must be true on the latest commit:
 
 - Proof covers every change in the diff; the spec `ACCEPT` and project checks are green.
+- Preview: when the plan configures a preview, the PR preview is deployed or confirmed on the latest head, screenshots and logs were captured against the preview URL, and the evidence path under `docs/evidence/<slug>/` is attached; when the plan records `none`, state that no preview was checked and never claim it was.
 - Required checks pass; review bots finished and every real finding is fixed or dismissed with a reason; ignore bot "needs human review" stamps only when the proof is current.
 - No human review still requests changes; required human approvals are present.
 - The PR is open, not draft, not `WIP:`, mergeable, up to date with the base branch, and not waiting on a merge queue/hook you did not check.
@@ -57,6 +59,7 @@ Stop and ask the user when the goal is ambiguous, the change cannot be proved, a
 ## Checks    <state helper exit>, failing/pending/current findings
 ## Findings  fixed <n>, declined <n> (reasons), open <n>
 ## Gate      ready / pending / hold, blockers
+## Preview   <preview URL and evidence path> | none — not configured, not checked
 ## Facts     proof run or unverified items; checks not run
 ## Next      report ready, wait, or the one question blocking merge
 ```

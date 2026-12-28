@@ -1,6 +1,6 @@
 ---
 name: router
-description: Use only when I ask which skill applies. Maps the request to one skill in this set, or says none fits. It never governs a turn on its own.
+description: Use only when I ask which skill applies. Maps the request to one skill here or none fits. It never governs a turn on its own.
 ---
 
 # router
@@ -22,10 +22,15 @@ Name the user's goal, not the tool. Pick the one row whose trigger matches. If t
 | One agent writes code and a different agent writes the checks | `split-build` |
 | Independent slices need parallel workers | `swarm` |
 | A branch, PR or WIP needs review | `code-review` |
+| A repo or artifact needs an audit at its project scale, or a named security, performance, accessibility or data audit | `audit` |
+| A codebase needs a slop audit, locations and deletion estimates before any delete | `slop-audit` |
 | An open PR needs watching, fixes, base-drift handling or an explicitly granted merge | `ship` |
 | Someone else's PR or branch, or an old thread, needs takeover, modernization or cleanup | `handoff` |
 | A finished diff needs fresh adversaries | `interrogate` |
 | A decision is expensive to reverse | `debate` |
+| A recurring maintenance chore: dead code, fuzzing, shipped experiments, flaky tests, CI speed, bundle size or docs freshness | `routines` |
+| A draft spec or finished artifact needs a multi-persona critique and debate with the user | `council` |
+| Smallest complete change, or "be lazy", "yagni" or an over-engineering complaint | `ponytail` |
 | A failure, flake or surprise | `diagnosing-bugs` |
 | Prove a change works before saying done | `verify` |
 | A repo has no scripted way to drive the real app | `create-verification-skill` |
@@ -35,10 +40,13 @@ Name the user's goal, not the tool. Pick the one row whose trigger matches. If t
 | Learn a topic over sessions | `teach` |
 | Be quizzed or drilled to mastery | `socratic-tutor` |
 | Prose has AI tells or filler | `unslop` |
+| Customer-facing or marketing copy needs a human voice | `humanizer` |
+| Marketing plan, positioning, launch or copy needs playbooks or a council critique | `marketing-council` |
 | A design or diff decision needs a rule | `principles` |
 | A mistake repeats | `retro` |
 | Editing a skill, `AGENTS.md` or a pointer doc | `writing-for-agents` |
 | A repo needs a hand-built agent loop | `agent-lab` |
+| A short shareable launch video with music, motion and copy | `brag` |
 | A repo needs a trusted workplace, create or refactor, with owned-path issues | `workplace` |
 | A feature needs the full path from request to done | `loop` |
 | Anything else | no skill fits; say so and stop |

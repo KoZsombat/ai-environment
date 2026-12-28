@@ -1,6 +1,6 @@
 ---
 name: handoff
-description: Resume or clear someone else's PR, branch, or old thread: preserve credit, check intent, and continue, rework, or close it cleanly.
+description: Resume or clear someone else's PR, branch or thread: preserve credit, check intent, continue, rework or close it cleanly.
 ---
 
 # handoff

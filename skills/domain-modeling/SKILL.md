@@ -1,6 +1,6 @@
 ---
 name: domain-modeling
-description: Sharpen a project's language in docs/CONTEXT.md and record hard-to-reverse decisions in docs/decisions.md. Use when naming, discussing architecture, or recording a decision.
+description: Sharpen a project's language in docs/CONTEXT.md and record hard-to-reverse decisions in docs/decisions.md. Use for naming, architecture or decisions.
 ---
 
 # domain-modeling

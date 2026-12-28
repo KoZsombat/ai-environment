@@ -1,6 +1,6 @@
 ---
 name: in-your-own-words
-description: Restate the user's goal and problem in plain language before a spec or code. Use at the start of a non-trivial change.
+description: Restate the user's goal and problem in plain language before a spec or code. Use for non-trivial changes.
 ---
 
 # in-your-own-words

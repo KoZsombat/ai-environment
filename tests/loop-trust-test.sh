@@ -91,6 +91,12 @@ truth "loop keeps evidence as the PR-proof exception" has_all skills/loop/SKILL.
 truth "loop removes worktrees, merged branches and evidence post-merge" has_all skills/loop/SKILL.md 'post-merge' 'merged branches'
 truth "loop keeps context lean via note and subagents" has_all skills/loop/SKILL.md 'context note' 'few-line' 'raw output in the worker'
 truth "loop reads references on demand" has_all skills/loop/SKILL.md 'on demand'
+truth "loop points at the interactive session transcript and child-agent logs" has_all skills/loop/SKILL.md 'interactive omp session' '~/.omp/agent/sessions/<project>/' 'child-agent logs'
+truth "loop sends every ready wave task to a worker" has_all skills/loop/SKILL.md 'every ready task' 'worker'
+truth "loop batches review fixes with one ACCEPT" has_all skills/loop/SKILL.md 'one batch' 'one `ACCEPT:`'
+truth "loop refreshes the context note at task boundaries" has_all skills/loop/SKILL.md 'task boundary' 'context note'
+truth "loop records the reviewer count from the panel" has_all skills/loop/SKILL.md 'reviewer count is the `panel` size'
+truth "dispatch documents interactive transcripts and the refresh rule" has_all docs/dispatch.md 'interactive sessions write `message`' 'stale copy is not authority' 'One-family split-build cause'
 
 # pr.md: cleanup consent persisted in the PR body and evidence exception rule.
 truth "pr.md records cleanup consent" has_all skills/loop/references/pr.md 'Cleanup: preauthorized'

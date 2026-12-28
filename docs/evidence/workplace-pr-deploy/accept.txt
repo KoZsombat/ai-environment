@@ -1,0 +1,23 @@
+$ sh tests/preview-deploy-test.sh
+ok    verify captures preview screenshots and logs
+ok    verify routes preview proof through the surface contract
+ok    verify mentions the preview evidence row
+ok    verify uses docs/evidence/<slug>/ for preview evidence
+ok    verify reports none preview as no preview configured
+ok    surface driver has a configured PR preview section
+ok    surface driver names the preview URL
+ok    surface driver names the CI preview job
+ok    surface driver checks the latest head
+ok    surface driver reports the preview evidence row
+ok    surface driver stays host-neutral with no provider-specific adapter
+ok    surface driver discloses none
+ok    no provider-specific preview rule in skills/workplace/SKILL.md
+ok    no provider-specific preview rule in skills/workplace/references/plan.md
+ok    no provider-specific preview rule in skills/ship/SKILL.md
+ok    no provider-specific preview rule in skills/verify/SKILL.md
+ok    no provider-specific preview rule in skills/verify/references/surface-driver.md
+ok    verify.sh runs preview-deploy-test
+
+49 passed, 0 failed
+exit 0
+full verify: sh verify.sh -> exit 0; output docs/evidence/program/verify.txt

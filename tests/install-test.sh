@@ -11,7 +11,19 @@ START=$(date +%s)
 
 HOME="$TMP" OMP_HOME="" OMP_BIN="" sh "$ROOT/install.sh" "$TMP/skills" >/dev/null
 [ -f "$TMP/skills/split-build/SKILL.md" ]
+[ -f "$TMP/skills/brag/SKILL.md" ]
+[ -f "$TMP/skills/brag/slim.md" ]
+[ -f "$TMP/skills/brag/assets/MANIFEST.md" ]
+[ -f "$TMP/skills/brag/assets/music/README.md" ]
+[ -s "$TMP/skills/brag/assets/music/happy-beats-business-moves-vol-1-by-ende-dot-app.mp3" ]
+[ -f "$TMP/skills/brag/assets/sfx/sfx-analysis.md" ]
+[ -x "$TMP/skills/brag/scripts/check-tools.sh" ]
+[ -f "$TMP/skills/_attribution/licenses/latent-spaces-brag.txt" ]
+[ -f "$TMP/skills/loop/models.md" ]
+[ -f "$TMP/skills/loop/references/dispatch.md" ]
 [ -f "$TMP/skills/_attribution/NOTICE.md" ]
+[ -f "$TMP/skills/_attribution/licenses/blader-humanizer.txt" ]
+grep -q 'blader/humanizer' "$TMP/skills/_attribution/NOTICE.md"
 [ -f "$TMP/.omp/profiles/auto.yml" ]
 [ -f "$TMP/.omp/profiles/context.yml" ]
 [ -f "$TMP/.omp/agent/hooks/pre/guard.js" ]
@@ -44,6 +56,7 @@ echo "install-test: $INSTALLED_COUNT skills in $(( $(date +%s) - START ))s"
 
 HOME="$TMP/nomp" OMP_HOME="" OMP_BIN="" sh "$ROOT/install.sh" "$TMP/nomp/skills" --no-omp >/dev/null
 [ -f "$TMP/nomp/skills/split-build/SKILL.md" ]
+[ -f "$TMP/nomp/skills/brag/SKILL.md" ]
 [ ! -e "$TMP/nomp/.omp/profiles" ]
 [ ! -e "$TMP/nomp/.local/bin/omp-auto" ]
 
@@ -69,11 +82,15 @@ HOME="$TMP" OMP_HOME="" OMP_BIN="" sh "$ROOT/install.sh" --uninstall "$TMP/skill
 [ ! -e "$TMP/.claude/guard/policy.js" ]
 [ ! -e "$TMP/.local/bin/omp-auto" ]
 [ ! -e "$TMP/skills/split-build" ]
+[ ! -e "$TMP/skills/loop/models.md" ]
+[ ! -e "$TMP/skills/loop/references/dispatch.md" ]
 
 # A fresh HOME ends empty after install --uninstall: nothing left behind.
 CLEAN="$TMP/clean"
 HOME="$CLEAN" OMP_HOME="" OMP_BIN="" sh "$ROOT/install.sh" "$CLEAN/.omp/agent/skills" --rules "$CLEAN/.omp/agent/RULES.md" >/dev/null
 [ -f "$CLEAN/.omp/agent/skills/tdd/SKILL.md" ]
+[ -f "$CLEAN/.omp/agent/skills/loop/models.md" ]
+[ -f "$CLEAN/.omp/agent/skills/loop/references/dispatch.md" ]
 [ -f "$CLEAN/.omp/agent/hooks/pre/guard.js" ]
 [ -f "$CLEAN/.omp/agent/RULES.md" ]
 HOME="$CLEAN" OMP_HOME="" OMP_BIN="" sh "$ROOT/install.sh" --uninstall "$CLEAN/.omp/agent/skills" --rules "$CLEAN/.omp/agent/RULES.md" >/dev/null

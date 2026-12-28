@@ -1,8 +1,9 @@
 #!/bin/sh
 # Sum an omp JSON event log into one line: tokens <n> cost <usd> wall <seconds>.
 # usage: sh scripts/usage.sh [event-log]    (stdin when the path is absent or -)
-# omp --mode json writes one JSON object per line; only assistant message_end
-# events carry usage, so turn_end and agent_end copies are not counted twice.
+# omp --mode json writes message_end events; an interactive session transcript
+# (~/.omp/agent/sessions/<project>/<session>.jsonl) writes message events.
+# Only assistant events carry usage, so turn/agent copies are not counted twice.
 # Wall is the span from the first to the last timestamp in the log.
 set -eu
 
@@ -103,7 +104,7 @@ scan() {
         note(iso_ms(token))
       }
 
-      if (line !~ /"type"[ \t]*:[ \t]*"message_end"/) next
+      if (line !~ /"type"[ \t]*:[ \t]*"(message_end|message)"/) next
       if (line !~ /"role"[ \t]*:[ \t]*"assistant"/) next
 
       if (match(line, /"usage"[ \t]*:[ \t]*\{[^}]*\}/)) {

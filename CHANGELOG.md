@@ -3,6 +3,31 @@
 User-visible changes to this repo. Format follows Keep a Changelog; versions
 follow Semantic Versioning.
 
+## [1.0.0] - 2026-12-28
+
+### Changes
+
+- feat(guard): let the auto profile follow omp yolo for explicit branch pushes, PR/workflow/API writes and eval shell helpers while keeping default-branch, secret and destructive guards (#68)
+- feat(guard): allow the exact `.env.example` template and keep every other `.env*` path and command denied (#70)
+- feat(specs): add draft seed specs with task-tied deferred decisions and bounded per-task re-grill (#68)
+- feat(delivery): add `ship` and `handoff`, the offline PR state helper, bounded review loop and PR/comment filing rules (#68)
+- fix(loop): require explicit model-role resolution, the structured first-grill model question, inline final proof, first-grill cleanup consent and the local-only spec/log workflow (#69)
+- feat(context): enable notes-backed omp context without a threshold cap and refresh the context note at task boundaries (#69)
+- fix(loop): batch review fixes, require one explicit `good`, default `low` for single-file/typo tasks, keep subagents concurrent-only and require `swarm` for 2+ independent ready tasks (#70)
+- feat(product-ui): install the design skill with style/token gates, design lint, 1440x900 and 390x844 render proof, contrast/accessibility checks and browser-verify composition (#70)
+- feat(product-ui): sync the five-direction design board, art backdrops, stack routing, Figma handoff, motion/sticky-header and brand-mark checks, conversion/mode/colour/markdown lint gates and expanded fixtures
+- feat(loop): measure exact tokens, cost and wall from interactive transcripts and child logs, add the pre-spec restatement summary, dispatch every ready wave task, batch edits/checks and add loop-recap
+- feat(context): add the repo-context ratchet, cut always-loaded context to 1,700 words and ship models.md and dispatch.md with install
+- feat(review): apply the senior failure-path/severity/proof finding bar to code-review and security-review; add the whole-repo audit skill for security, performance, accessibility and data-dependencies, calibrated to project scale with a general unnamed mode, `needed now` justification and no speculative findings
+- feat(council): add pre-spec critique after the draft spec and post-implementation critique after verify for non-trivial/multi-file changes, with 3-5 distinct simulated critics, a dissenter, evidence tags/falsifiers, disagreement map, challenge round and chair synthesis
+- feat(skills): add slop-audit, mistakes-evals, seven routines, humanizer, marketing-council, ponytail and the brag launch-video skill with bundled licensed media; update skill budgets, README, router, install, NOTICE and licenses
+- feat(verify): add 10x question and ceiling proof checks
+- feat(workplace): add the host-neutral PR preview and deploy contract
+- feat(landing): promote the sole dark-only watercolor cinematic landing page with GitHub Pages deployment, hero/finale repo CTA, copyable install command, 41-skill summary, sourced metrics, reduced-motion fallback, canonical/OG/Twitter metadata, 1200x630 og.png, styled 404, favicon, responsive WebP and no remote dependencies
+- chore(website): remove the old park-path prototype, `website-cinematic/` assets/evidence and duplicate test
+- docs: refresh README, quickstart, TODO, product-marketing context, decision log and evidence for the 41-skill set, delivery flows, council/audit and landing page
+
+
 ## [1.0.0-beta.1] - 2026-12-19
 
 ### Changes

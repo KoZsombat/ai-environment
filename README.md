@@ -6,12 +6,12 @@
 
 **Grill a vague request into a spec. Approve it. One loop builds, tests, reviews and proves it.**
 
-A portable operating kit for AI coding agents: 33 plain `SKILL.md` skills, a spec-first loop, `docs/` memory, a deterministic gate and a real benchmark. It works with omp, Claude Code or a plain Markdown skills directory. No network install, no runtime lock-in.
+A portable operating kit for AI coding agents: 41 plain `SKILL.md` skills, a spec-first loop, `docs/` memory, a deterministic gate and a real benchmark. It works with omp, Claude Code or a plain Markdown skills directory. No network install, no runtime lock-in.
 
-**[Quickstart](docs/QUICKSTART.md) · [GitHub](https://github.com/KoZsombat/ai-environment) · [Exemplars](docs/EXEMPLARS.md) · [Roadmap](TODO.md)**
+**[Landing page](https://kozsombat.github.io/ai-environment/) · [Quickstart](docs/QUICKSTART.md) · [GitHub](https://github.com/KoZsombat/ai-environment) · [Exemplars](docs/EXEMPLARS.md) · [Roadmap](TODO.md)**
 
-![skills](https://img.shields.io/badge/skills-33-3fb950?style=flat-square)
-![reference files](https://img.shields.io/badge/reference%20files-49-3fb950?style=flat-square)
+![skills](https://img.shields.io/badge/skills-41-3fb950?style=flat-square)
+![reference files](https://img.shields.io/badge/reference%20files-398-3fb950?style=flat-square)
 ![runtime](https://img.shields.io/badge/runtime-any%20agent%20CLI-3fb950?style=flat-square)
 ![verified](https://img.shields.io/badge/verified-sh%20verify.sh-1f6feb?style=flat-square)
 
@@ -23,29 +23,32 @@ A portable operating kit for AI coding agents: 33 plain `SKILL.md` skills, a spe
 flowchart LR
   A[in-your-own-words] --> B[grill-me]
   B --> C[docs/specs/slug.md]
-  C --> D{you approve?}
-  D -->|no| B
-  D -->|yes| E[planning-and-task-breakdown]
-  E --> F[tdd / split-build / swarm]
-  F --> G[code-review]
-  G --> H[verify]
-  H -->|ACCEPT fails| F
-  H -->|ACCEPT passes| I[done + PR]
+  C --> D[council pre-spec]
+  D --> E{you approve?}
+  E -->|no| B
+  E -->|yes| F[planning-and-task-breakdown]
+  F --> G[tdd / split-build / swarm]
+  G --> H[code-review]
+  H --> I[verify]
+  I -->|ACCEPT fails| G
+  I -->|ACCEPT passes| J[council post]
+  J --> K[done + PR]
 ```
 
-1. **`in-your-own-words`** restates the goal in plain language and waits for a yes. Then **`grill-me`** interviews you in rounds, shows a plain four-line change brief, then writes `docs/specs/<slug>.md` with one `ACCEPT:` command.
+1. **`in-your-own-words`** restates the goal in plain language and waits for a yes. Then **`grill-me`** interviews you in rounds, shows a plain four-line change brief, then writes a draft `docs/specs/<slug>.md` with one `ACCEPT:` command. For a non-trivial or multi-file change, **`council`** in `pre-spec` mode critiques the draft from 3-5 perspectives before you approve; a single-file or typo change skips it.
 2. **You approve the spec.** `Status: ready` is the gate; a tracked issue also needs `spec:ready` and a sealed body hash.
 3. **`planning-and-task-breakdown`** turns it into small, ordered, verifiable tasks.
 4. **`loop`** builds one task at a time with `tdd`. `split-build` puts the tests in a different model family; `swarm` fans out independent slices.
 5. **`code-review`** checks the diff on standards and spec; run `interrogate` or `debate` when the change warrants. A human reviews the stake-dependent subset.
 6. **`verify`** runs the `ACCEPT` command, the project's checks, then the real artifact.
-7. Done is `ACCEPT` exiting 0 plus a passing `verify`, not the agent saying so. The PR body is the proof; the loop stops at opening it unless you hand post-PR watching or an explicitly granted merge to `ship`.
+7. **`council`** in post-implementation mode (non-trivial or multi-file changes) seats 3-5 simulated critics with conflicting lenses and at least one dissenter, grounds every take in artifact evidence, maps disagreement and debates your challenges before the chair synthesis and next steps.
+8. Done is `ACCEPT` exiting 0 plus a passing `verify`, not the agent saying so. The PR body is the proof; the loop stops at opening it unless you hand post-PR watching or an explicitly granted merge to `ship`.
 
 Small change? Skip the loop and name `tdd`, `code-review` or `verify` directly.
 
 ## Start here: web app or open-source PR
 
-- **New web app:** run `workplace` to write the plan-only `docs/workplace-plan.md` (product surface, chosen stack and exact commands, trust-environment files, evidence plan) and hand it to `grill-me`/`loop`. `product-ui` runs the style question gate, derives tokens, lints slop and renders 1440×900 and 390×844 screenshot proof with contrast/accessibility checks; compose it with `browser-verify` for flow video, console/network logs, accessibility tree, trace and Core Web Vitals. `check-evidence.sh --tier ui` refuses a claim without a visual plus log artifact.
+- **New web app:** run `workplace` to write the plan-only `docs/workplace-plan.md` (product surface, chosen stack and exact commands, trust-environment files, evidence plan) and hand it to `grill-me`/`loop`. `product-ui` runs the style question gate (including the site's explicit conversion goal), optional five-direction design board, Figma handoff validation, derived tokens, brand-mark and motion gates (sticky header, purposeful landing animation, reduced motion), mode-fidelity and colour-restraint gates (dark-only stays dark-only; no unrequested toggle, full-bleed hue per section or coloured accent stripe), art backdrops, stack routing, slop lint and 1440×900 and 390×844 screenshot proof with contrast/accessibility checks; compose it with `browser-verify` for flow video, console/network logs, accessibility tree, trace and Core Web Vitals. `check-evidence.sh --tier ui` refuses a claim without a visual plus log artifact.
 - **External open-source PR:** run `contribute`: read `CONTRIBUTING`, the PR template, CI config and commit history; run the repo's baseline before editing; keep the diff inside the issue; prove with the repo's own checks and evidence; open in the repo's format; fix CI/review comments without scope creep. The first external push/PR asks the human in the normal profile; auto/yolo allows task-safe pushes and PRs. Use `ship` to watch an open PR and `handoff` to resume an old PR or branch with credit intact.
 - **Hosts:** omp is fully verified (skills, hooks, launchers, role routing). Claude Code install and guard smoke are verified; role routing is unverified. Other Markdown hosts use the plain-skills path and are unverified for role routing. Zero-network fallback stays `sh install.sh <dir>`.
 
@@ -80,7 +83,7 @@ Say **grill me about \<feature\>**, answer the rounds, approve the spec, say **b
 
 On a normal request, `auto-route` checks the installed skills, shows the matching skill(s) with a one-line reason, waits for your yes unless you named the skills, then applies them. Every skill also runs when you name it:
 
-`grill me about X` -> `grill-me` · `plan this spec` -> `planning-and-task-breakdown` · `build task 2 test-first` -> `tdd` · `review this branch` -> `code-review` · `try to break this diff` -> `interrogate` · `does this work?` -> `verify` · `why is this failing?` -> `diagnosing-bugs` · `watch and finish this PR` -> `ship` · `pick up or close an old PR or thread` -> `handoff` · `clean this prose` -> `unslop` · `this keeps happening` -> `retro` · `which skill do I use?` -> `router` · `plan a workplace for this repo for agents` -> `workplace`.
+`grill me about X` -> `grill-me` · `plan this spec` -> `planning-and-task-breakdown` · `build task 2 test-first` -> `tdd` · `review this branch` -> `code-review` · `audit this repo at its project scale` -> `audit` · `try to break this diff` -> `interrogate` · `does this work?` -> `verify` · `run a maintenance chore` -> `routines` · `critique this draft spec or artifact and debate it` -> `council` · `why is this failing?` -> `diagnosing-bugs` · `watch and finish this PR` -> `ship` · `pick up or close an old PR or thread` -> `handoff` · `clean this prose` -> `unslop` · `make this copy sound human` -> `humanizer` · `plan or critique marketing copy` -> `marketing-council` · `this keeps happening` -> `retro` · `which skill do I use?` -> `router` · `plan a workplace for this repo for agents` -> `workplace`.
 
 ### Start helpers
 
@@ -89,6 +92,8 @@ On a normal request, `auto-route` checks the installed skills, shows the matchin
 | Plan an existing or empty repo for agents | `workplace` | `Plan a workplace for this repo for agents.` Approve `docs/workplace-plan.md` first. |
 | New site or product from zero | `workplace` -> `grill-me` -> `loop` | Approve the plan, then `Grill me about docs/workplace-plan.md.` Seed spec defers task decisions; `loop` re-grills before each deferred task. |
 | Vague change in an existing repo | `grill-me` -> `loop` | `Grill me about <feature>.` Answer the rounds, approve the spec, then `Use loop on docs/specs/<slug>.md.` |
+| Draft spec or finished artifact needs a multi-perspective critique | `council` | `Run council on this draft spec before approval.` or `Run council on this artifact.` |
+| Repo or artifact needs a project-scale audit | `audit` | `Audit this repo at its project scale.` |
 | Spec or selected issue to implement | `loop` | `Use loop to implement <issue/feature>; open the PR and run ship in ready mode.` |
 | Open PR needs CI watching, fixes or rebase | `ship` | `Use ship on PR #<n> in ready mode. Do not merge.` |
 | Merge after the gate is green | `ship` | Only on your explicit request: `Use ship to merge PR #<n> once the merge gate takes. Full send.` |
@@ -114,15 +119,15 @@ That is the working psychology: your decisions are signed, the agent prepares an
 
 ## Skills
 
-33 skills: 18 adapted from four MIT-licensed packs, 15 original. No skill count cap; add a skill only for a distinct job with a test.
+41 skills: 22 adapted from eight MIT-licensed packs, 19 original. No skill count cap; add a skill only for a distinct job with a test.
 
-- **Spec and build:** `grill-me`, `in-your-own-words`, `planning-and-task-breakdown`, `tdd`, `split-build`, `swarm`, `bootstrap`, `workplace`, `contribute`, `prototype`, `domain-modeling`.
-- **Review and prove:** `code-review`, `interrogate`, `debate`, `verify`, `browser-verify`, `product-ui`, `security-review`, `diagnosing-bugs`, `retro`, `create-verification-skill`.
-- **Delivery and handoff:** `ship`, `handoff`.
-- **Learn and write:** `research`, `teach`, `socratic-tutor`, `unslop`, `writing-for-agents`, `principles`.
-- **Run:** `loop`, `router`, `auto-route`, `agent-lab`.
+- **Spec and build:** `grill-me`, `in-your-own-words`, `planning-and-task-breakdown`, `tdd`, `ponytail`, `split-build`, `swarm`, `bootstrap`, `workplace`, `contribute`, `prototype`, `domain-modeling`.
+- **Review and prove:** `code-review`, `audit`, `slop-audit`, `interrogate`, `debate`, `council`, `verify`, `browser-verify`, `product-ui`, `security-review`, `diagnosing-bugs`, `retro`, `create-verification-skill`.
+- **Delivery and handoff:** `ship`, `handoff`, `brag` (short shareable launch video with music, motion and copy; Hyperframes, FFmpeg and Node 22 are required only when invoked).
+- **Learn and write:** `research`, `teach`, `socratic-tutor`, `unslop`, `humanizer`, `marketing-council`, `writing-for-agents`, `principles`.
+- **Run:** `loop`, `router`, `auto-route`, `agent-lab`, `routines`.
 
-Adapted copies with local edits: `code-review`, `create-verification-skill`, `diagnosing-bugs`, `domain-modeling`, `grill-me`, `in-your-own-words`, `interrogate`, `planning-and-task-breakdown`, `research`, `retro`, `tdd`, `teach`, `writing-for-agents`. The other five adapted copies are unmodified; [`NOTICE.md`](NOTICE.md) lists every source and the change policy.
+Adapted copies with local edits: `brag`, `code-review`, `create-verification-skill`, `diagnosing-bugs`, `domain-modeling`, `grill-me`, `humanizer`, `in-your-own-words`, `interrogate`, `marketing-council`, `planning-and-task-breakdown`, `ponytail`, `research`, `retro`, `tdd`, `teach`, `writing-for-agents`. The other five adapted copies are unmodified; [`NOTICE.md`](NOTICE.md) lists every source and the change policy.
 
 ## What it writes
 

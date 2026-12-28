@@ -1,6 +1,6 @@
 ---
 name: debate
-description: Adversarial review of a plan, decision or artifact across grill, redteam, steelman, premortem and judge modes. Use when a choice is expensive to reverse.
+description: Adversarial review of a plan, decision or artifact across grill, redteam, steelman, premortem and judge modes. Use for expensive-to-reverse choices.
 ---
 
 # debate

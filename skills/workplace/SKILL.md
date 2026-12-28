@@ -1,6 +1,6 @@
 ---
 name: workplace
-description: Plan a trustworthy AI workplace for a repo: read the project, classify create, refactor or operate, write docs/workplace-plan.md and hand off to the loop. Use when setting up or hardening a repo for agents.
+description: Plan a trustworthy AI workplace: read the repo, classify create, refactor or operate, write docs/workplace-plan.md and hand off to the loop. Use for setup or hardening.
 ---
 
 # workplace
@@ -13,7 +13,7 @@ Related: `bootstrap` (fallback: copy `templates/starter/` with `sh templates/ini
 
 ## 1. Read the current project
 
-Read the current project from disk, even when the directory is empty or has no commits: `git status`, manifests and tool config, `AGENTS.md`, `README.md`, `docs/`, `.github/`, `verify.sh`, `scripts/` and `tests/`. Compute the mode from files on disk, not chat, and print the mode with the evidence that chose it:
+Read the current project from disk, even when the directory is empty or has no commits: `git status`, manifests and tool config, `AGENTS.md`, `README.md`, `docs/`, `.github/`, `verify.sh`, `scripts/` and `tests/`, including any preview script or CI preview job. Compute the mode from files on disk, not chat, and print the mode with the evidence that chose it:
 
 | Mode | Evidence |
 | --- | --- |
@@ -25,7 +25,7 @@ When evidence is mixed, pick the earlier mode and say why.
 
 ## 2. Write the plan
 
-Write or refresh only `docs/workplace-plan.md`, in the exact format of [references/plan.md](references/plan.md), with concrete create, refactor and operate tracks: `## Mode`, `## Audit`, `## Steps`, `## Start the loop`.
+Write or refresh only `docs/workplace-plan.md`, in the exact format of [references/plan.md](references/plan.md), with concrete create, refactor and operate tracks: `## Mode`, `## Audit`, `## Preview`, `## Steps`, `## Start the loop`. The Preview contract names the preview command or URL, the CI preview job and the evidence path `docs/evidence/<slug>/`, or `none` with the reason when the project has no preview; keep it host-neutral.
 
 No app, issue, hook, rule, worktree or other workplace file is created or edited before the human approves the plan. `docs/workplace-plan.md` is the only file this skill writes.
 

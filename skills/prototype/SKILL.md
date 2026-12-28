@@ -1,6 +1,6 @@
 ---
 name: prototype
-description: Build a throwaway prototype to answer a design question: a logic or state demo, or several UI variants. Use when the direction is unclear.
+description: Build a throwaway prototype to answer a design question: a logic or state demo, or UI variants. Use when direction is unclear.
 ---
 
 # prototype

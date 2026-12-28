@@ -1,6 +1,6 @@
 ---
 name: interrogate
-description: Attack a change with fresh-context adversaries and keep only findings a run proves. Use for adversarial review, stress-testing a diff, or finding blind spots.
+description: Attack a change with fresh-context adversaries and keep only findings a run proves. Use for adversarial review, stress-testing or blind spots.
 ---
 
 # interrogate
@@ -21,7 +21,7 @@ The scope is what the user names. Otherwise it is the diff from its merge base p
 
 Roles: `reviewer-a`, `reviewer-b`.
 
-Read the reviewer roles from `models.md`'s Review panel table: `reviewer-a` and `reviewer-b`, one per family, default panel size 2. Family comes from the Family column, never from a model id. The budget row sets the panel size: low 1, standard 2, high 4; standard is the default. Resolution, fallback and disclosure follow `docs/dispatch.md`. Print one line per reviewer: `reviewer -> model (family)`.
+Read the reviewer roles from `models.md`'s Review panel table: `reviewer-a` and `reviewer-b`, one per family, default panel size 2. Family comes from the Family column, never from a model id. The budget row sets the panel size: low 1, standard 2, high 4; standard is the default. Resolution, fallback and disclosure follow `docs/dispatch.md` (beside the installed loop skill in a target repo; at the root here). Print one line per reviewer: `reviewer -> model (family)`.
 
 A hidden model or family prints `unknown` and says so; `unknown` is not a family and never counts as a second one. At the default size each adversary gets a different family; with one family both still run and the output says `panel 2 reviewers, 1 family`. A missing role shrinks the panel; print the final size. A failed reviewer is reported, never replaced by a same-family one.
 

@@ -1,0 +1,8 @@
+$ sh tests/context-budget-test.sh
+context words: AGENTS.md=435 rules/global.md=370 skill descriptions=895 total=1700 cap=1700
+ok    always-loaded context is 1700 words (cap 1700)
+ok    no 7+-word line is duplicated across always-loaded sources
+
+2 passed, 0 failed
+exit 0
+full verify: sh verify.sh -> exit 0; output docs/evidence/program/verify.txt

@@ -1,0 +1,8 @@
+desktop 1440x900 dark: ok
+mobile 390x844 dark: ok
+shots: docs/evidence/landing-page/ui-check/desktop-dark.png docs/evidence/landing-page/ui-check/mobile-dark.png
+
+smoke: {"copy":{"attempted":true,"status":"Copied install command.","label":"Install command copied","clip":"sh install.sh ~/.omp/agent/skills"},"broken":[],"overflowX":0,"externalCount":7,"externalBad":[],"missingAnchors":[],"smallTargets":[],"consoleErrors":[]}
+payload: {"desktopBytes":1541009,"mobileBytes":823877,"htmlBytes":77840}
+checkpoints: 9 sections x 1440x900, 390x844, reduced motion; contact sheets in this directory
+render_exit=0

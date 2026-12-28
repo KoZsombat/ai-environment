@@ -3,6 +3,7 @@
 ## Product
 - What it is, who uses it, device and frequency:
 - Primary job (verb + object), and the success signal:
+- Conversion goal (primary conversion action asked in the gate: star on GitHub, install, sign up, buy, book a demo):
 - Platform and first viewport:
 - Flow spec (multi-screen only): entry → steps → per-step states → failure/exit → handoff/notification → return → first-session value and activation (core output in place + first observable value event)
 - Category trust conventions (2–3 buyer-expected proof/imagery cues; each present or deliberately replaced with reason):
@@ -22,6 +23,7 @@
 - Dark/light mechanism:
 - Verify command:
 - Target devices and font scale:
+- Figma source (file/frame URL and connected tool, or "unavailable — design board used"):
 
 ## Adoption (existing site)
 - Existing system summary (self-hosted? / a live page, framework, routing, token source, components, theme switch):
@@ -52,6 +54,7 @@
 - Derived: accent (hue - 137.5° or tonal same-hue), tone-light, tone-dark (script output)
 - Colour mode: golden-angle | tonal (tonal when an existing brand hue is kept; see `references/premium.md` §5)
 - Secondary colour role (where the golden-angle accent appears with real area: hero atmosphere/arc, secondary surface band, product/illustration colour, one named emphasis):
+- Brand mark (concept, background, colour roles, checker/proof path):
 - Type: families / roles / weights:
 - Size preference: compact | comfortable | large
 - Mode: light | dark | system (and whether the other must exist)

@@ -38,6 +38,13 @@ def linked(text, name):
     return name in text
 
 
+def text_of(path):
+    try:
+        return path.read_text(encoding="utf-8")
+    except (UnicodeDecodeError, OSError):
+        return ""
+
+
 def validate(skills_dir, readme):
     errors = []
     skills_dir = Path(skills_dir)
@@ -70,24 +77,17 @@ def validate(skills_dir, readme):
             target = folder / match.group(1)
             if not target.is_file():
                 errors.append("reference: %s links missing %s" % (name, match.group(1)))
-        for ref in folder.rglob("*"):
-            if ref.is_file() and ref.name != "SKILL.md" and "__pycache__" not in ref.parts:
-                rel = ref.relative_to(folder).as_posix()
-                if not linked(text, ref.name):
-                    # A reference may be linked from another reference in the skill.
-                    for other in folder.rglob("*"):
-                        if other.is_file() and other != ref and "__pycache__" not in other.parts:
-                            try:
-                                if ref.name in other.read_text(encoding="utf-8"):
-                                    linked(text, ref.name)
-                            except UnicodeDecodeError:
-                                continue
-                if not linked(body, ref.name) and not any(
-                    ref.name in f.read_text(encoding="utf-8")
-                    for f in folder.rglob("*")
-                    if f.is_file() and f != ref and "__pycache__" not in f.parts
-                ):
-                    errors.append("reference: %s has unlinked %s" % (name, rel))
+        all_files = [p for p in folder.rglob("*") if p.is_file() and "__pycache__" not in p.parts]
+        for ref in all_files:
+            if ref.name == "SKILL.md":
+                continue
+            rel = ref.relative_to(folder).as_posix()
+            if not linked(text, ref.name) and not any(
+                ref.name in text_of(other)
+                for other in all_files
+                if other != ref
+            ):
+                errors.append("reference: %s has unlinked %s" % (name, rel))
         if name not in readme_text:
             errors.append("manifest: README does not list %s" % name)
     return errors

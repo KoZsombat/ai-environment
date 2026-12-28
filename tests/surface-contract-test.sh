@@ -144,5 +144,21 @@ else
   bad "check-evidence.sh is missing"
 fi
 
+# Verify and the surface driver allow runtime proof against a configured PR preview URL.
+VERIFY_SKILL="$ROOT/skills/verify/SKILL.md"
+SURFACE_DRIVER="$ROOT/skills/verify/references/surface-driver.md"
+if grep -qF 'preview URL' "$VERIFY_SKILL" && grep -qF 'preview evidence row' "$VERIFY_SKILL" && \
+   grep -qF 'docs/evidence/<slug>/' "$VERIFY_SKILL"; then
+  ok "verify allows runtime proof against a configured preview URL"
+else
+  bad "verify lacks the configured preview runtime check"
+fi
+if grep -qF 'Configured PR preview' "$SURFACE_DRIVER" && grep -qF 'preview URL' "$SURFACE_DRIVER" && \
+   grep -qF 'preview evidence row' "$SURFACE_DRIVER"; then
+  ok "surface driver contracts the configured preview URL"
+else
+  bad "surface driver lacks the configured preview URL"
+fi
+
 printf '\n%s passed, %s failed\n' "$pass" "$fail"
 [ "$fail" -eq 0 ]

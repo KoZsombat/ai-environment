@@ -1,6 +1,6 @@
 ---
 name: agent-lab
-description: Generate a small traceable agent loop with allowlisted tools, budgets and schema-checked arguments. Use when a repo needs a hand-built agent lab or a teachable trace.
+description: Generate a traceable agent loop with allowlisted tools, budgets and schema-checked arguments. Use for hand-built labs or teachable traces.
 ---
 
 # agent-lab

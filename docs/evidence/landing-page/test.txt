@@ -1,0 +1,77 @@
+ok    landing page exists
+ok    landing page declares lang
+ok    landing style brief exists
+ok    landing style brief passes plan_check
+ok    landing page passes design_lint
+ok    landing brand badge passes brand_check
+ok    landing logo exists
+ok    landing favicon exists
+ok    landing split-kite mark exists
+ok    self-hosted Archivo font exists
+ok    Archivo OFL licence exists
+ok    cinematic hero art exists
+ok    cinematic mobile hero art exists
+ok    cinematic story plates exist
+ok    old park page assets removed
+ok    duplicate website-cinematic directory removed
+ok    README states 41 plain skills
+ok    README states 22 adapted from eight MIT packs and 19 original
+ok    README records 11/11 adherence
+ok    README records the 0.80 and 0.65 token ratios
+ok    README links the sole landing page
+ok    QUICKSTART names the three task skills
+ok    repo has 41 skill folders with SKILL.md
+ok    page cites the repo skill count (41)
+ok    page states 22 adapted from eight MIT packs
+ok    page states 19 original skills
+ok    page states eight source packs
+ok    page names the MIT licence
+ok    page states 5 loop moves
+ok    page states 1 verify gate
+ok    page records 11/11 adherence
+ok    page records the 0.80 ratio
+ok    page records the 0.65 ratio
+ok    page names the three task skills tdd, code-review, loop
+ok    page carries the install command
+ok    install command matches QUICKSTART
+ok    page declares canonical landing URL
+ok    page declares og:type website
+ok    page declares og:title and og:description
+ok    page declares og:url landing URL
+ok    page declares absolute og:image
+ok    page declares og:image dimensions 1200x630
+ok    page declares Twitter summary_large_image card
+ok    page declares Twitter image and alt
+ok    page links the favicon
+ok    page preloads desktop hero
+ok    page preloads mobile hero
+ok    page marks hero image high priority
+ok    og social image exists
+ok    og social image is a 1200x630 PNG
+ok    404 page exists
+ok    404 page links back to the landing page
+ok    404 page links the GitHub repo
+ok    404 page loads no remote asset
+ok    page keeps reduced-motion composed static scenes
+ok    page reflows schematics at <=760px
+ok    page marks two mobile schematic containers (data-mobile-schematic)
+ok    page has a skip link
+ok    page has the copy-install control
+ok    41-name wall is collapsed (<=15 skill names on page, found 9)
+ok    page links all 41 skills on GitHub
+ok    page links the GitHub repo
+ok    external GitHub links open in a new tab
+ok    landing Pages workflow uploads website/
+ok    every referenced local asset exists (missing: 0)
+ok    page loads no remote script, style, font, image or CSS url
+ok    page has no WebGL
+ok    page has no duplicate website-cinematic or waterpaint references
+ok    static initial request bytes <= 2.5 MB (got 1371209)
+ok    check.mjs renders the page
+ok    render check passes 1440x900
+ok    render check passes 390x844
+ok    desktop 1440x900 PNG exists
+ok    mobile 390x844 PNG exists
+
+74 passed, 0 failed
+accept_exit=0

@@ -1,6 +1,6 @@
 ---
 name: auto-route
-description: Use at the start of every request: match the prompt against the installed skills, select every match, confirm the unnamed skills unless the user named every selected skill, then apply them.
+description: Use on every request: match against installed skills, select every match, confirm unnamed skills unless the user named every selected skill, then apply.
 ---
 
 # auto-route

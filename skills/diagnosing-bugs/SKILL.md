@@ -1,6 +1,6 @@
 ---
 name: diagnosing-bugs
-description: Diagnose a hard bug or regression with a tight red-capable loop, minimise, hypothesise, instrument, fix, and add a regression test. Use on a failure, flake, or surprise.
+description: Diagnose a hard bug or regression with a tight red-capable loop: minimise, hypothesise, instrument, fix, add a regression test. Use on failure, flake or surprise.
 ---
 
 # diagnosing-bugs

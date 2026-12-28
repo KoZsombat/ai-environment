@@ -1,0 +1,164 @@
+{
+  "measuredAt": "2026-12-28T20:20:40.729Z",
+  "url": "http://127.0.0.1:8803/",
+  "desktop": {
+    "payload": {
+      "html": 77840,
+      "resources": [
+        {
+          "name": "assets/hero-scene.webp",
+          "initiator": "link",
+          "transfer": 707366,
+          "encoded": 707066,
+          "decoded": 707066,
+          "measured": 707366
+        },
+        {
+          "name": "logo.svg",
+          "initiator": "img",
+          "transfer": 1358,
+          "encoded": 1058,
+          "decoded": 1058,
+          "measured": 1358
+        },
+        {
+          "name": "assets/mark.svg",
+          "initiator": "img",
+          "transfer": 1685,
+          "encoded": 1385,
+          "decoded": 1385,
+          "measured": 1685
+        },
+        {
+          "name": "assets/kid-run-cutout.png",
+          "initiator": "image",
+          "transfer": 54295,
+          "encoded": 53995,
+          "decoded": 53995,
+          "measured": 54295
+        },
+        {
+          "name": "assets/clouds.webp",
+          "initiator": "css",
+          "transfer": 165668,
+          "encoded": 165368,
+          "decoded": 165368,
+          "measured": 165668
+        },
+        {
+          "name": "assets/fonts/archivo-var.woff2",
+          "initiator": "css",
+          "transfer": 90396,
+          "encoded": 90096,
+          "decoded": 90096,
+          "measured": 90396
+        },
+        {
+          "name": "assets/brand-horizon.webp",
+          "initiator": "img",
+          "transfer": 141658,
+          "encoded": 141358,
+          "decoded": 141358,
+          "measured": 141658
+        },
+        {
+          "name": "assets/plate-wind.webp",
+          "initiator": "img",
+          "transfer": 299146,
+          "encoded": 298846,
+          "decoded": 298846,
+          "measured": 299146
+        },
+        {
+          "name": "favicon.svg",
+          "initiator": "other",
+          "transfer": 1597,
+          "encoded": 1297,
+          "decoded": 1297,
+          "measured": 1597
+        }
+      ],
+      "total": 1541009
+    }
+  },
+  "mobile": {
+    "payload": {
+      "html": 77840,
+      "resources": [
+        {
+          "name": "assets/hero-scene-mobile.webp",
+          "initiator": "link",
+          "transfer": 101328,
+          "encoded": 101028,
+          "decoded": 101028,
+          "measured": 101328
+        },
+        {
+          "name": "assets/mark.svg",
+          "initiator": "img",
+          "transfer": 1685,
+          "encoded": 1385,
+          "decoded": 1385,
+          "measured": 1685
+        },
+        {
+          "name": "logo.svg",
+          "initiator": "img",
+          "transfer": 1358,
+          "encoded": 1058,
+          "decoded": 1058,
+          "measured": 1358
+        },
+        {
+          "name": "assets/kid-run-cutout.png",
+          "initiator": "image",
+          "transfer": 54295,
+          "encoded": 53995,
+          "decoded": 53995,
+          "measured": 54295
+        },
+        {
+          "name": "assets/clouds.webp",
+          "initiator": "css",
+          "transfer": 165668,
+          "encoded": 165368,
+          "decoded": 165368,
+          "measured": 165668
+        },
+        {
+          "name": "assets/fonts/archivo-var.woff2",
+          "initiator": "css",
+          "transfer": 90396,
+          "encoded": 90096,
+          "decoded": 90096,
+          "measured": 90396
+        },
+        {
+          "name": "favicon.svg",
+          "initiator": "other",
+          "transfer": 1597,
+          "encoded": 1297,
+          "decoded": 1297,
+          "measured": 1597
+        },
+        {
+          "name": "assets/brand-horizon-mobile.webp",
+          "initiator": "img",
+          "transfer": 30564,
+          "encoded": 30264,
+          "decoded": 30264,
+          "measured": 30564
+        },
+        {
+          "name": "assets/plate-wind.webp",
+          "initiator": "img",
+          "transfer": 299146,
+          "encoded": 298846,
+          "decoded": 298846,
+          "measured": 299146
+        }
+      ],
+      "total": 823877
+    }
+  }
+}

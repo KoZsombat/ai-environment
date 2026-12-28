@@ -31,6 +31,8 @@ The taxonomy is Cindy Sridharan's, as shown in the slide supplied with this repo
 
 For a performance number, [benchmark-checklist.md](benchmark-checklist.md) lists the questions to answer before you trust it.
 
+On a performance-sensitive change ask: "Can this be at least 10x faster? If not, prove the ceiling." Record the answer with the measured baseline and the limiting fact: what caps the change at this layer and why it cannot be crossed. The check is optional outside performance-sensitive changes.
+
 ## Deploy
 
 | Check | What it proves | Run it when |

@@ -1,6 +1,6 @@
 ---
 name: teach
-description: Teach me a topic over sessions with a stateful workspace: mission, resources, lessons, exercises and learning records. Use when I want to understand, not ship.
+description: Teach a topic over sessions with a stateful workspace: mission, resources, lessons, exercises and learning records. Use to understand, not ship.
 ---
 
 # teach

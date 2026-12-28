@@ -34,6 +34,28 @@ else
   bad "stdin path exited non-zero: $(cat "$TMP/stdin-out")"
 fi
 
+printf '\n== interactive session\n'
+SESSION_FIXTURE="$ROOT/tests/fixtures/usage-session.jsonl"
+out=$(sh "$SCRIPT" "$SESSION_FIXTURE" 2> "$TMP/err")
+if [ "$out" = "tokens 65 cost 0.004000 wall 600.000" ]; then
+  ok "interactive message events sum to the known totals"
+else
+  bad "interactive fixture printed: $out $(cat "$TMP/err")"
+fi
+CHILD_FIXTURE="$ROOT/tests/fixtures/usage-session-child.jsonl"
+out=$(cat "$SESSION_FIXTURE" "$CHILD_FIXTURE" | sh "$SCRIPT" - 2> "$TMP/err")
+if [ "$out" = "tokens 75 cost 0.006000 wall 600.000" ]; then
+  ok "concatenated main and child session logs sum distinct files"
+else
+  bad "concatenated interactive logs printed: $out $(cat "$TMP/err")"
+fi
+out=$(sh "$SCRIPT" --json "$SESSION_FIXTURE" 2> "$TMP/err")
+if [ "$out" = '{"tokens":65,"cost":0.004000,"wall":600.000}' ]; then
+  ok "--json reads interactive message events"
+else
+  bad "--json interactive printed: $out $(cat "$TMP/err")"
+fi
+
 printf '\n== zero\n'
 cat > "$TMP/zero.jsonl" <<'EOF'
 {"type":"session","version":3,"id":"zero","timestamp":"2023-11-14T22:13:20.000Z","cwd":"/tmp"}

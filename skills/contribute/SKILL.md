@@ -1,6 +1,6 @@
 ---
 name: contribute
-description: Contribute a fix or feature to an external repo as a PR that follows its own conventions and post-green gates. Use for open-source pull requests.
+description: Contribute a fix or feature to an external repo as a PR following its conventions and post-green gates. Use for open-source PRs.
 ---
 
 # contribute

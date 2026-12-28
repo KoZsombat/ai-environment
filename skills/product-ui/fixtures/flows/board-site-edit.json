@@ -1,0 +1,28 @@
+{
+  "name": "board-site-edit",
+  "description": "Live site mode loads a real local site, selects an element, edits text and weight live, resets it, and returns to the five generated examples.",
+  "viewport": "desktop",
+  "steps": [
+    { "action": "wait", "selector": "#preview-frame" },
+    { "action": "expect", "selector": "#site-toggle", "visible": true },
+    { "action": "click", "selector": "#site-toggle" },
+    { "action": "expect", "selector": "#canvas-stage", "attr": "data-site-mode", "equals": "true" },
+    { "action": "wait", "selector": "#site-layer-0", "text": "h1" },
+    { "action": "click", "selector": "#site-layer-0" },
+    { "action": "expect", "selector": "#site-group", "visible": true },
+    { "action": "expect", "selector": "#site-content", "visible": true },
+    { "action": "expect", "selector": "#site-content", "value": "A design skill that checks its work." },
+    { "action": "fill", "selector": "#site-content", "value": "Edited on a real site" },
+    { "action": "expect", "selector": "#status", "text": "Site edit applied" },
+    { "action": "select", "selector": "#site-weight", "value": "700" },
+    { "action": "expect", "selector": "#status", "text": "Site edit applied" },
+    { "action": "click", "selector": "#site-reset" },
+    { "action": "expect", "selector": "#status", "text": "Element reset" },
+    { "action": "expect", "selector": "#site-content", "value": "A design skill that checks its work." },
+    { "action": "click", "selector": "#site-toggle" },
+    { "action": "expect", "selector": "#site-toggle", "attr": "aria-pressed", "equals": "false" },
+    { "action": "wait", "selector": "#select-headline" },
+    { "action": "expect", "selector": "#select-headline", "visible": true },
+    { "action": "expectNoConsoleErrors" }
+  ]
+}
