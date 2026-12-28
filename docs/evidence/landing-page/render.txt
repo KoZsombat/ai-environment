@@ -1,0 +1,4 @@
+desktop halo report: primary=1 secondary=0 badges=0 chips=0 dots=0 nav=4
+desktop 1440x900 dark: ok (overflow els: IMG.scene-art -29..1469; IMG.scene-art -29..1469; IMG.scene-art -29..1469)
+mobile 390x844 dark: ok (overflow els: IMG.scene-art -8..398; IMG.scene-art -8..398; IMG.scene-art -8..398)
+shots: docs/evidence/landing-page/ui-check/desktop-dark.png docs/evidence/landing-page/ui-check/mobile-dark.png

@@ -5,6 +5,7 @@ ROOT=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
 PYTHON=${PYTHON:-$(command -v python3 || command -v python)}
 sh "$ROOT/tests/skills-test.sh"
 sh "$ROOT/tests/product-ui-test.sh"
+sh "$ROOT/tests/landing-site-test.sh"
 sh "$ROOT/tests/folds-test.sh"
 sh "$ROOT/tests/models-test.sh"
 sh "$ROOT/tests/change-safety-test.sh"

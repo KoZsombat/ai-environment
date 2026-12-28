@@ -1,0 +1,7 @@
+runtime flows over http://127.0.0.1:4370/
+one h1, no console errors, no failed requests, no horizontal overflow at 1440 and 390
+external links: 4, all target=_blank rel=noopener noreferrer
+sticky header data-stuck true after scroll; proof anchor clears the header (gap 361.4px after smooth scroll)
+copy install: status "Copied"
+reveals visible after scroll: 0 hidden; reduced-motion: all .reveal opacity 1, scene animation-duration 0s
+no hr, card classes, #theme-toggle or .md href on the page

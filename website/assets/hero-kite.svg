@@ -1,0 +1,143 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1000" viewBox="0 0 1600 1000" role="img" aria-label="Painted park scene: a child running after a kite">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#03060C"/>
+      <stop offset="0.42" stop-color="#071B35"/>
+      <stop offset="0.76" stop-color="#174C7F"/>
+      <stop offset="1" stop-color="#4A8FCB"/>
+    </linearGradient>
+    <radialGradient id="sunGlow" cx="76%" cy="66%" r="42%">
+      <stop offset="0" stop-color="#F4F1E8" stop-opacity="0.7"/>
+      <stop offset="0.28" stop-color="#A7D8FF" stop-opacity="0.34"/>
+      <stop offset="0.68" stop-color="#228CF5" stop-opacity="0.14"/>
+      <stop offset="1" stop-color="#071B35" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="leftShade" cx="18%" cy="46%" r="58%">
+      <stop offset="0" stop-color="#03060C" stop-opacity="0.8"/>
+      <stop offset="0.55" stop-color="#03060C" stop-opacity="0.32"/>
+      <stop offset="1" stop-color="#03060C" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="cloud" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#8BB5DD" stop-opacity="0.3"/>
+      <stop offset="1" stop-color="#1A3E66" stop-opacity="0.02"/>
+    </linearGradient>
+    <linearGradient id="hillFar" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#123A62"/>
+      <stop offset="1" stop-color="#0A213A"/>
+    </linearGradient>
+    <linearGradient id="hillMid" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#0A233D"/>
+      <stop offset="1" stop-color="#061426"/>
+    </linearGradient>
+    <linearGradient id="hillNear" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#07162A"/>
+      <stop offset="1" stop-color="#03070E"/>
+    </linearGradient>
+    <linearGradient id="kite" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#D3F064"/>
+      <stop offset="1" stop-color="#9CB93B"/>
+    </linearGradient>
+    <linearGradient id="kiteLight" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#FFF9E8"/>
+      <stop offset="1" stop-color="#CFD8E8"/>
+    </linearGradient>
+    <linearGradient id="coat" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#2E9DFF"/>
+      <stop offset="1" stop-color="#1558A8"/>
+    </linearGradient>
+    <linearGradient id="skin" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#F1C9A8"/>
+      <stop offset="1" stop-color="#C98F68"/>
+    </linearGradient>
+    <radialGradient id="kiteGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0" stop-color="#D3F064" stop-opacity="0.32"/>
+      <stop offset="0.55" stop-color="#D3F064" stop-opacity="0.08"/>
+      <stop offset="1" stop-color="#D3F064" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <rect width="1600" height="1000" fill="url(#sky)"/>
+  <rect width="1600" height="1000" fill="url(#sunGlow)"/>
+
+  <!-- broad painted clouds, no patterns -->
+  <path d="M-80 280C180 190 360 250 560 210 780 166 930 92 1160 110 1340 124 1480 184 1680 150V270C1450 304 1260 246 1040 260 820 274 640 358 400 332 210 312 60 290-80 340Z" fill="url(#cloud)"/>
+  <path d="M-60 440C150 398 300 428 470 402 660 372 760 320 940 322 1120 324 1270 376 1660 330V404C1450 438 1290 402 1110 406 910 410 760 478 560 496 360 514 180 462-60 500Z" fill="url(#cloud)" opacity="0.8"/>
+
+  <!-- soft moon/sun orb near the park horizon -->
+  <circle cx="1280" cy="610" r="250" fill="#D3F064" fill-opacity="0.06"/>
+  <circle cx="1280" cy="610" r="150" fill="#F4F1E8" fill-opacity="0.08"/>
+  <circle cx="1280" cy="610" r="86" fill="#F7F1DD" fill-opacity="0.38"/>
+  <circle cx="1280" cy="610" r="56" fill="#FFF6DD" fill-opacity="0.62"/>
+
+  <!-- kite and glow -->
+  <circle cx="1260" cy="238" r="230" fill="url(#kiteGlow)"/>
+  <g transform="rotate(16 1260 238)">
+    <path d="M1260 122 L1324 238 L1260 352 L1196 238 Z" fill="url(#kite)"/>
+    <path d="M1260 122 L1292 190 L1260 176 L1228 190 Z" fill="url(#kiteLight)"/>
+    <path d="M1260 122 L1196 238 L1228 250 L1260 176 Z" fill="#F4F1E8" fill-opacity="0.76"/>
+    <path d="M1324 238 L1260 276 L1228 250 L1260 352 Z" fill="#9FB93B" fill-opacity="0.6"/>
+  </g>
+  <path d="M1252 360C1256 422 1236 448 1218 474 1200 500 1218 522 1242 536 1256 544 1258 558 1250 574" fill="none" stroke="#D3F064" stroke-opacity="0.78" stroke-width="7" stroke-linecap="round"/>
+  <path d="M1234 422C1214 428 1200 446 1202 460 1222 456 1238 448 1244 434Z" fill="#F4F1E8"/>
+  <path d="M1218 488C1194 492 1180 512 1182 526 1204 524 1222 512 1228 498Z" fill="#228CF5"/>
+  <path d="M1244 540C1266 542 1282 558 1284 574 1262 576 1246 564 1238 550Z" fill="#F4F1E8"/>
+
+  <!-- park horizon layers -->
+  <path d="M0 690C170 620 340 632 520 660 720 690 870 582 1080 604 1280 626 1420 584 1600 612V1000H0Z" fill="url(#hillFar)"/>
+  <path d="M0 754C220 690 400 716 600 740 830 768 1000 682 1200 700 1380 716 1490 690 1600 702V1000H0Z" fill="url(#hillMid)"/>
+  <path d="M0 854C230 782 450 820 680 808 930 794 1090 738 1300 766 1440 784 1530 812 1600 808V1000H0Z" fill="url(#hillNear)"/>
+
+  <!-- distant and near tree masses -->
+  <g>
+    <path d="M80 716C96 650 160 628 214 666 244 630 304 644 314 692 360 684 388 728 372 760H56Z" fill="#081B31"/>
+    <path d="M1320 716C1340 646 1402 630 1450 662 1478 628 1538 640 1552 692 1580 692 1600 724 1600 756H1300Z" fill="#071729"/>
+    <path d="M-20 748C24 694 80 706 112 744 146 722 190 738 202 778H-20Z" fill="#0A2138"/>
+    <path d="M1478 764C1502 720 1550 716 1584 748 1600 730 1600 730 1600 800H1460Z" fill="#0A2037"/>
+  </g>
+
+  <!-- winding path -->
+  <path d="M0 940C310 886 548 930 760 902 972 874 1180 860 1364 924 1454 954 1530 972 1600 966V1000H0Z" fill="#0B2036"/>
+  <path d="M240 926C466 880 660 886 840 866 1040 844 1244 856 1440 924 1250 896 1046 888 852 908 654 930 458 918 240 948Z" fill="#163E66" fill-opacity="0.78"/>
+
+  <!-- grass shapes without dots or line pattern -->
+  <g fill="#0C2A46">
+    <path d="M0 932C40 900 66 870 86 846 72 886 70 912 56 948H0Z"/>
+    <path d="M116 948C138 910 162 882 190 868 174 902 166 924 156 954H116Z"/>
+    <path d="M1444 948C1470 898 1510 862 1556 850 1528 890 1518 920 1508 956H1444Z"/>
+  </g>
+
+  <!-- child seen from behind, running after the kite -->
+  <g>
+    <!-- trailing scarf -->
+    <path d="M1138 704C1088 716 1052 712 1008 726 1040 740 1072 740 1100 734 1120 730 1134 724 1146 718Z" fill="#F4F1E8" fill-opacity="0.92"/>
+    <path d="M1140 694C1092 690 1058 696 1014 682 1048 704 1080 706 1108 704 1124 704 1134 700 1140 694Z" fill="#D3F064" fill-opacity="0.9"/>
+    <!-- legs, running stride -->
+    <path d="M1122 800C1098 824 1088 858 1070 892L1100 912C1122 876 1136 842 1152 818Z" fill="#0B2A4C"/>
+    <path d="M1162 806C1174 836 1184 866 1200 892L1228 874C1216 842 1204 812 1188 792Z" fill="#081F39"/>
+    <path d="M1066 892C1042 896 1028 912 1018 926L1082 936C1094 922 1098 908 1100 896Z" fill="#F4F1E8"/>
+    <path d="M1200 886C1212 902 1224 916 1244 922L1256 896C1238 888 1226 874 1218 862Z" fill="#D3F064"/>
+    <!-- coat body -->
+    <path d="M1128 632C1104 650 1094 690 1098 728 1110 760 1136 784 1164 792 1192 774 1208 742 1208 704 1206 666 1194 642 1168 628 1154 620 1140 622 1128 632Z" fill="url(#coat)"/>
+    <path d="M1150 640C1166 654 1178 680 1182 714 1188 740 1182 764 1164 784 1188 766 1204 736 1202 702 1200 670 1188 646 1164 630Z" fill="#071B35" fill-opacity="0.35"/>
+    <!-- raised arm holding the string -->
+    <path d="M1114 646C1080 614 1050 580 1024 546L1004 558C1026 602 1056 642 1090 672 1100 678 1112 670 1114 646Z" fill="url(#coat)"/>
+    <path d="M1028 550C1014 536 1002 520 1000 506 1008 494 1020 492 1030 504 1042 520 1048 536 1048 548 1040 558 1034 558 1028 550Z" fill="url(#skin)"/>
+    <!-- other arm swinging back -->
+    <path d="M1180 660C1210 676 1236 696 1252 724 1244 746 1228 752 1214 736 1198 716 1178 702 1160 690Z" fill="#1769BE"/>
+    <path d="M1244 720C1260 730 1272 744 1276 760 1268 770 1256 770 1248 758 1236 746 1228 736 1226 724Z" fill="url(#skin)"/>
+    <!-- head and hair, back view -->
+    <path d="M1124 618C1120 584 1142 556 1168 552 1196 550 1216 574 1214 606 1214 632 1196 652 1168 654 1142 652 1126 640 1124 618Z" fill="#0B1D2D"/>
+    <path d="M1118 606C1116 566 1144 538 1178 538 1204 538 1222 556 1224 582 1212 570 1196 564 1178 568 1160 574 1148 590 1144 614 1132 620 1124 616 1118 606Z" fill="#081521"/>
+    <path d="M1146 548C1158 540 1176 538 1190 544 1200 550 1204 558 1206 566 1190 554 1172 552 1156 558Z" fill="#143150"/>
+  </g>
+
+  <!-- kite string: story line from hand to kite -->
+  <path d="M1024 520C1052 470 1092 400 1130 360 1176 310 1224 286 1256 274" fill="none" stroke="#F4F1E8" stroke-opacity="0.84" stroke-width="3.4" stroke-linecap="round"/>
+
+  <!-- broad wind ribbons -->
+  <path d="M-100 560C150 500 300 540 460 512 640 480 780 420 980 430 1140 438 1260 470 1440 448 1330 492 1210 490 1040 476 860 462 720 510 540 538 340 570 170 552-100 620Z" fill="#9CC7FF" fill-opacity="0.12"/>
+  <path d="M-80 680C120 626 270 668 420 640 600 606 730 560 920 566 1110 572 1280 606 1480 574 1340 620 1210 618 1030 610 860 602 720 646 540 668 320 696 150 680-80 728Z" fill="#D3F064" fill-opacity="0.08"/>
+
+  <!-- left copy scrim -->
+  <rect width="1600" height="1000" fill="url(#leftShade)"/>
+</svg>

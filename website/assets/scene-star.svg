@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1000" viewBox="0 0 1600 1000" role="img" aria-label="Painted night park: a child reaching up to touch a bright star">
+  <defs>
+    <linearGradient id="night" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#03060D"/>
+      <stop offset="0.48" stop-color="#07192F"/>
+      <stop offset="0.82" stop-color="#12386A"/>
+      <stop offset="1" stop-color="#2A6EA8"/>
+    </linearGradient>
+    <radialGradient id="starHalo" cx="50%" cy="50%" r="50%">
+      <stop offset="0" stop-color="#FFFBE8" stop-opacity="0.92"/>
+      <stop offset="0.14" stop-color="#D3F064" stop-opacity="0.66"/>
+      <stop offset="0.42" stop-color="#228CF5" stop-opacity="0.28"/>
+      <stop offset="1" stop-color="#07192F" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="starLight" cx="50%" cy="50%" r="50%">
+      <stop offset="0" stop-color="#F7F1DD" stop-opacity="0.34"/>
+      <stop offset="1" stop-color="#07192F" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="star" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#FFFBE8"/>
+      <stop offset="0.46" stop-color="#D3F064"/>
+      <stop offset="1" stop-color="#8FAE2B"/>
+    </linearGradient>
+    <linearGradient id="hillS" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#0A263F"/>
+      <stop offset="1" stop-color="#03070D"/>
+    </linearGradient>
+    <linearGradient id="coatS" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#39A2FF"/>
+      <stop offset="1" stop-color="#12539D"/>
+    </linearGradient>
+    <radialGradient id="shadeS" cx="24%" cy="50%" r="64%">
+      <stop offset="0" stop-color="#03060C" stop-opacity="0.86"/>
+      <stop offset="0.55" stop-color="#03060C" stop-opacity="0.36"/>
+      <stop offset="1" stop-color="#03060C" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1600" height="1000" fill="url(#night)"/>
+
+  <!-- cloud sweeps -->
+  <path d="M-80 300C180 236 360 300 580 250 800 200 980 116 1210 128 1400 138 1510 188 1680 164V286C1470 332 1280 272 1060 284 840 296 650 378 410 356 210 338 50 326-80 372Z" fill="#8DB8E8" fill-opacity="0.12"/>
+  <path d="M-40 430C160 386 330 416 520 386 720 354 860 300 1060 306 1240 312 1400 350 1650 316V404C1460 430 1280 400 1090 400 890 400 720 460 520 486 310 514 140 474-40 514Z" fill="#8DB8E8" fill-opacity="0.08"/>
+
+  <!-- star glow and star -->
+  <circle cx="1190" cy="252" r="430" fill="url(#starHalo)"/>
+  <circle cx="1190" cy="252" r="160" fill="url(#starLight)"/>
+  <g transform="rotate(8 1190 252)">
+    <path d="M1190 68L1228 196 1352 226 1244 290 1268 420 1190 342 1112 420 1136 290 1028 226 1152 196Z" fill="url(#star)"/>
+    <path d="M1190 68L1206 184 1190 196 1174 184Z" fill="#FFFBE8" fill-opacity="0.86"/>
+    <path d="M1028 226L1146 216 1112 248Z" fill="#F7F1DD" fill-opacity="0.6"/>
+    <path d="M1352 226L1214 216 1244 248Z" fill="#9FB93B" fill-opacity="0.5"/>
+  </g>
+  <path d="M1190 68C1160 18 1100 4 1044 24 1100 36 1140 58 1164 92Z" fill="#D3F064" fill-opacity="0.34"/>
+  <path d="M1352 226C1408 214 1442 170 1440 116 1418 160 1386 186 1340 198Z" fill="#D3F064" fill-opacity="0.24"/>
+  <path d="M1294 394C1360 420 1424 404 1470 354 1404 372 1344 368 1298 340Z" fill="#228CF5" fill-opacity="0.3"/>
+
+  <!-- horizon hills and trees -->
+  <path d="M0 706C170 624 380 650 580 684 800 720 980 570 1190 590 1380 608 1500 600 1600 614V1000H0Z" fill="url(#hillS)"/>
+  <path d="M0 804C210 730 440 758 660 780 880 802 1050 724 1260 750 1430 770 1540 778 1600 786V1000H0Z" fill="#07192D"/>
+  <path d="M0 890C240 824 480 848 720 846 970 844 1170 812 1390 842 1490 856 1560 868 1600 874V1000H0Z" fill="#03080F"/>
+  <g>
+    <path d="M120 724C144 648 220 620 282 662 324 620 402 638 418 692 474 682 504 734 486 778H84Z" fill="#061524"/>
+    <path d="M1440 726C1466 654 1538 630 1580 672 1608 646 1634 650 1642 684V788H1420Z" fill="#05111E"/>
+    <path d="M-30 810C22 742 94 754 132 798 174 772 224 790 240 840H-30Z" fill="#081A2C"/>
+  </g>
+  <path d="M510 902C700 870 840 884 1000 904 1180 928 1320 910 1460 878 1280 862 1120 880 960 870 770 858 620 860 510 878Z" fill="#143A5F" fill-opacity="0.66"/>
+
+  <!-- child on the hill, reaching to touch the star -->
+  <g>
+    <path d="M980 718C956 748 944 792 928 836L960 856C982 812 998 770 1016 738Z" fill="#0A2542"/>
+    <path d="M1034 726C1048 760 1058 796 1074 830L1106 812C1092 774 1078 738 1060 714Z" fill="#071B31"/>
+    <path d="M924 838C900 842 886 858 876 876L942 888C954 870 958 856 960 844Z" fill="#F4F1E8"/>
+    <path d="M1074 824C1088 842 1102 856 1124 862L1136 834C1116 826 1102 812 1094 800Z" fill="#D3F064"/>
+    <path d="M1008 548C980 566 968 612 974 654 990 690 1020 716 1052 726 1084 706 1102 670 1102 628 1100 586 1086 558 1056 542 1040 534 1022 536 1008 548Z" fill="url(#coatS)"/>
+    <path d="M996 560C968 530 946 502 926 470 910 448 894 434 882 428 866 438 858 454 868 470 892 500 920 536 954 574 968 590 992 584 996 560Z" fill="url(#coatS)"/>
+    <path d="M880 430C864 416 850 402 842 386 846 370 860 364 874 374 888 388 898 402 902 416 898 430 890 436 880 430Z" fill="#F1C9A8"/>
+    <path d="M1056 572C1088 590 1116 610 1134 642 1124 664 1106 670 1090 652 1072 630 1050 614 1030 600Z" fill="#1769BE"/>
+    <path d="M1004 532C1000 496 1024 466 1052 462 1082 460 1104 486 1102 520 1102 546 1082 568 1052 570 1024 568 1006 554 1004 532Z" fill="#0B1D2D"/>
+    <path d="M998 520C996 478 1026 448 1062 448 1088 448 1106 466 1110 494 1096 480 1078 474 1058 478 1038 484 1026 502 1022 528 1010 534 1002 530 998 520Z" fill="#081521"/>
+    <path d="M1004 494C990 500 976 512 968 526 986 528 1000 522 1010 512Z" fill="#081521"/>
+  </g>
+
+  <!-- tiny grounded kite, story payoff planted -->
+  <g transform="translate(1330 810) rotate(24)">
+    <path d="M0 0L44 36 8 94-36 58Z" fill="#D3F064" fill-opacity="0.86"/>
+    <path d="M0 0L22 24 0 18-22 24Z" fill="#F4F1E8" fill-opacity="0.82"/>
+  </g>
+  <path d="M1312 888C1268 896 1238 908 1200 900 1254 918 1290 910 1328 898Z" fill="#228CF5" fill-opacity="0.5"/>
+
+  <rect width="1600" height="1000" fill="url(#shadeS)"/>
+</svg>

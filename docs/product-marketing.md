@@ -1,7 +1,7 @@
 # Product Marketing Context
 
-**Document version:** v1
-**Last updated:** 2026-12-27
+**Document version:** v2
+**Last updated:** 2026-12-28
 
 > Adapted from [coreyhaines31/marketingskills product-marketing](https://github.com/coreyhaines31/marketingskills/blob/52e78c716af775e50b80f72025413872aa0b09b5/skills/product-marketing/SKILL.md), MIT, (c) 2025 Corey Haines. Changes: path moved from `.agents/product-marketing.md` to `docs/product-marketing.md`, compressed to this repo's state convention. The skill reads this file first and can create or update it; never invent quotes, proof or endorsements.
 
@@ -13,9 +13,10 @@
 **Business model:** Open source, MIT; no lock-in and no network install.
 
 ## Target Audience
-**Target companies/people:** Developers and small product teams using AI coding agents (omp, Claude Code, plain Markdown hosts).
+**Target companies/people:** Developers and small product teams using AI coding agents (omp, Claude Code, plain Markdown hosts), plus students learning the loop and senior engineers evaluating it.
 **Decision-makers:** The developer or tech lead who owns the agent workflow.
 **Primary use case:** Turn a vague change request into a spec, build it, review it and prove it.
+**Landing page job:** Make developers, students and senior engineers want the repo enough to star it on GitHub in one scroll; show the real kit, loop and proof, then hand them a five-minute first run.
 **Jobs to be done:**
 - Make agent work predictable without line-by-line diff review.
 - Keep project context and decisions in repo files, not chat.
@@ -24,8 +25,9 @@
 ## Positioning
 **Competitive alternatives:** Ad-hoc prompting, vendor-specific skill catalogues, larger tool-focused kits. **Status quo:** hand-written tickets and manual review.
 **Differentiation:** One small portable set covering the whole request-to-done loop with deterministic checks and recorded evidence.
-**Market context:** A portable operating layer for agent-driven software work, not a framework or hosted service.
+**Market context:** A portable operating layer for agent-driven software work, not a framework or hosted service. Evaluate against ecc.tools: the repo and site must feel more impressive, carry more explanation, real data and story, and make the star action obvious.
 **Why customers choose it:** It works with any Markdown skills host, installs offline, and gates claims with checks instead of prose.
+**Visual direction:** Dark-only, comfortable density, main colour `#228CF5`; editorial story built around a kid chasing a kite that becomes the star; no cards, borders, numbered labels, dots or decorative lines. Full brief and tokens live in `website/STYLE.md`.
 
 ## Customer Language
 **How they describe the problem:**
@@ -59,8 +61,8 @@
 
 ## Goals
 **Business goal:** make request-to-verified-done repeatable across hosts without diff review.
-**Conversion action:** install the kit and run `sh verify.sh`.
-**Current metrics:** see `README.md` results and `TODO.md` for open work.
+**Conversion action:** star the repo on GitHub (primary); install the kit and run `sh verify.sh` (secondary).
+**Current metrics:** see `README.md` results and `TODO.md` for open work. Do not invent star counts, users or testimonials; the recorded proof is the 2026-12-15 README run.
 
 ## Learnings
 
@@ -70,4 +72,5 @@
 
 ## Changelog
 
+- v2 (2026-12-28) — Landing page brief added: audience, GitHub-star conversion goal, competitor framing, `#228CF5` dark-only visual direction and the no-card/editorial constraints from the product-ui gate.
 - v1 (2026-12-27) — Initial context captured from `README.md`, `AGENTS.md` and `rules/global.md`; confirm customer wording before using it in public copy.
