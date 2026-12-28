@@ -135,6 +135,33 @@
     .hero-facts strong { display: block; font-family: var(--font-display); font-size: clamp(22px, 2.3vw, 34px); line-height: 1; font-weight: 500; letter-spacing: -.03em; color: var(--text); }
     .hero-facts span { display: block; margin-top: 6px; font-family: var(--font-mono); font-size: 10.5px; line-height: 1.35; letter-spacing: .07em; text-transform: uppercase; color: var(--sand); }
 
+    /* Compact install band directly after the hero */
+    .install-band { position: relative; z-index: 2; padding: 0 0 clamp(34px, 5vw, 64px); margin-top: -26px; }
+    .install-inner {
+      display: flex; flex-wrap: wrap; align-items: center; gap: 12px 22px;
+      padding: 18px 22px; border: 1px solid rgba(244,237,225,.16); border-radius: 6px;
+      background: linear-gradient(120deg, rgba(8,18,19,.88), rgba(12,25,26,.74));
+      box-shadow: 0 18px 50px rgba(2,8,8,.36);
+      -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+    }
+    .install-inner .label { flex: none; }
+    .install-row { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 16px; flex: 1 1 360px; min-width: 0; }
+    .install-cmd {
+      font-family: var(--font-mono); font-size: 13px; line-height: 1.45; color: var(--text);
+      background: rgba(4,9,10,.55); border: 1px solid rgba(244,237,225,.14);
+      border-radius: 6px; padding: 11px 14px; overflow-wrap: anywhere;
+    }
+    .copy-btn {
+      display: inline-flex; align-items: center; justify-content: center;
+      min-height: 44px; min-width: 44px; padding: 10px 18px; border: 0; border-radius: 6px;
+      background: var(--main); color: var(--on-main); font-size: 14px; font-weight: 600; letter-spacing: .01em;
+      cursor: pointer; transition: background-color 150ms var(--ease), transform 120ms var(--ease);
+    }
+    .copy-btn:hover { background: var(--main-bright); }
+    .copy-btn:active { transform: translateY(1px); }
+    .install-link { margin-left: auto; font-size: 15px; }
+    .install-status { flex-basis: 100%; min-height: 1.4em; margin-top: -2px; font-family: var(--font-mono); font-size: 12px; line-height: 1.4; color: var(--text-muted); }
+
     /* Brand reveal on the sepia horizon */
     .brand { position: relative; z-index: 1; min-height: 100svh; display: flex; align-items: center; justify-content: center; text-align: center; padding: 120px 0; isolation: isolate; }
     .brand-lockup { position: relative; z-index: 1; display: flex; flex-direction: column; align-items: center; }
@@ -195,9 +222,10 @@
     .kit-number { display: flex; align-items: baseline; gap: 18px; margin-top: 34px; }
     .kit-number strong { font-family: var(--font-display); font-size: clamp(70px, 8.6vw, 130px); font-weight: 500; line-height: 0.8; letter-spacing: -0.06em; color: var(--text); }
     .kit-number span { max-width: 27ch; color: var(--text-muted); font-size: 15px; line-height: 1.5; }
-    .skills-board { margin-top: 38px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 30px; max-width: 660px; }
-    .skill-group h3 { font-family: var(--font-mono); font-weight: 400; font-size: 11.5px; letter-spacing: .06em; text-transform: uppercase; color: var(--sand); line-height: 1.4; }
-    .skill-names { margin-top: 6px; color: var(--text-muted); font-size: 14px; line-height: 1.65; }
+    .skills-summary { margin-top: 34px; max-width: 540px; display: grid; gap: 8px; padding: 18px 20px; border: 1px solid rgba(244,237,225,.14); border-left: 2px solid var(--warm); border-radius: 4px; background: linear-gradient(100deg, rgba(4,9,10,.52), rgba(4,9,10,.22)); }
+    .skills-summary p { color: var(--text-muted); font-size: 14.5px; line-height: 1.62; }
+    .skills-summary code { font-family: var(--font-mono); font-size: .9em; color: var(--text); }
+    .skills-summary .text-link { font-size: 15px; min-height: 44px; padding: 6px 0 0; }
 
     /* Technical watercolor diagrams */
     .diagram { margin: 0; position: relative; transform-style: preserve-3d; transform: perspective(1100px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translateY(var(--ty, 0px)); transition: transform 320ms var(--ease); will-change: transform; }
@@ -341,6 +369,12 @@
       .hero-facts li:nth-child(n+3) { border-top: 1px solid rgba(244,237,225,.16); padding-top: 14px; }
       .hero-facts strong { font-size: 24px; }
       .hero-facts span { font-size: 9.5px; }
+      .install-band { padding-bottom: 30px; margin-top: -12px; }
+      .install-inner { padding: 16px; gap: 10px; }
+      .install-row { flex-direction: column; align-items: stretch; gap: 12px; flex-basis: 100%; }
+      .install-cmd { font-size: 12.5px; padding: 12px; }
+      .copy-btn { width: 100%; min-height: 44px; }
+      .install-link { margin-left: 0; min-height: 44px; }
       .section { min-height: auto; padding: 86px 0; }
       .story-grid, .kit-grid, .portable-layout, .loop-grid { grid-template-columns: 1fr; gap: 38px; align-items: start; }
       .story-art { margin: 0; max-width: 560px; }
@@ -352,7 +386,7 @@
       .copy p + p, .copy .statement + p { font-size: 16.5px; }
       .brand-word { font-size: clamp(25px, 6.9vw, 42px); letter-spacing: 0; }
       .brand-tag { font-size: 12px; letter-spacing: 0.04em; max-width: 34ch; }
-      .kit-grid .skills-board { grid-template-columns: 1fr; gap: 18px; margin-top: 32px; }
+      .skills-summary { margin-top: 28px; padding: 16px; }
       .kit-number { margin-top: 30px; gap: 14px; }
       .kit-number strong { font-size: 76px; }
       .kit-number span { font-size: 14px; }
@@ -414,7 +448,7 @@
       <div class="wrap hero-content">
         <p class="label rise rise-1">Open-source operating kit for AI coding agents</p>
         <h1 id="hero-title" class="rise rise-2">Chase the <span class="accent-ink">idea.</span><br>Prove the build.</h1>
-        <p class="hero-lead rise rise-3">It gives an AI coding agent the environment to turn a vague request into a spec, a run and a verified change.</p>
+        <p class="hero-lead rise rise-3">The environment that turns a vague request into a spec, a run and a verified change.</p>
         <div class="hero-actions rise rise-4">
           <a class="pill primary" href="https://github.com/KoZsombat/ai-environment" target="_blank" rel="noopener noreferrer">Star on GitHub
             <svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M10 2l2.4 5.2 5.6.7-4.1 3.9 1 5.6L10 14.6 5.1 17.4l1-5.6L2 7.9l5.6-.7z" fill="currentColor"/></svg>
@@ -430,15 +464,29 @@
       </div>
     </section>
 
+    <section class="install-band" id="install" aria-labelledby="install-title">
+      <div class="wrap">
+        <div class="install-inner">
+          <p class="label" id="install-title">Install</p>
+          <div class="install-row">
+            <code class="install-cmd" id="install-command">sh install.sh ~/.omp/agent/skills</code>
+            <button class="copy-btn" type="button" data-copy-command aria-label="Copy install command">Copy</button>
+            <a class="text-link install-link" href="https://github.com/KoZsombat/ai-environment/blob/main/README.md#install" target="_blank" rel="noopener noreferrer">Install from the README</a>
+          </div>
+          <p class="install-status" role="status" aria-live="polite" data-copy-status></p>
+        </div>
+      </div>
+    </section>
+
     <section class="section story" id="story" data-phase="wind" aria-labelledby="story-title">
       <div class="wrap">
         <div class="story-grid">
           <div class="copy">
             <p class="label reveal">The kid and the wind</p>
             <h2 id="story-title" class="reveal">The wind does the lifting.</h2>
-            <p class="statement reveal">There's a kid in every good idea: curious, restless, quick to try things. The kind who sketches a kite on the back of a page, runs before the paint dries, crashes it, retapes the spine and runs again.</p>
-            <p class="reveal">That energy is not the plan. A kite doesn't fly because the kid wants it more; it flies when the wind, the string and the running line up. The kid brings the spark. The environment turns it into lift.</p>
-            <p class="reveal">Agents already bring the curiosity and the tools. ai-environment is the wind, the string and the running line: skills, one loop, repo memory and a gate that proves the landing.</p>
+            <p class="statement reveal">Every good idea starts as a kid with a kite: sketching on the back of a page, running before the paint dries, retaping the spine and running again.</p>
+            <p class="reveal">Wanting it isn't what flies the kite. The wind, the string and the running line up; the kid brings the spark, the environment turns it into lift.</p>
+            <p class="reveal">Agents bring curiosity and tools. ai-environment is the wind, the string and the running line: skills, one loop, repo memory and a gate that proves the landing.</p>
           </div>
           <figure class="story-art tilt reveal">
             <img src="assets/plate-wind.webp" width="1375" height="1125" alt="Watercolor painting of a kid running across a meadow with a red kite pulling on a long string." loading="lazy" decoding="async">
@@ -469,33 +517,15 @@
             <div class="kit-head">
               <p class="label reveal">The kit</p>
               <h2 id="kit-title" class="reveal">Forty-one skills. One environment.</h2>
-              <p class="lead reveal" style="margin-top:22px;color:var(--text-muted);font-size:18px;line-height:1.65;max-width:42ch;">Not a prompt pack. Spec, build, review, proof and memory in plain Markdown you can copy anywhere.</p>
+              <p class="lead reveal" style="margin-top:22px;color:var(--text-muted);font-size:18px;line-height:1.65;max-width:42ch;">Not a prompt pack: spec, build, review, proof and memory in plain Markdown you can copy anywhere.</p>
               <div class="kit-number reveal">
                 <strong>41</strong>
                 <span>plain Markdown skills: 22 adapted from eight MIT packs, 19 original.</span>
               </div>
             </div>
-            <div class="skills-board reveal">
-              <div class="skill-group">
-                <h3>Spec and build</h3>
-                <p class="skill-names">grill-me, in-your-own-words, planning-and-task-breakdown, tdd, ponytail, split-build, swarm, bootstrap, workplace, contribute, prototype, domain-modeling</p>
-              </div>
-              <div class="skill-group">
-                <h3>Review and prove</h3>
-                <p class="skill-names">code-review, audit, slop-audit, interrogate, debate, council, verify, browser-verify, product-ui, security-review, diagnosing-bugs, retro, create-verification-skill</p>
-              </div>
-              <div class="skill-group">
-                <h3>Delivery</h3>
-                <p class="skill-names">ship, handoff, brag</p>
-              </div>
-              <div class="skill-group">
-                <h3>Learn and write</h3>
-                <p class="skill-names">research, teach, socratic-tutor, unslop, humanizer, marketing-council, writing-for-agents, principles</p>
-              </div>
-              <div class="skill-group">
-                <h3>Run</h3>
-                <p class="skill-names">loop, router, auto-route, agent-lab, routines</p>
-              </div>
+            <div class="skills-summary reveal">
+              <p>From spec to proof: <code>grill-me</code>, <code>planning-and-task-breakdown</code>, <code>tdd</code>, <code>code-review</code>, <code>product-ui</code>, <code>ship</code>, <code>teach</code> and <code>loop</code>.</p>
+              <a class="text-link skills-link" href="https://github.com/KoZsombat/ai-environment#skills" target="_blank" rel="noopener noreferrer">All 41 skills on GitHub</a>
             </div>
           </div>
           <figure class="diagram tilt reveal">
@@ -573,7 +603,7 @@
           <div class="copy">
             <p class="label reveal">One kit</p>
             <h2 id="portable-title" class="reveal">Portable by design.</h2>
-            <p class="lead reveal">No framework and no lock-in. The environment travels with the repo.</p>
+            <p class="lead reveal">No framework, no lock-in. The environment travels with the repo.</p>
           </div>
           <div class="facts-grid">
             <div class="fact reveal">
@@ -589,7 +619,7 @@
             <div class="fact reveal">
               <span class="fact-index">03</span>
               <h3>One gate</h3>
-              <p><code>sh verify.sh</code> decides done. Skills, memory and decisions stay in the repo.</p>
+              <p><code>sh verify.sh</code> decides done; skills, memory and decisions stay in the repo.</p>
             </div>
           </div>
         </div>
@@ -605,7 +635,7 @@
               <h2 id="loop-title" class="reveal">Five moves. One landing.</h2>
             </div>
             <ol class="loop-moves">
-              <li class="reveal"><h3>Grill</h3><p>Restate the idea, answer every branch, write one spec with its <code>ACCEPT</code> command.</p></li>
+              <li class="reveal"><h3>Grill</h3><p>Restate the idea, answer every branch, write one spec with an <code>ACCEPT</code> command.</p></li>
               <li class="reveal"><h3>Approve</h3><p><code>Status: ready</code> is the gate. A human signs the scope before code.</p></li>
               <li class="reveal"><h3>Build</h3><p>Test first at the named seam. Small tasks with owned paths.</p></li>
               <li class="reveal"><h3>Verify</h3><p>Review the diff, run the command, open the real artifact, keep the evidence.</p></li>
@@ -774,6 +804,44 @@
         const syncHeader = () => header.classList.toggle("is-hidden", window.scrollY > 24);
         syncHeader();
         window.addEventListener("scroll", syncHeader, { passive: true });
+      }
+
+      // Install band: copy the command, with a selection fallback when clipboard is unavailable.
+      const copyButton = document.querySelector("[data-copy-command]");
+      const copyStatus = document.querySelector("[data-copy-status]");
+      const installCommand = "sh install.sh ~/.omp/agent/skills";
+      const fallbackCopy = (text) => {
+        const field = document.createElement("textarea");
+        field.value = text;
+        field.setAttribute("readonly", "");
+        field.style.position = "fixed";
+        field.style.top = "0";
+        field.style.left = "0";
+        field.style.opacity = "0";
+        document.body.appendChild(field);
+        field.select();
+        let copied = false;
+        try { copied = document.execCommand("copy"); } catch { copied = false; }
+        field.remove();
+        return copied;
+      };
+      if (copyButton) {
+        copyButton.addEventListener("click", async () => {
+          let copied = false;
+          try {
+            if (navigator.clipboard && typeof navigator.clipboard.writeText === "function") {
+              await navigator.clipboard.writeText(installCommand);
+              copied = true;
+            } else {
+              copied = fallbackCopy(installCommand);
+            }
+          } catch {
+            copied = fallbackCopy(installCommand);
+          }
+          if (copyStatus) copyStatus.textContent = copied ? "Copied install command." : "Copy failed. Select the command and copy it manually.";
+          copyButton.textContent = copied ? "Copied" : "Copy";
+          if (copied) window.setTimeout(() => { copyButton.textContent = "Copy"; }, 2000);
+        });
       }
 
       // Sections and diagrams arrive once, without hijacking the scroll.
