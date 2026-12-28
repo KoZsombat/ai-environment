@@ -30,12 +30,13 @@ ok    page has no WebGL
 ok    page has no legacy /website/ or /website-waterpaint/ references
 ok    page keeps reduced-motion composed static scenes
 ok    page reflows schematics at <=760px
+ok    page marks two mobile schematic containers (data-mobile-schematic)
 ok    page has a skip link
-ok    static initial request bytes <= 2.5 MB (got 1651469)
+ok    static initial request bytes <= 2.5 MB (got 1930526)
 ok    check.mjs renders the page
 ok    render check passes 1440x900
 ok    render check passes 390x844
 ok    desktop 1440x900 PNG exists
 ok    mobile 390x844 PNG exists
 
-39 passed, 0 failed
+40 passed, 0 failed

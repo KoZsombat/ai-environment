@@ -32,10 +32,15 @@ has_chrome() {
 
 # Local asset references from stdin: drops inline data: URIs and internal %23 fragments.
 local_refs() {
-  sed -E 's/url\(["'"'"']?data:[^"'"'"')]*//g' \
-    | grep -oE '(src|href)="[^"#?:]+"|url\(["'"'"']?[^)"'"'"':#]+' \
-    | sed -E 's/^(src|href)="//; s/"$//; s/^url\(["'"'"']?//' \
-    | grep -v '^%23' | sort -u
+  body=$(sed -E 's/url\(["'"'"']?data:[^"'"'"')]*//g')
+  {
+    printf '%s\n' "$body" \
+      | grep -oE '(src|href)="[^"#?:]+"|url\(["'"'"']?[^)"'"'"':#]+' \
+      | sed -E 's/^(src|href)="//; s/"$//; s/^url\(["'"'"']?//'
+    printf '%s\n' "$body" | grep -oE 'srcset="[^"]*"' \
+      | sed -E 's/^srcset="//; s/"$//' | tr ',' '\n' \
+      | sed -E 's/^[[:space:]]+//; s/[[:space:]].*$//'
+  } | grep -vE '^(%23|https?:|//|data:|$)' | sort -u
 }
 
 # Page and repo facts.
@@ -102,6 +107,8 @@ truth "page has no legacy /website/ or /website-waterpaint/ references" lacks -E
 # Motion and accessibility contract.
 truth "page keeps reduced-motion composed static scenes" has -F 'prefers-reduced-motion'
 truth "page reflows schematics at <=760px" has -E 'max-width:[[:space:]]*760px'
+mobile_marks() { test -f "$PAGE" && [ "$(grep -o 'data-mobile-schematic' "$PAGE" | wc -l | tr -d ' ')" -ge 2 ]; }
+truth "page marks two mobile schematic containers (data-mobile-schematic)" mobile_marks
 truth "page has a skip link" has -E 'class="skip|href="#main"'
 
 # Static initial-request budget: index.html plus local assets requested without loading="lazy".

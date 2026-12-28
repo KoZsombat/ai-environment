@@ -1,8 +1,13 @@
 {
-  "measuredAt": "2026-12-28T18:57:41.104Z",
+  "measuredAt": "2026-12-28T19:19:05.203Z",
+  "localPreview": {
+    "url": "http://127.0.0.1:8803/",
+    "httpStatus": 200,
+    "publicTunnel": "unchanged, still serves page 2 on 8802"
+  },
   "desktop": {
     "payload": {
-      "html": 70576,
+      "html": 76621,
       "resources": [
         {
           "name": "logo.svg",
@@ -10,14 +15,14 @@
           "decoded": 1058
         },
         {
-          "name": "hero-scene.webp",
-          "transfer": 707366,
-          "decoded": 707066
-        },
-        {
           "name": "mark.svg",
           "transfer": 1685,
           "decoded": 1385
+        },
+        {
+          "name": "hero-scene.webp",
+          "transfer": 707366,
+          "decoded": 707066
         },
         {
           "name": "kid-run-cutout.png",
@@ -50,7 +55,7 @@
           "decoded": 1297
         }
       ],
-      "total": 2094673
+      "total": 2100718
     },
     "state": {
       "overflowX": 0,
@@ -70,27 +75,39 @@
         "task",
         "star"
       ],
-      "mobileDiagrams": [
+      "mobileSchematics": [
         {
           "display": "none",
           "sw": 0,
-          "cw": 0
+          "cw": 0,
+          "box": [
+            0,
+            0
+          ]
         },
         {
           "display": "none",
           "sw": 0,
-          "cw": 0
+          "cw": 0,
+          "box": [
+            0,
+            0
+          ]
         }
       ],
       "desktopDiagramsDisplay": [
         "block",
         "block"
-      ]
+      ],
+      "hero": {
+        "heroBottom": 900,
+        "bandTop": 900
+      }
     }
   },
   "mobile": {
     "payload": {
-      "html": 70576,
+      "html": 76621,
       "resources": [
         {
           "name": "logo.svg",
@@ -98,14 +115,14 @@
           "decoded": 1058
         },
         {
-          "name": "mark.svg",
-          "transfer": 1685,
-          "decoded": 1385
-        },
-        {
           "name": "kid-run-cutout.png",
           "transfer": 54295,
           "decoded": 53995
+        },
+        {
+          "name": "mark.svg",
+          "transfer": 1685,
+          "decoded": 1385
         },
         {
           "name": "hero-scene-mobile.webp",
@@ -133,7 +150,7 @@
           "decoded": 1297
         }
       ],
-      "total": 1346977
+      "total": 1353022
     },
     "state": {
       "overflowX": 0,
@@ -153,22 +170,34 @@
         "task",
         "star"
       ],
-      "mobileDiagrams": [
+      "mobileSchematics": [
         {
-          "display": "grid",
+          "display": "block",
           "sw": 354,
-          "cw": 354
+          "cw": 354,
+          "box": [
+            354,
+            457
+          ]
         },
         {
-          "display": "grid",
+          "display": "block",
           "sw": 354,
-          "cw": 354
+          "cw": 354,
+          "box": [
+            354,
+            553
+          ]
         }
       ],
       "desktopDiagramsDisplay": [
         "none",
         "none"
-      ]
+      ],
+      "hero": {
+        "heroBottom": 844,
+        "bandTop": 844
+      }
     }
   },
   "reducedMotion": {
@@ -182,9 +211,22 @@
       "1",
       "1",
       "1",
+      "1",
+      "1",
+      "1",
+      "1",
+      "1",
       "1"
     ],
     "starTransform": "none",
     "overflowX": 0
+  },
+  "copy": {
+    "grant": "granted",
+    "buttonText": "Copied",
+    "ariaLabel": "Install command copied",
+    "status": "Copied install command.",
+    "clip": "sh install.sh ~/.omp/agent/skills",
+    "clipError": null
   }
 }
