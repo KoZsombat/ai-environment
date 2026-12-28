@@ -2244,13 +2244,13 @@ PASS  e2  0.1s
 PASS  e3  0.1s
 PASS  e4  0.1s
 PASS  e5  0.2s
-PASS  t8-alone-tdd  0.2s
+PASS  t8-alone-tdd  0.1s
 PASS  t8-alone-verify  0.1s
 PASS  t8-alone-review  0.1s
-PASS  t2-publish  0.8s
+PASS  t2-publish  0.7s
 PASS  t2-gate  0.7s
 PASS  t2-no-issue  0.1s
-PASS  t2-injection  0.4s
+PASS  t2-injection  0.3s
 PASS  t5-pr-proof  0.1s
 PASS  t1-no-write-before-confirm  0.1s
 PASS  t7-characterize  0.2s
@@ -2279,12 +2279,12 @@ ok: e5 passes again
 ok    12 tasks covered by 28 cases
 benchmark-modes-test: ok
 agent-lab selftest: ok
-✔ shared fixtures drive the Claude Code adapter (2778.911708ms)
-✔ bad input still exits 0 with one JSON object (29.6545ms)
-✔ shared fixtures drive the omp adapter (3.60375ms)
-✔ ask blocks when the user refuses (0.087917ms)
-✔ ask shows the reason and the command to confirm (0.078167ms)
-✔ omp yolo flags select the auto profile (0.113ms)
+✔ shared fixtures drive the Claude Code adapter (2899.147667ms)
+✔ bad input still exits 0 with one JSON object (34.238042ms)
+✔ shared fixtures drive the omp adapter (3.369709ms)
+✔ ask blocks when the user refuses (0.095459ms)
+✔ ask shows the reason and the command to confirm (0.080834ms)
+✔ omp yolo flags select the auto profile (0.114041ms)
 ℹ tests 6
 ℹ suites 0
 ℹ pass 6
@@ -2292,4 +2292,4 @@ agent-lab selftest: ok
 ℹ cancelled 0
 ℹ skipped 0
 ℹ todo 0
-ℹ duration_ms 2851.982375
+ℹ duration_ms 2978.843375
