@@ -1,12 +1,10 @@
 runtime flows over http://127.0.0.1:4370/
 no console errors, no failed requests; reveals visible immediately; no horizontal overflow at 1440 and 390
-run cycle across scroll: [0, 1, 2, 3] (contact -> passing -> opposite contact -> opposite passing; every 78px)
-follow-cam: path background scales 1.0 -> 1.2, foreground scales faster with 5.2% flow; runner keeps pace
-passing benches: bench actors grow/pass on both sides during travel; mid-journey left 0.08 / right 0.58 opacity
-kite: leads ahead and smaller (scale ~0.55 -> 0.42), no string overlay; drifts to horizon before jump (opacity 0 by travel 0.87)
-jump: crouch then takeoff (travel 0.82); raised-arm jump layer replaces the runner at the same position/scale, rises 15.5% and shrinks to 82% toward the distant star; raised hand meets the star
-clean sprites: runner frames and jump pose have no grass at the kid's feet
-brand isolate: {'bg': 1, 'runner': 0, 'kite': 0, 'jumpKid': 0, 'star': 0, 'benchL': 0, 'benchR': 0} (plain horizon, no benches/flowers)
-finale: runner hidden, jump kid visible at star, kite 0, benches 0, star 1 at scale 1
-copy status: Copied; 5 external links target=_blank rel=noopener noreferrer
-reduced motion: path transform none, runner transform none; runner opacity 1
+0.4s load animation: stage fade/scale 420ms, glass header drop 400ms, hero copy rise 380ms staggered 40ms; reduced-motion disables all
+run cycle across scroll: 4 poses contact/passing/opposite contact/opposite passing, every 60px; direction left-to-right diagonal (-20% -> -6% x, -13% y), kid shrinks 1.0 -> 0.58, 3/4 body yaw drawn with skewX(-4deg)
+park path: one background image (no section swaps, no grass/bench overlay layers, no strings); baked 4 perspective benches (2 depths); road corridor clear
+bottom flower-grass: fixed bottom layer, translates downward 0 -> +16% on scroll and clips out of viewport, no scaling; fades out only on plain brand horizon
+brand isolate: brand-bg opacity 1 hides all actors; runner/kite/star/bottom grass 0
+finale: raised-arm jump layer rises 9% and shrinks toward lowered star; same scene, no background swap
+copy status: Copied; external links all target=_blank rel=noopener noreferrer
+reduced motion: path transform none, runner transform none, bottom grass transform none

@@ -64,15 +64,13 @@
     .skip-link:focus { transform: translateY(0); }
 
     /* One continuous panoramic park: the camera pans through the story on scroll; only the brand reveal swaps to the horizon */
-    .stage { position: fixed; inset: 0; z-index: 0; overflow: hidden; pointer-events: none; background: var(--bg); --fit-runner: 66% 46%; --fit-star: 66% 46%; }
+    .stage { position: fixed; inset: 0; z-index: 0; overflow: hidden; pointer-events: none; background: var(--bg); --fit-runner: 66% 46%; --fit-star: 66% 46%; animation: stageIn 420ms var(--ease) both; }
+    @keyframes stageIn { from { opacity: 0; transform: scale(1.035); } to { opacity: 1; transform: none; } }
     .path-bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 50%; transform-origin: 50% 58%; will-change: transform; z-index: 0; }
-    .path-fore { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 50%; transform-origin: 50% 78%; z-index: 5; pointer-events: none; will-change: transform; }
-    .bench { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 50%; z-index: 2; opacity: 0; will-change: transform, opacity; }
-    .bench-left { transform-origin: 14% 86%; }
-    .bench-right { transform-origin: 86% 86%; }
     .brand-bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 52%; opacity: 0; z-index: 8; will-change: opacity; }
     .star-glow { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: var(--fit-star); opacity: 0.2; z-index: 3; will-change: transform, opacity; transform-origin: 73% 32%; }
     .jump-kid { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: var(--fit-runner); z-index: 4; opacity: 0; will-change: transform, opacity; transform-origin: 68% 68%; }
+    .bottom-grass { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 100%; z-index: 6; pointer-events: none; transform-origin: 50% 100%; will-change: opacity, transform; }
 
     /* One fixed readability veil over the whole viewport: no section-shaped edges or cuts */
     .veil {
@@ -98,6 +96,7 @@
     }
     .glass {
       width: 100%; min-height: var(--header-h);
+      animation: headerDrop 400ms var(--ease) both;
       display: flex; align-items: center; justify-content: space-between; gap: 20px;
       padding: 8px 10px 8px 14px;
       border-radius: var(--radius-pill);
@@ -114,6 +113,8 @@
       box-shadow: inset 0 1px 0 color-mix(in srgb, var(--text) 22%, transparent),
                   0 18px 44px color-mix(in srgb, var(--black) 50%, transparent);
     }
+    .glass { transform-origin: 50% 50%; }
+    @keyframes headerDrop { from { opacity: 0; transform: translateY(-14px) scale(0.97); } to { opacity: 1; transform: none; } }
     .brand-link { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; font-weight: 500; letter-spacing: -0.015em; flex: none; }
     .brand-link img { width: 34px; height: 34px; }
     .brand-link span { font-size: 15px; }
@@ -248,9 +249,9 @@
     .footer-note { flex-basis: 100%; color: var(--text-faint); font-size: 12px; line-height: 1.5; }
 
     .reveal, .reveal.in { opacity: 1; transform: none; transition: none; }
-    .rise { animation: riseIn 650ms var(--ease) both; }
-    .rise-1 { animation-delay: 0ms; } .rise-2 { animation-delay: 40ms; } .rise-3 { animation-delay: 90ms; } .rise-4 { animation-delay: 140ms; }
-    @keyframes riseIn { from { opacity: 1; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+    .rise { animation: riseIn 380ms var(--ease) both; }
+    .rise-1 { animation-delay: 40ms; } .rise-2 { animation-delay: 80ms; } .rise-3 { animation-delay: 120ms; } .rise-4 { animation-delay: 160ms; }
+    @keyframes riseIn { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
 
     @media (max-width: 760px) {
       .wrap { width: min(calc(100% - 36px), var(--wrap)); }
@@ -304,19 +305,17 @@
   <a class="skip-link" href="#main">Skip to content</a>
 
   <div class="stage" aria-hidden="true">
-    <img class="path-bg" src="assets/stage-path.jpg" width="1600" height="1000" alt="" decoding="async" fetchpriority="high">
-    <img class="bench bench-left" src="assets/bench-left.png" width="1600" height="1000" alt="" decoding="async">
-    <img class="bench bench-right" src="assets/bench-right.png" width="1600" height="1000" alt="" decoding="async">
+    <img class="path-bg" src="assets/stage-path.jpg?v=10" width="1600" height="1000" alt="" decoding="async" fetchpriority="high">
     <img class="star-glow" src="assets/actor-star-glow.png" width="1600" height="1000" alt="" decoding="async">
     <div class="traveler traveler-kid">
-      <img class="on" data-frame="0" src="assets/runner-0.png" width="1600" height="1000" alt="" decoding="async">
-      <img data-frame="1" src="assets/runner-1.png" width="1600" height="1000" alt="" decoding="async">
-      <img data-frame="2" src="assets/runner-2.png" width="1600" height="1000" alt="" decoding="async">
-      <img data-frame="3" src="assets/runner-3.png" width="1600" height="1000" alt="" decoding="async">
+      <img class="on" data-frame="0" src="assets/runner-0.png?v=11" width="1600" height="1000" alt="" decoding="async">
+      <img data-frame="1" src="assets/runner-1.png?v=11" width="1600" height="1000" alt="" decoding="async">
+      <img data-frame="2" src="assets/runner-2.png?v=11" width="1600" height="1000" alt="" decoding="async">
+      <img data-frame="3" src="assets/runner-3.png?v=11" width="1600" height="1000" alt="" decoding="async">
     </div>
     <img class="traveler traveler-kite" src="assets/runner-kite.png" width="1600" height="1000" alt="" decoding="async">
-    <img class="jump-kid" src="assets/jump-kid.png" width="1600" height="1000" alt="" decoding="async">
-    <img class="path-fore" src="assets/stage-path-fore.png" width="1600" height="1000" alt="" decoding="async">
+    <img class="jump-kid" src="assets/jump-kid.png?v=11" width="1600" height="1000" alt="" decoding="async">
+    <img class="bottom-grass" src="assets/bottom-grass.png?v=1" width="1600" height="1000" alt="" decoding="async">
     <img class="brand-bg" src="assets/stage-logo.jpg" width="1600" height="1000" alt="" decoding="async">
   </div>
   <div class="veil" aria-hidden="true"></div>
@@ -720,9 +719,6 @@ sh install.sh --uninstall ~/.omp/agent/skills</code></pre>
       window.addEventListener("scroll", onScroll, { passive: true });
 
       const pathBg = document.querySelector(".path-bg");
-      const pathFore = document.querySelector(".path-fore");
-      const benchLeft = document.querySelector(".bench-left");
-      const benchRight = document.querySelector(".bench-right");
       const brandBg = document.querySelector(".brand-bg");
       const veil = document.querySelector(".veil");
       const runnerWrap = document.querySelector(".traveler-kid");
@@ -730,6 +726,7 @@ sh install.sh --uninstall ~/.omp/agent/skills</code></pre>
       const runnerKite = document.querySelector(".traveler-kite");
       const jumpKid = document.querySelector(".jump-kid");
       const starGlow = document.querySelector(".star-glow");
+      const bottomGrass = document.querySelector(".bottom-grass");
       const brandSection = document.querySelector("#brand");
       const sections = Array.from(document.querySelectorAll("main section"));
       const reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -769,23 +766,16 @@ sh install.sh --uninstall ~/.omp/agent/skills</code></pre>
         veil.style.opacity = (0.46 + (0.05 - 0.46) * brandWeight).toFixed(3);
 
         // Follow-cam: the camera keeps pace with the kid while the path, grass and benches flow toward it.
-        pathBg.style.transform = reduce.matches ? "none" : "translate3d(0, " + (travel * 1.2).toFixed(3) + "%, 0) scale(" + (1 + travel * 0.32).toFixed(4) + ")";
-        pathFore.style.transform = reduce.matches ? "none" : "translate3d(0, " + (travel * 9).toFixed(3) + "%, 0) scale(" + (1 + travel * 0.52).toFixed(4) + ")";
+        pathBg.style.transform = reduce.matches ? "none" : "translate3d(0, " + (travel * 2).toFixed(3) + "%, 0) scale(" + (1 + travel * 0.28).toFixed(4) + ")";
 
         const visible = 1 - brandWeight;
+        if (bottomGrass) {
+          bottomGrass.style.opacity = visible.toFixed(3);
+          bottomGrass.style.transform = reduce.matches ? "none" :
+            "translate3d(0, " + (travel * 16).toFixed(3) + "%, 0)";
+        }
         const kiteOut = clamp01((0.87 - travel) / 0.06);
         const narrow = window.innerWidth <= 760;
-        // The run covers more ground: benches whip past twice per side, fading out before the star.
-        const passFade = 1 - clamp01((travel - 0.8) / 0.1);
-        const passLeft = (travel * 2) % 1;
-        const passRight = (travel * 2 + 0.5) % 1;
-        benchLeft.style.opacity = (visible * Math.sin(Math.PI * passLeft) * 0.98 * passFade).toFixed(3);
-        benchLeft.style.transform = reduce.matches ? "none" :
-          "translate3d(" + (16 - passLeft * 34).toFixed(3) + "%, " + (6 - passLeft * 4).toFixed(3) + "%, 0) scale(" + (0.4 + passLeft * 1.25).toFixed(4) + ")";
-        benchRight.style.opacity = (visible * Math.sin(Math.PI * passRight) * 0.98 * passFade).toFixed(3);
-        benchRight.style.transform = reduce.matches ? "none" :
-          "translate3d(" + (-15 + passRight * 34).toFixed(3) + "%, " + (6 - passRight * 4).toFixed(3) + "%, 0) scale(" + (0.4 + passRight * 1.25).toFixed(4) + ")";
-
         setRunnerFrames(window.scrollY);
         const step = (window.scrollY / 78) * Math.PI;
         const bob = Math.sin(step) * -0.22;
@@ -794,24 +784,28 @@ sh install.sh --uninstall ~/.omp/agent/skills</code></pre>
         const crouch = smooth(clamp01((travel - 0.78) / 0.04)) * (1 - smooth(clamp01((travel - 0.82) / 0.03)));
         const takeoff = clamp01((travel - 0.82) / 0.025);
         const jump = smooth(clamp01((travel - 0.82) / 0.14));
-        const baseX = (narrow ? 2 : 0) - 8;
-        const followScale = (1 + runT * 0.05) * (narrow ? 0.82 : 1);
+        // Diagonal run: left side of the road -> right side, ~25deg across the path; then jump up to the star.
+        const trajX = -20 + runT * 14;
+        const trajY = -runT * 13;
+        const followScale = (1 - runT * 0.42 + jump * 0.06) * (narrow ? 0.84 : 1);
         runnerWrap.style.opacity = (visible * (1 - takeoff)).toFixed(3);
         runnerWrap.style.transform = reduce.matches ? "none" :
-          "translate3d(" + (baseX + runT * 1.2 + Math.sin(step) * 0.12).toFixed(3) + "%, " + (-runT * 2.6 + bob + crouch * 2.2).toFixed(3) + "%, 0) scale(" + followScale.toFixed(4) + ")";
+          "translate3d(" + (trajX + Math.sin(step) * 0.12).toFixed(3) + "%, " + (trajY + bob + crouch * 2.2).toFixed(3) + "%, 0) skewX(-4deg) scale(" + followScale.toFixed(4) + ")";
         jumpKid.style.opacity = (visible * takeoff).toFixed(3);
         jumpKid.style.transform = reduce.matches ? "none" :
-          "translate3d(" + (baseX + runT * 1.2).toFixed(3) + "%, " + (-runT * 2.6 - jump * 15.5).toFixed(3) + "%, 0) scale(" + (followScale * (1 - jump * 0.18)).toFixed(4) + ")";
-        // The kite leads ahead and smaller down the path, tethered by a live string; it drifts toward the horizon before the jump.
+          "translate3d(" + trajX.toFixed(3) + "%, " + (trajY - jump * 9).toFixed(3) + "%, 0) skewX(-4deg) scale(" + (followScale * (1 - jump * 0.18)).toFixed(4) + ")";
+        // The kite stays ahead along the same diagonal, shrinking toward the horizon.
         const kiteScale = (0.55 - runT * 0.13) * (narrow ? 0.72 : 1);
-        const kiteX = -18 + runT * 4 + Math.sin(window.scrollY / 170) * 0.35;
+        const kiteX = trajX + 8 + Math.sin(window.scrollY / 170) * 0.35;
         const kiteY = 8 + runT * 4 + Math.sin(window.scrollY / 140) * 0.4;
         runnerKite.style.opacity = (visible * kiteOut).toFixed(3);
         runnerKite.style.transform = reduce.matches ? "none" :
           "translate3d(" + kiteX.toFixed(3) + "%, " + kiteY.toFixed(3) + "%, 0) rotate(" + (-8 + Math.sin(window.scrollY / 155) * 2.2).toFixed(3) + "deg) scale(" + kiteScale.toFixed(4) + ")";
         const starIn = clamp01((travel - 0.76) / 0.1);
+        const starScale = 0.6 + 0.4 * clamp01((travel - 0.72) / 0.2);
         starGlow.style.opacity = (visible * (0.12 + 0.88 * starIn)).toFixed(3);
-        starGlow.style.transform = reduce.matches ? "none" : "scale(" + (0.6 + 0.4 * clamp01((travel - 0.72) / 0.2)).toFixed(4) + ")";
+        starGlow.style.transform = reduce.matches ? "none" :
+          "translate3d(" + (trajX + runT * 2.2).toFixed(3) + "%, " + (-runT * 4).toFixed(3) + "%, 0) scale(" + starScale.toFixed(4) + ")";
       };
       let ticking = false;
       const requestSync = () => {

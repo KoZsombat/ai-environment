@@ -1,4 +1,4 @@
 desktop halo report: primary=1 secondary=0 badges=0 chips=0 dots=0 nav=4
-desktop 1440x900 dark: ok (overflow els: IMG.bench bench-right -2..1474; DIV.traveler traveler-kid -115..1325; IMG.on -115..1325; IMG. -115..1325)
-mobile 390x844 dark: ok (overflow els: IMG.bench bench-right -1..399) (small targets: A. 39x44; A. 31x44)
+desktop 1440x900 dark: ok (overflow els: DIV.traveler traveler-kid -308..1195; IMG.on -308..1195; IMG. -308..1195; IMG. -308..1195)
+mobile 390x844 dark: ok (overflow els: DIV.traveler traveler-kid -51..326; IMG.on -51..326; IMG. -51..326; IMG. -51..326) (small targets: A. 39x44; A. 31x44)
 shots: docs/evidence/landing-page/ui-check/desktop-dark.png docs/evidence/landing-page/ui-check/mobile-dark.png

@@ -3,9 +3,6 @@ ok    landing page style brief exists
 ok    landing logo exists
 ok    landing split-kite mark exists
 ok    perspective park path scene exists
-ok    path foreground parallax layer exists
-ok    passing left bench actor exists
-ok    passing right bench actor exists
 ok    brand horizon scene exists
 ok    runner frame 0 exists
 ok    runner frame 1 exists
@@ -27,8 +24,8 @@ ok    landing cites its sources
 ok    landing keeps install facts in the page
 ok    landing states dark-only brief
 ok    landing has no theme toggle or light CSS
-ok    landing uses the continuous path stage
+ok    landing uses one background with no grass or bench overlay layers
 ok    landing star lives as an overlay in the story
 ok    landing links the real repo externally
 ok    landing loads no remote font or image
-33 passed, 0 failed
+30 passed, 0 failed
