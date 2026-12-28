@@ -23,24 +23,25 @@ A portable operating kit for AI coding agents: 41 plain `SKILL.md` skills, a spe
 flowchart LR
   A[in-your-own-words] --> B[grill-me]
   B --> C[docs/specs/slug.md]
-  C --> D{you approve?}
-  D -->|no| B
-  D -->|yes| E[planning-and-task-breakdown]
-  E --> F[tdd / split-build / swarm]
-  F --> G[code-review]
-  G --> H[verify]
-  H -->|ACCEPT fails| F
-  H -->|ACCEPT passes| I[council]
-  I --> J[done + PR]
+  C --> D[council pre-spec]
+  D --> E{you approve?}
+  E -->|no| B
+  E -->|yes| F[planning-and-task-breakdown]
+  F --> G[tdd / split-build / swarm]
+  G --> H[code-review]
+  H --> I[verify]
+  I -->|ACCEPT fails| G
+  I -->|ACCEPT passes| J[council post]
+  J --> K[done + PR]
 ```
 
-1. **`in-your-own-words`** restates the goal in plain language and waits for a yes. Then **`grill-me`** interviews you in rounds, shows a plain four-line change brief, then writes `docs/specs/<slug>.md` with one `ACCEPT:` command.
+1. **`in-your-own-words`** restates the goal in plain language and waits for a yes. Then **`grill-me`** interviews you in rounds, shows a plain four-line change brief, then writes a draft `docs/specs/<slug>.md` with one `ACCEPT:` command. For a non-trivial or multi-file change, **`council`** in `pre-spec` mode critiques the draft from 3-5 perspectives before you approve; a single-file or typo change skips it.
 2. **You approve the spec.** `Status: ready` is the gate; a tracked issue also needs `spec:ready` and a sealed body hash.
 3. **`planning-and-task-breakdown`** turns it into small, ordered, verifiable tasks.
 4. **`loop`** builds one task at a time with `tdd`. `split-build` puts the tests in a different model family; `swarm` fans out independent slices.
 5. **`code-review`** checks the diff on standards and spec; run `interrogate` or `debate` when the change warrants. A human reviews the stake-dependent subset.
 6. **`verify`** runs the `ACCEPT` command, the project's checks, then the real artifact.
-7. **`council`** seats 3-5 simulated critics with conflicting lenses and at least one dissenter, grounds every take in artifact evidence, maps disagreement and debates your challenges before the chair synthesis and next steps.
+7. **`council`** in post-implementation mode (non-trivial or multi-file changes) seats 3-5 simulated critics with conflicting lenses and at least one dissenter, grounds every take in artifact evidence, maps disagreement and debates your challenges before the chair synthesis and next steps.
 8. Done is `ACCEPT` exiting 0 plus a passing `verify`, not the agent saying so. The PR body is the proof; the loop stops at opening it unless you hand post-PR watching or an explicitly granted merge to `ship`.
 
 Small change? Skip the loop and name `tdd`, `code-review` or `verify` directly.
@@ -82,7 +83,7 @@ Say **grill me about \<feature\>**, answer the rounds, approve the spec, say **b
 
 On a normal request, `auto-route` checks the installed skills, shows the matching skill(s) with a one-line reason, waits for your yes unless you named the skills, then applies them. Every skill also runs when you name it:
 
-`grill me about X` -> `grill-me` · `plan this spec` -> `planning-and-task-breakdown` · `build task 2 test-first` -> `tdd` · `review this branch` -> `code-review` · `audit this repo for security` -> `audit` · `try to break this diff` -> `interrogate` · `does this work?` -> `verify` · `run a maintenance chore` -> `routines` · `critique this artifact and debate it` -> `council` · `why is this failing?` -> `diagnosing-bugs` · `watch and finish this PR` -> `ship` · `pick up or close an old PR or thread` -> `handoff` · `clean this prose` -> `unslop` · `make this copy sound human` -> `humanizer` · `plan or critique marketing copy` -> `marketing-council` · `this keeps happening` -> `retro` · `which skill do I use?` -> `router` · `plan a workplace for this repo for agents` -> `workplace`.
+`grill me about X` -> `grill-me` · `plan this spec` -> `planning-and-task-breakdown` · `build task 2 test-first` -> `tdd` · `review this branch` -> `code-review` · `audit this repo at its project scale` -> `audit` · `try to break this diff` -> `interrogate` · `does this work?` -> `verify` · `run a maintenance chore` -> `routines` · `critique this draft spec or artifact and debate it` -> `council` · `why is this failing?` -> `diagnosing-bugs` · `watch and finish this PR` -> `ship` · `pick up or close an old PR or thread` -> `handoff` · `clean this prose` -> `unslop` · `make this copy sound human` -> `humanizer` · `plan or critique marketing copy` -> `marketing-council` · `this keeps happening` -> `retro` · `which skill do I use?` -> `router` · `plan a workplace for this repo for agents` -> `workplace`.
 
 ### Start helpers
 
@@ -91,6 +92,8 @@ On a normal request, `auto-route` checks the installed skills, shows the matchin
 | Plan an existing or empty repo for agents | `workplace` | `Plan a workplace for this repo for agents.` Approve `docs/workplace-plan.md` first. |
 | New site or product from zero | `workplace` -> `grill-me` -> `loop` | Approve the plan, then `Grill me about docs/workplace-plan.md.` Seed spec defers task decisions; `loop` re-grills before each deferred task. |
 | Vague change in an existing repo | `grill-me` -> `loop` | `Grill me about <feature>.` Answer the rounds, approve the spec, then `Use loop on docs/specs/<slug>.md.` |
+| Draft spec or finished artifact needs a multi-perspective critique | `council` | `Run council on this draft spec before approval.` or `Run council on this artifact.` |
+| Repo or artifact needs a project-scale audit | `audit` | `Audit this repo at its project scale.` |
 | Spec or selected issue to implement | `loop` | `Use loop to implement <issue/feature>; open the PR and run ship in ready mode.` |
 | Open PR needs CI watching, fixes or rebase | `ship` | `Use ship on PR #<n> in ready mode. Do not merge.` |
 | Merge after the gate is green | `ship` | Only on your explicit request: `Use ship to merge PR #<n> once the merge gate takes. Full send.` |

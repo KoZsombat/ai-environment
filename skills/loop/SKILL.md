@@ -29,6 +29,8 @@ Facts are your job: read the code, run the command, search the docs. Decisions a
 
 If `docs/specs/<slug>.md` already exists with `Status: ready`, skip to step 3. Otherwise write it. The `## Problem` starts with the restatement you confirmed. If `grill-me` ran, use the template it wrote; otherwise write the same sections. Required: one-sentence problem, observable outcome, non-goals, constraints, tasks, and one `ACCEPT:` command that exits 0 when the outcome is true. No acceptance check, no build.
 
+When the draft exists and the change is non-trivial or multi-file, run `council` in `pre-spec` mode on the draft before approval; skip a single-file or typo change. Seat 3-5 distinct critics with at least one dissenter, label the panel simulated, and turn evidence-backed concerns into missing requirements, risks, non-goals and open questions you fix in the draft. The council does not write, approve or gate the spec; the user still approves it in this step. If `council` is not installed, run the same simulated panel and synthesis yourself.
+
 Immediately before showing the spec for approval, run `in-your-own-words` (fallback: write the summary yourself) and show its short summary: at most eight lines covering who it is for, what changes, what stays the same and what done looks like. Then show the spec path and its one `ACCEPT:` command, then the full spec. The summary never replaces the spec. Wait for explicit approval. Set `Status: ready` only then. Open questions must be empty; a seed spec may carry `## Deferred` entries tied to tasks.
 
 ## 3. Gate and plan
@@ -69,9 +71,9 @@ When every task is ticked, run `code-review` on the diff since the spec started;
 
 Run `verify`. The spec's `ACCEPT` command comes first, then the project's own checks, then run the artifact and look. If it is absent, run the same ladder yourself. A green build is not evidence. Runtime proof goes through the surface contract: never assume a browser or one surface; a missing adapter reports `no driver`. For UI, capture 1440px and 390px. For a CLI or API, run it with a real input. If `ACCEPT` fails, return to step 4 with the failure. Review findings get one fix pass as a batch, with one `ACCEPT:` run at its end; a frozen-check dispute goes to the spec. If the fix needs a human decision, stop at Blocked.
 
-## 7. Council
+## 7. Council (post-implementation)
 
-After `verify` passes and before the proof report, run `council` on the built artifact, not just the diff. Seat 3-5 distinct critics with at least one dissenter, label the panel simulated, and ground every take in observable artifact evidence with claim tags and falsifiers. Show the disagreement map and challenge round, debate the user's challenges with the same evidence bar, and end with the chair synthesis and next steps. The council cannot override review or verification, approve a one-way change or edit code; record its findings and any unresolved disagreement in the log. If `council` is not installed, run the same simulated panel, evidence bar, disagreement map and debate yourself. One pass is enough for a single-file change; a larger or user-facing artifact gets the full debate. Only after the council show the proof report and wait for the user's yes.
+After `verify` passes and before the proof report, when the change is non-trivial or multi-file, run `council` in `post-implementation` mode on the built artifact, not just the diff; skip a single-file or typo change unless the user asks. Seat 3-5 distinct critics with at least one dissenter, label the panel simulated, and ground every take in observable artifact evidence with claim tags and falsifiers. Show the disagreement map and challenge round, debate the user's challenges with the same evidence bar, and end with the chair synthesis and next steps. The council cannot override review or verification, approve a one-way change or edit code; record its findings and any unresolved disagreement in the log. If `council` is not installed, run the same simulated panel, evidence bar, disagreement map and debate yourself. Only after the council show the proof report and wait for the user's yes.
 
 ## 8. Done and PR
 
@@ -102,7 +104,7 @@ ACCEPT  <command> -> exit <code>
 <key raw output lines, unchanged>
 verify  <command> -> <result> -> <artifact path>
 ## Review    review panel: <n> reviewers, <m> family/families; each reviewer model, family, tokens, wall; findings fixed, open
-## Council   seated critics and dissenter, top disagreement, next steps, unresolved
+## Council   <pre-spec|post-implementation>: seated critics and dissenter, top disagreement, next steps, unresolved
 ## Done      yes/no, or the one question blocking
 ## Cleanup   removed, kept, or not asked
 ```

@@ -22,14 +22,14 @@ Name the user's goal, not the tool. Pick the one row whose trigger matches. If t
 | One agent writes code and a different agent writes the checks | `split-build` |
 | Independent slices need parallel workers | `swarm` |
 | A branch, PR or WIP needs review | `code-review` |
-| A whole-repo audit for security, performance, accessibility or data/dependencies | `audit` |
+| A repo or artifact needs an audit at its project scale, or a named security, performance, accessibility or data audit | `audit` |
 | A codebase needs a slop audit, locations and deletion estimates before any delete | `slop-audit` |
 | An open PR needs watching, fixes, base-drift handling or an explicitly granted merge | `ship` |
 | Someone else's PR or branch, or an old thread, needs takeover, modernization or cleanup | `handoff` |
 | A finished diff needs fresh adversaries | `interrogate` |
 | A decision is expensive to reverse | `debate` |
 | A recurring maintenance chore: dead code, fuzzing, shipped experiments, flaky tests, CI speed, bundle size or docs freshness | `routines` |
-| A finished artifact needs a multi-persona critique and debate with the user | `council` |
+| A draft spec or finished artifact needs a multi-persona critique and debate with the user | `council` |
 | Smallest complete change, or "be lazy", "yagni" or an over-engineering complaint | `ponytail` |
 | A failure, flake or surprise | `diagnosing-bugs` |
 | Prove a change works before saying done | `verify` |

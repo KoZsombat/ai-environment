@@ -15,6 +15,14 @@ fail=0
 
 ok()  { pass=$((pass + 1)); printf 'ok    %s\n' "$1"; }
 bad() { fail=$((fail + 1)); printf 'FAIL  %s\n' "$1"; }
+truth() { label=$1; shift; if "$@" >/dev/null 2>&1; then ok "$label"; else bad "$label"; fi; }
+has_all() {
+  file=$1
+  shift
+  for needle in "$@"; do
+    grep -Fq -- "$needle" "$ROOT/$file" || return 1
+  done
+}
 
 if [ -f "$SKILL" ] && [ "$(sed -n 's/^name: *//p' "$SKILL" | head -n 1)" = "audit" ]; then
   ok "audit skill exists with matching name"
@@ -49,6 +57,13 @@ if [ -f "$SKILL" ]; then
     bad "audit skill has no closing frontmatter"
   fi
 fi
+
+# Scale calibration and general unnamed mode.
+truth "audit calibrates to the project's actual scale" has_all skills/audit/SKILL.md "project's actual scale" 'Scale calibration' 'needed now'
+truth "audit drops speculative and future-scale items" has_all skills/audit/SKILL.md 'Do not invent problems' 'Drop speculative hardening' 'future-scale' 'style preferences'
+truth "audit accepts zero findings" has_all skills/audit/SKILL.md 'Zero findings is valid' 'Findings: none'
+truth "audit names general unnamed mode and four named audits" has_all skills/audit/SKILL.md 'With no name' 'general project-scale readiness audit'
+truth "audit report carries scale and needed-now fields" has_all skills/audit/SKILL.md 'needed now:' 'stage, size, risk level, constraints'
 
 # Related clauses carry a fallback.
 related_ok=1
@@ -116,10 +131,10 @@ for term in 'ranked' 'unproven' 'whole-repo'; do
 done
 
 # Router and README index the skill; verify runs this test.
-if grep -q '`audit`' "$ROUTER" 2>/dev/null; then
-  ok "router maps a request to audit"
+if grep -Fq -- '| A repo or artifact needs an audit at its project scale, or a named security, performance, accessibility or data audit | `audit` |' "$ROUTER" 2>/dev/null; then
+  ok "router maps a project-scale or named audit request to audit"
 else
-  bad "router does not map a request to audit"
+  bad "router does not map a project-scale or named audit request to audit"
 fi
 if grep -qF '`audit`' "$README" 2>/dev/null; then
   ok "README lists audit"
@@ -167,6 +182,15 @@ if [ "${AUDIT_MUTATE:-1}" = 1 ]; then
     bad "check passes with the finding bar removed"
   else
     ok "check fails with the finding bar removed"
+  fi
+
+  copy
+  grep -v 'Scale calibration' "$tmp/skills/audit/SKILL.md" >"$tmp/mutant" &&
+    mv "$tmp/mutant" "$tmp/skills/audit/SKILL.md"
+  if run_mutant; then
+    bad "check passes with scale calibration removed"
+  else
+    ok "check fails with scale calibration removed"
   fi
 fi
 

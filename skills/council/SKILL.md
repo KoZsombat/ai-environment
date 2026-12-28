@@ -1,11 +1,11 @@
 ---
 name: council
-description: Simulated panel of 3-5 critic personas critiques an artifact with evidence, maps disagreement, debates the user and synthesizes next steps. Use post-verification.
+description: Simulated panel of 3-5 critics critiques a draft spec and finished artifact with evidence, dissent and debate.
 ---
 
 # council
 
-A simulated panel of 3-5 critics with conflicting lenses reviews a finished artifact as a whole, maps where they disagree, debates the user's challenges and ends with a chair synthesis. It is a simulation: never present a persona as a real person, never fabricate a quote or an endorsement, and label the panel `simulated`.
+A simulated panel of 3-5 critics with conflicting lenses critiques the draft spec before approval and the built artifact after implementation. It maps where they disagree, debates the user's challenges and ends with a chair synthesis. It is a simulation: never present a persona as a real person, never fabricate a quote or an endorsement, and label the panel `simulated`.
 
 > Original to this repo.
 
@@ -13,7 +13,13 @@ Related: `code-review` (fallback: review the diff against standards and spec you
 
 ## When to run
 
-At the end of a build after verification passes, before the proof report and the user's final yes. Also when the user asks for a multi-perspective critique or a debate about an artifact. The council reviews the artifact and its behavior, not just the diff; it does not replace diff review, verification, decision-only adversarial review or marketing copy review.
+Run `council` only on non-trivial or multi-file changes; skip a single-file or typo change unless the user asks.
+
+- `pre-spec`: after the draft spec exists and before the user approves it. Review the draft from each critic's lens and list missing requirements, risks, non-goals, open questions and acceptance concerns for the user to settle in the spec.
+- `post-implementation`: after verification passes and before the proof report and the user's final yes. Review the built artifact and its behavior, not just the diff.
+- Also on an explicit user request for a multi-perspective critique or debate.
+
+State `pre-spec` or `post-implementation` in `## Mode`. The council does not write, approve or gate the spec, replace diff review or verification, or become an approval gate.
 
 ## Seat the critics
 
@@ -31,12 +37,17 @@ Seat at least one dissenter: a seated critic whose job is to argue the strongest
 
 ## Evidence bar
 
-Every finding needs observable artifact evidence: a `file:line`, a command with exit code and raw output, an artifact path, a measured number, or a behavior seen in the running app. Tag each claim `[FACT] <source>`, `[INFERENCE]` or `[OPINION]`. End every take with a bottom line and a falsifier: "wrong if ___". No evidence, no finding; list what could not be checked under "Unverified" as `I did not check <what> because <why>`. Never fill a gap with invented output or a made-up quote.
+Every finding needs observable evidence: at post-implementation an artifact path, `file:line`, command with exit code and raw output, measured number or behavior seen in the running app; at pre-spec a draft spec line, existing repo fact or the confirmed restatement. Tag every claim `[FACT] <source>`, `[INFERENCE]` or `[OPINION]`; label assumptions as inference and never invent evidence. End every take with a bottom line and a falsifier: "wrong if ___". No evidence, no finding; list what could not be checked under "Unverified" as `I did not check <what> because <why>`. Never fill a gap with invented output or a made-up quote.
+
+## Project scale
+
+Project scale sets the bar: report only issues that need resolving now on a non-trivial or multi-file change; drop speculative hardening, future-scale redesigns, style preferences and nice-to-haves, saying briefly what was dropped. Do not pad a council: never invent problems to fill it. No findings is valid; say so plainly instead of padding. An issue outside the current project scale is not a finding.
 
 ## Output
 
 ```text
 ## Council (simulated)
+## Mode                 pre-spec | post-implementation
 ## Artifact and question   what is reviewed, the question for the panel, scope
 ## Seated critics         persona -> lens -> why seated; mark the dissenter
 ## Takes                  1..N per critic: claims and tags, evidence, falsifier, bottom line
@@ -59,12 +70,14 @@ Never fake agreement to end the debate. Stop when the user decides, when no unre
 
 ## Chair synthesis
 
-The chair is the synthesizer, not a critic with a vote. State which findings are supported, which remain contested and why, and the ordered next steps with the check that proves each. Point at the log for unresolved disagreement. The council reports and debates; it does not edit code, bypass review or verification, approve a one-way change or become a new approval gate.
+The chair is the synthesizer, not a critic with a vote. State which findings are supported, which remain contested and why, and the ordered next steps with owner and check. At pre-spec, the next steps are draft-spec changes or open questions for the user, not code; at post-implementation they are fixes or follow-ups with the check that proves each. Point at the log for unresolved disagreement.
 
 ## Boundaries
 
+- Pre-spec reviews the draft spec and feeds the user's decisions; it does not write, approve or gate the spec.
 - Marketing copy review is a different job; the council does not rewrite or endorse copy.
 - Diff standards and spec review stays with review; verification stays with the proof ladder.
-- Decision-only adversarial modes argue one choice; the council critiques a whole artifact.
+- Decision-only adversarial modes argue one choice; the council critiques the draft or finished artifact.
+- The council reports and debates: it does not edit code, bypass review or verification, approve a one-way change or become a new approval gate.
 - No network calls, no external profiles and no fabricated endorsements.
-- An output with no findings is valid; say so plainly instead of padding.
+- Do not invent problems or findings outside the project's current scale; an output with no findings is valid.
