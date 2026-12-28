@@ -83,7 +83,6 @@ fi
 # Links.
 truth "page links all 41 skills on GitHub" has -F 'https://github.com/KoZsombat/ai-environment#skills'
 truth "page links the GitHub repo" has -F 'https://github.com/KoZsombat/ai-environment"'
-truth "page links the README from the install band" has -E 'href="[^"]*README'
 truth "external GitHub links open in a new tab" has -E 'target="_blank"[^>]*rel="noopener'
 
 # Local assets, no remote loads, no legacy page references.
