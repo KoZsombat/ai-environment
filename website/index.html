@@ -187,18 +187,18 @@
     .skill-names { margin-top: 8px; color: var(--text-muted); font-size: 15px; line-height: 1.7; }
 
     /* Portable facts */
-    .fact-list { margin-top: 48px; max-width: 640px; display: grid; gap: 28px; }
-    .fact { display: grid; grid-template-columns: 132px minmax(0, 1fr); gap: 20px; align-items: baseline; }
+    .fact-list { margin-top: 42px; max-width: 680px; display: grid; gap: 0; }
+    .fact { display: block; padding: 14px 0; }
     .fact h3 { font-size: 25px; font-weight: 500; letter-spacing: -0.025em; }
-    .fact p { color: var(--text-muted); font-size: 16px; line-height: 1.6; max-width: 42ch; }
+    .fact p { margin-top: 6px; color: var(--text-muted); font-size: 16px; line-height: 1.6; max-width: 48ch; }
     .fact code { font-family: var(--font-mono); font-size: 0.9em; color: var(--sand); }
 
     /* Loop */
     .loop-head { max-width: 660px; }
-    .loop-moves { list-style: none; padding: 0; margin-top: 46px; display: grid; gap: 0; max-width: 740px; }
-    .loop-moves li { display: grid; grid-template-columns: 138px minmax(0, 1fr); align-items: baseline; gap: 20px; padding: 17px 0; }
-    .loop-moves h3 { font-size: clamp(27px, 2.8vw, 40px); font-weight: 500; letter-spacing: -0.028em; }
-    .loop-moves p { color: var(--text-muted); font-size: 17px; line-height: 1.55; max-width: 46ch; }
+    .loop-moves { list-style: none; padding: 0; margin-top: 42px; display: grid; gap: 0; max-width: 680px; }
+    .loop-moves li { display: block; padding: 16px 0; }
+    .loop-moves h3 { font-size: clamp(26px, 2.7vw, 38px); font-weight: 500; letter-spacing: -0.028em; }
+    .loop-moves p { margin-top: 6px; color: var(--text-muted); font-size: 17px; line-height: 1.55; max-width: 50ch; }
     .loop-moves code, .proof-copy code, .prompt code { font-family: var(--font-mono); font-size: 0.9em; color: var(--sand); }
 
     /* Proof */
@@ -279,11 +279,11 @@
       .kit-number { margin-top: 32px; gap: 14px; }
       .kit-number strong { font-size: 78px; }
       .kit-number span { font-size: 14px; }
-      .fact-list { margin-top: 36px; gap: 24px; }
-      .fact { grid-template-columns: 1fr; gap: 4px; }
+      .fact-list { margin-top: 36px; }
+      .fact { padding: 12px 0; }
       .fact h3 { font-size: 23px; }
       .loop-moves { margin-top: 34px; }
-      .loop-moves li { grid-template-columns: 1fr; gap: 5px; padding: 15px 0; }
+      .loop-moves li { padding: 15px 0; }
       .proof-data { gap: 26px 38px; margin-top: 36px; }
       .task-list { margin-top: 34px; gap: 28px; }
       .hero-actions, .finale-actions { flex-direction: column; align-items: flex-start; gap: 10px; }
