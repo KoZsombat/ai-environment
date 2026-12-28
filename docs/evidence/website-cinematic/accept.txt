@@ -1,0 +1,41 @@
+ok    website-cinematic page exists
+ok    website-cinematic page declares lang
+ok    README states 41 plain skills
+ok    README states 22 adapted from eight MIT packs and 19 original
+ok    README records 11/11 adherence
+ok    README records the 0.80 and 0.65 token ratios
+ok    QUICKSTART names the three task skills
+ok    repo has 41 skill folders with SKILL.md
+ok    page cites the repo skill count (41)
+ok    page states 22 adapted from eight MIT packs
+ok    page states 19 original skills
+ok    page states eight source packs
+ok    page names the MIT licence
+ok    page states 5 loop moves
+ok    page states 1 verify gate
+ok    page records 11/11 adherence
+ok    page records the 0.80 ratio
+ok    page records the 0.65 ratio
+ok    page names the three task skills tdd, code-review, loop
+ok    page carries the install command
+ok    install command matches QUICKSTART
+ok    41-name wall is collapsed (<=15 skill names on page, found 9)
+ok    page links all 41 skills on GitHub
+ok    page links the GitHub repo
+ok    page links the README from the install band
+ok    external GitHub links open in a new tab
+ok    every referenced local asset exists (missing: 0)
+ok    page loads no remote script, style, font, image or CSS url
+ok    page has no WebGL
+ok    page has no legacy /website/ or /website-waterpaint/ references
+ok    page keeps reduced-motion composed static scenes
+ok    page reflows schematics at <=760px
+ok    page has a skip link
+ok    static initial request bytes <= 2.5 MB (got 1651469)
+ok    check.mjs renders the page
+ok    render check passes 1440x900
+ok    render check passes 390x844
+ok    desktop 1440x900 PNG exists
+ok    mobile 390x844 PNG exists
+
+39 passed, 0 failed

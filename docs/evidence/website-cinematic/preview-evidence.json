@@ -1,0 +1,190 @@
+{
+  "measuredAt": "2026-12-28T18:57:41.104Z",
+  "desktop": {
+    "payload": {
+      "html": 70576,
+      "resources": [
+        {
+          "name": "logo.svg",
+          "transfer": 1358,
+          "decoded": 1058
+        },
+        {
+          "name": "hero-scene.webp",
+          "transfer": 707366,
+          "decoded": 707066
+        },
+        {
+          "name": "mark.svg",
+          "transfer": 1685,
+          "decoded": 1385
+        },
+        {
+          "name": "kid-run-cutout.png",
+          "transfer": 54295,
+          "decoded": 53995
+        },
+        {
+          "name": "atmosphere.webp",
+          "transfer": 726596,
+          "decoded": 726296
+        },
+        {
+          "name": "archivo-var.woff2",
+          "transfer": 90396,
+          "decoded": 90096
+        },
+        {
+          "name": "plate-wind.webp",
+          "transfer": 299146,
+          "decoded": 298846
+        },
+        {
+          "name": "brand-horizon.webp",
+          "transfer": 141658,
+          "decoded": 141358
+        },
+        {
+          "name": "favicon.svg",
+          "transfer": 1597,
+          "decoded": 1297
+        }
+      ],
+      "total": 2094673
+    },
+    "state": {
+      "overflowX": 0,
+      "broken": [],
+      "hiddenReveals": 0,
+      "filmClass": true,
+      "filmP": "1.0000",
+      "sections": [
+        "top",
+        "install",
+        "story",
+        "brand",
+        "kit",
+        "portable",
+        "loop",
+        "proof",
+        "task",
+        "star"
+      ],
+      "mobileDiagrams": [
+        {
+          "display": "none",
+          "sw": 0,
+          "cw": 0
+        },
+        {
+          "display": "none",
+          "sw": 0,
+          "cw": 0
+        }
+      ],
+      "desktopDiagramsDisplay": [
+        "block",
+        "block"
+      ]
+    }
+  },
+  "mobile": {
+    "payload": {
+      "html": 70576,
+      "resources": [
+        {
+          "name": "logo.svg",
+          "transfer": 1358,
+          "decoded": 1058
+        },
+        {
+          "name": "mark.svg",
+          "transfer": 1685,
+          "decoded": 1385
+        },
+        {
+          "name": "kid-run-cutout.png",
+          "transfer": 54295,
+          "decoded": 53995
+        },
+        {
+          "name": "hero-scene-mobile.webp",
+          "transfer": 101328,
+          "decoded": 101028
+        },
+        {
+          "name": "atmosphere.webp",
+          "transfer": 726596,
+          "decoded": 726296
+        },
+        {
+          "name": "archivo-var.woff2",
+          "transfer": 90396,
+          "decoded": 90096
+        },
+        {
+          "name": "plate-wind.webp",
+          "transfer": 299146,
+          "decoded": 298846
+        },
+        {
+          "name": "favicon.svg",
+          "transfer": 1597,
+          "decoded": 1297
+        }
+      ],
+      "total": 1346977
+    },
+    "state": {
+      "overflowX": 0,
+      "broken": [],
+      "hiddenReveals": 0,
+      "filmClass": true,
+      "filmP": "1.0000",
+      "sections": [
+        "top",
+        "install",
+        "story",
+        "brand",
+        "kit",
+        "portable",
+        "loop",
+        "proof",
+        "task",
+        "star"
+      ],
+      "mobileDiagrams": [
+        {
+          "display": "grid",
+          "sw": 354,
+          "cw": 354
+        },
+        {
+          "display": "grid",
+          "sw": 354,
+          "cw": 354
+        }
+      ],
+      "desktopDiagramsDisplay": [
+        "none",
+        "none"
+      ]
+    }
+  },
+  "reducedMotion": {
+    "filmClass": false,
+    "filmP": "",
+    "hiddenReveals": 0,
+    "stringDash": "0px",
+    "flightDash": "0px",
+    "nodeOpacity": [
+      "1",
+      "1",
+      "1",
+      "1",
+      "1"
+    ],
+    "starTransform": "none",
+    "overflowX": 0
+  }
+}
