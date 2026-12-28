@@ -33,7 +33,7 @@
       --font-display: "Archivo", "Helvetica Neue", Helvetica, Arial, sans-serif;
       --font-body: "Archivo", "Helvetica Neue", Helvetica, Arial, sans-serif;
       --font-mono: "SFMono-Regular", ui-monospace, Menlo, Consolas, monospace;
-      --radius-pill: 999px;
+      --radius-pill: 6px;
       --wrap: 1240px;
       --ease: cubic-bezier(0.22, 0.6, 0.2, 1);
     }
@@ -49,6 +49,18 @@
       background-size: cover;
       background-repeat: no-repeat;
       background-attachment: fixed;
+    }
+    /* Wind, pigment and light wash that moves with the scroll film */
+    body::before {
+      content: ""; position: fixed; inset: 0; z-index: 1; pointer-events: none;
+      background:
+        radial-gradient(58% 42% at 78% 12%, rgba(230,169,107,.14), transparent 62%),
+        radial-gradient(50% 36% at 14% 68%, rgba(127,163,168,.10), transparent 64%),
+        repeating-linear-gradient(104deg, rgba(244,237,225,.035) 0 1px, transparent 1px 54px);
+      background-size: 130% 130%, 130% 130%, 170% 170%;
+      background-position: calc(50% + var(--film-x, 0) * 8%) calc(50% + var(--film-y, 0) * 6%), 50% 50%, calc(50% - var(--film-x, 0) * 5%) 0;
+      opacity: calc(.55 + var(--film-p, 0) * .25);
+      transform: translate3d(0, calc(var(--film-p, 0) * -14px), 0);
     }
     /* Film-paper grain over the whole world */
     body::after {
@@ -70,7 +82,7 @@
     .skip-link {
       position: fixed; top: 12px; left: 16px; z-index: 90;
       transform: translateY(-220%); padding: 12px 18px;
-      border-radius: var(--radius-pill); background: var(--main); color: var(--on-main);
+      border-radius: 6px; background: var(--main); color: var(--on-main);
       font-weight: 600; transition: transform 180ms var(--ease);
     }
     .skip-link:focus { transform: translateY(0); }
@@ -119,7 +131,19 @@
     /* Painted full-bleed scenes */
     .scene-art { position: absolute; inset: 0; z-index: 0; overflow: hidden; background: var(--bg); }
     .scene-art picture { display: block; width: 100%; height: 100%; }
-    .scene-art img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 50%; }
+    .scene-art img { position: absolute; inset: -8% 0; width: 100%; height: 116%; object-fit: cover; object-position: 50% 50%; transform: translate3d(0, calc(var(--d, 0) * -5%), 0); will-change: transform; }
+    .scene-art::before {
+      content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none;
+      background:
+        radial-gradient(70% 55% at 72% 18%, rgba(230,169,107,.20), transparent 62%),
+        radial-gradient(60% 50% at 18% 78%, rgba(127,163,168,.14), transparent 64%),
+        repeating-linear-gradient(100deg, rgba(244,237,225,.07) 0 1px, transparent 1px 44px);
+      background-size: 120% 120%, 120% 120%, 160% 160%;
+      background-position: calc(50% + var(--film-x, 0) * 8%) calc(50% + var(--film-y, 0) * 6%), 50% 50%, calc(50% - var(--film-x, 0) * 5%) 0;
+      opacity: calc(.28 + var(--p, .5) * .22);
+      transform: translate3d(0, calc(var(--d, 0) * -16px), 0);
+      mix-blend-mode: screen;
+    }
     main, .site-footer { position: relative; z-index: 2; }
 
     .scene-section { position: relative; min-height: 100svh; display: flex; align-items: center; padding: 120px 0; isolation: isolate; }
@@ -133,7 +157,7 @@
     .hero-facts li { padding-right: 14px; }
     .hero-facts li + li { border-left: 1px solid rgba(244,237,225,.16); padding-left: 16px; }
     .hero-facts strong { display: block; font-family: var(--font-display); font-size: clamp(22px, 2.3vw, 34px); line-height: 1; font-weight: 500; letter-spacing: -.03em; color: var(--text); }
-    .hero-facts span { display: block; margin-top: 6px; font-family: var(--font-mono); font-size: 10.5px; line-height: 1.35; letter-spacing: .07em; text-transform: uppercase; color: var(--sand); }
+    .hero-facts span { display: block; margin-top: 6px; font-family: var(--font-mono); font-size: 12px; line-height: 1.35; letter-spacing: .05em; text-transform: uppercase; color: var(--sand); }
 
     /* Compact install band directly after the hero */
     .install-band { position: relative; z-index: 2; padding: 0 0 clamp(34px, 5vw, 64px); margin-top: -26px; }
@@ -185,7 +209,18 @@
       -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 6%, #000 94%, transparent 100%);
       mask-image: linear-gradient(to bottom, transparent 0%, #000 6%, #000 94%, transparent 100%);
     }
-    .section-art img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .section-art img { position: absolute; inset: -8% 0; width: 100%; height: 116%; object-fit: cover; display: block; transform: translate3d(0, calc(var(--d, 0) * -5%), 0); will-change: transform; }
+    .section-art::after {
+      content: ""; position: absolute; inset: 0; pointer-events: none;
+      background:
+        radial-gradient(60% 50% at 70% 22%, rgba(230,169,107,.16), transparent 62%),
+        radial-gradient(55% 45% at 16% 74%, rgba(127,163,168,.12), transparent 65%);
+      background-size: 125% 125%, 125% 125%;
+      background-position: calc(50% + var(--film-x, 0) * 9%) calc(50% + var(--film-y, 0) * 7%), 50% 50%;
+      opacity: calc(.25 + var(--p, .5) * .25);
+      transform: translate3d(0, calc(var(--d, 0) * -14px), 0);
+      mix-blend-mode: screen;
+    }
     .portable .section-art img { object-position: 50% 56%; }
     .proof .section-art img { object-position: 62% 50%; }
     .section-art::before {
@@ -210,8 +245,8 @@
     .story-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.06fr); gap: clamp(40px, 6vw, 96px); align-items: center; }
     .story .copy p + p { max-width: 50ch; }
     .story-art { margin: 0 -3vw 0 0; position: relative; }
-    .story-art img { width: 100%; height: auto; display: block; border: 1px solid rgba(244,237,225,.12); border-radius: 4px; }
-    .story-art figcaption, .diagram figcaption { margin-top: 12px; display: flex; gap: 12px; align-items: baseline; font-family: var(--font-mono); font-size: 11.5px; line-height: 1.55; letter-spacing: .035em; color: var(--text-faint); max-width: 56ch; }
+    .story-art img { width: 100%; height: auto; display: block; border: 1px solid rgba(244,237,225,.12); border-radius: 6px; }
+    .story-art figcaption, .diagram figcaption { margin-top: 12px; display: flex; gap: 12px; align-items: baseline; font-family: var(--font-mono); font-size: 12px; line-height: 1.55; letter-spacing: .035em; color: var(--text-faint); max-width: 56ch; }
     .story-art figcaption::before, .diagram figcaption::before { content: ""; width: 22px; height: 1px; background: var(--warm); flex: none; transform: translateY(-3px); opacity: .7; }
     .fig-tag { color: var(--sand); white-space: nowrap; }
 
@@ -222,13 +257,14 @@
     .kit-number { display: flex; align-items: baseline; gap: 18px; margin-top: 34px; }
     .kit-number strong { font-family: var(--font-display); font-size: clamp(70px, 8.6vw, 130px); font-weight: 500; line-height: 0.8; letter-spacing: -0.06em; color: var(--text); }
     .kit-number span { max-width: 27ch; color: var(--text-muted); font-size: 15px; line-height: 1.5; }
-    .skills-summary { margin-top: 34px; max-width: 540px; display: grid; gap: 8px; padding: 18px 20px; border: 1px solid rgba(244,237,225,.14); border-left: 2px solid var(--warm); border-radius: 4px; background: linear-gradient(100deg, rgba(4,9,10,.52), rgba(4,9,10,.22)); }
+    .skills-summary { margin-top: 34px; max-width: 540px; display: grid; gap: 8px; padding: 18px 20px; border: 1px solid rgba(244,237,225,.14); border-left: 2px solid var(--warm); border-radius: 6px; background: linear-gradient(100deg, rgba(4,9,10,.52), rgba(4,9,10,.22)); }
     .skills-summary p { color: var(--text-muted); font-size: 14.5px; line-height: 1.62; }
     .skills-summary code { font-family: var(--font-mono); font-size: .9em; color: var(--text); }
     .skills-summary .text-link { font-size: 15px; min-height: 44px; padding: 6px 0 0; }
 
     /* Technical watercolor diagrams */
-    .diagram { margin: 0; position: relative; transform-style: preserve-3d; transform: perspective(1100px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translateY(var(--ty, 0px)); transition: transform 320ms var(--ease); will-change: transform; }
+    .diagram { margin: 0; position: relative; transform-style: preserve-3d; transform: perspective(1100px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translateY(calc(var(--ty, 0px) + var(--d, 0) * 14px)); transition: transform 320ms var(--ease); will-change: transform; }
+    .diagram-mobile, .diagram-terminal { display: none; }
     .diagram-svg { position: relative; }
     .diagram-svg::before { content: ""; position: absolute; inset: 10% 8% 12%; z-index: -1; background: radial-gradient(ellipse at 55% 36%, rgba(230,169,107,.16), transparent 62%); filter: blur(26px); }
     .diagram svg { width: 100%; height: auto; display: block; overflow: visible; }
@@ -239,10 +275,10 @@
     .diagram .wind.w2 { animation-delay: -1.6s; }
     .diagram .wind.w3 { animation-delay: -3.2s; }
     @keyframes windDash { to { stroke-dashoffset: -26; } }
-    .diagram .anno { font-size: 11px; fill: var(--sand); letter-spacing: .14em; text-transform: uppercase; }
-    .diagram .anno-dim { font-size: 9.5px; fill: var(--text-faint); letter-spacing: .12em; text-transform: uppercase; }
-    .diagram .node-label { font-size: 11px; fill: var(--text); letter-spacing: .1em; font-weight: 600; }
-    .diagram .node-sub { font-size: 8.8px; fill: var(--text-muted); letter-spacing: .08em; }
+    .diagram .anno { font-size: 12px; fill: var(--sand); letter-spacing: .07em; text-transform: uppercase; }
+    .diagram .anno-dim { font-size: 12px; fill: var(--text-faint); letter-spacing: .06em; text-transform: uppercase; }
+    .diagram .node-label { font-size: 12px; fill: var(--text); letter-spacing: .05em; font-weight: 600; }
+    .diagram .node-sub { font-size: 12px; fill: var(--text-muted); letter-spacing: .03em; }
     .diagram .node-dot { fill: #081213; stroke: var(--warm); stroke-width: 1.5; }
     .diagram .node-dot.lime { stroke: var(--main); }
     .diagram .star-target { animation: starPulse 3.8s ease-in-out infinite alternate; transform-box: fill-box; transform-origin: center; }
@@ -268,7 +304,7 @@
     .facts-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0; border-top: 1px solid rgba(244,237,225,.16); padding-top: 28px; }
     .fact { padding: 0 26px 0 0; }
     .fact + .fact { border-left: 1px solid rgba(244,237,225,.11); padding-left: 26px; }
-    .fact-index { display: block; margin-bottom: 26px; font-family: var(--font-mono); font-size: 11px; letter-spacing: .12em; color: var(--warm); }
+    .fact-index { display: block; margin-bottom: 26px; font-family: var(--font-mono); font-size: 12px; letter-spacing: .12em; color: var(--warm); }
     .fact h3 { font-size: clamp(26px, 2.4vw, 36px); font-weight: 500; letter-spacing: -.028em; }
     .fact p { margin-top: 12px; color: var(--text-muted); font-size: 15.5px; line-height: 1.62; max-width: 30ch; }
     .fact code { font-family: var(--font-mono); font-size: .88em; color: var(--sand); overflow-wrap: anywhere; }
@@ -279,7 +315,7 @@
     .loop-moves { list-style: none; padding: 0; margin-top: 34px; display: grid; gap: 0; max-width: 620px; counter-reset: move; }
     .loop-moves li { position: relative; display: block; padding: 16px 0 16px 52px; border-bottom: 1px solid rgba(244,237,225,.09); counter-increment: move; }
     .loop-moves li:first-child { border-top: 1px solid rgba(244,237,225,.09); }
-    .loop-moves li::before { content: "0" counter(move); position: absolute; left: 0; top: 20px; font-family: var(--font-mono); font-size: 11px; letter-spacing: .12em; color: var(--warm); }
+    .loop-moves li::before { content: "0" counter(move); position: absolute; left: 0; top: 20px; font-family: var(--font-mono); font-size: 12px; letter-spacing: .12em; color: var(--warm); }
     .loop-moves h3 { font-size: clamp(24px, 2.4vw, 34px); font-weight: 500; letter-spacing: -.028em; }
     .loop-moves p { margin-top: 6px; color: var(--text-muted); font-size: 16px; line-height: 1.55; max-width: 50ch; }
     .loop-moves code, .proof-copy code, .prompt code { font-family: var(--font-mono); font-size: 0.9em; color: var(--sand); }
@@ -304,7 +340,7 @@
     .task-list { margin-top: 54px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0; max-width: none; border-top: 1px solid rgba(244,237,225,.16); padding-top: 28px; }
     .task { padding: 0 28px 0 0; }
     .task + .task { border-left: 1px solid rgba(244,237,225,.11); padding-left: 28px; }
-    .task-index { display: block; margin-bottom: 22px; font-family: var(--font-mono); font-size: 11px; letter-spacing: .12em; color: var(--warm); }
+    .task-index { display: block; margin-bottom: 22px; font-family: var(--font-mono); font-size: 12px; letter-spacing: .12em; color: var(--warm); }
     .task h3 { font-size: 25px; font-weight: 500; letter-spacing: -.025em; }
     .task p { margin-top: 10px; color: var(--text-muted); font-size: 15.5px; line-height: 1.62; max-width: 38ch; }
     .prompt { color: var(--text); font-size: 15px; line-height: 1.58; max-width: 36ch; }
@@ -326,7 +362,7 @@
     .footer-brand img { height: 30px; width: auto; }
     .footer-brand span { font-size: 14px; }
     .footer-links { display: flex; flex-wrap: wrap; gap: 8px 20px; font-size: 13px; color: var(--text-muted); }
-    .footer-links a { display: inline-flex; align-items: center; min-height: 44px; padding: 6px 0; transition: color 140ms var(--ease); }
+    .footer-links a { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; min-width: 44px; padding: 6px 0; transition: color 140ms var(--ease); }
     .footer-links a:hover { color: var(--text); }
     .footer-note { flex-basis: 100%; color: var(--text-faint); font-size: 12px; line-height: 1.5; }
 
@@ -337,13 +373,20 @@
     .rise-1 { animation-delay: 50ms; } .rise-2 { animation-delay: 110ms; } .rise-3 { animation-delay: 170ms; } .rise-4 { animation-delay: 230ms; } .rise-5 { animation-delay: 290ms; }
     @keyframes riseIn { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
 
-    /* Quiet motion: scene parallax, wind drift, twinkle */
-    @media (prefers-reduced-motion: no-preference) {
-      @supports (animation-timeline: view()) {
-        .scene-art img { animation: sceneDrift linear both; animation-timeline: view(); animation-range: cover 0% cover 100%; }
-        @keyframes sceneDrift { from { transform: scale(1.025) translateY(-1.2%); } to { transform: scale(1.055) translateY(1.4%); } }
-      }
-    }
+    /* Native scroll-film: rAF scroll progress drives these custom properties */
+    .film .diagram { transition: none; }
+    .film .diagram .wind { animation: none; stroke-dashoffset: calc(var(--film-p, 0) * -90); }
+    .film .diagram .kite-group { animation: none; transform: translate(calc(var(--d, 0) * 10px), calc(var(--d, 0) * 22px)) rotate(calc(var(--d, 0) * 2.2deg)); transform-box: fill-box; transform-origin: center; }
+    .film .diagram .star-target { animation: none; transform: translate(calc(var(--d, 0) * -7px), calc(var(--d, 0) * -11px)) scale(calc(1 + var(--pop, 0) * .12)); opacity: calc(.62 + var(--pop, .3) * .38); transform-box: fill-box; transform-origin: center; }
+    .film .reveal.in .string-line, .film .reveal.in .flight-line { stroke-dashoffset: calc(1 - var(--draw, 1)); transition: none; }
+    .film .reveal.in .step-node { opacity: 1; transition: none; }
+    .film .reveal.in .step-node.n1 { opacity: clamp(0, calc((var(--draw, 1) - .04) * 8), 1); }
+    .film .reveal.in .step-node.n2 { opacity: clamp(0, calc((var(--draw, 1) - .22) * 8), 1); }
+    .film .reveal.in .step-node.n3 { opacity: clamp(0, calc((var(--draw, 1) - .40) * 8), 1); }
+    .film .reveal.in .step-node.n4 { opacity: clamp(0, calc((var(--draw, 1) - .58) * 8), 1); }
+    .film .reveal.in .step-node.n5 { opacity: clamp(0, calc((var(--draw, 1) - .76) * 8), 1); }
+    .film .reveal.in .sail-fill { opacity: calc(.35 + var(--draw, 1) * .65); transition: none; }
+    .film .finale .scene-art::after { animation: none; opacity: calc(.35 + var(--pop, .5) * .45); transform: translate(-50%, -50%) scale(calc(.85 + var(--pop, .5) * .35)); }
 
     @media (max-width: 1024px) {
       .story-grid, .kit-grid, .loop-grid { gap: 44px; }
@@ -355,6 +398,9 @@
       .glass { width: calc(100% - 36px); min-height: 62px; }
       .brand-link img { height: 36px; width: auto; }
       .brand-link span { font-size: 17px; letter-spacing: .14em; }
+      body::before { opacity: calc(.4 + var(--film-p, 0) * .18); background-image: radial-gradient(58% 42% at 78% 12%, rgba(230,169,107,.12), transparent 62%), radial-gradient(50% 36% at 14% 68%, rgba(127,163,168,.08), transparent 64%); }
+      .scene-art::before { opacity: calc(.2 + var(--p, .5) * .16); background-image: radial-gradient(70% 55% at 72% 18%, rgba(230,169,107,.16), transparent 62%), radial-gradient(60% 50% at 18% 78%, rgba(127,163,168,.10), transparent 64%); }
+      .section-art::after { opacity: calc(.18 + var(--p, .5) * .18); background-image: radial-gradient(60% 50% at 70% 22%, rgba(230,169,107,.13), transparent 62%); }
       .scene-section .wrap { width: calc(100% - 36px); max-width: none; padding-left: 0; }
       .finale .wrap { width: calc(100% - 36px); }
       .brand-lockup { transform: translateY(-26px); }
@@ -368,7 +414,7 @@
       .hero-facts li:nth-child(even) { border-left: 1px solid rgba(244,237,225,.16); padding-left: 18px; }
       .hero-facts li:nth-child(n+3) { border-top: 1px solid rgba(244,237,225,.16); padding-top: 14px; }
       .hero-facts strong { font-size: 24px; }
-      .hero-facts span { font-size: 9.5px; }
+      .hero-facts span { font-size: 12px; letter-spacing: .04em; }
       .install-band { padding-bottom: 30px; margin-top: -12px; }
       .install-inner { padding: 16px; gap: 10px; }
       .install-row { flex-direction: column; align-items: stretch; gap: 12px; flex-basis: 100%; }
@@ -378,10 +424,15 @@
       .section { min-height: auto; padding: 86px 0; }
       .story-grid, .kit-grid, .portable-layout, .loop-grid { grid-template-columns: 1fr; gap: 38px; align-items: start; }
       .story-art { margin: 0; max-width: 560px; }
-      .story-art figcaption, .diagram figcaption { font-size: 10.5px; }
       .diagram { max-width: 100%; }
-      .diagram-svg { width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; scrollbar-width: thin; }
-      .diagram svg { min-width: 540px; width: 540px; }
+      .diagram-svg { display: none; }
+      .diagram-mobile { display: grid; margin: 0; padding: 0; list-style: none; border-top: 1px solid rgba(244,237,225,.16); }
+      .diagram-step { display: grid; grid-template-columns: 32px minmax(0, 1fr); gap: 12px; align-items: start; padding: 14px 0; border-bottom: 1px solid rgba(244,237,225,.1); }
+      .diagram-step-num { display: inline-flex; align-items: center; justify-content: center; width: 28px; height: 28px; border: 1px solid var(--warm); border-radius: 50%; font-family: var(--font-mono); font-size: 12px; line-height: 1; color: var(--warm); }
+      .diagram-step strong { display: block; font-family: var(--font-display); font-size: 19px; font-weight: 500; line-height: 1.15; letter-spacing: -.02em; color: var(--text); }
+      .diagram-step span:not(.diagram-step-num) { display: block; margin-top: 4px; font-family: var(--font-mono); font-size: 12px; line-height: 1.45; letter-spacing: .05em; text-transform: uppercase; color: var(--sand); }
+      .diagram-step .step-lime { color: var(--main-bright); border-color: var(--main); }
+      .diagram-terminal { display: block; margin: 0; padding-top: 12px; font-family: var(--font-mono); font-size: 12px; line-height: 1.5; letter-spacing: .06em; text-transform: uppercase; color: var(--text-muted); }
       .statement { max-width: 28ch; }
       .copy p + p, .copy .statement + p { font-size: 16.5px; }
       .brand-word { font-size: clamp(25px, 6.9vw, 42px); letter-spacing: 0; }
@@ -390,7 +441,6 @@
       .kit-number { margin-top: 30px; gap: 14px; }
       .kit-number strong { font-size: 76px; }
       .kit-number span { font-size: 14px; }
-      .diagram svg { max-width: 560px; margin-inline: auto; }
       .facts-grid { grid-template-columns: 1fr; gap: 0; padding-top: 0; }
       .fact { padding: 22px 0; border-top: 1px solid rgba(244,237,225,.12); }
       .fact + .fact { border-left: 0; padding-left: 0; }
@@ -421,7 +471,11 @@
       .diagram, .story-art { transform: none; }
       .diagram .string-line, .diagram .flight-line { stroke-dashoffset: 0; }
       .diagram .step-node, .diagram .sail-fill { opacity: 1; }
-      .finale .scene-art::after { animation: none; opacity: .6; }
+      .diagram .wind, .diagram .kite-group, .diagram .star-target { animation: none; transform: none; opacity: 1; }
+      .scene-art img, .section-art img { inset: 0; height: 100%; transform: none; }
+      .scene-art::before, .section-art::after { transform: none; }
+      .scene-art::before, .section-art::after { opacity: .36; }
+      .finale .scene-art::after { animation: none; opacity: .6; transform: translate(-50%, -50%); }
     }
   </style>
 </head>
@@ -559,7 +613,7 @@
                   <circle r="27" fill="none" stroke="#D6B992" stroke-width=".6" stroke-dasharray="2 4" opacity=".35"/>
                   <path d="M0 -17 C 2 -6 6 -2 17 0 C 6 2 2 6 0 17 C -2 6 -6 2 -17 0 C -6 -2 -2 -6 0 -17 Z" fill="#F6E7C8"/>
                 </g></g>
-                <text x="594" y="62" class="anno" text-anchor="end">Star / Proof</text>
+                <text x="594" y="50" class="anno" text-anchor="end">Star / Proof</text>
                 <g class="kite-group">
                   <path d="M405 320 C 382 352 360 348 348 378 C 335 410 312 414 298 444" fill="none" stroke="#E6A96B" stroke-width="1.4" opacity=".8"/>
                   <path d="M367 356 l 10 -8 l 8 10 l -10 8 Z" fill="#E6A96B" opacity=".7"/>
@@ -574,7 +628,7 @@
                   <path d="M400 202 L392 336 M405 320 L392 336" stroke="#D6B992" stroke-width="1" opacity=".7"/>
                   <circle cx="392" cy="336" r="2.8" fill="#E6A96B"/>
                 </g>
-                <text x="508" y="300" class="anno">Sail / 41 Skills</text>
+                <text x="504" y="300" class="anno">Sail / 41 Skills</text>
                 <path d="M502 292 L 467 266" stroke="#D6B992" stroke-width="1" opacity=".4"/>
                 <path class="string-line" pathLength="1" d="M392 336 C 338 420 270 452 182 486" fill="none" stroke="#E6A96B" stroke-width="1.5" opacity=".86"/>
                 <text x="286" y="430" class="anno">String / Loop</text>
@@ -588,6 +642,13 @@
                 <text x="600" y="20" class="anno-dim" text-anchor="end">FIG. 01 / KITE ASSEMBLY</text>
               </svg>
             </div>
+            <ol class="diagram-mobile" aria-label="Kite assembly parts">
+              <li class="diagram-step"><span class="diagram-step-num">01</span><div><strong>Wind</strong><span>Environment</span></div></li>
+              <li class="diagram-step"><span class="diagram-step-num">02</span><div><strong>Sail</strong><span>41 skills</span></div></li>
+              <li class="diagram-step"><span class="diagram-step-num">03</span><div><strong>String</strong><span>Loop</span></div></li>
+              <li class="diagram-step"><span class="diagram-step-num">04</span><div><strong>Kid</strong><span>Agent</span></div></li>
+              <li class="diagram-step"><span class="diagram-step-num">05</span><div><strong>Star</strong><span>Proof</span></div></li>
+            </ol>
             <figcaption><span class="fig-tag">FIG. 01</span> Wind is the environment; the sail is forty-one skills; the string is one loop; the kid is the agent; the star is a proven change.</figcaption>
           </figure>
         </div>
@@ -665,30 +726,30 @@
                   <circle r="26" fill="none" stroke="#D6B992" stroke-width=".6" stroke-dasharray="2 4" opacity=".35"/>
                   <path d="M0 -17 C 2 -6 6 -2 17 0 C 6 2 2 6 0 17 C -2 6 -6 2 -17 0 C -6 -2 -2 -6 0 -17 Z" fill="#F6E7C8"/>
                 </g></g>
-                <text x="594" y="42" class="anno" text-anchor="end">Landing / Proven</text>
+                <text x="594" y="44" class="anno" text-anchor="end">Landing / Proven</text>
                 <g class="step-node n1">
                   <circle cx="190" cy="452" r="15" class="node-dot"/><text x="190" y="456" text-anchor="middle" class="node-label">1</text>
-                  <text x="216" y="448" class="node-label">Grill</text><text x="216" y="462" class="node-sub">RESTATE + SPEC</text>
+                  <text x="216" y="442" class="node-label">Grill</text><text x="216" y="460" class="node-sub">RESTATE + SPEC</text>
                   <path d="M204 452 L212 452" stroke="#D6B992" stroke-width="1" opacity=".5"/>
                 </g>
                 <g class="step-node n2">
                   <circle cx="330" cy="358" r="15" class="node-dot"/><text x="330" y="362" text-anchor="middle" class="node-label">2</text>
-                  <text x="118" y="354" class="node-label" text-anchor="end">Approve</text><text x="118" y="368" class="node-sub" text-anchor="end">HUMAN GATE</text>
+                  <text x="118" y="350" class="node-label" text-anchor="end">Approve</text><text x="118" y="368" class="node-sub" text-anchor="end">HUMAN GATE</text>
                   <path d="M126 358 H296" stroke="#D6B992" stroke-width=".9" opacity=".3" stroke-dasharray="2 5"/>
                 </g>
                 <g class="step-node n3">
                   <circle cx="454" cy="232" r="15" class="node-dot"/><text x="454" y="236" text-anchor="middle" class="node-label">3</text>
-                  <text x="482" y="246" class="node-label">Build</text><text x="482" y="260" class="node-sub">TEST FIRST</text>
+                  <text x="482" y="238" class="node-label">Build</text><text x="482" y="256" class="node-sub">TEST FIRST</text>
                   <path d="M468 238 L478 248" stroke="#D6B992" stroke-width="1" opacity=".5"/>
                 </g>
                 <g class="step-node n4">
                   <circle cx="510" cy="190" r="15" class="node-dot lime"/><text x="510" y="194" text-anchor="middle" class="node-label">4</text>
-                  <text x="470" y="168" class="node-label" text-anchor="end">Verify</text><text x="470" y="182" class="node-sub" text-anchor="end">REAL ARTIFACT</text>
+                  <text x="470" y="162" class="node-label" text-anchor="end">Verify</text><text x="470" y="180" class="node-sub" text-anchor="end">REAL ARTIFACT</text>
                   <path d="M472 178 L496 188" stroke="#D6B992" stroke-width="1" opacity=".4"/>
                 </g>
                 <g class="step-node n5">
                   <circle cx="566" cy="138" r="15" class="node-dot lime"/><text x="566" y="142" text-anchor="middle" class="node-label">5</text>
-                  <text x="532" y="116" class="node-label" text-anchor="end">Prove</text><text x="532" y="130" class="node-sub" text-anchor="end">GREEN GATE</text>
+                  <text x="532" y="112" class="node-label" text-anchor="end">Prove</text><text x="532" y="130" class="node-sub" text-anchor="end">GREEN GATE</text>
                   <path d="M534 128 L551 135" stroke="#D6B992" stroke-width=".9" opacity=".3" stroke-dasharray="2 5"/>
                 </g>
                 <text x="42" y="638" class="anno-dim">RUNNING LINE / REPO MEMORY</text>
@@ -698,6 +759,14 @@
                 </g>
               </svg>
             </div>
+            <ol class="diagram-mobile" aria-label="Flight plan steps">
+              <li class="diagram-step"><span class="diagram-step-num">1</span><div><strong>Grill</strong><span>Restate + spec</span></div></li>
+              <li class="diagram-step"><span class="diagram-step-num">2</span><div><strong>Approve</strong><span>Human gate</span></div></li>
+              <li class="diagram-step"><span class="diagram-step-num">3</span><div><strong>Build</strong><span>Test first</span></div></li>
+              <li class="diagram-step"><span class="diagram-step-num step-lime">4</span><div><strong>Verify</strong><span>Real artifact</span></div></li>
+              <li class="diagram-step"><span class="diagram-step-num step-lime">5</span><div><strong>Prove</strong><span>Green gate</span></div></li>
+            </ol>
+            <p class="diagram-terminal">Landing / Proven · Running line: repo memory</p>
             <figcaption><span class="fig-tag">FIG. 02</span> Five moves from a restless idea to a proven landing: grill, approve, build, verify, prove.</figcaption>
           </figure>
         </div>
@@ -843,6 +912,67 @@
           if (copied) window.setTimeout(() => { copyButton.textContent = "Copy"; }, 2000);
         });
       }
+
+      // Native scroll-film: passive scroll + rAF throttle drives CSS custom properties.
+      const filmSections = Array.from(document.querySelectorAll("[data-phase]"));
+      const rootStyle = document.documentElement.style;
+      const clamp = (value, min, max) => Math.min(max, Math.max(min, value));
+      let filmTicking = false;
+      let filmBound = false;
+      const syncFilm = () => {
+        filmTicking = false;
+        if (reduceMotion.matches) return;
+        const vh = window.innerHeight || 1;
+        const scrollTop = window.scrollY || window.pageYOffset || 0;
+        const maxScroll = Math.max(1, document.documentElement.scrollHeight - vh);
+        const filmP = clamp(scrollTop / maxScroll, 0, 1);
+        rootStyle.setProperty("--film-p", filmP.toFixed(4));
+        rootStyle.setProperty("--film-x", (Math.sin(filmP * Math.PI * 2) * 0.5).toFixed(4));
+        rootStyle.setProperty("--film-y", (Math.cos(filmP * Math.PI * 2) * 0.5).toFixed(4));
+        filmSections.forEach((section) => {
+          const rect = section.getBoundingClientRect();
+          const travel = Math.max(1, vh + rect.height);
+          const p = clamp((vh - rect.top) / travel, 0, 1);
+          const center = (rect.top + rect.height / 2 - vh / 2) / Math.max(1, (vh + rect.height) / 2);
+          const d = clamp(center, -1, 1);
+          const draw = clamp((vh * 0.92 - rect.top) / Math.max(1, rect.height * 0.72), 0, 1);
+          const pop = clamp(1 - Math.abs(d), 0, 1);
+          section.style.setProperty("--p", p.toFixed(4));
+          section.style.setProperty("--d", d.toFixed(4));
+          section.style.setProperty("--draw", draw.toFixed(4));
+          section.style.setProperty("--pop", pop.toFixed(4));
+        });
+      };
+      const requestFilm = () => {
+        if (filmTicking || reduceMotion.matches) return;
+        filmTicking = true;
+        window.requestAnimationFrame(syncFilm);
+      };
+      const clearFilm = () => {
+        document.documentElement.classList.remove("film");
+        ["--film-p", "--film-x", "--film-y"].forEach((name) => rootStyle.removeProperty(name));
+        filmSections.forEach((section) => {
+          ["--p", "--d", "--draw", "--pop"].forEach((name) => section.style.removeProperty(name));
+        });
+        if (filmBound) {
+          window.removeEventListener("scroll", requestFilm);
+          window.removeEventListener("resize", requestFilm);
+          filmBound = false;
+        }
+        filmTicking = false;
+      };
+      const setFilm = () => {
+        if (reduceMotion.matches) { clearFilm(); return; }
+        document.documentElement.classList.add("film");
+        if (!filmBound) {
+          window.addEventListener("scroll", requestFilm, { passive: true });
+          window.addEventListener("resize", requestFilm, { passive: true });
+          filmBound = true;
+        }
+        syncFilm();
+      };
+      setFilm();
+      if (typeof reduceMotion.addEventListener === "function") reduceMotion.addEventListener("change", setFilm);
 
       // Sections and diagrams arrive once, without hijacking the scroll.
       const revealEls = Array.from(document.querySelectorAll(".reveal"));
