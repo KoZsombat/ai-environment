@@ -1,7 +1,12 @@
 runtime flows over http://127.0.0.1:4370/
-one h1, no console errors, no failed requests, no horizontal overflow at 1440 and 390
-external links: 4, all target=_blank rel=noopener noreferrer
-sticky header data-stuck true after scroll; proof anchor clears the header (gap 361.4px after smooth scroll)
-copy install: status "Copied"
-reveals visible after scroll: 0 hidden; reduced-motion: all .reveal opacity 1, scene animation-duration 0s
-no hr, card classes, #theme-toggle or .md href on the page
+no console errors, no failed requests; reveals visible immediately; no horizontal overflow at 1440 and 390
+run cycle across scroll: [0, 1, 2, 3] (contact -> passing -> opposite contact -> opposite passing; every 78px)
+follow-cam: path background scales 1.0 -> 1.2, foreground scales faster with 5.2% flow; runner keeps pace
+passing benches: bench actors grow/pass on both sides during travel; mid-journey left 0.08 / right 0.58 opacity
+kite: leads ahead and smaller (scale ~0.55 -> 0.42), no string overlay; drifts to horizon before jump (opacity 0 by travel 0.87)
+jump: crouch then takeoff (travel 0.82); raised-arm jump layer replaces the runner at the same position/scale, rises 15.5% and shrinks to 82% toward the distant star; raised hand meets the star
+clean sprites: runner frames and jump pose have no grass at the kid's feet
+brand isolate: {'bg': 1, 'runner': 0, 'kite': 0, 'jumpKid': 0, 'star': 0, 'benchL': 0, 'benchR': 0} (plain horizon, no benches/flowers)
+finale: runner hidden, jump kid visible at star, kite 0, benches 0, star 1 at scale 1
+copy status: Copied; 5 external links target=_blank rel=noopener noreferrer
+reduced motion: path transform none, runner transform none; runner opacity 1

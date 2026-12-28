@@ -27,7 +27,7 @@
 **Differentiation:** One small portable set covering the whole request-to-done loop with deterministic checks and recorded evidence.
 **Market context:** A portable operating layer for agent-driven software work, not a framework or hosted service. Evaluate against ecc.tools: the repo and site must feel more impressive, carry more explanation, real data and story, and make the star action obvious.
 **Why customers choose it:** It works with any Markdown skills host, installs offline, and gates claims with checks instead of prose.
-**Visual direction:** Dark-only, comfortable density, main colour `#228CF5`; editorial story built around a kid chasing a kite that becomes the star; no cards, borders, numbered labels, dots or decorative lines. Full brief and tokens live in `website/STYLE.md`.
+**Visual direction:** Dark-only, comfortable density, neon-lime accent `#D3F064` over a sepia painterly park; one continuous perspective path story (scroll pushes the camera down a receding park path, benches pass on both sides, the kid runs away down the path in perspective, the kite climbs and sways, the star grows in the same sky and the kid jumps to touch it); only the AI-ENVIRONMENT brand section crossfades to a plain horizon lockup with no benches or flowers; no cards, borders, numbered labels, dots or decorative lines. Display type is self-hosted expanded Archivo (SIL OFL). Full brief and tokens live in `website/STYLE.md`.
 
 ## Customer Language
 **How they describe the problem:**
@@ -72,5 +72,7 @@
 
 ## Changelog
 
+- v4 (2026-12-28) — Movement rebuilt as a perspective path run: camera pushes down the path, benches pass as 3D actors, kid shrinks down the path and jumps to the star, foreground parallax, plain brand horizon; no section image swaps.
+- v3 (2026-12-28) — Direction refined after user review: neon-lime accent replaces blue, continuous story replaces section image swaps, star lives in the story, real park benches/parallax/scroll-only runner, expanded Archivo display type and split-kite mark.
 - v2 (2026-12-28) — Landing page brief added: audience, GitHub-star conversion goal, competitor framing, `#228CF5` dark-only visual direction and the no-card/editorial constraints from the product-ui gate.
 - v1 (2026-12-27) — Initial context captured from `README.md`, `AGENTS.md` and `rules/global.md`; confirm customer wording before using it in public copy.

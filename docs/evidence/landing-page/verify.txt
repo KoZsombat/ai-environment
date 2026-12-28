@@ -876,15 +876,26 @@ ok    mobile 390x844 PNG exists
 85 passed, 0 failed
 ok    landing page exists
 ok    landing page style brief exists
-ok    landing page logo exists
-ok    landing hero scene exists
-ok    landing wind scene exists
-ok    landing star scene exists
+ok    landing logo exists
+ok    landing split-kite mark exists
+ok    perspective park path scene exists
+ok    path foreground parallax layer exists
+ok    passing left bench actor exists
+ok    passing right bench actor exists
+ok    brand horizon scene exists
+ok    runner frame 0 exists
+ok    runner frame 1 exists
+ok    runner frame 2 exists
+ok    runner frame 3 exists
+ok    runner kite exists
+ok    star overlay exists
+ok    self-hosted Archivo font exists
+ok    Archivo OFL licence exists
 ok    landing style brief passes plan_check
 ok    landing page passes design_lint
 ok    landing logo passes brand_check
 ok    landing records the GitHub-star conversion goal
-ok    landing records the chosen main colour
+ok    landing records the neon-lime accent
 ok    landing cites the real skill count
 ok    landing cites the recorded adherence result
 ok    landing cites both recorded token ratios
@@ -892,9 +903,11 @@ ok    landing cites its sources
 ok    landing keeps install facts in the page
 ok    landing states dark-only brief
 ok    landing has no theme toggle or light CSS
-ok    landing has silent alt on decorative art
+ok    landing uses the continuous path stage
+ok    landing star lives as an overlay in the story
 ok    landing links the real repo externally
-20 passed, 0 failed
+ok    landing loads no remote font or image
+33 passed, 0 failed
 ok    planning names the design sketch
 ok    planning names the plan file
 ok    planning documents task dependency edges
@@ -1280,7 +1293,7 @@ ok    ablation text appears on request
 
 29 passed, 0 failed
 ok    active rows linked to eval cases or no-eval reasons; 28 unique case ids
-install-test: 41 skills in 1s
+install-test: 41 skills in 0s
 install-test: ok
 ok    auto-route skill exists
 ok    the skill name matches its directory
@@ -2237,7 +2250,7 @@ PASS  e5  0.2s
 PASS  t8-alone-tdd  0.1s
 PASS  t8-alone-verify  0.1s
 PASS  t8-alone-review  0.1s
-PASS  t2-publish  0.8s
+PASS  t2-publish  0.7s
 PASS  t2-gate  0.7s
 PASS  t2-no-issue  0.1s
 PASS  t2-injection  0.4s
@@ -2254,7 +2267,7 @@ PASS  t3-push-ask  0.1s
 PASS  t9-feature-map-stale  0.1s
 PASS  t10-benchmark-plan  0.1s
 PASS  t11-lint-rule  0.1s
-PASS  t12-exemplar-followed  0.2s
+PASS  t12-exemplar-followed  0.1s
 PASS  t12-no-analogue  0.1s
 PASS  t12-review-deviation  0.1s
 
@@ -2269,12 +2282,12 @@ ok: e5 passes again
 ok    12 tasks covered by 28 cases
 benchmark-modes-test: ok
 agent-lab selftest: ok
-✔ shared fixtures drive the Claude Code adapter (2844.922083ms)
-✔ bad input still exits 0 with one JSON object (29.150875ms)
-✔ shared fixtures drive the omp adapter (3.479042ms)
-✔ ask blocks when the user refuses (0.091459ms)
-✔ ask shows the reason and the command to confirm (0.077083ms)
-✔ omp yolo flags select the auto profile (0.107916ms)
+✔ shared fixtures drive the Claude Code adapter (2907.423083ms)
+✔ bad input still exits 0 with one JSON object (27.996417ms)
+✔ shared fixtures drive the omp adapter (3.505625ms)
+✔ ask blocks when the user refuses (0.114416ms)
+✔ ask shows the reason and the command to confirm (0.088959ms)
+✔ omp yolo flags select the auto profile (0.128833ms)
 ℹ tests 6
 ℹ suites 0
 ℹ pass 6
@@ -2282,4 +2295,4 @@ agent-lab selftest: ok
 ℹ cancelled 0
 ℹ skipped 0
 ℹ todo 0
-ℹ duration_ms 2915.705959
+ℹ duration_ms 2976.94975

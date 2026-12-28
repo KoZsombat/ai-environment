@@ -1,14 +1,25 @@
 ok    landing page exists
 ok    landing page style brief exists
-ok    landing page logo exists
-ok    landing hero scene exists
-ok    landing wind scene exists
-ok    landing star scene exists
+ok    landing logo exists
+ok    landing split-kite mark exists
+ok    perspective park path scene exists
+ok    path foreground parallax layer exists
+ok    passing left bench actor exists
+ok    passing right bench actor exists
+ok    brand horizon scene exists
+ok    runner frame 0 exists
+ok    runner frame 1 exists
+ok    runner frame 2 exists
+ok    runner frame 3 exists
+ok    runner kite exists
+ok    star overlay exists
+ok    self-hosted Archivo font exists
+ok    Archivo OFL licence exists
 ok    landing style brief passes plan_check
 ok    landing page passes design_lint
 ok    landing logo passes brand_check
 ok    landing records the GitHub-star conversion goal
-ok    landing records the chosen main colour
+ok    landing records the neon-lime accent
 ok    landing cites the real skill count
 ok    landing cites the recorded adherence result
 ok    landing cites both recorded token ratios
@@ -16,6 +27,8 @@ ok    landing cites its sources
 ok    landing keeps install facts in the page
 ok    landing states dark-only brief
 ok    landing has no theme toggle or light CSS
-ok    landing has silent alt on decorative art
+ok    landing uses the continuous path stage
+ok    landing star lives as an overlay in the story
 ok    landing links the real repo externally
-20 passed, 0 failed
+ok    landing loads no remote font or image
+33 passed, 0 failed

@@ -1,98 +1,103 @@
 # Style profile
 
 ## Product
-- What it is, who uses it, device and frequency: **ai-environment**, a portable operating kit for AI coding agents; developers, students and senior engineers evaluating the kit on desktop and phone.
-- Primary job (verb + object), and the success signal: **feel the chase and star the repo**; success is a GitHub star on the real repository, with install and first-run as the next steps.
-- Conversion goal (primary conversion action asked in the gate): **star ai-environment on GitHub** at https://github.com/KoZsombat/ai-environment; hero primary pill CTA "Star on GitHub" (real repo, no invented star counts); final scene repeats the star CTA.
-- Platform and first viewport: single-file HTML/CSS/JS and local SVG illustration; dark-only, story-led full-viewport hero with a painted kid running after a kite in a park and an editorial headline on the left.
-- Flow spec (multi-screen only): not applicable for this landing page.
+- What it is, who uses it, device and frequency: **ai-environment**, a portable operating kit for AI coding agents; developers, students and senior engineers evaluating it on desktop and phone.
+- Primary job (verb + object), and the success signal: **feel the chase and star the repo**; success is a GitHub star on the real repository, with install and first run as the next steps.
+- Conversion goal (primary conversion action asked in the gate): **star ai-environment on GitHub** at https://github.com/KoZsombat/ai-environment; hero pill "Star on GitHub" uses the real repo and no invented star counts; the finale repeats it.
+- Platform and first viewport: single-file HTML/CSS/JS, self-hosted Archivo variable font, one rasterized perspective path park stage with foreground parallax, passing bench actors, transparent runner/kite/star layers, dark-only; hero copy sits left, top-raised (`padding-top: clamp(100px, 15vh, 152px)`), over the path park on the right.
+- Flow spec (multi-screen only): not applicable (one-page scroll story).
 - Category trust conventions: real gate command `sh verify.sh`, the 41 real plain Markdown skills, dated benchmark data with limits, offline install, quickstart in page; no invented proof or reviews.
-- Product stance (opinionated defaults we hold, genre lens, saturation gap): evidence-first developer kit wrapped in a cinematic, playful story; big Luminary-like editorial type and tall scenes, with light, cheap motion instead of slow blocking animation.
-- Differentiator / one idea (only fits this subject): the operating environment that turns a kid's excitement and a coding agent's tools into a repeatable loop that ends in proof.
-- Visitor 5-second job (see/do): see a kid chasing a kite, read that ai-environment gives coding agents the environment to chase and prove ideas, and Star on GitHub.
-- Genre (internal lens, quiet/character/atmosphere/data/loud) + what the character/material is: atmosphere + character + data; a painted park story (kid, kite, wind, star) carrying a real developer kit.
+- Product stance: evidence-first developer kit told as one continuous painted park story (kid runs through the park, kite climbs, star grows, kid reaches the star); cinematic like Luminary's pacing, but with its own split-kite mark, expanded Archivo type and neon-lime accent. No hard cuts between sections.
+- Differentiator / one idea (only fits this subject): the wind that lets an agent's tools carry an idea from running to proof — one panorama, one loop, one gate.
+- Visitor 5-second job (see/do): see the kid running after the red kite in the park, read "CHASE THE IDEA. PROVE THE BUILD.", and Star on GitHub.
+- Genre (internal lens, quiet/character/atmosphere/data/loud) + what the character/material is: atmosphere + character + data; realistic painterly sepia park with a brown-jacketed kid, blue jeans, red kite, oak trees and ink botanicals.
 - Retention stance (from gate/brief): none; one-time evaluation visit; no points, streaks, communities or notifications.
-- Retention details (only if the stance is habit/social/combined; otherwise "not applicable"): not applicable.
+- Retention details (only if stance is habit/social/combined; otherwise "not applicable"): not applicable.
 - Natural return moment: not applicable (none).
-- Payoff moment: the final painted star-touch scene with the "Star on GitHub" pill; peak-end is the star reached.
+- Payoff moment: the kid reaches and touches the glowing star in the same park story, with the Star on GitHub pill; peak-end is the star reached.
 ## Stack
-- Figma source: unavailable — design board used. Design board `init` (`/tmp/landing-test-board`, five directions) and `apply` with base `direction-3` committed-field exited 0; no candidates shipped.
-- Stack: single-file HTML/CSS/JS, local SVG scenes, dark-only, no framework or network install.
-- Verify command: `python3 skills/product-ui/scripts/design_lint.py website/index.html`; `bun skills/product-ui/scripts/check.mjs website/index.html --scheme dark --out docs/evidence/landing-page/ui-check`; `python3 skills/product-ui/scripts/plan_check.py website/STYLE.md --new`; `python3 skills/product-ui/scripts/brand_check.py website/logo.svg`.
-- Target devices and font scale: 1440x900 and 390x844; comfortable density; system display sans, clean body sans, mono for commands and skill names.
+- Figma source: unavailable — design board used. Design board `init`/`apply` with base `direction-3` committed-field succeeded at `/tmp/landing-test-board`; no candidates shipped.
+- Stack: single-file HTML/CSS/JS, local JPEG/PNG painted assets, self-hosted Archivo woff2 (OFL), dark-only, no framework or network install.
+- Verify command: `python3 skills/product-ui/scripts/plan_check.py website/STYLE.md --new`; `python3 skills/product-ui/scripts/design_lint.py website/index.html --style website/STYLE.md`; `python3 skills/product-ui/scripts/brand_check.py website/logo.svg`; `bun skills/product-ui/scripts/check.mjs website/index.html --scheme dark --out docs/evidence/landing-page/ui-check`.
+- Target devices and font scale: 1440x900 and 390x844; comfortable density; Archivo display 30–116px expanded, body 12–18px.
 
 ## Style source
-- Style answer (verbatim adjectives, avoids, likes): "Okay so it should tell a story with generated pictures like what is in the hero of this site i like the style, but it should be a kid facing bakwards running after a kite in a park that should be a metaphore as a kid is excited has a lot of creativity and wants to do stuff heres the example of the kind of drawing https://ecc.tools/ this hero. Also https://ecc.tools/ is a competitor and we need to make our repo and site more impressive but obviously we cant show numbers yet so match and have better explanation / content and data where we can to show off our product and to make the site more impressive make it look similar to this: https://meetluminary.ai/ i realy like all the layouts the branding everything about this site the only thing i dont like is the always expensive slow animations that messes up the ux, but it does tell a story which i like and i want u to do with the bg and the content is should animate and move the bg pic with what is the content on the site most sections tall like maybe even vh tall and at the end it should be the kid touching the star and the star github redirect button also there. so it should mainly look like luminary's site but with less expensive and slow anims with the painting style and content of ecc but also with luminosity layout everywhere"; main colour "something like #228cf5"; constraints "all ai stuff, cards, borders, numbered things, dots, lines".
-- Derived style values: huge left-aligned uppercase display type (weight 600, tight tracking), warm off-white ink on near-black blue, one main blue #228CF5 and derived lime accent #D3F064, full-bleed painted scenes with dark left/right scrims, pill CTAs only, underlined text links, tall sections (90-110svh), cheap transform/opacity scene drift and content rise, no cards, no borders, no numbered steps, no decorative dots or lines in the UI.
-- Visual direction: "The Chase": painted park scenes tell kid -> kite -> wind -> star; Luminary-style massive editorial layout and near-black cinematic fields carry the product explanation and proof.
-- Primary reference style (ONE) and the mechanism taken from it: meetluminary.ai — left/top huge display headline, thesis paragraph, one solid pill CTA plus underlined link, dark committed fields and tall story-driven sections; reinterpreted with a painted story and lightweight motion.
-- Other references researched and discarded: ecc.tools (kept painterly child-running-after-kite hero story and creative energy; discarded its dense/utility look); prior generic tech landing (discarded).
-- Loves (verbatim): "i really like all the layouts the branding everything about this site", "tell a story with generated pictures", "kid running after a kite in a park", "at the end it should be the kid touching the star", "star github redirect button also there", "less expensive and slow anims".
-- Hates (verbatim): "always expensive slow animations that messes up the ux", "all ai stuff", "cards", "borders", "numbered things", "dots", "lines".
-- Conflicts and which side won: user constraints beat house defaults: no cards/borders/numbered labels/dots/decorative lines; the painting use of natural kite string/limbs stays content not UI decoration; dark-only overrides any light default; one pill CTA + underlined link per Luminary; no heavy scroll-scrub, only cheap transform/opacity.
+- Style answer (verbatim adjectives, avoids, likes): "tell a story with generated pictures", "kid facing backwards running after a kite in a park", "the kid touching the star", "star github redirect button", "less expensive and slow anims", "more realistic colors like a park: green grass, jeans, brown jacket, red kite, a tree", "old brownish filter on it and correlate all colors to it", "make it like luminosity realistic style and coloring", "liquid glass header not vw100 just centered 60vw with margins", "no dark switches/cuts, one animated story on scroll", "actual moving like running anim not pic swap", "only pic change at brand name, star implemented into story no new image swap", "replace blue with the neon we had", "font similar to art style not Luminary", keep the expanded length of the previous display font, "hero text 50-100px up", "centered logo not lowered by the header".
+- Derived style values: self-hosted Archivo variable (OFL) for display and body; display uppercase (112% stretch, 500, tight tracking), body 400/500/600; cool near-black ground `#070A0F` with warm sepia park art; neon lime `#D3F064` accent; cream `#F5EFE4` text; warm sand labels; continuous scroll-panned panorama; one fixed left readability veil (no section-shaped scrims); centered liquid-glass header (62vw max 920px); 10 tall sections; split-kite mark in cream/lime/amber.
+- Visual direction: "The Chase" — one sepia park path recedes to the horizon; scroll pushes the camera down the path, benches pass on both sides, the kid runs away down the path shrinking in perspective, the red kite climbs, and at the end the kid jumps to touch the star in the same sky. Only the brand-name section crossfades to a plain sepia horizon with the AI-ENVIRONMENT lockup (no benches/flowers there).
+- Primary reference style (ONE) and the mechanism taken from it: Luminary cinematic pacing/contrast and quiet logo-on-horizon moment; reimplemented with our own sepia park panorama, split-kite mark, expanded Archivo wordmark and neon-lime accent.
+- Other references researched and discarded: ecc.tools (kept painterly park story; discarded dense utility layout); Fraunces display font (too narrow/lacked the expanded length); earlier cool blue + lime palette (blue rejected for neon lime).
+- Loves (verbatim): "i really like all the layouts the branding everything about this site", "less expensive and slow anims", "btw this part is amazing" (logo-on-horizon reveal).
+- Hates (verbatim): "all ai stuff", "cards", "borders", "numbered things", "dots", "lines", "dark switches", "cuts", "that much black", "pic swap", "fucking lag".
+- Conflicts and which side won: latest user directions supersede earlier: neon `#D3F064` replaces `#228CF5`; scroll-only stage motion replaces ambient loops; self-hosted Archivo replaces Avenir/Fraunces/Chrome defaults; one continuous panorama replaces per-section image swaps (only brand-section horizon swap stays); star overlay replaces a separate star-touch image swap; darker blue-black page ground with warm sepia art and a light fixed veil keeps the story visible without cuts; no cards/borders/numbered labels/dots/decorative lines.
 
 ## Composition plan
-- Hero family: centered-stage no; left/top editorial hero over full-bleed painted park scene (Luminary left/top headline, thesis, one pill CTA + underlined link).
-- Argument order: story hero (chase) -> why the wind/environment matters -> what's in the kit (41 skills) -> the loop -> proof with limits -> first run in page -> final star-touch scene + Star CTA -> footer.
-- Section rhythm: full-bleed hero scene, right-aligned story scene, dark typographic kit/data field, tall unnumbered loop word-sequence, large numeric proof field, open typographic first-run rows, full-bleed star-touch final scene; each section 90-110svh.
-- Shell decisions: sticky dark glass header in flow with new kite-and-star logo + wordmark and four in-page links; no theme toggle; footer logo + wordmark, GitHub and first-run links; hero art starts below header; no borders or divider lines.
-- Signature move: the painted story of the kid chasing a kite through the wind to finally touch the star; the Star on GitHub pill appears in the hero and again at the star-touch payoff.
-- Content object -> layout: real `41 plain Markdown skills` and benchmark numbers (`11/11`, `0.80`, `0.65`) become huge display typography in the kit/proof sections; the install command sits as plain monospace text in the first-run section.
-- Differences from closest exemplar: Luminary's warm arc is replaced by a painted kid/kite/star narrative; layouts are a mix of full-bleed painting and open editorial fields, with no cards and no bordered panels.
+- Hero family: left editorial hero over the continuous park panorama (not centered); copy container 80vw left-aligned with `padding-left: clamp(0px, 4vw, 72px)`, raised upward; one neon-lime primary pill + underlined text link.
+- Argument order: hero → why (the wind) → AI-ENVIRONMENT brand reveal on the horizon → 41 skills → portable facts → five-move loop → proof with limits → copy the kit → first-run skill + loop → touch the star + Star on GitHub.
+- Section rhythm: ten full-height sections along one scrolling panorama; text-led, data-led, command-led and image-led layouts vary; equal top/bottom rhythm; no snap or hard visual cuts.
+- Shell decisions: centered liquid-glass pill header (62vw, max 920px, margins both sides) in flow with `data-stuck`; split-kite badge + wordmark + sentence-case nav links; no theme toggle; footer badge + links; brand wordmark centered on horizon, raised half the header height so the header never lowers it.
+- Signature move: the continuous scroll-panned park story: kid runs, kite climbs/sways, star grows and is touched; only the brand section swaps to the horizon lockup; kid/kite/star hidden while the brand horizon is on screen.
+- Content object → layout: real 41 skills and `11/11`, `0.80`, `0.65` shown as large display data; install command as plain monospace with copy; quickstart prompts inline, no raw `.md` download links.
+- Differences from closest exemplar: own split-kite mark, neon-lime accent and expanded Archivo type; sepia park panorama + ink botanical foreground instead of a cosmic horizon; one scroll-driven story rather than page-by-page image swaps.
 
 ## Tokens
-- Main colour (user's pick): `#228CF5`; dark tokens: `--bg: #060910`, `--bg-subtle: #0A111D`, `--surface: #0E192B`, `--text: #F4F1E8`, `--text-muted: #B2BDD0`, `--text-faint: #8391A8`, `--main: #228CF5`, `--main-bright: #64AAF0`, `--main-deep: #0B3F7D`, `--on-main: #04070F`, `--accent: #D3F064`, `--accent-deep: #8FAE2B`, `--accent-on: #0D0E0F`.
-- Derived: palette.py `--main "#228CF5"` golden-angle accent `#D3F064` (dark), main contrast `#64AAF0`, tone-dark `#053666`, tone-light `#C0CFDD`; light tokens unused — dark-only.
-- Colour mode: golden-angle
-- Secondary colour role: lime accent appears as the kite/star/energy in the three painted scenes, the single highlight word in H1, proof ratio values and small CTA/hover emphasis; blue main fills sky fields/primary pill CTA/links; warm off-white ink; no third chromatic UI accent (warm skin/cream only inside illustration).
-- Brand mark: new loop-free kite-and-star mark `website/logo.svg`: dark blue squircle background, blue kite diamond with warm-white top wing, lime four-point star, warm-white ribbon tail; no strokes; passes `brand_check.py`; shown in header and footer, not hero.
-- Type: system display sans for huge uppercase headlines (clamp 64-150px, weight 600, line-height .84, tracking -0.045em), body Avenir Next/Helvetica, mono for commands/skill names; sizes 12/14/16/18/20/24 UI plus display 44/72/112/150; weights 400/500/600.
-- Size preference: comfortable
+- Main colour (user's updated pick): `#D3F064` neon lime; dark tokens: `--bg:#070A0F`, `--bg-deep:#04060A`, `--surface:#0A1017`, `--text:#F5EFE4`, `--text-muted:#B8B3AC`, `--text-faint:#8D8A84`, `--main:#D3F064`, `--main-bright:#EAFF9C`, `--main-deep:#8FAE2B`, `--on-main:#0D0E0F`, `--sand:#D6B992`, `--glass-solid:#11161E`.
+- Derived: palette.py `--main "#228CF5"` was the original input; user later asked to replace blue with the previous neon — the UI accent is now the prior golden-angle neon `#D3F064`; art palette stays warm sepia park greens/browns/jeans blue/red kite with the old brownish grade; cool #070A0F page ground.
+- Colour mode: golden-angle (neon accent), applied over warm sepia art and cool near-black page.
+- Secondary colour role: sepia park art carries green grass/olive foliage, brown jacket, denim blue jeans and red kite; neon lime appears only on primary CTAs, the highlighted word "IDEA.", proof ratios and focus/selection; cream/sand for type and brand mark.
+- Brand mark: new split-kite mark `website/assets/mark.svg` + badge `website/logo.svg`: cream left sail, neon-lime right sail, amber looping tail and wind strokes on a dark squircle; passes `brand_check.py`; replaces the rejected star/squiggle mark; shown in header/footer and as the horizon lockup, never copied from Luminary.
+- Type: self-hosted Archivo variable (`website/assets/fonts/archivo-var.woff2`, SIL OFL 1.1): display uppercase, font-stretch 112%, weight 500, tracking -0.018em; wordmark 118% stretch; body Archivo 400/500, 12–18px; mono system stack for commands/labels; Fraunces was tested and rejected for lacking the wide length.
+- Size preference: comfortable.
 - Mode: dark only (no toggle, no light CSS, no prefers-color-scheme).
 
 ## Style lock
 | Scale | Values |
 | --- | --- |
-| Spacing | 0, 8, 12, 16, 24, 32, 48, 64, 96, 128; section padding-block clamp(96px, 12vh, 150px) |
-| Type | UI 12/14/16/18/20/24; display clamp 44-150; weights 400/500/600 |
-| Weights | 400, 500, 600 |
-| Radius (max four) | 0 and 999px pill for CTAs only; no cards or panels |
-| Elevation | no borders, no divider lines, no card shadows; sticky header uses translucent dark field + soft shadow when stuck |
-| Motion | hero/text rise 700ms stagger 70-110ms; scene drift 16-22s alternate transform/opacity only; reveal 700ms; hover 140ms; press 100ms; reduced-motion static; no scroll-jacking, no expensive filters |
+| Spacing | 0, 8, 12, 16, 24, 32, 48, 64, 96–152 section padding |
+| Type | 12/13/14/15/16/18 body sizes + display clamps; weights 400/500/600; Archivo stretch 100–118% |
+| Radius (max four) | 0 and 999px pill for header, CTAs, focus/skip links only; no cards or panels |
+| Elevation | no borders, no divider lines, no card shadows; liquid-glass header uses inset highlight + drop shadow |
+| Motion | scroll-only: continuous panorama pan, slower 4-frame runner cycle (one pose per 72px scroll), limited runner/kite sway, star scale/glow growth and reach-in; brand horizon opacity crossfade; reduced-motion static scene; no ambient loops |
 
 ## Overrides of house defaults (each with a reason)
 - Dark-only because the user chose dark; no light toggle or prefers-color-scheme.
-- No cards, borders, numbered steps, dots or decorative lines because the user listed them as hates; separation comes from full-bleed painting, dark grounds, spacing and giant type.
-- Painted full-bleed scenes over every major story beat (hero, wind, final star) because the user asked for generated illustration/story and Luminary-like tall sections.
-- Left/top huge uppercase editorial hero + one solid pill CTA + underlined link override the centered default because the user asked for Luminary's layout/branding.
-- Lightweight scene drift (transform/opacity only) instead of elaborate scroll scripts/filters because the user rejected slow expensive animations.
+- Neon lime accent instead of palette blue because the user asked to replace blue with the previous neon.
+- One continuous panoramic park scene instead of per-section image swaps because the user asked for one animated story with only the brand name swapping; star lives in the story.
+- Scroll-only animation (no idle loops) because the user asked background animation only on scroll; actor frames step only as the page scrolls.
+- Fixed single veil instead of per-section scrims because section-shaped backgrounds produced visible dark cuts.
+- No cards/borders/numbered steps/dots/decorative lines because the user listed them as hates; hierarchy comes from painting, spacing and display type.
+- Self-hosted Archivo expanded display rather than scene-matched serif (Fraunces) because the user preferred the previous wide typography's length and feel.
+- allow: token/type-scale — display clamps and a compact 12–18px UI scale share a few px buckets; counted as 10 sizes, intentional.
+allow: token/type-scale
 
 ## Decisions log
 | Decision | Options (recommended marked) | Tradeoffs | Stakes | Chosen | Why others lost |
 | --- | --- | --- | --- | --- | --- |
-| Goal | GitHub star (recommended, user) / install / signup | changes hero CTA and proof emphasis | clear answer | Star on GitHub in hero and final payoff | user explicitly said "github star, be very impressed" |
-| Ground/mode | dark-only #060910 + #228CF5 (recommended) / light / both | dark fits Luminary cinematic scene; no toggle adds unrequested craft | clear answer | dark-only | user chose dark and hates AI slop/unrequested extras |
-| Story art | local painted SVG scenes (recommended) / stock / none | hand-authored local scenes are deterministic, offline and tie kid->kite->star; need real drawing effort | decide carefully | hero-kite, scene-wind, scene-star | stock/remote banned; no image tool connected; local SVG matches painting style |
-| Layout | Luminary editorial full-height sections (recommended) / centered cards / grid | tall story sections need tight typography and good pacing; no cards means hierarchy from type/scene | decide carefully | left/top editorial + full-bleed scenes + big data type | user asked for Luminary layouts and no cards |
-| Motion | cheap transform/opacity drift + rise (recommended) / scroll scrub / none | cheap motion keeps story alive; scroll scrub/filters risk UX cost | clear answer | CSS scene drift + IntersectionObserver reveal | user rejected expensive slow animations but wants bg/content motion |
-| Section colour | dark ground fields with painted scene colour (recommended) / per-section bands | keeps premium dark coherence; one blue/lime palette | clear answer | dark fields; accent on type/CTA/data | user hates colour mixing/childish |
+| Accent | neon lime #D3F064 (user) / blue #228CF5 / cream only | lime pops on sepia; blue was rejected | clear answer | neon lime | user explicitly asked to replace blue with the neon |
+| Stage | one continuous panorama pan (user) / per-section image swaps / video | panorama needs one wide raster; no cuts; single story | decide carefully | 3200x1000 raster journey + pan on scroll | user rejected cuts and pic swaps; only brand swap kept |
+| Star | overlay star growing in same scene (user) / separate star scene image | star aligns with reach hand via same fit; no image swap | decide carefully | overlay star + reach overlay | user asked star in story with no new image swap |
+| Motion | scroll-only pan + 4-frame runner + kite sway + star growth | no idle GPU burn; slow stride reads realistic | clear answer | scroll-driven only, frame every 72px | user asked only on scroll and less lag |
+| Font | Archivo expanded (chosen) / Fraunces / Avenir Next | self-hosted 88KB, matches previous length; Fraunces lacked width | clear answer | Archivo variable OFL | Fraunces rejected; Avenir system fallback only |
+| Brand mark | split kite cream+lime+amber (chosen) / star+squiggle / README logo | distinct from Luminary; ties to kite story | decide carefully | new split-kite mark + badge | old star mark rejected; README logo not reused |
+| Brand section | horizon crossfade + centered lockup, actor layers hidden | one allowed image change; header must not lower it | clear answer | horizon swap, lockup raised half header height | centered text lowered by header earlier |
+| Art | rasterized sepia park paintings (chosen) / raw SVG filters | rasterized removes runtime filter lag; 1.5MB local assets | decide carefully | JPEG/PNG raster layers | raw SVG filters risk jank on scroll |
 
 ## Open decisions
 - none
 
 ## Terms
 - loop — request to spec, approve, build, review, verify, proof.
-- star — GitHub star on `KoZsombat/ai-environment`, not a UI star icon.
+- star — the glowing destination of the journey and the GitHub star action on `KoZsombat/ai-environment`.
 - wind — the operating environment that lets an agent's tools carry an idea to proof.
-- scene — a local painted SVG illustration in `website/assets/`.
+- stage — the fixed panoramic park layer; brand — the only horizon swap.
 
 ## Signature move
-- The painted kid-chasing-a-kite story that climbs through wind and loop to the kid touching the star, ending on the same Star on GitHub pill.
+- One scroll-panned park journey: the kid runs, the red kite climbs and sways, the star grows ahead in the same sky, and the kid touches it at the end; brand horizon appears only for the AI-ENVIRONMENT lockup.
 
 ## Voice
-- Tone: big, warm, imaginative, confident, concrete; never buzzwords or fake proof.
+- Tone: warm, imaginative, concrete, evidence-first; no buzzwords or fake proof.
 - Banned words: seamless, supercharge, unleash, elevate, empower, effortless, cutting-edge, next-gen, game-changing, world-class, all-in-one, AI-powered, guaranteed, autonomous, magic, 10x.
-- Action names: "Star on GitHub", "See the loop", "Copy install".
+- Action names: "Star on GitHub", "See the story", "Copy install".
 
 ## Real content available
 ### Real facts
@@ -101,12 +106,12 @@
 | 41 plain Markdown skills, 22 adapted from eight MIT packs, 19 original | README.md | kit huge number + skill groups |
 | Real-model adherence 11/11, DeepSeek deepseek-v4.1-flash, 2026-12-15 | README.md results | proof field |
 | Token ratios 0.80 and 0.65; both arms 3/3; 3 runs; directional, one model | README.md results | proof field with limits |
-| Install offline `sh install.sh ~/.omp/agent/skills`; `--list`; `--uninstall`; works with omp, Claude Code or plain Markdown folder | README.md, docs/QUICKSTART.md | first-run section |
-| Quickstart: install, one skill alone with tdd, the loop on a toy task | docs/QUICKSTART.md | first-run section embedded in page, no raw .md links |
+| Install offline `sh install.sh ~/.omp/agent/skills`; `--list`; `--uninstall`; works with omp, Claude Code or plain Markdown folder | README.md, docs/QUICKSTART.md | install section |
+| Quickstart: install, one skill alone with tdd, the loop on a toy task | docs/QUICKSTART.md | task section embedded, no raw .md links |
 | Done is ACCEPT exit 0 plus `sh verify.sh` | README.md, docs/QUICKSTART.md | loop + proof sections |
 | Open source, MIT | README.md | footer |
 
 - Copy contract: use only sourced facts/numbers above; no invented reviews, customer logos, star counts or metrics. All external http links target="_blank" rel="noopener noreferrer".
 
 ## Real content source quality
-- Facts are read from README.md and docs/QUICKSTART.md in this repo; benchmark limits carry the README's "directional, one model" disclosure and date.
+- Facts are read from README.md and docs/QUICKSTART.md in this repo; benchmark limits carry the README's "directional, one model" disclosure and date. Archivo font is SIL OFL 1.1, licence at website/assets/fonts/OFL.txt.
