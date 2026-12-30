@@ -1,0 +1,3 @@
+$ sh skills/brag/scripts/check-theme.sh tests/fixtures/brag-theme/plan
+theme check: ok (plan, composition-brief)
+exit 0

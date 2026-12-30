@@ -1,0 +1,17 @@
+ NOTICE.md                                          |   2 +-
+ README.md                                          |   2 +-
+ skills/brag/SKILL.md                               |  30 ++++--
+ skills/brag/references/step-1-inspect.md           |  14 ++-
+ skills/brag/references/step-2-plan.md              |  43 +++++---
+ skills/brag/references/step-3-compose.md           |  34 +++++--
+ skills/brag/references/theme-world.md              |  75 ++++++++++++++
+ skills/brag/scripts/check-theme.sh                 |  77 +++++++++++++++
+ skills/brag/slim.md                                |  32 +++++-
+ tests/brag-test.sh                                 | 108 ++++++++++++++++++++-
+ tests/fixtures/brag-theme/app/README.md            |   9 ++
+ tests/fixtures/brag-theme/app/assets/fern-mark.svg |  14 +++
+ tests/fixtures/brag-theme/app/index.html           |  18 ++++
+ tests/fixtures/brag-theme/app/styles.css           |  40 ++++++++
+ tests/fixtures/brag-theme/plan/brag-plan.md        | 101 +++++++++++++++++++
+ .../fixtures/brag-theme/plan/composition-brief.md  |  92 ++++++++++++++++++
+ 16 files changed, 653 insertions(+), 38 deletions(-)

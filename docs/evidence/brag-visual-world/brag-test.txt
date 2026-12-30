@@ -1,0 +1,124 @@
+$ sh tests/brag-test.sh
+ok    brag skill exists
+ok    slim handoff exists
+ok    slim is a reference, not a shadow skill
+ok    vendor manifest exists
+ok    invocation tool check exists
+ok    name matches the directory
+ok    description is 23 words (max 35)
+ok    body is 120 lines (max 150)
+ok    source line names pinned upstream
+ok    source line names MIT and copyright
+ok    option --tone is documented
+ok    option --theme is documented
+ok    option --format is documented
+ok    option --duration is documented
+ok    option --no-music is documented
+ok    option --no-sfx is documented
+ok    option --title is documented
+ok    option --voice is documented
+ok    SKILL links step-1-inspect.md
+ok    SKILL links step-2-plan.md
+ok    SKILL links step-3-compose.md
+ok    SKILL links step-4-deliver.md
+ok    SKILL links theme-world.md
+ok    SKILL links audio.md
+ok    SKILL links tones.md
+ok    SKILL links slim.md
+ok    SKILL links scripts/check-tools.sh
+ok    SKILL links scripts/check-theme.sh
+ok    SKILL links assets/MANIFEST.md
+ok    SKILL links assets/music/README.md
+ok    SKILL links assets/sfx/sfx-analysis.md
+ok    vendor file references/step-1-inspect.md
+ok    vendor file references/step-2-plan.md
+ok    vendor file references/step-3-compose.md
+ok    vendor file references/step-4-deliver.md
+ok    vendor file references/theme-world.md
+ok    vendor file references/audio.md
+ok    vendor file references/tones.md
+ok    vendor file scripts/check-tools.sh
+ok    vendor file scripts/check-theme.sh
+ok    bundled music tracks (5)
+ok    bundled SFX files (260)
+ok    music cues metadata present
+ok    music license and credit recorded
+ok    music is CC BY 4.0 not MIT
+ok    music README excludes MIT
+ok    SFX source and CC0 recorded
+ok    upstream MIT license vendored
+ok    upstream license is MIT text
+ok    NOTICE names upstream commit
+ok    NOTICE names music credit
+ok    NOTICE records CC BY 4.0
+ok    NOTICE records Kenney SFX
+ok    NOTICE keeps media out of MIT
+ok    install.sh does not require video tools
+ok    verify.sh does not require video tools
+ok    missing tools exit non-zero (1)
+ok    missing tools report Node 22 blocker
+ok    missing tools report FFmpeg blocker
+ok    missing tools report Hyperframes blocker
+ok    missing tools say nothing was rendered
+ok    missing tools run creates no render
+ok    SKILL checks tools before inspecting
+ok    SKILL requires a pre-build question round
+ok    theme check accepts a grounded plan and brief
+ok    theme check reports ok
+ok    theme check has no sed errors
+ok    theme check rejects a missing Visual world section
+ok    theme check reports the missing section
+ok    theme check rejects a missing Assumptions key
+ok    theme check reports the missing key
+ok    theme check rejects assumptions recorded with Assumptions none
+ok    theme check reports the assumptions contradiction
+ok    theme check rejects an unfilled placeholder
+ok    theme check reports the placeholder
+ok    theme check rejects a new asset without a theme cue
+ok    theme check reports the missing asset cue
+ok    theme-world documents World
+ok    slim documents World
+ok    theme-world documents Theme sources
+ok    slim documents Theme sources
+ok    theme-world documents Palette
+ok    slim documents Palette
+ok    theme-world documents Type
+ok    slim documents Type
+ok    theme-world documents Texture/motion
+ok    slim documents Texture/motion
+ok    theme-world documents Continuity
+ok    slim documents Continuity
+ok    theme-world documents New assets
+ok    slim documents New assets
+ok    theme-world documents Pre-build confirmation
+ok    slim documents Pre-build confirmation
+ok    theme-world documents Assumptions
+ok    slim documents Assumptions
+ok    SKILL carries the pre-build skip rule
+ok    slim carries the pre-build skip rule
+ok    slim theme-world link resolves
+ok    slim links theme-world at the reference path
+ok    theme-world defines theme transitions
+ok    theme-world requires shared-element morphs
+ok    theme-world forbids full-frame covers
+ok    slim requires shared-element morphs
+ok    step-2 plans morph transitions
+ok    step-3 requires shared-element morphs
+ok    themed fixture app exists
+ok    themed fixture has a fern cue
+ok    themed fixture plan passes theme check
+ok    themed fixture plan is grounded in the mark
+ok    themed fixture plan names the product world
+ok    slim documents --theme
+ok    slim requires a Visual world section
+ok    slim writes a composition brief
+ok    slim runs the theme checker
+ok    slim requires pre-build questions
+ok    README describes brag visual world
+ok    NOTICE records brag visual-world change
+ok    README lists brag
+ok    router maps launch video to brag
+ok    verify.sh runs brag-test
+
+120 passed, 0 failed
+exit 0

@@ -2,7 +2,7 @@
 
 ## Create the composition brief
 
-Write `<output-dir>/composition-brief.md` before creating or editing the Hyperframes composition.
+Write `<output-dir>/composition-brief.md` before creating or editing the Hyperframes composition. Carry the plan's [visual world](theme-world.md) into the brief and every scene.
 
 ```markdown
 # Hyperframes Composition Brief: [App Name]
@@ -46,6 +46,18 @@ Create a short launch-style brag video for [App Name].
 - Body font: [font or fallback decision]
 - Visual references from the project: [short list]
 
+## Visual world
+Use the plan's world; keep these exact labels for `scripts/check-theme.sh`.
+- World: [one sentence + master motif, or `none — UI-derived look`]
+- Theme sources: [file/section per cue; or the `--theme` answer]
+- Palette: [exact project values used by the world]
+- Type: [display and body fonts]
+- Texture/motion: [material, grain, atmosphere, recurring motion]
+- Continuity: [how the world frames every scene without covering real UI or readable copy]
+- New assets: [none, or each built/generated asset + its theme cue]
+- Pre-build confirmation: [confirmed | assumptions recorded | skipped per invocation]
+- Assumptions: [none, or every inferred choice]
+
 ## Storyboard
 Use the storyboard in `<output-dir>/brag-plan.md` as the creative contract.
 
@@ -74,6 +86,10 @@ Load the composition-building Hyperframes skills — `hyperframes` (composition 
 
 Requirements:
 - Show at least one real UI, copy, or visual element from the source project.
+- Carry the visual world through every scene as stage, atmosphere, props, transitions and motion; real UI, copy and readability stay foreground.
+- Implement the planned shared-element morphs as a root-level CSS/SVG overlay: match the outgoing element at the start, stay visible across the cut, land exactly on the incoming element before the local copy takes over, and fade only when the two are identical. Never use a full-screen wash, shutter, flash or page cover.
+- Prefer CSS/SVG for world pieces. Use canvas or 3D only when the plan's world cites existing assets or explicit theme cues that require it; read the Hyperframes 3D reference only then.
+- Generate or build a new world asset only when a named theme source supports it; list it in `New assets`; never add an ungrounded symbol.
 - Keep all text readable in the final render.
 - Keep the video within 15-25 seconds.
 - Include the planned music/SFX layer unless audio was explicitly disabled or documented as intentionally silent.
@@ -185,12 +201,13 @@ If SFX are enabled, also pass `<skill-dir>/assets/sfx/sfx-analysis.md` as select
 
 After `<output-dir>/brag-plan.md`, `<output-dir>/composition-brief.md`, and selected audio assets exist:
 
-1. Load the Hyperframes skills (`hyperframes`, `hyperframes-registry`, `media-use`, `hyperframes-cli`) to create or update `<output-dir>/composition/`. /brag is its own workflow — skip the `hyperframes` storyline step: don't read `references/types/*` or `references/story.md`, don't propose storylines, and don't write a `SPEC.md`. The brag plan and composition brief replace them, including the LOOK line `references/look.md` asks for. Also skip its `usage`, `history`, `feedback` and REVIEW.md steps; `check` is brag's gate. Do not route into its generic launch-video workflow.
-2. Pass Hyperframes the composition brief, the brag plan, and the source files it should reference.
-3. Let Hyperframes choose the implementation details.
-4. Run Hyperframes check (the single gate before render).
-5. Render to `<output-dir>/brag.mp4`.
-6. Keep creation and rendering local. Remote or publishing workflows require a separate explicit user request.
+1. Run `sh <skill-dir>/scripts/check-theme.sh <output-dir>`; fix every failure before building.
+2. Load the Hyperframes skills (`hyperframes`, `hyperframes-registry`, `media-use`, `hyperframes-cli`) to create or update `<output-dir>/composition/`. /brag is its own workflow — skip the `hyperframes` storyline step: don't read `references/types/*` (except `references/types/3d.md` when the plan explicitly calls for canvas/3D) or `references/story.md`, don't propose storylines, and don't write a `SPEC.md`. The brag plan and composition brief replace them, including the LOOK line `references/look.md` asks for. Also skip its `usage`, `history`, `feedback` and REVIEW.md steps; `check` is brag's gate. Do not route into its generic launch-video workflow.
+3. Pass Hyperframes the composition brief, the brag plan, and the source files it should reference.
+4. Let Hyperframes choose the implementation details.
+5. Run Hyperframes check (the single gate before render).
+6. Render to `<output-dir>/brag.mp4`.
+7. Keep creation and rendering local. Remote or publishing workflows require a separate explicit user request.
 
 Do not manually copy stale composition snippets from this skill into the output. The point of delegating is to benefit from the latest Hyperframes guidance.
 
@@ -201,7 +218,10 @@ Do not manually copy stale composition snippets from this skill into the output.
 Before moving to delivery, verify:
 
 - [ ] `<output-dir>/composition-brief.md` exists.
+- [ ] `<output-dir>/brag-plan.md` and the brief carry a complete `## Visual world` section; `sh <skill-dir>/scripts/check-theme.sh <output-dir>` exits 0.
 - [ ] The brief clearly identifies the exact product moments to show.
+- [ ] Every scene uses the visual world; real UI and readable copy stay foreground, and new assets trace to a named theme cue or recorded assumption.
+- [ ] Each scene cut uses the planned shared-element morph; it matches the outgoing element, crosses the cut, lands on the incoming element, and never hides the cut with a full-frame insert.
 - [ ] The composition uses the current Hyperframes workflow, not a hardcoded `/brag` template.
 - [ ] Music file is copied into `<output-dir>/composition/assets/music/`.
 - [ ] At least one visual element subtly reacts to the music (audio-reactive treatment present), or extraction failure is documented.
