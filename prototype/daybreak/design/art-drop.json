@@ -1,0 +1,11 @@
+{
+  "prompt": "pixel art bamboo leaves and sunrise horizon strip, dithered botanical drop",
+  "palette": ["#071A0E", "#0E361E", "#F0A765", "#EDEACA", "#A9D08C", "#5E6B3E"],
+  "motifs": "botanical,celestial",
+  "mood": "sunny optimistic pixel dawn",
+  "composition": "horizon",
+  "density": "dense",
+  "size": "1600x360",
+  "style": "pixel art 8-bit dithered",
+  "seed": 2
+}

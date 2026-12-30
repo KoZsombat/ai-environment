@@ -1,0 +1,12 @@
+{
+  "name": "Daybreak",
+  "wordmark": "daybreak",
+  "idea": "pixel sunrise over a bamboo grove and layered horizon",
+  "prompt": "pixel art sunrise bamboo grove dither botanical",
+  "style": "pixel art 8-bit dithered",
+  "palette": ["#071A0E", "#0E361E", "#F0A765", "#EDEACA", "#A9D08C", "#5E6B3E"],
+  "font": "Bricolage Grotesque",
+  "font_weight": 600,
+  "ink": "#0E361E",
+  "seed": 1
+}

@@ -1,0 +1,47 @@
+{
+  "assets": [
+    {
+      "composition": "horizon",
+      "density": "medium",
+      "file": "backdrop-4.svg",
+      "height": 720,
+      "motifs": [
+        "botanical",
+        "celestial"
+      ],
+      "palette": [
+        "#071A0E",
+        "#0E361E",
+        "#A9D08C",
+        "#F0A765",
+        "#EDEACA",
+        "#9B9A6C"
+      ],
+      "prompt": "sunrise arc over a bamboo grove, layered leaf silhouettes, warm dawn light, deep forest green and cream, botanical",
+      "seed": "4",
+      "style": "painterly",
+      "width": 1440
+    }
+  ],
+  "brief": {
+    "composition": "horizon",
+    "density": "medium",
+    "mood": "warm, optimistic, quiet, dawn",
+    "motifs": "botanical, sunrise, bamboo, leaf, forest, celestial",
+    "name": "Daybreak",
+    "palette": [
+      "#071A0E",
+      "#0E361E",
+      "#A9D08C",
+      "#F0A765",
+      "#EDEACA",
+      "#9B9A6C"
+    ],
+    "prompt": "sunrise arc over a bamboo grove, layered leaf silhouettes, warm dawn light, deep forest green and cream, botanical",
+    "size": "1440x720",
+    "style": "gouache, paper, grain, texture, soft, painterly, cut-paper"
+  },
+  "seeds": [
+    "4"
+  ]
+}

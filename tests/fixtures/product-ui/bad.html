@@ -1,0 +1,55 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title></title>
+<style>
+:root{--ink:#222}
+body{font-size:11px;line-height:1.2}
+.gradient-title{background:linear-gradient(90deg,#7c3aed,#6366f1);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.glass{backdrop-filter:blur(24px);background:rgba(255,255,255,.3)}
+.purple{color:#7c3aed}
+.card{transition:all 300ms ease}
+.card:hover{transform:scale(1.05)}
+.eyebrow{text-transform:uppercase;letter-spacing:.18em}
+.tiny{font-size:10px}
+.ping{animation:pulse 2s infinite}
+button{outline:none}
+.font-a{font-family:"Inter",sans-serif}
+.font-b{font-family:"Roboto",sans-serif}
+.font-c{font-family:"Georgia",serif}
+.w1{font-weight:300}.w2{font-weight:400}.w3{font-weight:500}.w4{font-weight:700}
+.s1{font-size:13px}.s2{font-size:15px}.s3{font-size:18px}.s4{font-size:22px}.s5{font-size:26px}.s6{font-size:34px}
+.sp{padding:13px;margin:7px;gap:10px}
+.r1{border-radius:3px}.r2{border-radius:6px}.r3{border-radius:10px}.r4{border-radius:14px}.r5{border-radius:18px}
+.dot::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--accent)}
+.sh1{box-shadow:0 1px 2px #000}.sh2{box-shadow:0 4px 8px #000}.sh3{box-shadow:0 12px 24px #000}
+.raw{color:#ff00ff}
+.slow{transition:width 900ms ease-in}
+input{font-size:12px}
+@keyframes pulse{from{opacity:.4}to{opacity:1}}
+</style>
+</head>
+<body>
+<header><span class="eyebrow">New era</span></header>
+<main>
+<h1 class="gradient-title">Supercharge your seamless workflow</h1>
+<h3>Skipped heading</h3>
+<p class="tiny">Lorem ipsum dolor sit amet, John Doe at Acme Corp.</p>
+<p>Hello<br>world</p>
+<p>Don't lose your 12-day streak · Only 3 left · No thanks, I don't want to save.</p>
+<p>• Dot marker separator</p>
+<div onclick="doThing()">Clickable div</div>
+<div class="container"><figure data-bleed="full"></figure></div>
+<img src="missing.png">
+<button></button>
+<button class="primary">Submit</button>
+<button class="primary">Get started</button>
+<input type="email" aria-label="Email">
+<p class="testimonial">★★★★★ 4.9/5 — "Great product!"</p>
+<p>Trusted by 10,000 customers and 50,000 users.</p>
+<label><input type="checkbox" checked aria-label="Add premium upgrade"> Add premium upgrade</label>
+<p>🚀 Seamless launch, supercharge everything.</p>
+</main>
+</body>
+</html>

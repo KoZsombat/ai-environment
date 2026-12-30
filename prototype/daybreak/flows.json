@@ -1,0 +1,60 @@
+{
+  "flows": [
+    {
+      "name": "sample-week",
+      "steps": [
+        { "action": "fill", "selector": "#pay-range", "value": "450" },
+        { "action": "expect", "selector": "#planner-left", "text": "-$40" },
+        { "action": "expect", "selector": "[data-planner]", "attr": "data-state", "equals": "tight" },
+        { "action": "expect", "selector": "#planner-status", "text": "$40 more than this paycheck" },
+        { "action": "check", "selector": "#toggle-bills", "checked": false },
+        { "action": "check", "selector": "#toggle-save", "checked": false },
+        { "action": "check", "selector": "#toggle-fun", "checked": false },
+        { "action": "expect", "selector": "#planner-status", "text": "No set-asides chosen" },
+        { "action": "click", "selector": "#planner-reset" },
+        { "action": "expect", "selector": "#planner-left", "text": "$270" },
+        { "action": "expect", "selector": "[data-planner]", "attr": "data-state", "equals": "ok" }
+      ]
+    },
+    {
+      "name": "waitlist-demo",
+      "steps": [
+        { "action": "fill", "selector": "#waitlist-email", "value": "not-an-email" },
+        { "action": "click", "selector": "#waitlist-submit" },
+        { "action": "expect", "selector": "#waitlist-error", "visible": true, "text": "format name@example.com" },
+        { "action": "expect", "selector": "#waitlist-email", "attr": "aria-invalid", "equals": "true" },
+        { "action": "fill", "selector": "#waitlist-email", "value": "sam@example.com" },
+        { "action": "expect", "selector": "#waitlist-error", "hidden": true },
+        { "action": "click", "selector": "#waitlist-submit" },
+        { "action": "expect", "selector": "#waitlist-submit", "disabled": true, "text": "Joining the list" },
+        { "action": "wait", "ms": 420 },
+        { "action": "expect", "selector": "#waitlist-success", "visible": true, "text": "Demo complete." },
+        { "action": "expect", "selector": "#waitlist-form", "hidden": true },
+        { "action": "click", "selector": "#waitlist-reset" },
+        { "action": "expect", "selector": "#waitlist-form", "visible": true },
+        { "action": "expect", "selector": "#waitlist-email", "value": "" }
+      ]
+    },
+    {
+      "name": "faq-and-sticky-header",
+      "steps": [
+        { "action": "click", "selector": "#faq-pay summary" },
+        { "action": "wait", "ms": 280 },
+        { "action": "expect", "selector": "#faq-pay .accordion-body", "visible": true },
+        { "action": "expect", "selector": "#faq-pay", "attr": "open", "equals": "" },
+        { "action": "click", "selector": "#faq-pay summary" },
+        { "action": "wait", "ms": 150 },
+        { "action": "expect", "selector": "#faq-pay .accordion-body", "hidden": true },
+        { "action": "click", "selector": "#faq-pay summary" },
+        { "action": "wait", "ms": 320 },
+        { "action": "expect", "selector": "#faq-pay .accordion-body", "visible": true },
+        { "action": "scroll", "y": 900 },
+        { "action": "wait", "ms": 180 },
+        { "action": "expect", "selector": "#site-header", "visible": true, "attr": "data-stuck", "equals": "true" },
+        { "action": "scroll", "y": 0 },
+        { "action": "wait", "ms": 180 },
+        { "action": "expect", "selector": "#site-header", "attr": "data-stuck", "equals": "false" }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,69 @@
+{
+  "assets": [
+    {
+      "composition": "layered",
+      "density": "dense",
+      "file": "grove.svg",
+      "height": 960,
+      "life": {
+        "canvas": [
+          267,
+          160
+        ],
+        "note": "Draw integer pixels on a low-res canvas (image-rendering:pixelated); keep the base landscape static.",
+        "seed": 7,
+        "sun": [
+          194,
+          54,
+          25
+        ],
+        "unit": 6
+      },
+      "motifs": [
+        "botanical",
+        "celestial"
+      ],
+      "palette": [
+        "#071A0E",
+        "#0E361E",
+        "#F0A765",
+        "#EDEACA",
+        "#A9D08C",
+        "#5E6B3E"
+      ],
+      "pixel_size": "fine",
+      "pixel_unit": 6,
+      "prompt": "pixel art deep forest bamboo grove at dawn, dithered botanical",
+      "seed": "7",
+      "style": "pixel",
+      "sun": [
+        1164,
+        324,
+        150
+      ],
+      "width": 1600
+    }
+  ],
+  "brief": {
+    "ambient_pixels": true,
+    "composition": "layered",
+    "density": "dense",
+    "mood": "quiet deep forest dawn",
+    "motifs": "botanical,celestial",
+    "palette": [
+      "#071A0E",
+      "#0E361E",
+      "#F0A765",
+      "#EDEACA",
+      "#A9D08C",
+      "#5E6B3E"
+    ],
+    "pixel_size": "fine",
+    "prompt": "pixel art deep forest bamboo grove at dawn, dithered botanical",
+    "size": "1600x960",
+    "style": "pixel art 8-bit dithered"
+  },
+  "seeds": [
+    "7"
+  ]
+}

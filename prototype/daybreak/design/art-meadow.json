@@ -1,0 +1,12 @@
+{
+  "name": "Daybreak",
+  "prompt": "bamboo leaves rising from a warm cream field, peach sunrise disc, forest green leaf silhouettes, botanical",
+  "motifs": "botanical, bamboo, leaf, sunrise",
+  "palette": ["#EDEACA", "#0E361E", "#A9D08C", "#F0A765", "#9B9A6C", "#071A0E"],
+  "mood": "bright, calm, optimistic, morning",
+  "composition": "field",
+  "density": "medium",
+  "style": "gouache, paper, grain, texture, soft, painterly",
+  "size": "1440x520",
+  "seed": 1
+}

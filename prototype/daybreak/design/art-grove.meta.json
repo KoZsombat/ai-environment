@@ -1,0 +1,46 @@
+{
+  "assets": [
+    {
+      "composition": "layered",
+      "density": "dense",
+      "file": "backdrop-2.svg",
+      "height": 560,
+      "motifs": [
+        "botanical"
+      ],
+      "palette": [
+        "#071A0E",
+        "#0E361E",
+        "#A9D08C",
+        "#F0A765",
+        "#EDEACA",
+        "#9B9A6C"
+      ],
+      "prompt": "bamboo grove at dawn, overlapping leaf canopy, sunrise glow, deep forest green, layered paper cut leaves",
+      "seed": "2",
+      "style": "painterly",
+      "width": 1440
+    }
+  ],
+  "brief": {
+    "composition": "layered",
+    "density": "dense",
+    "mood": "quiet, warm, alive, dawn",
+    "motifs": "botanical, bamboo, leaf, forest, sunrise",
+    "name": "Daybreak",
+    "palette": [
+      "#071A0E",
+      "#0E361E",
+      "#A9D08C",
+      "#F0A765",
+      "#EDEACA",
+      "#9B9A6C"
+    ],
+    "prompt": "bamboo grove at dawn, overlapping leaf canopy, sunrise glow, deep forest green, layered paper cut leaves",
+    "size": "1440x560",
+    "style": "cut-paper, gouache, ink, paper, grain, texture, soft, painterly"
+  },
+  "seeds": [
+    "2"
+  ]
+}
