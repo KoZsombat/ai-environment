@@ -1,6 +1,6 @@
 # ai-environment
 
-A portable operating kit for AI coding agents: plain Markdown skills, `docs/` state, deterministic gates, a benchmark and a high-trust workplace path. Works with omp, Claude Code or any Markdown skills host.
+A portable operating kit for AI coding agents: plain Markdown skills, `docs/` state, deterministic gates, a benchmark and a high-trust workplace path. Works with omp or any Markdown skills host.
 
 ## What I want
 

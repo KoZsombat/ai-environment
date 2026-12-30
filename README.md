@@ -6,12 +6,12 @@
 
 **Grill a vague request into a spec. Approve it. One loop builds, tests, reviews and proves it.**
 
-A portable operating kit for AI coding agents: 41 plain `SKILL.md` skills, a spec-first loop, `docs/` memory, a deterministic gate and a real benchmark. It works with omp, Claude Code or a plain Markdown skills directory. No network install, no runtime lock-in.
+A portable operating kit for AI coding agents: 41 plain `SKILL.md` skills, a spec-first loop, `docs/` memory, a deterministic gate and a real benchmark. It works with omp or a plain Markdown skills directory. No network install, no runtime lock-in.
 
 **[Landing page](https://kozsombat.github.io/ai-environment/) · [Quickstart](docs/QUICKSTART.md) · [GitHub](https://github.com/KoZsombat/ai-environment) · [Exemplars](docs/EXEMPLARS.md) · [Roadmap](TODO.md)**
 
 ![skills](https://img.shields.io/badge/skills-41-3fb950?style=flat-square)
-![reference files](https://img.shields.io/badge/reference%20files-398-3fb950?style=flat-square)
+![reference files](https://img.shields.io/badge/reference%20files-352-3fb950?style=flat-square)
 ![runtime](https://img.shields.io/badge/runtime-any%20agent%20CLI-3fb950?style=flat-square)
 ![verified](https://img.shields.io/badge/verified-sh%20verify.sh-1f6feb?style=flat-square)
 
@@ -48,9 +48,9 @@ Small change? Skip the loop and name `tdd`, `code-review` or `verify` directly.
 
 ## Start here: web app or open-source PR
 
-- **New web app:** run `workplace` to write the plan-only `docs/workplace-plan.md` (product surface, chosen stack and exact commands, trust-environment files, evidence plan) and hand it to `grill-me`/`loop`. `product-ui` runs the style question gate (including the site's explicit conversion goal), optional five-direction design board, Figma handoff validation, derived tokens, brand-mark and motion gates (sticky header, purposeful landing animation, reduced motion), mode-fidelity and colour-restraint gates (dark-only stays dark-only; no unrequested toggle, full-bleed hue per section or coloured accent stripe), art backdrops, stack routing, slop lint and 1440×900 and 390×844 screenshot proof with contrast/accessibility checks; compose it with `browser-verify` for flow video, console/network logs, accessibility tree, trace and Core Web Vitals. `check-evidence.sh --tier ui` refuses a claim without a visual plus log artifact.
+- **New web app:** run `workplace` to write the plan-only `docs/workplace-plan.md` (product surface, chosen stack and exact commands, trust-environment files, evidence plan) and hand it to `grill-me`/`loop`. `product-ui` runs `grill-me` intake and prompt coaching on the user's look, searches open fonts and generates subject-driven logo packages (mark, wordmark, lockup, favicon), contrast-checked tokens, a reusable component/interaction kit and optional painterly SVG/raster/host-prompt art (no site exemplars or preset galleries), scaffolds or hand-builds a cheap static prototype with PWA shell, three direction previews and real flow checks, iterates on user prompts, then builds the final production with marketing/humanizer/SEO, researched slop/style/UX gates, accessible states/motion and 1440×900 + 390×844 + 320/200%-zoom browser proof. Compose it with `browser-verify` for flow video, console/network logs, accessibility tree, trace and Core Web Vitals. `check-evidence.sh --tier ui` refuses a claim without a visual plus log artifact.
 - **External open-source PR:** run `contribute`: read `CONTRIBUTING`, the PR template, CI config and commit history; run the repo's baseline before editing; keep the diff inside the issue; prove with the repo's own checks and evidence; open in the repo's format; fix CI/review comments without scope creep. The first external push/PR asks the human in the normal profile; auto/yolo allows task-safe pushes and PRs. Use `ship` to watch an open PR and `handoff` to resume an old PR or branch with credit intact.
-- **Hosts:** omp is fully verified (skills, hooks, launchers, role routing). Claude Code install and guard smoke are verified; role routing is unverified. Other Markdown hosts use the plain-skills path and are unverified for role routing. Zero-network fallback stays `sh install.sh <dir>`.
+- **Hosts:** omp is fully verified (skills, hooks, launchers, role routing). Plain Markdown hosts use the plain-skills path and are unverified for role routing. Zero-network fallback stays `sh install.sh <dir>`.
 
 ## Results (2026-12-15)
 
@@ -73,15 +73,15 @@ sh install.sh --list
 sh install.sh --uninstall ~/.omp/agent/skills
 ```
 
-`--no-omp` skips the omp hooks and launchers, `--no-claude` skips the Claude Code guard, `--force` replaces an existing folder. Plain folders, no symlinks, no network. Five minutes from here: [`docs/QUICKSTART.md`](docs/QUICKSTART.md).
+`--no-omp` skips the omp hooks and launchers, `--force` replaces an existing folder. Plain folders, no symlinks, no network. Five minutes from here: [`docs/QUICKSTART.md`](docs/QUICKSTART.md).
 
-Portability: omp - skills and extras verified, role routing flags verified; Claude Code - extras install verified, skills and role routing unverified; any other host - plain Markdown, role routing unverified.
+Portability: omp - skills and extras verified, role routing flags verified; any other host - plain Markdown, role routing unverified.
 
 ## Use it
 
 Say **grill me about \<feature\>**, answer the rounds, approve the spec, say **build it**. `loop` plans, builds test-first, reviews and verifies. If the context is lost, point the next session at the spec and `docs/specs/<slug>.log.md`; that is the handoff.
 
-On a normal request, `auto-route` checks the installed skills, shows the matching skill(s) with a one-line reason, waits for your yes unless you named the skills, then applies them. Every skill also runs when you name it:
+On a request, route from installed skill descriptions and load only the skill bodies the task needs; ask only when the match is ambiguous or routing was requested. Every skill also runs when you name it:
 
 `grill me about X` -> `grill-me` · `plan this spec` -> `planning-and-task-breakdown` · `build task 2 test-first` -> `tdd` · `review this branch` -> `code-review` · `audit this repo at its project scale` -> `audit` · `try to break this diff` -> `interrogate` · `does this work?` -> `verify` · `run a maintenance chore` -> `routines` · `critique this draft spec or artifact and debate it` -> `council` · `why is this failing?` -> `diagnosing-bugs` · `watch and finish this PR` -> `ship` · `pick up or close an old PR or thread` -> `handoff` · `clean this prose` -> `unslop` · `make this copy sound human` -> `humanizer` · `plan or critique marketing copy` -> `marketing-council` · `this keeps happening` -> `retro` · `which skill do I use?` -> `router` · `plan a workplace for this repo for agents` -> `workplace`.
 
@@ -123,7 +123,7 @@ That is the working psychology: your decisions are signed, the agent prepares an
 
 - **Spec and build:** `grill-me`, `in-your-own-words`, `planning-and-task-breakdown`, `tdd`, `ponytail`, `split-build`, `swarm`, `bootstrap`, `workplace`, `contribute`, `prototype`, `domain-modeling`.
 - **Review and prove:** `code-review`, `audit`, `slop-audit`, `interrogate`, `debate`, `council`, `verify`, `browser-verify`, `product-ui`, `security-review`, `diagnosing-bugs`, `retro`, `create-verification-skill`.
-- **Delivery and handoff:** `ship`, `handoff`, `brag` (short shareable launch video with music, motion and copy; Hyperframes, FFmpeg and Node 22 are required only when invoked).
+- **Delivery and handoff:** `ship`, `handoff`, `brag` (short shareable launch video with music, motion, a product-grounded visual world and copy; Hyperframes, FFmpeg and Node 22 are required only when invoked).
 - **Learn and write:** `research`, `teach`, `socratic-tutor`, `unslop`, `humanizer`, `marketing-council`, `writing-for-agents`, `principles`.
 - **Run:** `loop`, `router`, `auto-route`, `agent-lab`, `routines`.
 

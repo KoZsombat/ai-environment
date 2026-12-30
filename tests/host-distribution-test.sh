@@ -13,19 +13,19 @@ ok()  { pass=$((pass + 1)); printf 'ok    %s\n' "$1"; }
 bad() { fail=$((fail + 1)); printf 'FAIL  %s\n' "$1"; }
 
 if "$PYTHON" "$ROOT/scripts/host-dist.py" check >/tmp/host-check.out 2>&1; then
-  ok "omp and claude-code manifests pass parity checks"
+  ok "omp manifest passes parity checks"
 else
   bad "host manifests failed: $(cat /tmp/host-check.out)"
 fi
 if "$PYTHON" "$ROOT/scripts/host-dist.py" metadata >/tmp/host-meta.out 2>&1 && \
-   grep -q '^router=explicit-only$' /tmp/host-meta.out && grep -q '^auto-route=model-after-confirm$' /tmp/host-meta.out; then
-  ok "invocation metadata names explicit-only and confirmed routing"
+   grep -q '^router=explicit-only$' /tmp/host-meta.out && grep -q '^auto-route=user-and-model$' /tmp/host-meta.out; then
+  ok "invocation metadata names explicit-only router and user/model auto-route"
 else
   bad "invocation metadata: $(cat /tmp/host-meta.out)"
 fi
 
 count=$(find "$ROOT/skills" -name SKILL.md | wc -l | tr -d ' ')
-for host in omp claude-code; do
+for host in omp; do
   pkg="$TMP/pkg-$host"
   if out=$("$PYTHON" "$ROOT/scripts/host-dist.py" build --host "$host" --out "$pkg" 2>&1) && \
      [ "$(find "$pkg/commands" -name '*.md' | wc -l | tr -d ' ')" -eq "$count" ] && \
@@ -58,9 +58,9 @@ else
 fi
 
 # One-command install works for every supported host into a throwaway root.
-for host in omp claude-code plain; do
+for host in omp plain; do
   dest="$TMP/install-$host"
-  if out=$(HOME="$dest/home" OMP_HOME="$dest/.omp" OMP_BIN="$dest/.local/bin" CLAUDE_HOME="$dest/.claude" sh "$ROOT/scripts/host-install.sh" "$host" "$dest" 2>&1) && \
+  if out=$(HOME="$dest/home" OMP_HOME="$dest/.omp" OMP_BIN="$dest/.local/bin" sh "$ROOT/scripts/host-install.sh" "$host" "$dest" 2>&1) && \
      [ "$(find "$dest/skills" -name SKILL.md | wc -l | tr -d ' ')" -eq "$count" ] && [ -f "$dest/package/manifest.json" ]; then
     ok "one command installs $host host package"
   else

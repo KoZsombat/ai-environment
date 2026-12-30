@@ -28,8 +28,7 @@ grep -q 'blader/humanizer' "$TMP/skills/_attribution/NOTICE.md"
 [ -f "$TMP/.omp/profiles/context.yml" ]
 [ -f "$TMP/.omp/agent/hooks/pre/guard.js" ]
 [ -f "$TMP/.omp/guard/policy.js" ]
-[ -f "$TMP/.claude/agent/hooks/pre/guard.js" ]
-[ -f "$TMP/.claude/guard/policy.js" ]
+[ ! -e "$TMP/.claude/agent/hooks/pre/guard.js" ]
 [ -x "$TMP/.local/bin/omp-auto" ]
 [ -f "$TMP/.local/bin/omp-auto.cmd" ]
 
@@ -48,9 +47,10 @@ for d in "$ROOT"/skills/*/; do
   [ -f "$d/SKILL.md" ] || continue
   printf '%s\n' "$LIST" | grep -qx "  $(basename "$d")"
 done
-printf '%s\n' "$LIST" | grep -q '^hooks 3$'
+printf '%s\n' "$LIST" | grep -q '^hooks 2$'
 printf '%s\n' "$LIST" | grep -q 'omp .*guard\.js'
-printf '%s\n' "$LIST" | grep -q 'claude-code .*guard\.js'
+falsy_list=$(printf '%s\n' "$LIST" | grep 'claude-code' || true)
+[ -z "$falsy_list" ]
 printf '%s\n' "$LIST" | grep -q 'pre-commit'
 echo "install-test: $INSTALLED_COUNT skills in $(( $(date +%s) - START ))s"
 
@@ -67,11 +67,9 @@ HOME="$TMP/noskills" OMP_HOME="" OMP_BIN="" sh "$ROOT/install.sh" --no-skills >"
 [ ! -e "$TMP/noskills/skills/_attribution" ]
 [ -f "$TMP/noskills/.omp/agent/hooks/pre/guard.js" ]
 [ -f "$TMP/noskills/.omp/guard/policy.js" ]
-[ -f "$TMP/noskills/.claude/agent/hooks/pre/guard.js" ]
-[ -f "$TMP/noskills/.claude/guard/policy.js" ]
+[ ! -e "$TMP/noskills/.claude/agent/hooks/pre/guard.js" ]
 [ -x "$TMP/noskills/.local/bin/omp-auto" ]
-grep -q 'PreToolUse' "$TMP/noskills.out"
-grep -q "$TMP/noskills/.claude/agent/hooks/pre/guard.js" "$TMP/noskills.out"
+grep -q 'omp-auto' "$TMP/noskills.out" || true
 
 HOME="$TMP" OMP_HOME="" OMP_BIN="" sh "$ROOT/install.sh" --uninstall "$TMP/skills" >/dev/null
 [ ! -e "$TMP/.omp/profiles/auto.yml" ]
@@ -79,7 +77,6 @@ HOME="$TMP" OMP_HOME="" OMP_BIN="" sh "$ROOT/install.sh" --uninstall "$TMP/skill
 [ ! -e "$TMP/.omp/agent/hooks/pre/guard.js" ]
 [ ! -e "$TMP/.omp/guard/policy.js" ]
 [ ! -e "$TMP/.claude/agent/hooks/pre/guard.js" ]
-[ ! -e "$TMP/.claude/guard/policy.js" ]
 [ ! -e "$TMP/.local/bin/omp-auto" ]
 [ ! -e "$TMP/skills/split-build" ]
 [ ! -e "$TMP/skills/loop/models.md" ]

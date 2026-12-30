@@ -1,21 +1,19 @@
 #!/bin/sh
 # Install the skill set into a runtime's skills directory.
 #
-# usage: sh install.sh <skills-dir> [--force] [--rules <file>] [--no-omp] [--no-claude]
-#        sh install.sh --no-skills [--force] [--no-omp] [--no-claude]
-#        sh install.sh --uninstall <skills-dir> [--rules <file>] [--no-omp] [--no-claude]
+# usage: sh install.sh <skills-dir> [--force] [--rules <file>] [--no-omp]
+#        sh install.sh --no-skills [--force] [--no-omp]
+#        sh install.sh --uninstall <skills-dir> [--rules <file>] [--no-omp]
 #        sh install.sh --list
 #
 # --list prints the number of skills and their names, then every hook the kit
 # registers. Copies skills/<name>/ folders and, on request, rules/global.md to the file you
 # name. Also copies NOTICE.md and licenses/ into <skills-dir>/_attribution/.
 # By default it also installs the omp extras: profiles into $OMP_HOME/profiles,
-# the guard and policy into $OMP_HOME/agent, and the launchers into $OMP_BIN;
-# and the Claude Code guard and policy into $CLAUDE_HOME, printing the settings
-# snippet instead of editing settings. --no-omp and --no-claude skip either.
-# --no-skills skips the skills, attribution and rules and installs only the
-# extras, with no <skills-dir> needed.
-# Defaults: OMP_HOME=$HOME/.omp, OMP_BIN=$HOME/.local/bin, CLAUDE_HOME=$HOME/.claude.
+# the guard and policy into $OMP_HOME/agent, and the launchers into $OMP_BIN.
+# --no-omp skips the omp extras. --no-skills skips the skills, attribution and
+# rules and installs only the extras, with no <skills-dir> needed.
+# Defaults: OMP_HOME=$HOME/.omp, OMP_BIN=$HOME/.local/bin.
 # No symlinks, runtime settings, git config or network.
 
 set -u
@@ -27,12 +25,8 @@ NOTICE_SRC="$ROOT/NOTICE.md"
 LICENSES_SRC="$ROOT/licenses"
 OMP_SRC="$ROOT/extras/omp"
 GUARD_SRC="$ROOT/extras/guard"
-CLAUDE_SRC="$ROOT/extras/claude-code"
 
 SKILLS_INSTALL=1
-CLAUDE=1
-CLAUDE_HOME=${CLAUDE_HOME:-}
-if [ -z "$CLAUDE_HOME" ] && [ -n "${HOME:-}" ]; then CLAUDE_HOME="$HOME/.claude"; fi
 
 OMP=1
 OMP_HOME=${OMP_HOME:-}
@@ -41,9 +35,9 @@ if [ -z "$OMP_HOME" ] && [ -n "${HOME:-}" ]; then OMP_HOME="$HOME/.omp"; fi
 if [ -z "$OMP_BIN" ] && [ -n "${HOME:-}" ]; then OMP_BIN="$HOME/.local/bin"; fi
 
 usage() {
-  echo "usage: sh install.sh <skills-dir> [--force] [--rules <file>] [--no-omp] [--no-claude]"
-  echo "       sh install.sh --no-skills [--force] [--no-omp] [--no-claude]"
-  echo "       sh install.sh --uninstall <skills-dir> [--rules <file>] [--no-omp] [--no-claude]"
+  echo "usage: sh install.sh <skills-dir> [--force] [--rules <file>] [--no-omp]"
+  echo "       sh install.sh --no-skills [--force] [--no-omp]"
+  echo "       sh install.sh --uninstall <skills-dir> [--rules <file>] [--no-omp]"
   echo "       sh install.sh --list   (skill count, names and registered hooks)"
 }
 
@@ -62,9 +56,8 @@ list_all() {
   for name in $(names); do
     echo "  $name"
   done
-  echo "hooks 3"
+  echo "hooks 2"
   echo "  omp          PreToolUse  \$OMP_HOME/agent/hooks/pre/guard.js"
-  echo "  claude-code  PreToolUse  \$CLAUDE_HOME/agent/hooks/pre/guard.js"
   echo "  git          pre-commit  hooks/pre-commit (copy to .git/hooks by hand)"
 }
 
@@ -157,35 +150,6 @@ uninstall_omp() {
   prune_empty "$OMP_BIN"
 }
 
-install_claude() {
-  [ "$CLAUDE" -eq 1 ] || return 0
-  mkdir -p "$CLAUDE_HOME/agent/hooks/pre" "$CLAUDE_HOME/guard" || exit 1
-  put "$CLAUDE_SRC/hooks/pre/guard.js" "$CLAUDE_HOME/agent/hooks/pre/guard.js"
-  put "$GUARD_SRC/policy.js" "$CLAUDE_HOME/guard/policy.js"
-  cat <<EOF
-Claude Code guard installed. Add this to $CLAUDE_HOME/settings.json:
-{
-  "hooks": {
-    "PreToolUse": [
-      {
-        "matcher": "Bash|Read|Write|Edit|Glob|Grep",
-        "hooks": [
-          { "type": "command", "command": "node $CLAUDE_HOME/agent/hooks/pre/guard.js" }
-        ]
-      }
-    ]
-  }
-}
-EOF
-}
-
-uninstall_claude() {
-  [ "$CLAUDE" -eq 1 ] || return 0
-  remove_if_same "$CLAUDE_SRC/hooks/pre/guard.js" "$CLAUDE_HOME/agent/hooks/pre/guard.js"
-  remove_if_same "$GUARD_SRC/policy.js" "$CLAUDE_HOME/guard/policy.js"
-  prune_empty "$CLAUDE_HOME/agent/hooks/pre"
-  prune_empty "$CLAUDE_HOME/guard"
-}
 
 ACTION=install
 FORCE=0
@@ -199,8 +163,6 @@ while [ $# -gt 0 ]; do
     --force|-f) FORCE=1; shift ;;
     --omp) OMP=1; shift ;;
     --no-omp) OMP=0; shift ;;
-    --claude) CLAUDE=1; shift ;;
-    --no-claude) CLAUDE=0; shift ;;
     --no-skills) SKILLS_INSTALL=0; shift ;;
     --rules)
       RULES="${2:-}"
@@ -230,10 +192,6 @@ if [ "$OMP" -eq 1 ] && { [ -z "$OMP_HOME" ] || [ -z "$OMP_BIN" ]; }; then
   echo "set HOME, or OMP_HOME and OMP_BIN, to install the omp extras" >&2
   exit 64
 fi
-if [ "$CLAUDE" -eq 1 ] && [ -z "$CLAUDE_HOME" ]; then
-  echo "set HOME, or CLAUDE_HOME, to install the Claude Code extras" >&2
-  exit 64
-fi
 
 if [ "$ACTION" = uninstall ]; then
   if [ "$SKILLS_INSTALL" -eq 1 ]; then
@@ -248,7 +206,6 @@ if [ "$ACTION" = uninstall ]; then
     prune_empty "$TARGET"
   fi
   uninstall_omp
-  uninstall_claude
   if [ -n "$RULES" ] && [ -f "$RULES" ]; then
     if cmp -s "$RULES" "$RULES_SRC"; then
       rm -f "$RULES" && echo "removed   $RULES"
@@ -296,7 +253,6 @@ if [ -n "$RULES" ]; then
 fi
 
 install_omp
-install_claude
 
 if [ -n "$TARGET" ]; then
   echo "done. $installed installed, $skipped skipped, target $TARGET"

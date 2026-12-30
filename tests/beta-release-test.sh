@@ -18,7 +18,7 @@ for file in \
   skills/verify/references/guardrails.py scripts/repo-conventions.py scripts/landing.py \
   scripts/doctor.py scripts/skill-validate.py scripts/routing-eval.py scripts/host-dist.py \
   scripts/release-plan.sh scripts/latest-version.sh scripts/host-install.sh \
-  extras/omp/plugin.json extras/claude-code/plugin.json extras/invocation.json; do
+  extras/omp/plugin.json extras/invocation.json; do
   if [ -f "$ROOT/$file" ]; then ok "required beta artifact: $file"; else bad "missing $file"; fi
 done
 

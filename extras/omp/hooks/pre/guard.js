@@ -1,6 +1,5 @@
-// Optional omp guard. Not installed by install.sh.
-// Copy to ~/.omp/agent/hooks/pre/guard.js with the shared policy at
-// ~/.omp/agent/guard/policy.js and restart omp.
+// Optional omp guard, installed by install.sh to ~/.omp/agent/hooks/pre/guard.js
+// with the shared policy at ~/.omp/guard/policy.js. Restart omp after install.
 //
 // The policy lives in guard/policy.js; this file maps its decisions onto omp's
 // hook protocol and selects auto from OMP_GUARD_PROFILE or omp yolo flags.

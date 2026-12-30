@@ -2,7 +2,7 @@
 
 `models.md` owns the role table; this file is the contract every skill follows when it needs a model. A skill names a role. It never names a model id, an effort or a family.
 
-Portability: omp - skills and extras verified, role routing flags verified; Claude Code - extras install verified, skills and role routing unverified; any other host - plain Markdown, role routing unverified.
+Portability: omp - skills and extras verified, role routing flags verified; any other host - plain Markdown, role routing unverified.
 
 ## Request a role
 
@@ -64,15 +64,15 @@ Roles with `diversity_required: false` are panels, not hard splits: run them, re
 
 Verified means checked on this machine or by a test in this repo. Unverified means it may work; say so rather than claiming it.
 
-| Capability | omp | Claude Code | Unknown host |
-| --- | --- | --- | --- |
-| Skills install | verified by `tests/install-test.sh` | skills copy to a directory you name; default discovery unverified | plain `SKILL.md` folders; no installer assumption |
-| Extras and hooks | verified by `tests/install-test.sh` | install verified by `tests/install-test.sh`; loading unverified | none assumed |
-| Role routing | flags verified: `--model`, `--smol`, `--slow`, `--plan`; role-to-model resolution not probed | unverified | no role routing; resolve from the table by hand |
-| Model and family visible | unverified | unverified | prints `unknown` |
-| Token and wall accounting | `--mode json` writes `message_end` events; interactive sessions write `message` under `~/.omp/agent/sessions/<project>/` with nested `message.role` and `message.usage`; sum the transcript and child logs on stdin to `sh scripts/usage.sh -` (or pass a log) to print total tokens, cost and wall; parser covered by `tests/usage-test.sh` | unverified | `not measured` |
-| Subagents | not verified here | not verified here | assume none; run serially |
-| Probe | `--probe` with `MODELS_PROBE_CMD`; opt-in only | same | same |
+| Capability | omp | Plain Markdown host |
+| --- | --- | --- |
+| Skills install | verified by `tests/install-test.sh` | plain `SKILL.md` folders; no installer assumption |
+| Extras and hooks | verified by `tests/install-test.sh` | none assumed |
+| Role routing | flags verified: `--model`, `--smol`, `--slow`, `--plan`; role-to-model resolution not probed | no role routing; resolve from the table by hand |
+| Model and family visible | unverified | prints `unknown` |
+| Token and wall accounting | `--mode json` writes `message_end` events; interactive sessions write `message` under `~/.omp/agent/sessions/<project>/` with nested `message.role` and `message.usage`; sum the transcript and child logs on stdin to `sh scripts/usage.sh -` (or pass a log) to print total tokens, cost and wall; parser covered by `tests/usage-test.sh` | `not measured` |
+| Subagents | not verified here | assume none; run serially |
+| Probe | `--probe` with `MODELS_PROBE_CMD`; opt-in only | same |
 
 `scripts/usage.sh` was checked against an `omp --mode json` event log from omp 19.6.1 and an interactive omp session transcript from omp 19.8.14; `tests/usage-test.sh` covers the parser offline. `sh scripts/models-check.sh --probe` calls `MODELS_PROBE_CMD <model>` for every role and fails when a model does not answer. It is never part of `verify.sh` or `install.sh`, and it needs credentials, so run it by hand.
 

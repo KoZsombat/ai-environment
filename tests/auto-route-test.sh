@@ -1,5 +1,5 @@
 #!/bin/sh
-# Auto-route skill contract: installed catalog selection, confirmation gate, index.
+# Auto-route skill contract: installed catalog selection, minimal loading, index.
 # usage: sh tests/auto-route-test.sh
 
 set -u
@@ -19,6 +19,7 @@ fail=0
 ok()   { pass=$((pass + 1)); printf 'ok    %s\n' "$1"; }
 bad()  { fail=$((fail + 1)); printf 'FAIL  %s\n' "$1"; }
 truth() { label=$1; shift; if "$@" >/dev/null 2>&1; then ok "$label"; else bad "$label"; fi; }
+falsy() { label=$1; shift; if "$@" >/dev/null 2>&1; then bad "$label"; else ok "$label"; fi; }
 
 tmp=$(mktemp -d)
 trap 'rm -rf "$tmp"' EXIT INT TERM
@@ -36,9 +37,10 @@ if [ -f "$SKILL" ]; then
   else
     bad "description is $words words (>35)"
   fi
-  truth "description triggers on every request" sh -c 'printf "%s" "$1" | grep -qi "every request"' -- "$desc"
-  truth "description checks installed skills" sh -c 'printf "%s" "$1" | grep -qi "installed skills"' -- "$desc"
-  truth "description confirms the selection" sh -c 'printf "%s" "$1" | grep -qi "confirm"' -- "$desc"
+  falsy "description does not trigger on every request" sh -c 'printf "%s" "$1" | grep -qi "every request"' -- "$desc"
+  truth "description matches installed skill descriptions" sh -c 'printf "%s" "$1" | grep -qi "installed skill descriptions"' -- "$desc"
+  truth "description loads only needed skill bodies" sh -c 'printf "%s" "$1" | grep -qi "only needed skill bodies"' -- "$desc"
+  truth "description asks only when ambiguous" sh -c 'printf "%s" "$1" | grep -qi "ambiguous"' -- "$desc"
 
   body_lines=$(awk '/^---$/ { n++; next } n >= 2 { count++ } END { print count + 0 }' "$SKILL")
   if [ "$body_lines" -le 150 ]; then
@@ -49,16 +51,14 @@ if [ -f "$SKILL" ]; then
 
   truth "uses the installed skill catalog" grep -qi 'installed' "$SKILL"
   truth "names the skill catalog as the source" grep -qi 'catalog' "$SKILL"
-  truth "selects every matching skill" grep -q 'every skill' "$SKILL"
-  truth "waits for an explicit yes before starting" grep -q 'wait for an explicit yes' "$SKILL"
-  truth "skips confirmation when the user named every selected skill" grep -q 'named every selected skill' "$SKILL"
-  truth "skips confirmation when nothing is selected" grep -q 'If nothing is selected' "$SKILL"
-  truth "keeps unnamed matches unconfirmed until yes" grep -q 'unconfirmed until that yes' "$SKILL"
+  truth "loads only selected skill bodies" grep -q 'Load only the `SKILL.md` bodies' "$SKILL"
+  truth "keeps unmatched bodies unread" grep -q 'do not read unmatched skills' "$SKILL"
+  truth "asks only for ambiguous matches" grep -q 'two or more plausible matches' "$SKILL"
   truth "continues without a skill when none match" grep -q 'no skill fits' "$SKILL"
   truth "reports a missing catalog" grep -q 'no skill catalog' "$SKILL"
   truth "loads each selected SKILL.md" grep -q 'SKILL\.md' "$SKILL"
   truth "surfaces conflicts before acting" grep -qi 'conflict' "$SKILL"
-  truth "never applies an unconfirmed unnamed skill" grep -q 'Never apply an unconfirmed skill' "$SKILL"
+  truth "never preloads every matching skill" grep -q 'never preload every matching skill' "$SKILL"
   truth "has a Rules section" grep -q '^## Rules$' "$SKILL"
   truth "places Related before the numbered steps" awk '/^Related:/ { r = NR } /^## 1\./ { s = NR } END { exit !(r && s && r < s) }' "$SKILL"
   truth "Related line points to router with a fallback" grep -q '^Related: `router` (fallback: ' "$SKILL"
@@ -85,9 +85,9 @@ if [ -f "$RULES" ]; then
   else
     bad "rules/global.md is $rule_lines lines (>20)"
   fi
-  truth "rules/global.md says route first" grep -qi 'route first' "$RULES"
-  truth "rules/global.md names installed skills" grep -qi 'installed skill' "$RULES"
-  truth "rules/global.md confirms unless named" grep -qi 'unless the skill was named' "$RULES"
+  truth "rules/global.md routes from installed skill descriptions" grep -qi 'route from installed skill descriptions' "$RULES"
+  truth "rules/global.md loads only needed skill bodies" grep -qi 'load only the skill bodies' "$RULES"
+  truth "rules/global.md asks only when ambiguous" grep -qi 'ambiguous' "$RULES"
 else
   bad "missing $RULES"
 fi

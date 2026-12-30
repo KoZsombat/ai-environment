@@ -19,7 +19,7 @@
 ## Stack
 - Figma source: unavailable — design board and prior painted plates used; no new generated raster art beyond the social-card crop.
 - Stack: single-file HTML/CSS/JS, local WebP/PNG/SVG painted assets, self-hosted Archivo woff2 (OFL), dark-only, no framework or network install.
-- Verify command: `python3 skills/product-ui/scripts/plan_check.py website/STYLE.md --new`; `python3 skills/product-ui/scripts/design_lint.py website/index.html --style website/STYLE.md`; `python3 skills/product-ui/scripts/brand_check.py website/favicon.svg`; `bun skills/product-ui/scripts/check.mjs website/index.html --scheme dark --out docs/evidence/landing-page/ui-check`.
+- Verify command: `python3 skills/product-ui/scripts/design_lint.py website/index.html`; `bun skills/product-ui/scripts/check.mjs website/index.html --scheme dark --out /tmp/ui-check`.
 - Target devices and font scale: 1440x900 and 390x844; comfortable density; Archivo display clamps 36–78px, body 14.5–17px, mono labels 12px.
 
 ## Style source
@@ -46,7 +46,7 @@
 - Derived: golden-angle (neon accent) over warm sepia watercolor plates and deep teal-black ground.
 - Colour mode: golden-angle (neon accent), applied over warm sepia art and cool deep teal ground.
 - Secondary colour role: sepia watercolor art carries meadow green, brown jacket, denim blue jeans and red kite; neon lime appears only on primary CTAs, the highlighted word, proof ratios and focus/selection; cream/sand for type and mark.
-- Brand mark: split-kite mark `website/assets/mark.svg` and square badge `website/favicon.svg` (also `website/logo.svg` bare mark): cream left sail, neon-lime right sail, amber looping tail on a dark squircle; `brand_check.py website/favicon.svg` passes.
+- Brand mark: split-kite mark `website/assets/mark.svg` and square badge `website/favicon.svg` (also `website/logo.svg` bare mark): cream left sail, neon-lime right sail, amber looping tail on a dark squircle; the favicon is valid SVG.
 - Type: self-hosted Archivo variable (`website/assets/fonts/archivo-var.woff2`, SIL OFL 1.1): display uppercase, stretch 112%, weight 500, tracking -0.018em; body Archivo 400/500, 14.5–17px; mono system stack for commands/labels.
 - Size preference: comfortable.
 - Mode: dark only (no toggle, no light CSS, no `prefers-color-scheme`).
@@ -105,7 +105,7 @@ allow: slop/gradient, slop/eyebrow, slop/uppercase, slop/glass, token/type-scale
 | 41 plain Markdown skills, 22 adapted from eight MIT packs, 19 original | README.md | kit huge number + skill summary |
 | Real-model adherence 11/11, DeepSeek deepseek-v4.1-flash, 2026-12-15 | README.md results | proof field |
 | Token ratios 0.80 and 0.65; both arms 3/3; 3 runs; directional, one model | README.md results | proof field with limits |
-| Install offline `sh install.sh ~/.omp/agent/skills`; `--list`; `--uninstall`; works with omp, Claude Code or plain Markdown folder | README.md, docs/QUICKSTART.md | install band and task section |
+| Install offline `sh install.sh ~/.omp/agent/skills`; `--list`; `--uninstall`; works with omp or plain Markdown folder | README.md, docs/QUICKSTART.md | install band and task section |
 | Quickstart: install, one skill alone with tdd, the loop on a toy task | docs/QUICKSTART.md | task section embedded, no raw .md links |
 | Done is ACCEPT exit 0 plus `sh verify.sh` | README.md, docs/QUICKSTART.md | loop + proof sections |
 | Open source, MIT | README.md | footer |

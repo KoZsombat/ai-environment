@@ -1,2 +1,0 @@
-plan_check: OK (new)
-plan_exit=0

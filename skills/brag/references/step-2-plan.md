@@ -56,6 +56,19 @@ landing-page-only, write "none — landing-page only" and rely on Key moments in
 - Body font: [name]
 - Strongest visual element: [what from the site to reference]
 
+## Visual world
+Read [theme-world.md](theme-world.md) and carry the plan's world into every scene. Use these exact bullet labels; the checker reads them.
+
+- World: [one sentence naming the concrete world + one master motif; or `none — UI-derived look`]
+- Theme sources: [file/section for each cue; or the `--theme` answer]
+- Palette: [exact project values used by the world]
+- Type: [display and body fonts]
+- Texture/motion: [material, grain, atmosphere, recurring motion]
+- Continuity: [how the world frames every scene without covering real UI or readable copy]
+- New assets: [none, or each built/generated asset + its theme cue]
+- Pre-build confirmation: [confirmed | assumptions recorded | skipped per invocation]
+- Assumptions: [none, or every inferred choice]
+
 ## Share copy (draft)
 [One sentence for Twitter/X/LinkedIn/Discord. Punchy. Not corporate.]
 
@@ -77,20 +90,24 @@ Sequential/interaction: [yes — describe what appears one by one or what intera
 Audio intent: [what the sound should do emotionally]
 Audio-coupled idea: [typed text, beat-aligned reveal, counter ticks, card-by-card sequence, simulated tap/swipe/type — or none]
 Music: [mood, or "none" only if disabled / missing / intentionally silent]
-Transition mood: [clean / hard / dramatic / soft / chaotic] → Scene 2
+Transition morph: [element in this scene] → [element in the next scene]
 
 ### Scene 2 — [name] — [duration]s
 [...]
 Sequential/interaction: [yes — describe it; or none]
 Audio intent: [what the sound should do emotionally]
 Audio-coupled idea: [type or none]
-Transition mood: [mood] → Scene 3
+Transition morph: [element in this scene] → [element in the next scene]
 
 [... continue for all scenes]
 
 **Music mood for this video:** [upbeat / cinematic / chaotic / deadpan / parody / none only if disabled / missing / intentionally silent]
 **Audio summary:** [one sentence describing the full audio arc]
 ```
+
+## Pre-build question round
+
+After drafting the plan and before Step 3 or generating any asset, read [theme-world.md](theme-world.md) and ask one short round with the host's structured question form when available, otherwise numbered questions. Show only the derived world and its cues, every new asset, and any ungrounded claim or creative choice. Record confirmed answers in the plan; if it goes unanswered, infer from product cues, write `assumptions recorded`, and fill `Assumptions`. Skip the round only when the invocation says "no questions" or fully specifies the world (`skipped per invocation`). Do not ask again during composition.
 
 Use 1920×1080 for landscape, 1080×1920 for vertical, and 1080×1080 for square, at 30fps, unless the user asks for another size.
 
@@ -146,7 +163,7 @@ Every brag video must show something real from the product. Options, in preferre
 3. **Animate the core concept** — if the product is "taxis for taxis", animate two taxis where one is in the other. Pure graphic but grounded in the idea.
 4. **Text-forward sequence** — if the product is copy-driven (Psychologists for Chatbots), let the copy be the visual. Giant display type, minimal chrome.
 
-Never fill scenes with abstract patterns, color washes, or generic motion graphics that could belong to any video.
+Never fill scenes with abstract patterns, color washes, or generic motion graphics that could belong to any video. Product-grounded world elements frame the real UI and copy; they never replace them.
 
 ## Bias the storyboard toward the user flow
 
@@ -217,7 +234,9 @@ If SFX are enabled, note likely sound opportunities but leave exact filenames to
 
 - Good: "Recreate the swipe card with Thunder's profile and hay tags."
 - Good: "Use the source site's amber/dark palette and serif headline feel."
+- Good: "Frame the plant-care UI in a greenhouse grown from the app's fern mark and moss palette."
 - Good: "The stat reveal should feel like a deadpan startup metric slide."
+- Avoid: "Add generic tropical leaves that have nothing to do with the product."
 - Avoid: "Use a GSAP timeline with this selector and this easing."
 - Avoid: "Use this exact HTML structure."
 - Avoid: "Load this specific runtime URL."
@@ -226,13 +245,15 @@ If SFX are enabled, note likely sound opportunities but leave exact filenames to
 
 Match transitions to tone:
 
-| Tone | Preferred transitions |
+| Tone | Preferred shared-element morphs |
 |---|---|
-| `default` | Crossfade, clean wipe |
-| `polished` | Soft crossfade, slide |
-| `yc-parody` | Hard cut, minimal |
-| `chaotic` | Hard cut, flash, zoom |
-| `deadpan` | Slow crossfade, long hold |
-| `cinematic` | Dramatic wipe, crossfade |
-| `app-store` | Slide, smooth wipe |
+| `default` | Soft-eased product element morph |
+| `polished` | Slow, long-hold morph |
+| `yc-parody` | Quick, crisp morph |
+| `chaotic` | Fast, springy morph with overshoot |
+| `deadpan` | Very slow morph or plain cut |
+| `cinematic` | Large, sweeping element morph |
+| `app-store` | Clean card/control morph |
+
+For every scene cut, name the shared-element morph in `Transition morph`: the outgoing product element, how it transforms, and the incoming element (for example "hero ring → Today panel ring", "Add meal button → Paste button", "recipe-corner Pip → streak Pip", "Rest today card → Today widget tile"). Never plan a full-screen wash, shutter, flash or inserted cover; if no element can persist, a plain cut is better than a fake morph.
 

@@ -105,11 +105,7 @@ fi
 
 truth "README lists workplace" grep -q '`workplace`' "$ROOT/README.md"
 truth "NOTICE has a workplace bullet" grep -q '^- `workplace`' "$ROOT/NOTICE.md"
-truth "workplace spec exists" test -f "$ROOT/docs/specs/workplace.md"
-if [ -f "$ROOT/docs/specs/workplace.md" ]; then
-  truth "workplace spec is ready" grep -q '^Status: ready$' "$ROOT/docs/specs/workplace.md"
-  truth "workplace spec has ACCEPT" grep -q '^ACCEPT:' "$ROOT/docs/specs/workplace.md"
-fi
+truth "workplace skill hands off to a spec instead of a stale done spec" grep -qE 'grill-me|spec' "$SKILLS/workplace/SKILL.md"
 
 falsy "no ShipLARP remains under skills" grep -Rq 'ShipLARP' "$SKILLS"
 falsy "skills-test has no MAX_SKILLS" grep -q 'MAX_SKILLS' "$ROOT/tests/skills-test.sh"

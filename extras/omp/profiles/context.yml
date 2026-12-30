@@ -1,5 +1,5 @@
-# omp context profile: keep a persistent context note instead of the whole
-# transcript. Shared by both launchers; no threshold cap, the host default
-# threshold applies.
+# omp context profile: keep a persistent prompt+result note and recent tool
+# units, auto-compact at 50%, and keep the raw transcript searchable on disk.
 compaction:
   experimentalContextManagement: true
+  thresholdPercent: 50
