@@ -7,7 +7,8 @@
   "subline": "Capture spans out of the box, compare two deploys and share the exact request that broke.",
   "references": [
     {"site": "https://linear.app", "like": "dense dark UI that still feels calm and quick", "dislike": "glossy marketing animation"},
-    {"site": "https://fly.io", "like": "developer copy with personality and bold code-forward visuals", "dislike": "jokes that bury the actual product"}
+    {"site": "https://fly.io", "like": "developer copy with personality and bold code-forward visuals", "dislike": "jokes that bury the actual product"},
+    {"site": "https://supabase.com", "like": "dark technical pages with clear code examples", "dislike": "too much decorative glow"}
   ],
   "hates": ["stock server photos", "purple marketing gradients", "fake terminal screenshots"],
   "main": "#6D28D9",
@@ -51,6 +52,16 @@
     {"name": "diff", "title": "Deploy diff", "body": "Build 42 adds 180ms to the invoice route; all other routes stay within 5ms."}
   ],
   "order": ["tabs", "features", "faq"],
+  "art": {
+    "file": "../art/developer-tool.svg",
+    "placement": "band",
+    "width": 1200,
+    "height": 180,
+    "alt": "A request trace waterfall with one slow payment span highlighted in rose.",
+    "source": "owned",
+    "license": "project-owned",
+    "origin": "authored fixture illustration for Tracebox"
+  },
   "seed": 7,
   "url": "https://tracebox.example/"
 }

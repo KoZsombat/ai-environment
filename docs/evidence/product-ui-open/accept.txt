@@ -1,6 +1,6 @@
 ACCEPT: sh verify.sh
 exit 0
-skills-test.sh: 748 passed, 0 failed
+skills-test.sh: 753 passed, 0 failed
 product-ui-test.sh: 208 passed, 0 failed
 product-ui-diversity-test.sh: 34 passed, 0 failed (browser skipped if Bun/Chrome absent)
 landing-site-test.sh: 74 passed, 0 failed

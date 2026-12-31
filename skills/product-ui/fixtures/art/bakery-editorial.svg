@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 260" width="1200" height="260" role="img" aria-label="Amber sun over rolling wheat fields with a scored country loaf">
+<title>Amber sun over rolling wheat fields with a scored country loaf</title>
+<rect width="1200" height="260" fill="#F3E3CF"/>
+<circle cx="948" cy="76" r="58" fill="#E7A04E"/>
+<circle cx="948" cy="76" r="80" fill="none" stroke="#D98B3A" stroke-width="2" opacity=".45"/>
+<circle cx="406" cy="50" r="10" fill="#D8A46E" opacity=".8"/>
+<circle cx="430" cy="42" r="6" fill="#D8A46E" opacity=".8"/>
+<circle cx="1068" cy="48" r="8" fill="#D8A46E" opacity=".8"/>
+<path d="M0 146 C150 116 290 142 430 136 C600 128 730 94 890 120 C1020 140 1120 122 1200 128 L1200 260 L0 260 Z" fill="#D9A479"/>
+<path d="M0 178 C180 148 350 178 520 172 C690 166 860 132 1020 158 C1090 170 1150 168 1200 164 L1200 260 L0 260 Z" fill="#B96A3D"/>
+<path d="M0 214 C160 186 330 214 500 208 C680 202 850 178 1030 200 C1110 210 1160 208 1200 204 L1200 260 L0 260 Z" fill="#7A3C1C"/>
+<g fill="none" stroke="#F1C586" stroke-width="2" opacity=".8">
+<path d="M64 232 C92 214 128 214 156 228"/>
+<path d="M194 236 C220 220 250 220 278 232"/>
+<path d="M860 230 C892 212 926 212 958 226"/>
+<path d="M1004 232 C1030 218 1058 218 1084 228"/>
+</g>
+<g>
+<path d="M70 212 C104 188 172 182 208 206 C224 216 218 232 202 236 L84 236 C64 232 60 224 70 212 Z" fill="#E8AE68"/>
+<path d="M84 212 C112 194 164 192 196 208 C176 224 112 228 84 212 Z" fill="#CE7E3E"/>
+<path d="M105 206 Q122 216 138 212" fill="none" stroke="#7A3C1C" stroke-width="3" stroke-linecap="round"/>
+<path d="M142 198 Q158 210 176 204" fill="none" stroke="#7A3C1C" stroke-width="3" stroke-linecap="round"/>
+<path d="M60 236 L220 236 L232 246 L48 246 Z" fill="#F2D5A8"/>
+</g>
+<g fill="none" stroke="#7A3C1C" stroke-width="2" stroke-linecap="round">
+<path d="M302 250 C300 220 304 196 312 176"/>
+<path d="M316 250 C318 224 324 204 336 188"/>
+<path d="M332 250 C332 226 336 210 344 196"/>
+<path d="M356 250 C356 228 362 212 372 198"/>
+</g>
+<g fill="#D58A3B">
+<ellipse cx="312" cy="172" rx="6" ry="11" transform="rotate(-12 312 172)"/>
+<ellipse cx="322" cy="182" rx="5" ry="9" transform="rotate(20 322 182)"/>
+<ellipse cx="338" cy="182" rx="6" ry="11" transform="rotate(-8 338 182)"/>
+<ellipse cx="344" cy="198" rx="5" ry="9" transform="rotate(18 344 198)"/>
+<ellipse cx="370" cy="196" rx="5" ry="9" transform="rotate(-14 370 196)"/>
+</g>
+<g fill="none" stroke="#7A3C1C" stroke-width="2" stroke-linecap="round" opacity=".7">
+<path d="M640 56 Q654 46 668 56"/>
+<path d="M684 42 Q696 34 708 42"/>
+</g>
+<circle cx="588" cy="120" r="3" fill="#F2D5A8"/>
+<circle cx="604" cy="128" r="2" fill="#F2D5A8"/>
+<circle cx="1112" cy="136" r="4" fill="#F2D5A8"/>
+<circle cx="1136" cy="126" r="2" fill="#F2D5A8"/>
+</svg>

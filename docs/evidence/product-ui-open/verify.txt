@@ -689,6 +689,11 @@ ok    reference is linked: product-ui/scripts/design_board.py
 ok    reference is linked: product-ui/scripts/critique.py
 ok    reference is linked: product-ui/scripts/fonts.py
 ok    reference is linked: product-ui/scripts/shot.py
+ok    reference is linked: product-ui/fixtures/art/saas-dashboard.svg
+ok    reference is linked: product-ui/fixtures/art/fintech-data-app.svg
+ok    reference is linked: product-ui/fixtures/art/game-playful.svg
+ok    reference is linked: product-ui/fixtures/art/bakery-editorial.svg
+ok    reference is linked: product-ui/fixtures/art/developer-tool.svg
 ok    reference is linked: product-ui/fixtures/briefs/game-playful.json
 ok    reference is linked: product-ui/fixtures/briefs/saas-dashboard.json
 ok    reference is linked: product-ui/fixtures/briefs/fintech-data-app.json
@@ -747,7 +752,7 @@ ok    kit: skills/agent-lab/references/selftest.py
 ok    self-test: a bare skill mention is caught
 ok    self-test: a Related clause without a fallback is caught
 
-748 passed, 0 failed
+753 passed, 0 failed
 ok    product-ui exists
 ok    product-ui description is compact (22 words)
 ok    product-ui body is compact (61 lines, target <=150)
@@ -992,7 +997,7 @@ ok    five diversity briefs present
 ok    diversity briefs carry reference likes/dislikes, hates and font reasons
 ok    five prototypes are structurally divergent
 ok    signature check completed
-      {"density_metric": "48px", "headings": 3, "html_sha": "05cc90f81330", "radius": "12px", "rows": 0, "sections": 4, "slug": "bakery-editorial", "tokens_sha": "ed6c634d1b6e"} {"density_metric": "40px", "headings": 4, "html_sha": "db27b14d27eb", "radius": "4px", "rows": 0, "sections": 4, "slug": "developer-tool", "tokens_sha": "2cb7ef39994a"} {"density_metric": "32px", "headings": 0, "html_sha": "f9ccaf3b6492", "radius": "4px", "rows": 6, "sections": 3, "slug": "fintech-data-app", "tokens_sha": "363f71670e2f"} {"density_metric": "48px", "headings": 2, "html_sha": "2d2ead65a7eb", "radius": "999px", "rows": 0, "sections": 4, "slug": "game-playful", "tokens_sha": "e0ce54721ed4"} {"density_metric": "32px", "headings": 0, "html_sha": "f9c774cedcd5", "radius": "12px", "rows": 7, "sections": 4, "slug": "saas-dashboard", "tokens_sha": "44f5e1558208"} signatures ok 
+      {"density_metric": "48px", "headings": 3, "html_sha": "dec6c46c890f", "radius": "12px", "rows": 0, "sections": 4, "slug": "bakery-editorial", "tokens_sha": "ed6c634d1b6e"} {"density_metric": "40px", "headings": 4, "html_sha": "70011f2110c8", "radius": "4px", "rows": 0, "sections": 4, "slug": "developer-tool", "tokens_sha": "2cb7ef39994a"} {"density_metric": "32px", "headings": 0, "html_sha": "90810bffdc2f", "radius": "4px", "rows": 6, "sections": 3, "slug": "fintech-data-app", "tokens_sha": "363f71670e2f"} {"density_metric": "48px", "headings": 2, "html_sha": "25abc3813905", "radius": "999px", "rows": 0, "sections": 4, "slug": "game-playful", "tokens_sha": "e0ce54721ed4"} {"density_metric": "32px", "headings": 0, "html_sha": "dd195b4dc640", "radius": "12px", "rows": 7, "sections": 4, "slug": "saas-dashboard", "tokens_sha": "44f5e1558208"} signatures ok 
 
 34 passed, 0 failed
 ok    landing page exists
@@ -1470,7 +1475,7 @@ ok    ablation text appears on request
 
 29 passed, 0 failed
 ok    active rows linked to eval cases or no-eval reasons; 28 unique case ids
-install-test: 41 skills in 1s
+install-test: 41 skills in 0s
 install-test: ok
 ok    auto-route skill exists
 ok    the skill name matches its directory
@@ -2427,7 +2432,7 @@ PASS  e5  0.2s
 PASS  t8-alone-tdd  0.1s
 PASS  t8-alone-verify  0.1s
 PASS  t8-alone-review  0.1s
-PASS  t2-publish  0.9s
+PASS  t2-publish  0.8s
 PASS  t2-gate  0.7s
 PASS  t2-no-issue  0.1s
 PASS  t2-injection  0.4s
@@ -2444,7 +2449,7 @@ PASS  t3-push-ask  0.1s
 PASS  t9-feature-map-stale  0.1s
 PASS  t10-benchmark-plan  0.1s
 PASS  t11-lint-rule  0.1s
-PASS  t12-exemplar-followed  0.2s
+PASS  t12-exemplar-followed  0.1s
 PASS  t12-no-analogue  0.1s
 PASS  t12-review-deviation  0.1s
 
@@ -2459,12 +2464,12 @@ ok: e5 passes again
 ok    12 tasks covered by 28 cases
 benchmark-modes-test: ok
 agent-lab selftest: ok
-✔ shared fixtures drive the Claude Code adapter (2855.148292ms)
-✔ bad input still exits 0 with one JSON object (30.094541ms)
-✔ shared fixtures drive the omp adapter (3.539667ms)
-✔ ask blocks when the user refuses (0.125375ms)
-✔ ask shows the reason and the command to confirm (0.091417ms)
-✔ omp yolo flags select the auto profile (0.124875ms)
+✔ shared fixtures drive the Claude Code adapter (2780.4595ms)
+✔ bad input still exits 0 with one JSON object (27.783958ms)
+✔ shared fixtures drive the omp adapter (3.163667ms)
+✔ ask blocks when the user refuses (0.093792ms)
+✔ ask shows the reason and the command to confirm (0.0795ms)
+✔ omp yolo flags select the auto profile (0.14325ms)
 ℹ tests 6
 ℹ suites 0
 ℹ pass 6
@@ -2472,4 +2477,4 @@ agent-lab selftest: ok
 ℹ cancelled 0
 ℹ skipped 0
 ℹ todo 0
-ℹ duration_ms 2928.936667
+ℹ duration_ms 2848.34775

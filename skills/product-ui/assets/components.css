@@ -96,6 +96,7 @@ sample, output { font-variant-numeric: tabular-nums; }
 .hero.art-bg .hero__copy { max-width: 640px; }
 .art-drop { width: 100%; margin: 0; overflow: clip; background: var(--color-bg-subtle); }
 .art-drop img { display: block; width: 100%; height: clamp(140px, 18vw, 240px); object-fit: cover; object-position: center; }
+.art-drop--compact img { height: clamp(112px, 12vw, 168px); }
 
 .field { display: flex; flex-direction: column; gap: var(--space-2); }
 .label { font-size: var(--text-sm); font-weight: var(--font-weight-medium); }
@@ -166,6 +167,7 @@ sample, output { font-variant-numeric: tabular-nums; }
 
 .app-shell { display: grid; grid-template-columns: 240px minmax(0, 1fr); min-height: 100vh; }
 .sidebar { display: flex; flex-direction: column; gap: var(--space-6); padding: var(--space-6); background: var(--color-bg-subtle); border-right: 1px solid var(--color-line); }
+.sidebar .art-contained { margin-top: auto; }
 .app-main > .section { padding-block: 0; }
 .app-main > .section > .container { width: 100%; margin-inline: 0; }
 .sidebar nav { display: flex; flex-direction: column; gap: var(--space-1); }
@@ -193,6 +195,7 @@ sample, output { font-variant-numeric: tabular-nums; }
   .bento > :first-child, .bento > * { grid-column: span 2; }
   .app-shell { grid-template-columns: minmax(0, 1fr); }
   .sidebar { border-right: 0; border-bottom: 1px solid var(--color-line); padding: var(--space-4); }
+  .sidebar .art-contained { display: none; }
   .sidebar nav { flex-direction: row; flex-wrap: wrap; }
   .film-section { min-height: auto; padding-block: var(--section-space); }
   .film-section--overlay .film-copy { position: static; }

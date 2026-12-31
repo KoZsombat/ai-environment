@@ -7,7 +7,8 @@
   "subline": "Two friends share one lantern, trade glow and bring the old orchard back to life.",
   "references": [
     {"site": "https://www.celestegame.com", "like": "warm minimal game pages with one clear hook", "dislike": "neon esports clutter"},
-    {"site": "https://www.animal-crossing.com", "like": "soft rounded shapes and gentle colour", "dislike": "mascot overload"}
+    {"site": "https://www.animal-crossing.com", "like": "soft rounded shapes and gentle colour", "dislike": "mascot overload"},
+    {"site": "https://www.teamcherry.com.au", "like": "atmospheric illustration and generous negative space", "dislike": "tiny unreadable pages"}
   ],
   "hates": ["dark neon esports energy", "chunky 3D renders", "too many badges"],
   "main": "#D6336C",
@@ -43,6 +44,16 @@
     {"name": "error", "title": "Save could not load", "body": "Your checkpoint file is unreadable. Start the chapter again or restore the backup."}
   ],
   "order": ["features", "tabs", "faq"],
+  "art": {
+    "file": "../art/game-playful.svg",
+    "placement": "band",
+    "width": 1200,
+    "height": 300,
+    "alt": "Two glowing fireflies carrying a warm lantern path between mossy stone arches at dusk.",
+    "source": "owned",
+    "license": "project-owned",
+    "origin": "authored fixture illustration for Mosslight"
+  },
   "seed": 33,
   "url": "https://mosslight.example/"
 }

@@ -16,9 +16,10 @@ Brief keys (all optional; anything absent is omitted from the page):
   layout (editorial|centred|split for marketing; topbar|sidebar for app),
   features_layout (bento|grid), cta:{label,href}, secondary:{label,href}, nav:[{label,href}],
   features:[{title,body}], stats:[{value,label}], rows:[{...}],
-  tabs:[{name,title,body}], calculator:{title,subtitle,total,currency,
-  items:[{label,amount,checked}]}, faq:[{q,a}],
-  art:{prompt,palette,motifs,mood,composition,density,size,alt,seed,seeds,placement:band|hero},
+  column_labels:{key:label}, tabs:[{name,title,body}],
+  calculator:{title,subtitle,total,currency,items:[{label,amount,checked}]}, faq:[{q,a}],
+  art:{prompt,palette,motifs,mood,composition,density,size,alt,seed,seeds,placement:band|hero|sidebar}
+      or {file,placement,width,height,alt,source,license,origin} for a brief-supplied local asset,
   pwa (bool), seed, url,
   font_sans, font_display, font_mono, font_reason,
   order:[section keys to reorder features|stats|tabs|calculator|faq|rows].
@@ -28,7 +29,7 @@ favicon.svg, wordmark.svg, logo.svg, optional art-*.svg,
 assets/manifest.json, manifest.webmanifest/sw.js (when pwa), flows.json and
 DESIGN.md. No network, stdlib only; uses tokens.py, art.py and assets_check.py.
 """
-import argparse, json, os, re, sys
+import argparse, json, os, re, shutil, sys
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -237,7 +238,7 @@ def _faq_html(faq):
 </section>'''
 
 
-def _rows_html(rows):
+def _rows_html(rows, labels=None):
     data = [r for r in rows if isinstance(r, dict)] if isinstance(rows, list) else []
     if not data:
         return ''
@@ -248,11 +249,18 @@ def _rows_html(rows):
                 cols.append(str(k))
     if not cols:
         return ''
-    head = ''.join(f'<th scope="col">{esc(c)}</th>' for c in cols)
+    labels = labels if isinstance(labels, dict) else {}
+    head = ''.join(f'<th scope="col">{esc(labels.get(c) or c)}</th>' for c in cols)
     body_rows = []
     for r in data:
-        cells = ''.join(f'<td>{esc(r.get(c, ""))}</td>' for c in cols)
-        body_rows.append(f'<tr>{cells}</tr>')
+        cell_parts = []
+        for c in cols:
+            value = r.get(c, "")
+            if c == 'status' and str(value).strip():
+                cell_parts.append(f'<td><span class="badge">{esc(value)}</span></td>')
+            else:
+                cell_parts.append(f'<td>{esc(value)}</td>')
+        body_rows.append(f'<tr>{"".join(cell_parts)}</tr>')
     return f'''<section class="section" id="items" aria-label="Table">
   <div class="container">
     <div class="table-wrap"><table class="data-table">
@@ -356,30 +364,66 @@ def main():
     if b.get('art'):
         art_raw = b.get('art')
         ab = dict(art_raw) if isinstance(art_raw, dict) else {'prompt': str(art_raw)}
-        ab.setdefault('prompt', b.get('look') or b.get('headline') or b.get('description') or brand_name)
-        ab.setdefault('palette', art_pal)
-        seeds = ab.get('seeds') if isinstance(ab.get('seeds'), list) and ab.get('seeds') else [ab.get('seed', seed)]
-        for i, s in enumerate(seeds):
-            svg, meta = artmod.backdrop_svg(ab, str(s))
-            fn = f'art-{i + 1}.svg'
-            (out / fn).write_text(svg, encoding='utf-8')
-            errs, _ = artmod.check_svg(str(out / fn), 'backdrop')
-            if errs:
-                print(f'scaffold: art check failed for {fn}: {errs}', file=sys.stderr)
+        file_ref = str(ab.get('file') or '').strip()
+        if file_ref:
+            src_path = Path(file_ref)
+            if not src_path.is_absolute():
+                src_path = Path(a.brief).resolve().parent / src_path
+            src_path = src_path.resolve()
+            if not src_path.is_file():
+                print(f'scaffold: art file not found: {src_path}', file=sys.stderr)
                 return 2
+            ext = src_path.suffix.lower()
+            if ext not in ('.svg', '.png', '.webp', '.jpg', '.jpeg'):
+                print(f'scaffold: unsupported art file type: {ext}', file=sys.stderr)
+                return 2
+            fn = f'art-1{ext}'
+            shutil.copyfile(src_path, out / fn)
+            if ext == '.svg':
+                errs, _ = artmod.check_svg(str(out / fn), 'backdrop')
+                if errs:
+                    print(f'scaffold: art check failed for {fn}: {errs}', file=sys.stderr)
+                    return 2
+            width = int(ab.get('width') or (1200 if ext == '.svg' else 0))
+            height = int(ab.get('height') or (240 if ext == '.svg' else 0))
+            if width <= 0 or height <= 0:
+                print('scaffold: local art needs positive width and height', file=sys.stderr)
+                return 2
+            meta = {'width': width, 'height': height, 'alt': str(ab.get('alt') or '')}
             art_files.append(fn)
             art_metas.append((fn, meta))
             manifest_entries.append(assets_check.asset_entry(
-                fn, 'backdrop', meta.get('source', 'procedural'), meta.get('license', 'project-owned'),
-                meta.get('origin', ''), meta.get('width', 1440), meta.get('height', 640), meta.get('alt', '')
+                fn, 'backdrop', ab.get('source', 'owned'), ab.get('license', 'project-owned'),
+                ab.get('origin', f'brief-supplied local asset {src_path.name}'), width, height, meta['alt']
             ))
+        else:
+            ab.setdefault('prompt', b.get('look') or b.get('headline') or b.get('description') or brand_name)
+            ab.setdefault('palette', art_pal)
+            seeds = ab.get('seeds') if isinstance(ab.get('seeds'), list) and ab.get('seeds') else [ab.get('seed', seed)]
+            for i, s in enumerate(seeds):
+                svg, meta = artmod.backdrop_svg(ab, str(s))
+                fn = f'art-{i + 1}.svg'
+                (out / fn).write_text(svg, encoding='utf-8')
+                errs, _ = artmod.check_svg(str(out / fn), 'backdrop')
+                if errs:
+                    print(f'scaffold: art check failed for {fn}: {errs}', file=sys.stderr)
+                    return 2
+                art_files.append(fn)
+                art_metas.append((fn, meta))
+                manifest_entries.append(assets_check.asset_entry(
+                    fn, 'backdrop', meta.get('source', 'procedural'), meta.get('license', 'project-owned'),
+                    meta.get('origin', ''), meta.get('width', 1440), meta.get('height', 640), meta.get('alt', '')
+                ))
         if art_metas:
             fn, meta = art_metas[0]
-            user_alt = str(ab.get('alt') or '').strip()
+            user_alt = str(ab.get('alt') or meta.get('alt') or '').strip()
+            compact = int(meta.get('height') or 0) <= 200
+            art_cls = 'art-drop art-drop--compact' if compact else 'art-drop'
+            size_attr = ' data-size="compact"' if compact else ''
             if user_alt:
-                art_html = f'<figure class="art-drop" data-art data-layout="cover" data-bleed="full" data-contrast="contained"><img src="{esc(fn)}" alt="{esc(user_alt)}" width="{meta["width"]}" height="{meta["height"]}"></figure>'
+                art_html = f'<figure class="{art_cls}" data-art data-layout="cover" data-bleed="full" data-contrast="contained"{size_attr}><img src="{esc(fn)}" alt="{esc(user_alt)}" width="{meta["width"]}" height="{meta["height"]}"></figure>'
             else:
-                art_html = f'<figure class="art-drop" data-art data-layout="cover" data-bleed="full" data-contrast="contained" aria-hidden="true"><img src="{esc(fn)}" alt="" width="{meta["width"]}" height="{meta["height"]}"></figure>'
+                art_html = f'<figure class="{art_cls}" data-art data-layout="cover" data-bleed="full" data-contrast="contained"{size_attr} aria-hidden="true"><img src="{esc(fn)}" alt="" width="{meta["width"]}" height="{meta["height"]}"></figure>'
 
     nav_items = _nav_items(b)
     headline = str(b.get('headline') or '').strip()
@@ -397,7 +441,7 @@ def main():
     calc_html, calc_meta = _calculator_html(b.get('calculator'))
     sections['calculator'] = calc_html
     sections['faq'] = _faq_html(b.get('faq'))
-    sections['rows'] = _rows_html(b.get('rows'))
+    sections['rows'] = _rows_html(b.get('rows'), b.get('column_labels'))
     stats_grid = _stats_grid(b.get('stats'))
     stats_in_aside = bool(stats_grid) and hero_layout == 'split'
     if stats_in_aside:
@@ -411,7 +455,7 @@ def main():
 
     is_app = surface == 'app'
     art_placement = str(ab.get('placement') or 'band').strip().lower() if art_metas else ''
-    if art_metas and (art_placement == 'hero' or (hero_layout == 'split' and not stats_in_aside)):
+    if art_metas and (art_placement in ('hero', 'sidebar') or (hero_layout == 'split' and not stats_in_aside)):
         art_html = ''
 
     has_hero = bool(headline or subline or look or actions)
@@ -492,11 +536,20 @@ def main():
     if is_app and app_layout != 'topbar':
         side_brand = f'<a class="brand" href="#main"><img src="icon.svg" alt="" width="40" height="40"><span>{esc(name)}</span></a>' if name else ''
         side_nav = f'<nav aria-label="Primary">{_nav_links(nav_items)}</nav>' if nav_items else ''
+        side_art = ''
+        if art_placement == 'sidebar' and art_metas:
+            fn, meta = art_metas[0]
+            alt_text = str(ab.get('alt') or meta.get('alt') or '').strip()
+            if alt_text:
+                side_art = f'<figure class="art-contained"><img src="{esc(fn)}" alt="{esc(alt_text)}" width="{meta["width"]}" height="{meta["height"]}"></figure>'
+            else:
+                side_art = f'<figure class="art-contained" aria-hidden="true"><img src="{esc(fn)}" alt="" width="{meta["width"]}" height="{meta["height"]}"></figure>'
         stage_html = f'''<div class="app-shell">
-  <aside class="sidebar">{side_brand}{side_nav}</aside>
+  <aside class="sidebar">{side_brand}{side_nav}{side_art}</aside>
   <main id="main" class="app-main">
 {h1_fallback}
 {app_bar_html}
+{art_html}
 {body_sections}
   </main>
 </div>'''
@@ -505,6 +558,7 @@ def main():
 <main id="main">
 {h1_fallback}
 {app_bar_html}
+{art_html}
 {body_sections}
 </main>'''
     else:
@@ -633,7 +687,10 @@ self.addEventListener('fetch', e => {
             design_lines.append(f'{label}: {value}')
     if b.get('art'):
         ab = b.get('art') if isinstance(b.get('art'), dict) else {'prompt': str(b.get('art'))}
-        design_lines.append(f"Art: {ab.get('prompt') or b.get('look') or b.get('headline') or brand_name} (procedural art.py; seed {ab.get('seed', seed)}; placement {ab.get('placement') or 'band'})")
+        if ab.get('file'):
+            design_lines.append(f"Art: local asset {ab.get('file')} ({ab.get('source') or 'owned'}; placement {ab.get('placement') or 'band'}; alt: {ab.get('alt') or 'none'})")
+        else:
+            design_lines.append(f"Art: {ab.get('prompt') or b.get('look') or b.get('headline') or brand_name} (procedural art.py; seed {ab.get('seed', seed)}; placement {ab.get('placement') or 'band'})")
     refs = b.get('references')
     if isinstance(refs, list):
         for ref in refs:

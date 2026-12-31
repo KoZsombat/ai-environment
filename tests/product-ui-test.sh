@@ -43,6 +43,11 @@ cat >"$tmp/expected" <<'EOF'
 SKILL.md
 assets/components.css
 assets/interactions.js
+fixtures/art/bakery-editorial.svg
+fixtures/art/developer-tool.svg
+fixtures/art/fintech-data-app.svg
+fixtures/art/game-playful.svg
+fixtures/art/saas-dashboard.svg
 fixtures/briefs/bakery-editorial.json
 fixtures/briefs/developer-tool.json
 fixtures/briefs/fintech-data-app.json

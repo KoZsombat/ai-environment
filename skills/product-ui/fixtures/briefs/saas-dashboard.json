@@ -7,7 +7,8 @@
   "subline": "Pick a saved view, claim a conversation and see which threads are waiting on the team.",
   "references": [
     {"site": "https://www.front.com", "like": "shared inbox that still feels as simple as email", "dislike": "crowded toolbars"},
-    {"site": "https://linear.app", "like": "crisp list spacing and quick filters", "dislike": "playful confetti and emoji"}
+    {"site": "https://linear.app", "like": "crisp list spacing and quick filters", "dislike": "playful confetti and emoji"},
+    {"site": "https://www.helpscout.com", "like": "human support tone and plain forms", "dislike": "dense feature grids"}
   ],
   "hates": ["badge soup", "confetti", "giant empty dashboards"],
   "main": "#0F766E",
@@ -40,6 +41,7 @@
     {"name": "API rate limit question", "status": "Needs reply", "value": "Yesterday"},
     {"name": "Shipment missing tracking number", "status": "Waiting on carrier", "value": "2 days"}
   ],
+  "column_labels": {"name": "Conversation", "status": "Waiting on", "value": "Last reply"},
   "tabs": [
     {"name": "default", "title": "My views", "body": "Two conversations need a reply and one is waiting on the customer."},
     {"name": "empty", "title": "Inbox clear", "body": "Nothing is waiting on the team. New replies will appear here."},
@@ -47,6 +49,16 @@
     {"name": "error", "title": "Mailbox disconnected", "body": "Reconnect the mailbox to resume syncing. Draft replies are kept locally."}
   ],
   "order": ["stats", "tabs", "rows"],
+  "art": {
+    "file": "../art/saas-dashboard.svg",
+    "placement": "band",
+    "width": 1200,
+    "height": 180,
+    "alt": "A calm stack of support conversation cards with reply bubbles and status dots.",
+    "source": "owned",
+    "license": "project-owned",
+    "origin": "authored fixture illustration for Harborboard"
+  },
   "seed": 9,
   "url": "https://harborboard.example/inbox"
 }

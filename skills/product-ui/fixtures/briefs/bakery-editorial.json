@@ -7,7 +7,8 @@
   "subline": "A small bakery working with stone-milled flour, overnight doughs and a short daily list.",
   "references": [
     {"site": "https://www.kingarthurbaking.com", "like": "warm practical baking detail and real recipes", "dislike": "crowded mega-menu"},
-    {"site": "https://www.cherrybombe.com", "like": "handmade food branding with a point of view", "dislike": "too much pink and cute"}
+    {"site": "https://www.cherrybombe.com", "like": "handmade food branding with a point of view", "dislike": "too much pink and cute"},
+    {"site": "https://www.theperfectloaf.com", "like": "deep sourdough detail with a warm personal voice", "dislike": "long recipe essays before the method"}
   ],
   "hates": ["clip-art croissants", "chalkboard gimmicks", "ordering clutter"],
   "main": "#9A4A24",
@@ -44,6 +45,16 @@
     {"name": "error", "title": "Counter list offline", "body": "We can't show today's shelf right now. Call the shop and we'll check by hand."}
   ],
   "order": ["features", "tabs", "faq"],
+  "art": {
+    "file": "../art/bakery-editorial.svg",
+    "placement": "band",
+    "width": 1200,
+    "height": 260,
+    "alt": "Amber sun over rolling wheat fields with a scored country loaf.",
+    "source": "owned",
+    "license": "project-owned",
+    "origin": "authored fixture illustration for Oak and Stone"
+  },
   "seed": 21,
   "url": "https://oakandstone.example/"
 }
