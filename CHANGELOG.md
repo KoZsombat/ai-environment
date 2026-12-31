@@ -3,6 +3,16 @@
 User-visible changes to this repo. Format follows Keep a Changelog; versions
 follow Semantic Versioning.
 
+## [1.1.1] - 2026-12-31
+
+### Changes
+
+- fix(code-review): exclude docs and migrations from PR-size gate
+- docs: add proof plans, competitor research and product-ui backlog
+- docs: compress quality benchmark baseline and refresh TODO
+- Speed up verify, test, eval and benchmark gates
+
+
 ## [1.1.0] - 2026-12-31
 
 ### Changes
