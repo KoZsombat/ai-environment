@@ -1,0 +1,40 @@
+{
+  "name": "Mosslight",
+  "kind": "landing",
+  "description": "A short co-op puzzle adventure about carrying light through overgrown ruins.",
+  "headline": "Guide a firefly through the overgrown ruins",
+  "subline": "Two friends share one lantern, trade glow and bring the old orchard back to life.",
+  "main": "#D6336C",
+  "mode": "light",
+  "surface": "marketing",
+  "density": "large",
+  "radius": "pill",
+  "cta": {"label": "Play the opening chapter", "href": "#features"},
+  "secondary": {"label": "Meet the cast", "href": "#faq"},
+  "nav": [
+    {"label": "How it plays", "href": "#features"},
+    {"label": "States", "href": "#states"},
+    {"label": "The cast", "href": "#faq"}
+  ],
+  "features": [
+    {"title": "Pass the lantern", "body": "One player carries the light while the other opens paths, then swap before the glow runs out."},
+    {"title": "Waking the orchard", "body": "Each restored arch relights a piece of the ruins and adds a new route to the next grove."}
+  ],
+  "faq": [
+    {"q": "How long is the opening chapter?", "a": "About twenty minutes for two players, with a checkpoint at each arch."},
+    {"q": "Can one person play?", "a": "Yes. The second firefly switches to a gentle guide you can steer with the same controls."}
+  ],
+  "tabs": [
+    {"name": "default", "title": "Chapter one", "body": "The lantern is lit and the first arch is open."},
+    {"name": "empty", "title": "No saves yet", "body": "Start a run to create your first lantern save."},
+    {"name": "loading", "title": "Waking the grove", "body": "Growing moss and placing the fireflies."},
+    {"name": "error", "title": "Save could not load", "body": "Your checkpoint file is unreadable. Start the chapter again or restore the backup."}
+  ],
+  "art": {
+    "prompt": "Overgrown stone ruins at dusk with two tiny fireflies tracing a glowing path between moss-covered arches, warm amber and deep green, flat vector game illustration, playful rounded composition",
+    "alt": "Two glowing fireflies drifting between moss-covered stone arches in an evening grove.",
+    "seed": 33
+  },
+  "seed": 33,
+  "url": "https://mosslight.example/"
+}

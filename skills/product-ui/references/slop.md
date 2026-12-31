@@ -10,22 +10,26 @@ Sources: Wikipedia “AI slop” (https://en.wikipedia.org/wiki/AI_slop), Anti W
 - The old fixed site gallery caused one look regardless of prompt; this rewrite uses principles + user look words instead, with `design-allow` for deliberate exceptions. No blanket ban on Inter or purple: justify the choice or waive the warning.
 - Study themes: sameness across industries, default dark modes, identical radii, missing social previews, invented proof, labels over every heading, glass cards, excess motion.
 
+## Floor vs taste profile
+
+Rules split into two tiers. **Floor rules** fail always and cannot be waived: accessibility/metadata (`quality/*`), fake-proof and dark-pattern rules, `type/body-size`, and `quality/reduced-motion-js`. **Taste rules** — dot markers, middle-dot chains, gradient text, pulse, `transition: all`, hover scale, manual line breaks, mixed radii and the style-system warnings below — are warnings by default and exit 0. `--strict`, or `--style DESIGN.md` with a line `style-profile: strict`, promotes taste warnings to failures; `style-profile: standard` (the default) keeps them as warnings, and the `--strict` CLI flag overrides the profile.
+
 ## Machine-checkable rules in `design_lint.py`
 
-**Slop/copy/ethics (fail unless noted):**
+**Slop/copy/ethics (floor fails, taste warns — see the profile above):**
 
 | Rule id | Tell | Fix |
 | --- | --- | --- |
-| `slop/gradient-text` | `background-clip:text` / `text-transparent` headline gradient | Solid ink; use weight/size. |
+| `slop/gradient-text` (warn) | `background-clip:text` / `text-transparent` headline gradient | Solid ink; use weight/size. |
 | `slop/gradient` (warn) | decorative linear/radial/conic gradients | Keep only masked fades, data encoding or one deliberate hero field. |
 | `slop/aurora` (warn) | large blur glow blobs (`blur(40px+)` / `blur-2xl`) | Remove or use owned art/restrained field. |
 | `slop/glass` (warn) | `backdrop-filter` / `backdrop-blur` everywhere | Fine on a sticky header/tab bar, not decoration. |
 | `slop/purple` (warn) | default Tailwind purple/indigo/violet hexes/utilities | Choose a subject-earned accent or waive with reason. |
-| `slop/pulse` | pulse/ping/blink animations on static elements | Animate only in-flight process with progress. |
-| `slop/transition-all` | `transition: all` | List only changing properties. |
-| `slop/hover-scale` | hover transform scale | Tone/position step; reserve scale for `:active`. |
-| `slop/middle-dot` | middle-dot chains joining words | Commas, lines or separate elements. |
-| `slop/dot-marker` | bullet/dot markers (`•`, `▪`, `●`), leading dot separators, small rounded pseudo-element dots | Remove the dot; use plain text, lines or spacing. | 
+| `slop/pulse` (warn) | pulse/ping/blink animations on static elements | Animate only in-flight process with progress. |
+| `slop/transition-all` (warn) | `transition: all` | List only changing properties. |
+| `slop/hover-scale` (warn) | hover transform scale | Tone/position step; reserve scale for `:active`. |
+| `slop/middle-dot` (warn) | middle-dot chains joining words | Commas, lines or separate elements. |
+| `slop/dot-marker` (warn) | bullet/dot markers (`•`, `▪`, `●`), leading dot separators, small rounded pseudo-element dots | Remove the dot; use plain text, lines or spacing. | 
 | `slop/arrow-label` (warn) | more than one arrow glued to a label | Keep at most one on the navigating control. |
 | `slop/eyebrow` (warn) | wide-tracked labels / uppercase eyebrows | Sentence case; plain headings. |
 | `slop/uppercase` (warn) | uppercase text | Sentence case; tiny status tokens only. |
@@ -43,7 +47,7 @@ Sources: Wikipedia “AI slop” (https://en.wikipedia.org/wiki/AI_slop), Anti W
 | `slop/placeholder-copy` | lorem ipsum, John/Jane Doe, Acme Corp, Feature one, TODO copy | Real copy or marked pending. |
 | `slop/buzzwords` (warn) | seamless, supercharge, unleash, elevate, revolutionise, cutting-edge, next-gen, game-changer, world-class, effortless, blazing-fast, empower, unlock the power, all-in-one, reimagine | Say mechanism and result. |
 | `slop/copy-formula` (warn) | “not just X, it’s Y”, “X is dead”, “the future of”, “say goodbye to” | Direct claim + evidence. |
-| `copy/manual-break` | `<br>` inside body paragraphs | Separate paragraphs. |
+| `copy/manual-break` (warn) | `<br>` inside body paragraphs | Separate paragraphs. |
 | `copy/generic-button` (warn) | Submit, Get started, Click here, Learn more, Read more, Sign up, Try it | Name the action (“Create invoice”). |
 
 **Style-system rules (from the playbook; warn unless noted — run `--strict` to fail):**
@@ -57,7 +61,7 @@ Sources: Wikipedia “AI slop” (https://en.wikipedia.org/wiki/AI_slop), Anti W
 | `type/input-size` (warn) | input/select/textarea font-size <16px | 16px mobile inputs. |
 | `type/line-height` (warn) | body line-height <1.4 or >1.8 | ~1.5 body. |
 | `token/spacing-scale` (warn) | padding/margin/gap off 4/8/12/16/24/32/48/64/96 | Use the scale. |
-| `token/radius-scale` (fail) | more than one corner radius value/token on a page | Pick one `--radius` and use it everywhere; never mix pills, soft cards and arches. |
+| `token/radius-scale` (warn) | more than one corner radius value/token on a page | Pick one `--radius` and use it everywhere; never mix pills, soft cards and arches. |
 | `token/shadow-levels` (warn) | >2 distinct shadows | 2 elevation levels max. |
 | `token/raw-color` (warn) | raw hex outside token declarations | Name colours by job in tokens. |
 | `motion/duration-long` (warn) | transition/animation >500ms | Press 100–160ms; modal ≤500ms. |
@@ -79,11 +83,12 @@ Sources: Wikipedia “AI slop” (https://en.wikipedia.org/wiki/AI_slop), Anti W
 | `quality/h1` | One `<h1>` (zero fail; multiple warn; use h2 for sections). |
 | `quality/focus` / `slop/outline-none` | Visible `:focus-visible` ring; `outline:none` fails unless a ring replaces it. |
 | `quality/reduced-motion` | Motion has a `prefers-reduced-motion` path. |
+| `quality/reduced-motion-js` | A JS file or inline `<script>` uses `requestAnimationFrame`/`setInterval` without a `prefers-reduced-motion` or `matchMedia(...reduced...)` guard in the same file. Add the guard, run a single static frame, or remove the loop. |
 | `quality/landmark` (warn) | Add `<main>`. |
 | `quality/placeholder-label` (warn) | Inputs have real labels, not placeholder-only. |
 | `quality/zindex` / `quality/important` (warn) | Use a z-index scale; avoid `!important`. |
 
-Escape: `<!-- design-allow: slop/glass deliberate header blur -->` or `/* design-allow: token/spacing-scale optical alignment */` on the offending line or line above; `--style DESIGN.md` reads `allow: rule-id, rule-id`. Floor accessibility rules (alt/lang/title/viewport/h1/focus/reduced-motion/unnamed controls/clickable div/body size/meta description) and dark-pattern/fake-proof rules cannot be waived. Never waive without a one-line reason.
+Escape: `<!-- design-allow: slop/glass deliberate header blur -->` or `/* design-allow: token/spacing-scale optical alignment */` on the offending line or line above; `--style DESIGN.md` reads `allow: rule-id, rule-id`. Floor accessibility rules (alt/lang/title/viewport/h1/focus/reduced-motion/reduced-motion-js/unnamed controls/clickable div/body size/meta description) and dark-pattern/fake-proof rules cannot be waived. Never waive without a one-line reason.
 
 ## Manual judgment (lint cannot decide)
 

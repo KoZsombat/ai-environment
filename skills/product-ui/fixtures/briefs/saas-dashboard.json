@@ -1,0 +1,35 @@
+{
+  "name": "Harborboard",
+  "kind": "app",
+  "description": "Shared support inbox for small teams with saved views and reply timers.",
+  "headline": "Support requests grouped by what needs a reply first",
+  "subline": "Pick a saved view, claim a conversation and see which threads are waiting on the team.",
+  "main": "#0F766E",
+  "mode": "dark",
+  "surface": "app",
+  "density": "compact",
+  "radius": "friendly",
+  "cta": {"label": "Open the inbox", "href": "#items"},
+  "secondary": {"label": "Preview inbox states", "href": "#states"},
+  "nav": [
+    {"label": "Inbox", "href": "#items"},
+    {"label": "States", "href": "#states"},
+    {"label": "Team", "href": "#team"}
+  ],
+  "rows": [
+    {"name": "Refund request from a returning customer", "status": "Needs reply", "value": "12 min"},
+    {"name": "Export keeps timing out on large orders", "status": "Assigned to Maya", "value": "38 min"},
+    {"name": "Invoice address change", "status": "Waiting on customer", "value": "2 hr"},
+    {"name": "Login link arrived twice", "status": "Resolved", "value": "Yesterday"},
+    {"name": "API rate limit question", "status": "Needs reply", "value": "Yesterday"},
+    {"name": "Shipment missing tracking number", "status": "Waiting on carrier", "value": "2 days"}
+  ],
+  "tabs": [
+    {"name": "default", "title": "My views", "body": "Two conversations need a reply and one is waiting on the customer."},
+    {"name": "empty", "title": "Inbox clear", "body": "Nothing is waiting on the team. New replies will appear here."},
+    {"name": "loading", "title": "Loading inbox", "body": "Syncing conversations from the shared mailbox."},
+    {"name": "error", "title": "Mailbox disconnected", "body": "Reconnect the mailbox to resume syncing. Draft replies are kept locally."}
+  ],
+  "seed": 9,
+  "url": "https://harborboard.example/inbox"
+}

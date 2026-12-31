@@ -89,35 +89,12 @@ sample, output { font-variant-numeric: tabular-nums; }
 .art-bg { position: relative; isolation: isolate; overflow: clip; background-color: var(--color-bg); color: var(--color-text); }
 .art-bg__media { position: absolute; inset: 0; margin: 0; z-index: -1; overflow: hidden; pointer-events: none; background: var(--color-bg); }
 .art-bg__media img { width: 100%; height: 100%; object-fit: cover; object-position: center; }
-/* Landscape backgrounds stay still by default: wind moves only leaf boughs and particles, never ground/horizon/sun. */
-@keyframes art-drift { from { transform: scale(1.03) translate3d(-0.8%, 0, 0); } to { transform: scale(1.05) translate3d(0.8%, 0, 0); } }
-/* design-allow: motion/duration-long opt-in abstract background drift (never ground/horizon landscapes) */
-.art-drift { animation: art-drift 22s ease-in-out infinite alternate; will-change: transform; }
 .art-bg__scrim { position: absolute; inset: 0; background: color-mix(in srgb, var(--color-bg) 82%, transparent); pointer-events: none; }
 .art-bg > .container, .art-bg > .hero__copy { position: relative; z-index: 1; }
 .hero.art-bg { align-items: center; min-height: clamp(480px, 60vw, 680px); grid-template-columns: minmax(0, 1fr); padding-block: var(--section-space); }
 .hero.art-bg .hero__copy { max-width: 640px; }
 .art-drop { width: 100%; margin: 0; overflow: clip; background: var(--color-bg-subtle); }
 .art-drop img { display: block; width: 100%; height: clamp(140px, 18vw, 240px); object-fit: cover; object-position: center; }
-.art-bg--still .art-drift, .art-drop--still .art-drift { animation: none; transform: none; }
-/* Subject-led motion example (reskin with tokens/custom props): swaying attached elements + drifting particles. */
-/* design-allow: motion/duration-long ambient wind sway */
-.wind-sway { transform-origin: var(--sway-origin, 50% 100%); animation: wind-sway var(--sway-duration, 4.5s) ease-in-out var(--sway-delay, 0s) infinite alternate; }
-@keyframes wind-sway { from { transform: rotate(-4deg) translateY(0); } to { transform: rotate(4deg) translateY(-2px); } }
-.wind-leaves { position: absolute; inset: 0; z-index: 0; overflow: clip; pointer-events: none; }
-/* design-allow: motion/duration-long ambient drifting particles */
-.wind-leaves > span { position: absolute; top: var(--leaf-y, 55%); left: -12%; width: var(--leaf-w, 10px); height: calc(var(--leaf-w, 10px) * 0.625); background: var(--leaf-color, var(--color-action)); clip-path: polygon(25% 0, 75% 0, 75% 25%, 100% 25%, 100% 75%, 75% 75%, 75% 100%, 25% 100%, 25% 75%, 0 75%, 0 25%, 25% 25%); opacity: 0; animation: wind-leaf var(--leaf-duration, 9s) linear var(--leaf-delay, 0s) infinite; }
-.wind-leaves > span:nth-child(8n+1) { --leaf-y: 12%; --leaf-w: 8px; --leaf-duration: 11s; --leaf-delay: -2s; --leaf-color: var(--color-action); --leaf-lift: -34px; --leaf-fall: 40px; --leaf-opacity: .72; }
-.wind-leaves > span:nth-child(8n+2) { --leaf-y: 26%; --leaf-w: 12px; --leaf-duration: 8.5s; --leaf-delay: -5.2s; --leaf-color: var(--color-text-muted); --leaf-lift: -18px; --leaf-fall: 56px; --leaf-opacity: .58; }
-.wind-leaves > span:nth-child(8n+3) { --leaf-y: 44%; --leaf-w: 9px; --leaf-duration: 12.5s; --leaf-delay: -8.4s; --leaf-color: var(--color-text); --leaf-lift: -42px; --leaf-fall: 30px; --leaf-opacity: .48; }
-.wind-leaves > span:nth-child(8n+4) { --leaf-y: 58%; --leaf-w: 14px; --leaf-duration: 9.5s; --leaf-delay: -1.2s; --leaf-color: var(--color-action); --leaf-lift: -22px; --leaf-fall: 44px; --leaf-opacity: .66; }
-.wind-leaves > span:nth-child(8n+5) { --leaf-y: 18%; --leaf-w: 10px; --leaf-duration: 10.4s; --leaf-delay: -6.8s; --leaf-color: var(--color-text-muted); --leaf-lift: -28px; --leaf-fall: 38px; --leaf-opacity: .62; }
-.wind-leaves > span:nth-child(8n+6) { --leaf-y: 68%; --leaf-w: 7px; --leaf-duration: 13s; --leaf-delay: -3.6s; --leaf-color: var(--color-text); --leaf-lift: -16px; --leaf-fall: 52px; --leaf-opacity: .46; }
-.wind-leaves > span:nth-child(8n+7) { --leaf-y: 34%; --leaf-w: 11px; --leaf-duration: 8.8s; --leaf-delay: -9.4s; --leaf-color: var(--color-action); --leaf-lift: -36px; --leaf-fall: 34px; --leaf-opacity: .7; }
-.wind-leaves > span:nth-child(8n+8) { --leaf-y: 76%; --leaf-w: 9px; --leaf-duration: 11.6s; --leaf-delay: -4.1s; --leaf-color: var(--color-text-muted); --leaf-lift: -24px; --leaf-fall: 46px; --leaf-opacity: .54; }
-@keyframes wind-leaf { 0% { transform: translate3d(0, 0, 0) rotate(0deg); opacity: 0; } 8%, 92% { opacity: var(--leaf-opacity, .7); } 50% { transform: translate3d(55vw, var(--leaf-lift, -24px), 0) rotate(150deg); } 100% { transform: translate3d(112vw, var(--leaf-fall, 36px), 0) rotate(320deg); opacity: 0; } }
-/* Game-like ambient pixel life: low-res canvas (pixel-life.js) redraws integer pixels; base pixel art stays static. */
-.pixel-life { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: var(--life-focal, 50% 50%); pointer-events: none; z-index: 0; image-rendering: pixelated; }
 
 .field { display: flex; flex-direction: column; gap: var(--space-2); }
 .label { font-size: var(--text-sm); font-weight: var(--font-weight-medium); }
@@ -243,7 +220,4 @@ sample, output { font-variant-numeric: tabular-nums; }
   }
   .site-header[data-compact="true"] { transform: none; }
   .toast[data-open="true"] { transform: none; }
-  .art-drift { animation: none; transform: none; }
-  .wind-sway, .wind-leaves > span { animation: none; transform: none; }
-  .wind-leaves { display: none; }
 }

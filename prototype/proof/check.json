@@ -1,0 +1,531 @@
+{
+  "scheme": "dark",
+  "frames": [],
+  "viewports": [
+    {
+      "name": "desktop",
+      "width": 1440,
+      "height": 900,
+      "scheme": "dark",
+      "hard": [],
+      "report": [
+        "halo: primary=0 secondary=0 badges=0 chips=0 dots=0 nav=4 scope=hero"
+      ],
+      "metrics": {
+        "headings": [
+          {
+            "level": 1,
+            "text": "Chase the idea.\n            Prove the build."
+          },
+          {
+            "level": 2,
+            "text": "You had the idea. Then you spent the night checking."
+          },
+          {
+            "level": 3,
+            "text": "What the environment adds"
+          },
+          {
+            "level": 2,
+            "text": "Forty-one plain Markdown skills. One environment."
+          },
+          {
+            "level": 3,
+            "text": "tdd"
+          },
+          {
+            "level": 3,
+            "text": "code-review"
+          },
+          {
+            "level": 3,
+            "text": "loop"
+          },
+          {
+            "level": 2,
+            "text": "Five moves. One landing."
+          },
+          {
+            "level": 3,
+            "text": "Grill"
+          },
+          {
+            "level": 3,
+            "text": "Approve"
+          },
+          {
+            "level": 3,
+            "text": "Build"
+          },
+          {
+            "level": 3,
+            "text": "Verify"
+          },
+          {
+            "level": 3,
+            "text": "Prove"
+          },
+          {
+            "level": 2,
+            "text": "Proof, with its limits."
+          },
+          {
+            "level": 2,
+            "text": "Try one skill. Then the loop."
+          },
+          {
+            "level": 3,
+            "text": "Install"
+          },
+          {
+            "level": 3,
+            "text": "Prove one skill"
+          },
+          {
+            "level": 3,
+            "text": "Write the spec"
+          },
+          {
+            "level": 3,
+            "text": "Let the loop land it"
+          },
+          {
+            "level": 2,
+            "text": "Pass the wind on."
+          }
+        ],
+        "heading_count": 20,
+        "ctas": {
+          "primary": 0,
+          "secondary": 2
+        },
+        "sections": 7,
+        "unique_type_sizes": [
+          12,
+          12.6,
+          14,
+          14.4,
+          16,
+          18,
+          20,
+          32,
+          48,
+          52,
+          72
+        ],
+        "first_viewport_density": 39,
+        "motion_count": 13,
+        "hard_count": 0,
+        "report_count": 1,
+        "failure_counts": {
+          "overflow": 0,
+          "console_errors": 0,
+          "unnamed_controls": 0,
+          "unfocusable_controls": 0,
+          "contrast": 0,
+          "tiny_text": 0,
+          "small_targets": 0,
+          "broken_images": 0,
+          "failed_network_requests": 0
+        }
+      }
+    },
+    {
+      "name": "mobile",
+      "width": 390,
+      "height": 844,
+      "scheme": "dark",
+      "hard": [],
+      "report": [],
+      "metrics": {
+        "headings": [
+          {
+            "level": 1,
+            "text": "Chase the idea.\n            Prove the build."
+          },
+          {
+            "level": 2,
+            "text": "You had the idea. Then you spent the night checking."
+          },
+          {
+            "level": 3,
+            "text": "What the environment adds"
+          },
+          {
+            "level": 2,
+            "text": "Forty-one plain Markdown skills. One environment."
+          },
+          {
+            "level": 3,
+            "text": "tdd"
+          },
+          {
+            "level": 3,
+            "text": "code-review"
+          },
+          {
+            "level": 3,
+            "text": "loop"
+          },
+          {
+            "level": 2,
+            "text": "Five moves. One landing."
+          },
+          {
+            "level": 3,
+            "text": "Grill"
+          },
+          {
+            "level": 3,
+            "text": "Approve"
+          },
+          {
+            "level": 3,
+            "text": "Build"
+          },
+          {
+            "level": 3,
+            "text": "Verify"
+          },
+          {
+            "level": 3,
+            "text": "Prove"
+          },
+          {
+            "level": 2,
+            "text": "Proof, with its limits."
+          },
+          {
+            "level": 2,
+            "text": "Try one skill. Then the loop."
+          },
+          {
+            "level": 3,
+            "text": "Install"
+          },
+          {
+            "level": 3,
+            "text": "Prove one skill"
+          },
+          {
+            "level": 3,
+            "text": "Write the spec"
+          },
+          {
+            "level": 3,
+            "text": "Let the loop land it"
+          },
+          {
+            "level": 2,
+            "text": "Pass the wind on."
+          }
+        ],
+        "heading_count": 20,
+        "ctas": {
+          "primary": 0,
+          "secondary": 2
+        },
+        "sections": 7,
+        "unique_type_sizes": [
+          12,
+          12.6,
+          14,
+          14.4,
+          15.3,
+          16,
+          17,
+          20,
+          28,
+          32
+        ],
+        "first_viewport_density": 21,
+        "motion_count": 9,
+        "hard_count": 0,
+        "report_count": 0,
+        "failure_counts": {
+          "overflow": 0,
+          "console_errors": 0,
+          "unnamed_controls": 0,
+          "unfocusable_controls": 0,
+          "contrast": 0,
+          "tiny_text": 0,
+          "small_targets": 0,
+          "broken_images": 0,
+          "failed_network_requests": 0
+        }
+      }
+    },
+    {
+      "name": "narrow",
+      "width": 320,
+      "height": 568,
+      "scheme": "dark",
+      "hard": [],
+      "report": [],
+      "metrics": {
+        "headings": [
+          {
+            "level": 1,
+            "text": "Chase the idea.\n            Prove the build."
+          },
+          {
+            "level": 2,
+            "text": "You had the idea. Then you spent the night checking."
+          },
+          {
+            "level": 3,
+            "text": "What the environment adds"
+          },
+          {
+            "level": 2,
+            "text": "Forty-one plain Markdown skills. One environment."
+          },
+          {
+            "level": 3,
+            "text": "tdd"
+          },
+          {
+            "level": 3,
+            "text": "code-review"
+          },
+          {
+            "level": 3,
+            "text": "loop"
+          },
+          {
+            "level": 2,
+            "text": "Five moves. One landing."
+          },
+          {
+            "level": 3,
+            "text": "Grill"
+          },
+          {
+            "level": 3,
+            "text": "Approve"
+          },
+          {
+            "level": 3,
+            "text": "Build"
+          },
+          {
+            "level": 3,
+            "text": "Verify"
+          },
+          {
+            "level": 3,
+            "text": "Prove"
+          },
+          {
+            "level": 2,
+            "text": "Proof, with its limits."
+          },
+          {
+            "level": 2,
+            "text": "Try one skill. Then the loop."
+          },
+          {
+            "level": 3,
+            "text": "Install"
+          },
+          {
+            "level": 3,
+            "text": "Prove one skill"
+          },
+          {
+            "level": 3,
+            "text": "Write the spec"
+          },
+          {
+            "level": 3,
+            "text": "Let the loop land it"
+          },
+          {
+            "level": 2,
+            "text": "Pass the wind on."
+          }
+        ],
+        "heading_count": 20,
+        "ctas": {
+          "primary": 0,
+          "secondary": 0
+        },
+        "sections": 7,
+        "unique_type_sizes": [
+          12,
+          12.6,
+          14,
+          14.4,
+          15.3,
+          16,
+          17,
+          20,
+          28,
+          32
+        ],
+        "first_viewport_density": 18,
+        "motion_count": 9,
+        "hard_count": 0,
+        "report_count": 0,
+        "failure_counts": {
+          "overflow": 0,
+          "console_errors": 0,
+          "unnamed_controls": 0,
+          "unfocusable_controls": 0,
+          "contrast": 0,
+          "tiny_text": 0,
+          "small_targets": 0,
+          "broken_images": 0,
+          "failed_network_requests": 0
+        }
+      }
+    },
+    {
+      "name": "zoom-200",
+      "width": 720,
+      "height": 450,
+      "scheme": "dark",
+      "hard": [],
+      "report": [],
+      "metrics": {
+        "headings": [
+          {
+            "level": 1,
+            "text": "Chase the idea.\n            Prove the build."
+          },
+          {
+            "level": 2,
+            "text": "You had the idea. Then you spent the night checking."
+          },
+          {
+            "level": 3,
+            "text": "What the environment adds"
+          },
+          {
+            "level": 2,
+            "text": "Forty-one plain Markdown skills. One environment."
+          },
+          {
+            "level": 3,
+            "text": "tdd"
+          },
+          {
+            "level": 3,
+            "text": "code-review"
+          },
+          {
+            "level": 3,
+            "text": "loop"
+          },
+          {
+            "level": 2,
+            "text": "Five moves. One landing."
+          },
+          {
+            "level": 3,
+            "text": "Grill"
+          },
+          {
+            "level": 3,
+            "text": "Approve"
+          },
+          {
+            "level": 3,
+            "text": "Build"
+          },
+          {
+            "level": 3,
+            "text": "Verify"
+          },
+          {
+            "level": 3,
+            "text": "Prove"
+          },
+          {
+            "level": 2,
+            "text": "Proof, with its limits."
+          },
+          {
+            "level": 2,
+            "text": "Try one skill. Then the loop."
+          },
+          {
+            "level": 3,
+            "text": "Install"
+          },
+          {
+            "level": 3,
+            "text": "Prove one skill"
+          },
+          {
+            "level": 3,
+            "text": "Write the spec"
+          },
+          {
+            "level": 3,
+            "text": "Let the loop land it"
+          },
+          {
+            "level": 2,
+            "text": "Pass the wind on."
+          }
+        ],
+        "heading_count": 20,
+        "ctas": {
+          "primary": 0,
+          "secondary": 0
+        },
+        "sections": 7,
+        "unique_type_sizes": [
+          12,
+          12.6,
+          14,
+          14.4,
+          15.3,
+          16,
+          17,
+          20,
+          28.8,
+          32,
+          38.88
+        ],
+        "first_viewport_density": 11,
+        "motion_count": 9,
+        "hard_count": 0,
+        "report_count": 0,
+        "failure_counts": {
+          "overflow": 0,
+          "console_errors": 0,
+          "unnamed_controls": 0,
+          "unfocusable_controls": 0,
+          "contrast": 0,
+          "tiny_text": 0,
+          "small_targets": 0,
+          "broken_images": 0,
+          "failed_network_requests": 0
+        }
+      }
+    }
+  ],
+  "states": [],
+  "flows": [
+    {
+      "name": "artifact tabs",
+      "ok": true,
+      "failures": []
+    },
+    {
+      "name": "install copy and star links",
+      "ok": true,
+      "failures": []
+    },
+    {
+      "name": "mobile reading order",
+      "ok": true,
+      "failures": []
+    }
+  ],
+  "hard_count": 0,
+  "report_count": 1,
+  "failed": false
+}

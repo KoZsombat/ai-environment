@@ -71,8 +71,8 @@ Examples: “Unlock seamless productivity” → “Send an invoice in under a m
 
 - [ ] A stranger can say what it does after 5 seconds.
 - [ ] One clear main action per screen/view; one primary button per view.
-- [ ] Only the project’s type, spacing, **one radius**, colour and motion tokens; no raw hex outside token blocks; no adjacent values outside the scale unless justified in `DESIGN.md`. No leading dot bullets or middle-dot separators.
-- [ ] Art used as full-bleed background in the hero/some bands and as full-width drops, not framed beside copy everywhere; full-bleed elements marked `data-bleed="full"`, edge-to-edge with zero padding/margin; no default watercolor unless the brief asked for it. Motion and decorative-art amount matched what the user asked for (animated art has reduced-motion stop).
+- [ ] Uses the project’s type, spacing, colour and motion tokens with a deliberate radius preference and no raw hex outside token blocks; taste deviations are recorded or justified in `DESIGN.md` (strict profile or `design-allow` for non-floor).
+- [ ] Art follows the asset ladder in `art.md`; images are in `assets/manifest.json` with source/license/dimensions/alt and pass `assets_check.py`; chosen art is a full-bleed hero/section background or full-width drop (marked `data-bleed="full"`, zero padding/margin) where the brief earns it; motion and art amount match the user's ask and have a reduced-motion path.
 - [ ] Look matches the user’s chosen words and references; logo-swap test fails (specific to this product); no copied assets or template reuse.
 - [ ] Checked on a real phone and at 320px/390px and 200% zoom; no overflow; 24px minimum / 44px touch targets.
 - [ ] Full keyboard pass; visible focus not hidden behind sticky bars; reduced-motion pass; drag alternatives.
@@ -82,4 +82,4 @@ Examples: “Unlock seamless productivity” → “Send an invoice in under a m
 - [ ] Every claim is true and sourced; no invented stats, quotes, logos, urgency or fake chrome.
 - [ ] Cancelling and declining are as easy as signing up; no dark patterns; rewards only if asked.
 - [ ] Metadata share image/description, canonical, OG/Twitter, robots, sitemap, JSON-LD, heading order and performance checked.
-- [ ] Lint clean or every non-floor warning justified with `design-allow: rule-id reason`; browser proof green.
+- [ ] Floor lint clean; taste warnings fixed or justified with `design-allow` (or strict profile clean when opted in); `check.mjs` proof and `critique.py` proxies generated; `Critique:` recorded; browser proof green.

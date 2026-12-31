@@ -6,6 +6,8 @@ Usage:
   python3 tokens.py --direction design.json --json
   python3 tokens.py --main "#0B5D4F" --mode dark --surface marketing \
       --density comfortable --radius friendly --font-sans "Söhne" --font-display "Fraunces"
+  python3 tokens.py --main "#0B5D4F" --tailwind        # Tailwind v4 @theme inline bridge
+  python3 tokens.py --main "#0B5D4F" --tonal           # same-hue accent/tone set
 
 Offline, stdlib only. Emits semantic CSS variables (or JSON). Light/dark are
 separate palettes, not inversions; requested mode only. Design decisions:
@@ -14,6 +16,8 @@ separate palettes, not inversions; requested mode only. Design decisions:
   --density compact|comfortable|large (control heights, section/card padding, body size)
   --radius sharp|friendly|pill (one radius value for the whole page)
   --font-sans/--font-display/--font-mono names; --font-reason records why.
+  --tailwind emits a Tailwind v4 @theme inline bridge on the semantic --color-* vars.
+  --tonal keeps accent and tone-light/tone-dark in the main hue (no golden-angle accent).
 Contrast failures exit 2. See skills/product-ui/references/systems.md.
 """
 import argparse, colorsys, json, os, re, sys
@@ -105,9 +109,19 @@ def hls(hexc):
     return h * 360, s, l
 
 
-def build_colors(main_hex):
+def build_colors(main_hex, tonal=False):
     H, S, L = hls(main_hex)
     ns = 0.05
+    if tonal:
+        # Same-hue derivatives: no golden-angle rotation. Floors keep the hue
+        # legible after RGB rounding instead of collapsing to grey/black.
+        AH, AS = H, S
+        AL = min(max(L + 0.20, 0.38), 0.62)
+        tone_light = hsl(H, max(S * 0.45, 0.18), 0.81)
+        tone_dark = hsl(H, max(S, 0.25), min(max(L * 0.382, 0.12), 0.45))
+    else:
+        AH, AS, AL = (H - GOLDEN_ANGLE) % 360, S, L
+        tone_light = tone_dark = None
     out = {}
     # Light palette
     Lm = {
@@ -124,10 +138,10 @@ def build_colors(main_hex):
     Lm['action-hover'] = hsl(mh, ms, max(ml - 0.06, 0.12))
     Lm['action-subtle'] = hsl(H, min(max(S, 0.3) * 0.7, 0.5), 0.95)
     Lm['on-action'] = pick_on(main, ['#FFFFFF', Lm['text']])
-    accent = tune_role((H - GOLDEN_ANGLE) % 360, max(S, 0.5), min(max(L, 0.30), 0.55), Lm['bg'], 3.0, ['#FFFFFF', Lm['text']], 4.5, -1)
+    accent = tune_role(AH, max(AS, 0.5), min(max(AL, 0.30), 0.55), Lm['bg'], 3.0, ['#FFFFFF', Lm['text']], 4.5, -1)
     Lm['accent'] = accent
     Lm['on-accent'] = pick_on(accent, ['#FFFFFF', Lm['text']])
-    Lm['accent-subtle'] = hsl((H - GOLDEN_ANGLE) % 360, min(max(S, 0.3) * 0.6, 0.5), 0.95)
+    Lm['accent-subtle'] = hsl(AH, min(max(AS, 0.3) * 0.6, 0.5), 0.95)
     Lm['focus'] = Lm['action']
     Lm['success'] = tune(152, 0.65, 0.34, Lm['bg'], 4.5, -1)
     Lm['warning'] = tune(36, 0.95, 0.34, Lm['bg'], 4.5, -1)
@@ -150,22 +164,35 @@ def build_colors(main_hex):
     D['action-hover'] = hsl(dh, ds, min(dl + 0.06, 0.88))
     D['action-subtle'] = hsl(H, min(max(S, 0.3) * 0.7, 0.5), 0.16)
     D['on-action'] = pick_on(dmain, [D['bg'], '#FFFFFF'])
-    daccent = tune_role((H - GOLDEN_ANGLE) % 360, max(S * 0.9, 0.5), max(min(L + 0.12, 0.72), 0.55), D['bg'], 3.0, [D['bg'], '#FFFFFF'], 4.5, +1)
+    daccent = tune_role(AH, max(AS * 0.9, 0.5), max(min(AL + 0.12, 0.72), 0.55), D['bg'], 3.0, [D['bg'], '#FFFFFF'], 4.5, +1)
     D['accent'] = daccent
     D['on-accent'] = pick_on(daccent, [D['bg'], '#FFFFFF'])
-    D['accent-subtle'] = hsl((H - GOLDEN_ANGLE) % 360, min(max(S, 0.3) * 0.6, 0.5), 0.16)
+    D['accent-subtle'] = hsl(AH, min(max(AS, 0.3) * 0.6, 0.5), 0.16)
     D['focus'] = D['action']
     D['success'] = tune(152, 0.55, 0.60, D['bg'], 4.5, +1)
     D['warning'] = tune(38, 0.85, 0.62, D['bg'], 4.5, +1)
     D['danger'] = tune(356, 0.85, 0.68, D['bg'], 4.5, +1)
     D['info'] = tune(214, 0.85, 0.68, D['bg'], 4.5, +1)
+    if tonal:
+        Lm['tone-light'] = tone_light
+        Lm['tone-dark'] = tone_dark
+        D['tone-light'] = tone_light
+        D['tone-dark'] = tone_dark
+    out['light'] = Lm
     out['dark'] = D
     out['derived'] = {
         'input': main_hex.upper(),
-        'accent_rule': 'golden-angle accent (main hue - 137.5deg), contrast-tuned; one accent only',
+        'accent_rule': (
+            'tonal: accent = same-hue lighter/deeper contrast tone; tone-light = same-hue desaturated tint; '
+            'tone-dark = same-hue shade' if tonal else
+            'golden-angle accent (main hue - 137.5deg), contrast-tuned; one accent only'
+        ),
         'shadow_raised': '0 1px 2px rgba(16,18,24,.08)',
         'shadow_overlay': '0 12px 32px rgba(16,18,24,.18)',
     }
+    if tonal:
+        out['derived']['tone_light'] = tone_light
+        out['derived']['tone_dark'] = tone_dark
     return out
 
 
@@ -185,13 +212,31 @@ def report(pal, themes=('light', 'dark')):
     return checks
 
 
+COLOR_KEYS = ['bg', 'bg-subtle', 'surface', 'surface-hover', 'surface-active', 'line-subtle', 'line', 'line-strong',
+              'text', 'text-muted', 'text-faint', 'action', 'action-hover', 'action-subtle', 'on-action',
+              'accent', 'accent-subtle', 'on-accent', 'focus', 'success', 'warning', 'danger', 'info']
+
+
+def tailwind_theme(pal):
+    """Tailwind v4 bridge: each --color-* utility resolves to the live --ui-* source variable from tokens.css."""
+    keys = COLOR_KEYS + [k for k in ('tone-light', 'tone-dark') if k in pal['light']]
+    lines = [
+        '/* Tailwind v4 theme bridge from tokens.py; each --color-* maps to the live --ui-* source variable from tokens.css. */',
+        '@theme inline {',
+    ]
+    for key in keys:
+        lines.append(f'  --color-{key}: var(--ui-{key});')
+    lines.append('}')
+    return '\n'.join(lines)
+
+
 def tokens_css(pal, mode, surface, density, radius, fonts):
     themes = ['light', 'dark'] if mode == 'both' else [mode]
     def color_block(t):
-        keys = ['bg', 'bg-subtle', 'surface', 'surface-hover', 'surface-active', 'line-subtle', 'line', 'line-strong',
-                'text', 'text-muted', 'text-faint', 'action', 'action-hover', 'action-subtle', 'on-action',
-                'accent', 'accent-subtle', 'on-accent', 'focus', 'success', 'warning', 'danger', 'info']
-        return '\n'.join(f'    --color-{k}: {t[k]};' for k in keys)
+        keys = COLOR_KEYS + [k for k in ('tone-light', 'tone-dark') if k in t]
+        source = '\n'.join(f'    --ui-{k}: {t[k]};' for k in keys)
+        alias = '\n'.join(f'    --color-{k}: var(--ui-{k});' for k in keys)
+        return source + '\n' + alias
     d = DENSITY[density]
     sizes = TYPES[surface]
     header = [f'/* product-ui tokens; generated by tokens.py from user input. Mode: {mode}; surface: {surface}; density: {density}; radius: {radius}. */',
@@ -246,8 +291,13 @@ def main():
     ap.add_argument('--font-mono')
     ap.add_argument('--font-reason')
     ap.add_argument('--json', action='store_true')
+    ap.add_argument('--tailwind', action='store_true', help='emit a Tailwind v4 @theme inline bridge on the semantic variables')
+    ap.add_argument('--tonal', action='store_true', help='keep accent and tone derivatives in the main hue (no golden-angle rotation)')
     ap.add_argument('--out')
     a = ap.parse_args()
+    if a.json and a.tailwind:
+        print('tokens: --json and --tailwind cannot be combined', file=sys.stderr)
+        return 2
     d = {}
     if a.direction:
         try:
@@ -272,11 +322,12 @@ def main():
         'mono': a.font_mono or d.get('font_mono') or 'ui-monospace, monospace',
         'reason': a.font_reason or d.get('font_reason') or '',
     }
-    pal = build_colors(str(main_hex))
+    tonal = a.tonal or bool(d.get('tonal'))
+    pal = build_colors(str(main_hex), tonal=tonal)
     themes = ['light', 'dark'] if mode == 'both' else [mode]
     checks = report(pal, themes)
     low = [c for c in checks if not c['ok']]
-    css = tokens_css(pal, mode, surface, density, radius, fonts)
+    css = tailwind_theme(pal) if a.tailwind else tokens_css(pal, mode, surface, density, radius, fonts)
     data = {
         'input': {'main': main_hex.upper(), 'mode': mode, 'surface': surface, 'density': density, 'radius': radius, 'fonts': fonts},
         'colors': {t: pal[t] for t in themes}, 'derived': pal['derived'],

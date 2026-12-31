@@ -1,0 +1,38 @@
+ok    bakery-editorial: scaffold runs
+ok    bakery-editorial: floor lint passes
+ok    bakery-editorial: zero floor failures
+ok    bakery-editorial: assets_check passes
+ok    bakery-editorial: browser check (light) passes
+ok    bakery-editorial: desktop and mobile ok
+ok    developer-tool: scaffold runs
+ok    developer-tool: floor lint passes
+ok    developer-tool: zero floor failures
+ok    developer-tool: assets_check passes
+ok    developer-tool: browser check (light) passes
+ok    developer-tool: desktop and mobile ok
+ok    fintech-data-app: scaffold runs
+ok    fintech-data-app: floor lint passes
+ok    fintech-data-app: zero floor failures
+ok    fintech-data-app: assets_check passes
+ok    fintech-data-app: browser check (dark) passes
+ok    fintech-data-app: desktop and mobile ok
+ok    game-playful: scaffold runs
+ok    game-playful: floor lint passes
+ok    game-playful: zero floor failures
+ok    game-playful: assets_check passes
+ok    game-playful: browser check (light) passes
+ok    game-playful: desktop and mobile ok
+ok    saas-dashboard: scaffold runs
+ok    saas-dashboard: floor lint passes
+ok    saas-dashboard: zero floor failures
+ok    saas-dashboard: assets_check passes
+ok    saas-dashboard: browser check (dark) passes
+ok    saas-dashboard: desktop and mobile ok
+ok    five diversity briefs present
+ok    five prototypes are structurally divergent
+ok    signature check completed
+      {"density_metric": "48px", "headings": 3, "html_sha": "c004b3338c23", "radius": "12px", "rows": 0, "sections": 4, "slug": "bakery-editorial", "tokens_sha": "7bffbcb88e12"} {"density_metric": "40px", "headings": 4, "html_sha": "b2e3ace79686", "radius": "4px", "rows": 0, "sections": 4, "slug": "developer-tool", "tokens_sha": "9d7d1a10dc5b"} {"density_metric": "32px", "headings": 0, "html_sha": "0d9b1eb413c5", "radius": "4px", "rows": 6, "sections": 3, "slug": "fintech-data-app", "tokens_sha": "6cc5d242d977"} {"density_metric": "48px", "headings": 2, "html_sha": "d50a6ea2ba10", "radius": "999px", "rows": 0, "sections": 4, "slug": "game-playful", "tokens_sha": "30e84ca06c82"} {"density_metric": "32px", "headings": 0, "html_sha": "211fea5ab8cd", "radius": "12px", "rows": 7, "sections": 3, "slug": "saas-dashboard", "tokens_sha": "316160bd3a65"} signatures ok 
+contact sheet: /Users/zsombor/Documents/innovations/ai-environment-worktrees/pr-product-ui-daybreak/docs/evidence/product-ui-open/diversity/contact-sheet.html
+ok    diversity contact sheet written to /Users/zsombor/Documents/innovations/ai-environment-worktrees/pr-product-ui-daybreak/docs/evidence/product-ui-open/diversity
+
+34 passed, 0 failed

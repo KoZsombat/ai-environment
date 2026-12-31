@@ -1,74 +1,109 @@
-# Art, backdrops and brand marks
+# Art, assets and brand marks
 
-Art is optional and brief-earned: use it when the user's look words, references or brand describe a visual world. It must never hide missing content or fake product UI. The old fixed scenes (field/dunes/ridge/riders/ice) and pre-made site galleries were too narrow; this version generates from the user's words, palette, seed and composition, so each project gets its own world. Copy principles, never assets, galleries or proprietary work.
+Art is optional and brief-earned: use it when the user's look words, references or brand describe a visual world. It must never hide missing content or fake product UI. Copy principles, never assets, galleries or proprietary work. There are no shipped style, motif or scene menus; the brief decides what the visual world is.
 
-**Medium is a brief decision, not a default.** Flat vector is the baseline. Pixel-art is used only when the brief or references ask for it. **Never default to watercolor / gouache / painterly filters** — apply `feTurbulence` brush texture only when the user explicitly asks for watercolor, gouache, ink-wash, painterly or brushwork. Words like paper, grain, soft or texture alone stay flat. Ask the medium in the art intake (`direction.md`).
+Sources for the principles below: generative branding guide (https://gradiently.design/guide/generative-branding), deterministic SVG renderer (https://github.com/xianshi3/sigilgen), brand consistency prompt template (https://aiunmark.com/blog/brand-consistency-ai-images), illustration prompt guide (https://elements.envato.com/learn/illustration-prompts), AI art for brands (https://jackrighteous.com/en-us/blogs/ai-art-visuals-creatives/integrating-ai-art-into-your-brand), startup logo research (https://www.ebaqdesign.com/blog/ai-startups-logos).
 
-Sources: Generative branding guide (https://gradiently.design/guide/generative-branding), sigilgen deterministic SVG renderer (https://github.com/xianshi3/sigilgen), AIUnmark brand consistency prompt template (https://aiunmark.com/blog/brand-consistency-ai-images), Envato illustration prompt guide (https://elements.envato.com/learn/illustration-prompts), Jack Righteous AI art for brands (https://jackrighteous.com/en-us/blogs/ai-art-visuals-creatives/integrating-ai-art-into-your-brand), AI brand style guide (https://texttoimage.cloud/ai-brand-style-guide-template-image-generation), BamboUI (https://bamboui.art/) for pixel-art full-bleed botanical background and dither direction, Ebaq Design AI startup logos (https://www.ebaqdesign.com/blog/ai-startups-logos), Whales AI startup branding (https://whales.design/blog/ai-startup-branding-examples), The Present Pixel AI Sameness Report 2026 (https://www.thepresentpixel.com/ai-sameness-report), Luminary (https://www.useluminary.ai/).
+## Asset ladder
 
-## User input and prompt shape
+Climb from the top; use the lowest rung only when higher ones are unavailable or unnecessary.
 
-Ask for the art preference with the look intake (`direction.md`): subject/world, mood, **one explicit medium/visual language** (flat vector, pixel art, cut-paper, hand-drawn ink, photographic, 3D, or watercolor only if requested), palette relationship (use the generated token colours), light, focal area, negative space for copy, and “must not appear”. **When pixel art is chosen**, also ask how fine the pixel grid should be (fine dense pixels, medium, or chunky 8-bit blocks; default fine) and whether full-bleed strips need dense detail at every edge. **Adapt every rule to the chosen style and world** — pixel-density and `composition: "band"` rules apply only to pixel art; do not impose pixel, botanical, bamboo, leaf or wind motifs on flat, painterly, 3D or other briefs. Write **one scene, one mood, one composition**; front-load the visual job, not a bag of trendy adjectives.
+1. **Owned or real assets.** The user's own photography, product shots, logos, screenshots, or licensed illustrations. Prefer these for real products, people, testimonials and anything that must be literally true. Record the real license, origin, intrinsic width/height and a meaningful `alt`.
+2. **Connected host image tool.** When the host exposes an image generation or editing tool, craft a prompt from the brief, generate at a size suited to placement, save the raster locally (WebP/PNG), and record prompt, seed/tool, license and origin. Never call an external image API from the skill and never block the workflow on image generation.
+3. **Procedural fallback (`scripts/art.py`).** No external API, stdlib only. Brief words, palette, size, composition, density and seed hash into a generic geometric SVG programmatically; same input and seed produce the same bytes. It is a simple structural fallback, not bespoke illustration and not a claim to any specific illustration medium.
+
+Ask for the art preference with the look intake (`direction.md`): subject/world, mood, one explicit medium if the user has one, palette relationship from the token colours, light, focal area, negative space for copy, and "must not appear". If the brief asks for a particular illustration medium and the procedural fallback cannot honestly reach it, use rungs 1 or 2 instead; for rungs 1-2 adapt the usage rules to the real asset's medium and keep the page's hierarchy clear.
 
 ```text
 A [medium/story] of [subject/world], [wide/vertical composition], [light], [palette relationship],
 [negative space for copy], [one focal point], [texture/detail], no text, no logos, no [banned elements].
 ```
 
-Keep the prompt, seed, palette and medium in `DESIGN.md`/metadata so the result is reproducible or replaceable. Generated people/products must be labelled illustrative or replaced with the real owned asset.
+Keep prompt, seed, palette and origin in `DESIGN.md` and the manifest so the result is reproducible or replaceable. Generated people or products must be labelled illustrative or replaced with the real owned asset.
 
-## Local deterministic generation (`scripts/art.py`)
-
-No external API is required. The script hashes the brief+seed into a free composition built from the user's keywords and palette; keywords enrich motifs (botanical, dunes, ridge, coastal, celestial, geometric, figure, abstract) but unknown words are not locked to a fixed list — different seeds/compositions produce genuinely different layouts. Same input → same bytes.
+## Local procedural tool (`scripts/art.py`)
 
 ```sh
 python3 scripts/art.py backdrop --brief art.json --out art/ --seeds 1,2,3
 python3 scripts/art.py mark --brief brand.json --out mark.svg --seed 7
 python3 scripts/art.py logo --brief brand.json --out brand/ --seed 7
 python3 scripts/art.py check mark.svg
-python3 scripts/art.py check brand/logo.svg
+python3 scripts/art.py check brand/logo.svg --kind logo
+python3 scripts/art.py check brand/favicon.svg --kind favicon
+python3 scripts/art.py check art/backdrop-1.svg --kind backdrop
 ```
 
-Three output modes, chosen by the brief's `style` words:
+`art.py` has no motif or style allowlist: any prompt words, `palette` (2-6 hex colours from tokens), `composition` words, `density` (`sparse|medium|dense`), `size` (`1440x640` default) and `seed` are folded into the deterministic hash. It emits `backdrop-<seed>.svg` plus `meta.json` with `source` (procedural), `origin`, `prompt`, `seed`, `width`, `height`, `alt`, palette/composition/density. `logo` writes a transparent `mark.svg`, `wordmark.svg`, horizontal `logo.svg` and a `favicon.svg` on a rounded contrasting background tile, plus `meta.json` with per-file manifest metadata; optional `font`, `tagline`, `ink`, `wordmark_size`, `wordmark_case`. Every SVG is checked for viewBox, accessible name, allowed elements and shape/colour minimums; marks must be flat one-ink silhouettes with at least two shapes, and favicons need a rounded contrasting tile.
 
-- **flat** (default): crisp vector blocks/curves, no filters.
-- **pixel**: styles containing `pixel`, `8-bit`, `dither`, `sprite` or `retro`; crisp snapped rectangles, stepped terrain, dither patterns, blocky sun and dense pixel detail suited to the brief's motifs. **More pixels by default:** `pixel_size` defaults to `fine` (small cells with many leaves, stalks, dither marks and marks; `medium` and `coarse` are available when the user explicitly wants chunkier 8-bit blocks). Sparse giant blocks read as low-detail, not pixel art. `composition: "band"` emits a full-bleed strip with dither/foliage detail from the very top edge to the bottom edge — use it for full-width art drops so no flat dark band reads as padding; it still uses the brief's palette and motifs rather than a fixed scene.
-- **painterly**: only when style explicitly names `watercolor`, `watercolour`, `gouache`, `painterly`, `painted`, `ink-wash`, `brushwork`, or `brushstroke`; adds seeded `feTurbulence`/`feDisplacementMap` and paper grain.
+## Asset manifest and checker
 
-`logo` writes a complete brand package: `mark.svg` (transparent, flat single-ink subject mark; motifs include sunrise, kite, trellis, coin, shield, bolt, peak, loop, leaf, spark, node, wave, stack, orbit), `wordmark.svg` (brand name in the chosen `font`, optionally `wordmark_case: "lower"` or `wordmark`), `logo.svg` horizontal lockup and `favicon.svg`; optional `tagline`, `font`, `ink`, `wordmark_size`.
+`scaffold.py` writes `<out>/assets/manifest.json`. Schema:
 
-`art.json` fields: `prompt` (seed text), `palette` (2–6 hex colours from tokens), `motifs` (words/list), `mood`, `composition` (`horizon|radial|layered|field|diagonal|free|band`), `density` (`sparse|medium|dense`), `size` (`1440x640` default), `seed`, `style`, optional `pixel_size` (`fine|medium|coarse`; pixel style only, default `fine`), optional `ambient_pixels` (pixel style only: record a `life` canvas-animation config with integer sun/grid coords for `pixel-life.js`). Output: `backdrop-<seed>.svg` + `meta.json` (records `pixel_size`, `pixel_unit`, `sun` and `life` config for pixel art); palette-drivable, crisp at any DPI, no text, no gradients-for-ornament. Other media (flat, painterly) keep their own composition logic; only pixel style interprets `pixel_size` and `band`.
+```json
+{
+  "assets": [
+    {
+      "path": "art-1.svg",
+      "kind": "backdrop",
+      "source": "procedural",
+      "license": "project-owned",
+      "origin": "art.py procedural SVG (prompt: ...; seed 3)",
+      "width": 1440,
+      "height": 640,
+      "alt": "..."
+    }
+  ]
+}
+```
 
-If a connected host image tool exists, use it with the prompt, save the raster locally (WebP/PNG sized for placement) and set the artifact's mode to image; otherwise use local SVG, `render_asset.py` PNG or `none`. Never call an external generator API from the skill and never block the workflow on image generation. Photographic/AI raster, video, 3D/WebGL and native app art are provider/asset-pipeline dependent: the skill can prepare prompts/contracts, wire known assets and check the page, but cannot generate those models or guarantee their quality offline.
+- `path` is relative to the prototype output directory; every local image referenced from HTML or CSS is listed exactly once.
+- `kind` is a short asset kind (mark, favicon, wordmark, logo, backdrop, image, etc.).
+- `source` is one of `owned`, `licensed`, `generated`, `procedural`.
+- `license` and `origin` are non-empty; `width` and `height` are positive integers matching the intrinsic dimensions; `alt` key is always present (`""` for decorative).
+- No remote image URLs (`http://`, `https://`, protocol-relative `//`) or hotlinked brand assets; no inline `<image>`, scripts or external `href`.
 
-## Placement: background art and drops, not framed plates
+Check a prototype or single page:
 
-- **Hero art belongs in the background.** When art leads a hero, make it full-bleed behind the copy (`art-bg` + `art-bg__media` + solid/dark scrim, or one masked fade with `design-allow: slop/gradient`), not a rounded framed image sitting beside the headline. Copy sits on a calm scrim/field; verify contrast on the rendered 1440/390 screenshots because the checker skips ancestors with `background-image`/images.
-- **Full-bleed means edge-to-edge, zero padding:** markup full-bleed wrappers with `data-bleed="full"`; place them outside `.container` and padded sections, with zero horizontal padding/margin on the **wrapper**, AND make sure the image content itself reaches the visible top/bottom edges. A baked-in flat blank band in the artwork (dark rows above the first foliage/dither) reads as padding even when CSS geometry says zero gap — never ship it. For pixel art drops use `composition: "band"` and check the rendered seam screenshot; for other media adapt the scene/crop so the artwork fills the strip edge-to-edge. `check.mjs` fails the page if a full-bleed art wrapper is inset or padded — the art-drop-in-a-padded-section bug must never recur.
-- **Art drops are full-width image bands** between sections (a theme strip, horizon slice, texture ribbon). They break rhythm and reinforce the theme. Use them where the page has breathing room, not between every section; ask how many theme images the user wants. **Keep deliberate vertical breathing room before the band:** the section above owns bottom padding on the spacing scale (e.g. `--space-12`/`--space-16`, 48–64px) so a button/control is not jammed against the art; full-bleed zero-padding is about horizontal edges, not killing vertical spacing. Avoid an accidental 8px gap from mismatched column heights: set padding-bottom on the section itself, don't let a decorative secondary column determine the seam, and inspect the seam screenshot at desktop widths.
-- **Animated backgrounds — subject-led, style-adapted:** ask what the motion is *about* and why (`direction.md`), then animate that subject in the chosen medium: wind swaying branches/leaves/grass, drifting leaves/petals/snow/embers, moving clouds/mist, water ripples, fireflies/glow, or none. **Never sway or pan whole landscape backgrounds that contain ground, horizon, sun, architecture or bamboo** — wind does not make the ground wobble like a ship; keep those fixed. Animate only separated subject layers: attached leaf boughs/branches swaying, loose leaves/petals drifting across, water shimmer, cloud layer drift; keep them behind copy (`z-index: 0`, copy `z-index: 1`) and under a reduced-motion stop. **Opt-in whole-image drift** (`.art-drift`, `scale 1.03–1.05`, `design-allow: motion/duration-long`, `overflow: clip`, reduced-motion static, `.art-bg--still` opt-out) is only for abstract/cloud/nebula fields where whole-scene motion makes physical sense — never for landscapes with a horizon. **Wind/leaf recipe for botanical/pixel worlds (example, not a universal default):** foreground pixel boughs with `.wind-sway` (origin at attachment, ±4–6deg, 4–6s alternate, staggered delays) plus `.wind-leaves` pixel particles off/around the scene via CSS custom properties (see `assets/components.css`), with the landscape image itself static. **Game-like pixel life recipe (optional, pixel style):** **move pixel art pixel by pixel on a low-res canvas, not with smooth CSS transforms/opacity tweens** (those produce subpixel blur/slide unlike the game-pixel reference). Set `ambient_pixels: true` in the art brief; `art.py` records a `life` config in metadata (`canvas: [cols, rows]`, `sun: [x, y, radius]` in canvas pixels, `unit`, `seed`). Render a transparent `<canvas class="pixel-life" width="cols" height="rows" data-pixel-life='{"sun":[...],"leaves":10,"fireflies":10,"birds":3,"seed":...}'>` over the static `<img>` with the **same `object-fit: cover` and focal point** (`--life-focal` matching the base image) and load `assets/pixel-life.js`; the canvas has `image-rendering: pixelated` and its own low internal resolution so each canvas pixel is a chunky art pixel. The runtime clears/redraws only the ephemeral pixels at a throttled ~90ms tick: sun halo/ray pixels toggle and extend in integer steps, leaves drift and flap one pixel at a time, fireflies blink/skip a pixel, birds flap and step across; the static landscape `<img>` underneath never moves (no ground wobble). Under reduced motion it paints one static frame and stops; it pauses offscreen/hidden. Do not animate the whole scene canvas or scale/rotate the base image. Other styles use equivalent subject-specific motion (drifting clouds, water shimmer, drifting particles) with the same rules. Ask the motion appetite and subject at intake (see `systems.md`); add theme images where the page feels empty, not as wallpaper on every section.
-- **Background art in some sections only:** hero and one or two full-bleed bands (e.g. a manifesto/CTA scene) is usually enough; keep forms, FAQ and detail sections calm and readable. Do not wallpaper every section.
-- Use `data-art`, `data-layout` (`footer|cover|plate|hero`), `data-focal="x% y%"`, `data-contrast` (`contained|scrim|panel`) on an art wrapper. Decorative SVG: `aria-hidden="true"` or `role="img"` + `aria-label`; raster: local path, explicit `width`/`height`, `alt` (or wrapper role/aria-label). `data-focal` maps to `object-position` or SVG `preserveAspectRatio="xMidYMid slice"`. Never put dense body copy on a busy image without a scrim/field.
-- Prefer compressed WebP/PNG sized for placement; `loading="lazy" decoding="async"` below fold. No remote image URLs, inline `<image>`, scripts or hotlinked brand assets. No logo or illustration copied from another product.
+```sh
+python3 skills/product-ui/scripts/assets_check.py prototype/
+python3 skills/product-ui/scripts/assets_check.py prototype/index.html --manifest prototype/assets/manifest.json
+```
 
-## Brand mark standard (modern AI-startup research)
+It scans HTML `img` `src`/`srcset`, `link rel=icon`, inline `style` and CSS `url()`; rejects remote URLs; verifies every referenced local file exists and has one manifest entry with all required fields. Exit 0 = valid, exit 2 = named findings. If a real owned asset is added, list it in the manifest with its true license/origin/dimensions instead of substituting the procedural fallback.
 
-Research (Luminary, Mistral, Claude, Perplexity, Linear, Cursor, Vercel, Raycast plus 109 AI homepages):
+## Placement: background art and drops
 
-- **Luminary** uses one rounded-line planet/orbit mark in one flat colour, no badge or effects, with a lowercase humanist wordmark; **Mistral** builds a flat pixel-block mark from solid squares; **Claude** is an uneven hand-drawn single-colour starburst; **Perplexity** combines three plain objects (cursor, asterisk, open book); many newer labs (Thinking Machines, Harvey, Legora, Manus) use a confident wordmark alone.
-- 74% of funded AI startups still pair an abstract symbol with a plain sans name; 28% use a serif headline; hexagons/swirls/glowing orbs and rounded-square badges with a white glyph are the category cliché. Only ~1 in 5 stands out. The winners use **one specific metaphor tied to the product**, not “AI”.
-- **Do:** flat single ink with no gradients, glow, 3D, shadow or badge by default; transparent canvas; 2–4 bold shapes or strokes; legible silhouette at 16/32/96px on light and dark; simple lowercase wordmark; pair mark and wordmark in a horizontal lockup; keep one chromatic colour in the brand palette (not default purple/blue).
-- **Don’t:** generic rounded-square app tile + glyph, multi-colour concentric circles, clipped leaf/diamond badges, sparkles/emoji, swirl/hexagon, initials-in-circle, thin hairlines that vanish at 16px.
-- **Three directions first:** test seeds/concepts on light and dark at 16, 32 and 96px; pick by silhouette and record the chosen concept, ink and seed in `DESIGN.md`. Never copy another brand's mark or wordmark.
-- **File contract:** standalone SVG with `viewBox`, `width`/`height`, `role="img"` + `aria-label` or `<title>`, no baked-in text in the mark, no `<image>`/script/remote href. The standalone `mark.svg` and lockup stay transparent; the **favicon always sits on a rounded background tile** with a contrasting brand colour (like the original app-icon badge, not a transparent mark on a browser tab). `art.py logo` emits that tile automatically; `art.py check favicon.svg` requires a rounded, contrasting background. `art.py check mark.svg` rejects generic badge marks and marks with fewer than two shapes.
+- **Hero art belongs in the background** when art leads a hero: full-bleed behind the copy (`art-bg` + `art-bg__media` + solid/dark scrim or one masked fade), not a rounded framed plate beside the headline. Verify contrast on rendered 1440/390 screenshots because the checker skips ancestors with background images.
+- **Full-bleed means edge-to-edge, zero padding:** mark full-bleed wrappers with `data-bleed="full"`, place them outside `.container` and padded sections, with zero horizontal padding/margin on the wrapper, and make sure image content itself reaches the visible edges. `check.mjs` reports full-bleed art that is inset or padded.
+- **Art drops are full-width bands** between sections; use them where the page has breathing room, not between every section. Keep deliberate vertical breathing room before a band (section spacing above), and inspect the seam screenshot at desktop width.
+- **Backgrounds in some sections only:** hero and one or two full-bleed bands are usually enough; keep forms, FAQ and detail sections calm and readable. Do not wallpaper every section.
+- Use `data-art`, `data-layout` (`footer|cover|plate|hero`), `data-focal="x% y%"`, `data-contrast` (`contained|scrim|panel`) on an art wrapper. Decorative SVG: `aria-hidden="true"`; meaningful art: `role="img"` + `aria-label`; raster: local path, explicit `width`/`height`, `alt`. Never put dense body copy on a busy image without a scrim or field.
+- Prefer compressed WebP/PNG sized for placement; `loading="lazy" decoding="async"` below the fold. No logo or illustration copied from another product.
+
+**Motion is a brief decision, not a default.** Ask what motion is about and why (`direction.md`); animate only isolated subject layers the brief names, never a whole scene containing ground, horizon or architecture, keep motion behind copy, and always provide a `prefers-reduced-motion: reduce` stop. No shipped style-specific animation classes; write motion per brief (see `motion.md`).
+
+## Brand mark standard
+
+Research across modern AI product logos (Luminary, Mistral, Claude, Perplexity, Linear, Cursor, Vercel, Raycast and 109 AI homepages):
+
+- Most funded products pair an abstract symbol with a plain sans wordmark; some use a confident wordmark alone. Hexagons, swirls, glowing orbs and rounded app tiles with a white glyph are category clichés. A specific metaphor tied to the product beats a generic one.
+- **Do:** flat single ink with no gradients, glow, 3D, shadow or badge by default; transparent canvas; 2-4 bold shapes or strokes; legible silhouette at 16/32/96px on light and dark; simple lowercase wordmark; mark and wordmark in a horizontal lockup; one chromatic colour from the brand palette.
+- **Don't:** generic rounded-square tile + glyph, multi-colour concentric circles, clipped badges, sparkles/emoji, swirl/hexagon, initials-in-circle, thin hairlines that vanish at 16px.
+- **Try three seeds first:** test on light and dark at 16, 32 and 96px; pick by silhouette and record the chosen concept, ink and seed in `DESIGN.md`. Never copy another brand's mark or wordmark.
+- **File contract:** standalone SVG with `viewBox`, `width`/`height`, `role="img"` + `aria-label` or `<title>`, no baked-in text in the mark, no `<image>`/script/remote href. Standalone mark and lockup stay transparent; the favicon always sits on a rounded background tile with a contrasting brand colour (`art.py logo` emits it; `art.py check favicon.svg` requires it). `art.py check mark.svg` rejects generic badge marks and marks with fewer than two shapes.
+
+## Honest limits of the procedural fallback
+
+Procedural SVG is generic geometric composition with seeded shapes, palette and a label; it cannot produce representational scenes, people, product photography, detailed illustration or a claimed illustration medium. Never describe a procedural result as bespoke illustration or a specific artistic style. When the brief needs that, use owned/real assets or a connected host image tool. Photographic/AI raster, video, 3D/WebGL and native app art are provider/pipeline dependent: the skill can prepare prompts/contracts, wire known assets and check the page, but cannot generate those models offline.
 
 ## Verify
 
 ```sh
-python3 scripts/design_lint.py design/ --strict
 python3 scripts/art.py check mark.svg
 python3 scripts/art.py check brand/logo.svg --kind logo
-bun scripts/check.mjs design/index.html --scheme light --out /tmp/art --states
+python3 scripts/assets_check.py prototype/
+python3 scripts/design_lint.py prototype/ --strict
+bun scripts/check.mjs prototype/index.html --scheme light --out /tmp/art --states
 ```
 
-Open both PNGs and the 16px mark crop; if art competes with the primary CTA, hides content or forces a contrast waiver, choose a different seed, layout, `none` or another crop.
+Open the rendered screenshots and the 16px mark crop; if art competes with the primary action, hides content or forces a contrast waiver, choose another seed/asset, move the art or drop it.

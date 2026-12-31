@@ -1,22 +1,32 @@
 #!/usr/bin/env python3
-"""Generate a complete static UI prototype from a user brief.
+"""Generate a neutral structural UI prototype from a user brief.
 
 Usage:
-  python3 scaffold.py --brief site.json --out prototype/ [--kind landing|app|story]
-  python3 scaffold.py --brief site.json --out directions/ --kind landing --layout centred --pwa
+  python3 scaffold.py --brief site.json --out prototype/ [--pwa] [--seed N]
 
-Brief keys (all optional except main/name/headline for useful output):
-  name, description, headline, subline, look, main, mode, surface, density, radius,
-  layout (split|centred|editorial), cta:{label,href}, secondary:{label,href},
-  kind (landing|app|story), pwa (bool), features:[{title,body}], stats:[{value,label}],
-  calculator:{title,subtitle,total,currency,items:[{label,amount,checked}]},
-  faq:[{q,a}], tabs:[{name,title,body}], art:{prompt,palette,motifs,mood,composition,density,
-  style,seed,size,alt}, seed, nav:[{label,href}], rows:[{name,status,value}], url.
-Writes index.html, tokens.css, components.css, interactions.js, icon.svg, optional
-art-*.svg, manifest.webmanifest/sw.js (pwa), flows.json (demo flow for check.mjs),
-DESIGN.md. No network, stdlib only; uses tokens.py and art.py alongside.
+The shell is generated from brief content only: no preset layouts, no fixed
+copy and no invented sections. Sections render only when the brief supplies
+their content, in a plain linear semantic document.
+
+Brief keys (all optional; anything absent is omitted from the page):
+  name, description, headline, subline, look,
+  main (#hex), mode (light|dark|both), surface (app|marketing),
+  density (compact|comfortable|large), radius (sharp|friendly|pill),
+  cta:{label,href}, secondary:{label,href}, nav:[{label,href}],
+  features:[{title,body}], stats:[{value,label}], rows:[{...}],
+  tabs:[{name,title,body}], calculator:{title,subtitle,total,currency,
+  items:[{label,amount,checked}]}, faq:[{q,a}],
+  art:{prompt,palette,motifs,mood,composition,density,size,alt,seed,seeds},
+  pwa (bool), seed, url,
+  font_sans, font_display, font_mono, font_reason,
+  order:[section keys to reorder features|stats|tabs|calculator|faq|rows].
+
+Writes index.html, tokens.css, components.css, interactions.js, icon.svg,
+favicon.svg, wordmark.svg, logo.svg, optional art-*.svg,
+assets/manifest.json, manifest.webmanifest/sw.js (when pwa), flows.json and
+DESIGN.md. No network, stdlib only; uses tokens.py, art.py and assets_check.py.
 """
-import argparse, json, os, sys
+import argparse, json, os, re, sys
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -24,409 +34,449 @@ SKILL = HERE.parent
 sys.path.insert(0, str(HERE))
 import tokens as tok  # noqa: E402
 import art as artmod  # noqa: E402
+import assets_check  # noqa: E402
+
+DEFAULT_MAIN = '#3F4A56'
+DEFAULT_SECTIONS = ('features', 'stats', 'tabs', 'calculator', 'faq', 'rows')
 
 
 def esc(v):
     import html
-    return html.escape(str(v if v is not None else ""), quote=True)
+    return html.escape(str(v if v is not None else ''), quote=True)
 
 
 def load(path):
     try:
-        return json.loads(Path(path).read_text(encoding="utf-8"))
+        data = json.loads(Path(path).read_text(encoding='utf-8'))
     except (OSError, ValueError) as e:
-        print(f"scaffold: cannot read brief: {e}", file=sys.stderr)
+        print(f'scaffold: cannot read brief: {e}', file=sys.stderr)
         sys.exit(2)
+    if not isinstance(data, dict):
+        print('scaffold: brief must be a JSON object', file=sys.stderr)
+        sys.exit(2)
+    return data
+
+
+def slug(value, fallback='item'):
+    s = re.sub(r'[^a-z0-9]+', '-', str(value or '').lower()).strip('-')
+    return s or fallback
 
 
 def art_palette(colors):
-    cols = [colors["bg"], colors["text"], colors["action"], colors["accent"]]
-    chrom = sum(1 for c in cols if artmod.is_chromatic(c))
-    if chrom < 2:
-        cols += ["#0B5D4F", "#D6B992"]
+    cols = [colors['bg'], colors['text'], colors['action'], colors['accent']]
+    if sum(1 for c in cols if artmod.is_chromatic(c)) < 2:
+        base = artmod.seeded(str(cols[1])) % 360
+        cols += [artmod.hsl(base, 0.55, 0.45), artmod.hsl((base + 137.5) % 360, 0.55, 0.55)]
     return cols[:6]
 
 
-def ensure_art(data, seed, path, kind="backdrop"):
-    if kind == "mark":
-        svg, meta = artmod.mark_svg(data, seed)
-    else:
-        svg, meta = artmod.backdrop_svg(data, seed)
-    Path(path).write_text(svg, encoding="utf-8")
-    return meta
+def _dict_items(value):
+    return [x for x in value if isinstance(x, dict)] if isinstance(value, list) else []
 
 
-def header_html(b, brand_name, nav_items):
-    links = "".join(
-        f'<a href="{esc(item.get("href", "#"))}">{esc(item.get("label", "Link"))}</a>'
-        for item in nav_items
-    )
-    return f'''<a class="skip-link" href="#main">Skip to content</a>
-<header class="site-header" data-auto-hide>
-  <div class="container site-header__inner">
-    <a class="brand" href="#top"><img src="icon.svg" alt="" width="40" height="40"><span>{esc(brand_name)}</span></a>
-    <nav class="nav" aria-label="Primary">{links}</nav>
-    <div class="actions"><button type="button" class="btn btn-secondary" data-dialog-open="info-dialog" aria-expanded="false">How it works</button></div>
-  </div>
-</header>'''
+def _nav_items(b):
+    items = []
+    for item in _dict_items(b.get('nav')):
+        if str(item.get('label') or '').strip():
+            items.append({'label': str(item['label']), 'href': str(item.get('href') or '#')})
+    return items
 
 
-def dialog_html(name, headline):
-    return f'''<dialog id="info-dialog" class="dialog" aria-labelledby="info-dialog-title">
-  <div class="dialog__head">
-    <h2 id="info-dialog-title">{esc(name)} at a glance</h2>
-    <button type="button" class="icon-btn" data-dialog-close aria-label="Close dialog">×</button>
-  </div>
-  <p>{esc(headline)}</p>
-  <div class="actions" style="margin-top:var(--space-6)">
-    <button type="button" class="btn btn-secondary" data-dialog-close>Close</button>
-  </div>
-</dialog>'''
+def _nav_links(items, cls=''):
+    out = []
+    for n in items:
+        c = f' class="{cls}"' if cls else ''
+        out.append(f'<a{c} href="{esc(n["href"])}">{esc(n["label"])}</a>')
+    return ''.join(out)
 
 
-def calculator_html(calc):
-    title = esc(calc.get("title", "Calculate your number"))
-    subtitle = esc(calc.get("subtitle", "Toggle items to see the result."))
-    total = float(calc.get("total", 0))
-    currency = calc.get("currency", "USD")
-    items = calc.get("items", [])
-    rows = []
-    for it in items:
-        label = esc(it.get("label", "Item"))
-        amount = float(it.get("amount", 0))
-        checked = " checked" if it.get("checked") else ""
-        rows.append(
-            f'<label class="check"><input type="checkbox" data-calculator-item data-amount="{amount:g}"{checked}>'
-            f'<span>{label}</span><span class="check__amount">{esc(currency)} {amount:,.0f}</span></label>'
-        )
-    return f'''<section class="section section--subtle" id="calculator" aria-labelledby="calc-title">
+def _link_btn(item, cls):
+    if not isinstance(item, dict) or not str(item.get('label') or '').strip():
+        return ''
+    href = str(item.get('href') or '#')
+    return f'<a class="{cls}" href="{esc(href)}">{esc(item["label"])}</a>'
+
+
+def _features_html(features):
+    items = [f for f in _dict_items(features) if str(f.get('title') or f.get('body') or '').strip()]
+    if not items:
+        return ''
+    cards = []
+    for f in items:
+        title = f'<h2 class="card__title">{esc(f["title"])}</h2>' if str(f.get('title') or '').strip() else ''
+        body = f'<p class="card__meta">{esc(f["body"])}</p>' if str(f.get('body') or '').strip() else ''
+        cards.append(f'<article class="card">{title}{body}</article>')
+    return f'''<section class="section" id="features" aria-label="Features">
   <div class="container">
-    <div class="section__head"><h2 id="calc-title">{title}</h2><p class="lead">{subtitle}</p></div>
+    <div class="bento">{''.join(cards)}</div>
+  </div>
+</section>'''
+
+
+def _stats_html(stats):
+    items = [s for s in _dict_items(stats) if str(s.get('value') or s.get('label') or '').strip()]
+    if not items:
+        return ''
+    cells = []
+    for s in items:
+        val = f'<span class="stat__value">{esc(s["value"])}</span>' if str(s.get('value') or '').strip() else ''
+        lab = f'<span class="stat__label">{esc(s["label"])}</span>' if str(s.get('label') or '').strip() else ''
+        cells.append(f'<div class="stat">{val}{lab}</div>')
+    return f'''<section class="section" id="stats" aria-label="Stats">
+  <div class="container">
+    <div class="stat-grid">{''.join(cells)}</div>
+  </div>
+</section>'''
+
+
+def _tabs_html(tabs):
+    items = [t for t in _dict_items(tabs) if str(t.get('title') or t.get('name') or t.get('body') or '').strip()]
+    if not items:
+        return '', []
+    used = set()
+    meta = []
+    for i, t in enumerate(items):
+        raw_name = str(t.get('name') or f'panel-{i + 1}')
+        s = slug(raw_name, f'panel-{i + 1}')
+        while s in used:
+            s = f'{s}-{i + 1}'
+        used.add(s)
+        title = str(t.get('title') or t.get('name') or raw_name)
+        body = str(t.get('body') or '')
+        meta.append({'slug': s, 'name': raw_name, 'title': title, 'body': body})
+    buttons, panels = [], []
+    for i, m in enumerate(meta):
+        sel = 'true' if i == 0 else 'false'
+        buttons.append(f'<button type="button" class="tab" role="tab" id="tab-{esc(m["slug"])}" aria-controls="panel-{esc(m["slug"])}" aria-selected="{sel}" tabindex="{"0" if i == 0 else "-1"}">{esc(m["title"])}</button>')
+        hidden = '' if i == 0 else ' hidden'
+        body = f'<p>{esc(m["body"])}</p>' if m['body'].strip() else ''
+        panels.append(f'<div class="state-panel" id="panel-{esc(m["slug"])}" role="tabpanel" aria-labelledby="tab-{esc(m["slug"])}" data-state-panel="{esc(m["name"])}"{hidden}>{body}</div>')
+    html = f'''<section class="section" id="states" aria-label="Tabs">
+  <div class="container">
+    <div data-tabs>
+      <div class="tabs" role="tablist" aria-label="Tabs">{''.join(buttons)}</div>
+      {''.join(panels)}
+    </div>
+  </div>
+</section>'''
+    return html, meta
+
+
+def _calculator_html(calc):
+    if not isinstance(calc, dict):
+        return '', []
+    title = str(calc.get('title') or '')
+    subtitle = str(calc.get('subtitle') or '')
+    items = [it for it in _dict_items(calc.get('items')) if str(it.get('label') or '').strip()]
+    if not (title or subtitle or items):
+        return '', []
+    total = float(calc.get('total') or 0)
+    currency = str(calc.get('currency') or 'USD')
+    used = set()
+    rows, meta = [], []
+    for i, it in enumerate(items):
+        label = str(it['label'])
+        base = slug(label, f'item-{i + 1}')
+        s = base
+        n = 1
+        while s in used:
+            n += 1
+            s = f'{base}-{n}'
+        used.add(s)
+        amount = float(it.get('amount') or 0)
+        checked = ' checked' if it.get('checked') else ''
+        rows.append(
+            f'<label class="check" for="calc-{esc(s)}"><input type="checkbox" id="calc-{esc(s)}" data-calculator-item data-amount="{amount:g}"{checked}>'
+            f'<span>{esc(label)}</span><span class="check__amount">{esc(currency)} {amount:,.0f}</span></label>'
+        )
+        meta.append({'id': s, 'label': label, 'checked': bool(it.get('checked'))})
+    head_parts = []
+    if title:
+        head_parts.append(f'<h2 id="calc-title">{esc(title)}</h2>')
+    if subtitle:
+        head_parts.append(f'<p class="lead">{esc(subtitle)}</p>')
+    head = f'<div class="section__head">{"".join(head_parts)}</div>' if head_parts else ''
+    html = f'''<section class="section" id="calculator"{' aria-labelledby="calc-title"' if title else ' aria-label="Calculator"'}>
+  <div class="container">
+    {head}
     <div class="calculator" data-calculator data-total="{total:g}" data-currency="{esc(currency)}">
       <div class="calculator__list">{''.join(rows)}</div>
       <div class="calculator__result">
-        <p class="card__meta">Result</p>
         <output class="calculator__output" data-calculator-output aria-live="polite"></output>
         <p class="help" data-calculator-breakdown></p>
       </div>
     </div>
   </div>
 </section>'''
+    return html, meta
 
 
-def tabs_html(tabs):
-    tabs = tabs or [
-        {"name": "default", "title": "Default", "body": "The populated state shows the real content and next action."},
-        {"name": "empty", "title": "Empty", "body": "Nothing here yet. Add the first item to see it in this list."},
-        {"name": "loading", "title": "Loading", "body": "Loading your latest changes."},
-        {"name": "error", "title": "Error", "body": "We couldn't save. Your draft is still here. Try again."},
-    ]
-    buttons = []
-    panels = []
-    for i, t in enumerate(tabs):
-        name = t.get("name") or f"panel-{i + 1}"
-        title = t.get("title") or name.title()
-        sel = "true" if i == 0 else "false"
-        buttons.append(f'<button type="button" class="tab" role="tab" id="tab-{esc(name)}" aria-controls="panel-{esc(name)}" aria-selected="{sel}" tabindex="{"0" if i == 0 else "-1"}">{esc(title)}</button>')
-        body = esc(t.get("body", ""))
-        hidden = "" if i == 0 else " hidden"
-        special = ""
-        if name == "loading":
-            special = '<span class="skeleton" aria-hidden="true"></span><p class="small muted">Loading your latest changes.</p>'
-        elif name == "empty":
-            special = f'<p>{body}</p>'
-        else:
-            special = f'<p>{body}</p>'
-        panels.append(f'<div class="state-panel{" state-panel--empty" if name == "empty" else ""}{" state-panel--error" if name == "error" else ""}" id="panel-{esc(name)}" role="tabpanel" aria-labelledby="tab-{esc(name)}" data-state-panel="{esc(name)}"{hidden}>{special}</div>')
-    return f'''<section class="section" id="states" aria-labelledby="states-title">
+def _faq_html(faq):
+    items = [it for it in _dict_items(faq) if str(it.get('q') or it.get('a') or '').strip()]
+    if not items:
+        return ''
+    blocks = []
+    for it in items:
+        q = str(it.get('q') or '')
+        a = str(it.get('a') or '')
+        summary = f'<summary>{esc(q)}</summary>' if q.strip() else '<summary></summary>'
+        body = f'<p>{esc(a)}</p>' if a.strip() else ''
+        blocks.append(f'<details class="accordion-item" data-animated>{summary}<div class="accordion-body">{body}</div></details>')
+    return f'''<section class="section" id="faq" aria-label="FAQ">
   <div class="container">
-    <div class="section__head"><h2 id="states-title">Every state, not just the happy path</h2><p class="lead">Tabs probe the default, empty, loading and error states.</p></div>
-    <div data-tabs>
-      <div class="tabs" role="tablist" aria-label="State preview">{''.join(buttons)}</div>
-      {''.join(panels)}
-    </div>
+    <div class="accordion">{''.join(blocks)}</div>
   </div>
 </section>'''
 
 
-def app_html(b, art_info):
-    name = esc(b.get("name", "Studio"))
-    headline = esc(b.get("headline", "A calmer workspace"))
-    subline = esc(b.get("subline", "See what matters now and act in one place."))
-    nav = b.get("nav") or [{"label": "Overview", "href": "#overview"}, {"label": "Items", "href": "#items"}, {"label": "Settings", "href": "#settings"}]
-    side_parts = []
-    for i, n in enumerate(nav):
-        current = ' aria-current="page"' if i == 0 else ''
-        side_parts.append(f'<a href="{esc(n.get("href", "#"))}"{current}>{esc(n.get("label", "Link"))}</a>')
-    side = "".join(side_parts)
-    rows = b.get("rows") or [
-        {"name": "Sample brief", "status": "Draft", "value": "Today"},
-        {"name": "Polish pass", "status": "Ready", "value": "Tomorrow"},
-        {"name": "Review", "status": "Done", "value": "Earlier"},
-    ]
-    trs = "".join(f'<tr><td>{esc(r.get("name", "Sample"))}</td><td>{esc(r.get("status", "Draft"))}</td><td class="num">{esc(r.get("value", "—"))}</td></tr>' for r in rows)
-    stats = b.get("stats") or []
-    stat_html = ""
-    if stats:
-        cells = "".join(f'<div class="stat"><span class="stat__value">{esc(s.get("value", ""))}</span><span class="stat__label">{esc(s.get("label", ""))}</span></div>' for s in stats)
-        stat_html = f'<div class="stat-grid">{cells}</div>'
-    calc = calculator_html(b["calculator"]) if b.get("calculator") else ""
-    return f'''<div class="app-shell">
-  <aside class="sidebar" aria-label="Application">
-    <a class="brand" href="#top"><img src="icon.svg" alt="" width="40" height="40"><span>{name}</span></a>
-    <nav aria-label="App">{side}</nav>
-    <p class="small muted">Static UI prototype</p>
-  </aside>
-  <main id="main" class="app-main">
-    <div class="app-bar">
-      <div><h1>{headline}</h1><p class="lead">{subline}</p></div>
-      <div class="actions"><button type="button" class="btn btn-primary">Create item</button><button type="button" class="btn btn-secondary" data-dialog-open="info-dialog" aria-expanded="false">How it works</button></div>
-    </div>
-    {stat_html}
-    <section class="panel" id="items" aria-labelledby="items-title">
-      <div class="panel__head"><h2 id="items-title">Recent items</h2><span class="badge">Sample data</span></div>
-      <div class="table-wrap"><table class="data-table"><thead><tr><th>Name</th><th>Status</th><th>Updated</th></tr></thead><tbody>{trs}</tbody></table></div>
-    </section>
-    {tabs_html(b.get("tabs"))}
-    {calc}
-  </main>
-</div>'''
-
-
-def story_html(b, art_files):
-    name = esc(b.get("name", "Story"))
-    headline = esc(b.get("headline", "A story in three scenes"))
-    subline = esc(b.get("subline", "One continuous scroll-driven visual narrative."))
-    sections = b.get("story") or [
-        {"title": "The opening", "body": "One scene, one idea, a clear visual world for the product."},
-        {"title": "The turn", "body": "Scroll progress drives depth, focus and the next visual layer."},
-        {"title": "The landing", "body": "The story ends on the action and the next step."},
-    ]
-    parts = []
-    for i, s in enumerate(sections):
-        img = f'art-{min(i + 1, len(art_files))}.svg' if art_files else "icon.svg"
-        tag = "h1" if i == 0 else "h2"
-        parts.append(f'''<section class="film-section" aria-labelledby="story-{i + 1}">
-  <div class="film-stage" data-scroll-layer data-scroll-speed="{28 + i * 12}">
-    <img class="film-art" src="{img}" alt="" width="1440" height="640">
-  </div>
-  <div class="container film-copy" data-scroll-layer data-scroll-speed="{-(18 + i * 6)}">
-    <p class="kicker">Scene {i + 1}</p>
-    <{tag} id="story-{i + 1}">{esc(s.get("title", headline if i == 0 else name))}</{tag}>
-    <p class="lead">{esc(s.get("body", subline))}</p>
-    {f'<div class="actions"><a class="btn btn-primary" href="{esc((b.get("cta") or {}).get("href", "#calculator"))}">{esc((b.get("cta") or {}).get("label", "Take the next step"))}</a></div>' if i == 0 else ''}
-  </div>
-</section>''')
-    return f'<div class="film" data-scroll-film>{"".join(parts)}</div>'
-
-
-def landing_html(b, art_info, art_file):
-    name = esc(b.get("name", "Studio"))
-    headline = esc(b.get("headline", "A clearer way to ship your next idea"))
-    subline = esc(b.get("subline", "Make the product easy to understand, try and trust."))
-    cta = b.get("cta") or {"label": "Start with a sample", "href": "#calculator" if b.get("calculator") else "#features"}
-    secondary = b.get("secondary") or {"label": "See how it works", "href": "#faq"}
-    look = esc(b.get("look", "Clear, calm, specific"))
-    layout = b.get("layout") or "split"
-    hero_cls = {"centred": "hero hero--centred", "editorial": "hero hero--editorial"}.get(layout, "hero")
-    art = ""
-    hero_bg = ""
-    if art_file:
-        art = f'<figure class="art-contained"><img src="{esc(art_file)}" alt="{esc(art_info.get("alt") or "")}" width="720" height="320"></figure>'
-        hero_bg = f'<figure class="art-bg__media" data-art data-layout="cover" data-bleed="full" data-contrast="scrim" aria-hidden="true"><img src="{esc(art_file)}" alt="" width="1440" height="640"></figure><div class="art-bg__scrim" aria-hidden="true"></div>'
-    features = b.get("features") or [
-        {"title": "One clear action", "body": "Every screen has a primary path and a quiet escape hatch."},
-        {"title": "Real states", "body": "Loading, empty, error, offline and long-text states are designed up front."},
-        {"title": "Accessible by default", "body": "Keyboard, focus, contrast, targets and reduced motion are part of the build."},
-    ]
-    feat_cards = []
-    for i, f in enumerate(features[:5]):
-        feat_cards.append(f'<article class="card{" card--raised" if i == 0 else ""}"><h3 class="card__title">{esc(f.get("title", "Feature"))}</h3><p class="card__meta">{esc(f.get("body", ""))}</p></article>')
-    stats = b.get("stats") or []
-    stats_html = ""
-    if stats:
-        stats_html = '<section class="section" id="proof" aria-labelledby="proof-title"><div class="container"><div class="section__head"><h2 id="proof-title">Proof you can check</h2></div><div class="stat-grid">' + "".join(f'<div class="stat"><span class="stat__value">{esc(s.get("value", ""))}</span><span class="stat__label">{esc(s.get("label", ""))}</span></div>' for s in stats) + '</div></div></section>'
-    calc = calculator_html(b["calculator"]) if b.get("calculator") else ""
-    faq = b.get("faq") or [
-        {"q": "What do I need to bring?", "a": "Your content, brand assets and any references you like. The prototype uses them directly."},
-        {"q": "Can I change the direction?", "a": "Yes. Iterate on the prototype until the structure and look feel right."},
-    ]
-    faq_html = '<section class="section" id="faq" aria-labelledby="faq-title"><div class="container"><div class="section__head"><h2 id="faq-title">Questions</h2></div><div class="accordion">' + "".join(f'<details class="accordion-item" data-animated><summary>{esc(item.get("q", "Question"))}</summary><div class="accordion-body"><p>{esc(item.get("a", ""))}</p></div></details>' for item in faq) + '</div></div></section>'
-    return f'''<section class="{hero_cls}{' art-bg' if art_file else ''}" id="top" aria-labelledby="hero-title">
-  {hero_bg}
+def _rows_html(rows):
+    data = [r for r in rows if isinstance(r, dict)] if isinstance(rows, list) else []
+    if not data:
+        return ''
+    cols = []
+    for r in data:
+        for k in r:
+            if str(k) not in cols:
+                cols.append(str(k))
+    if not cols:
+        return ''
+    head = ''.join(f'<th scope="col">{esc(c)}</th>' for c in cols)
+    body_rows = []
+    for r in data:
+        cells = ''.join(f'<td>{esc(r.get(c, ""))}</td>' for c in cols)
+        body_rows.append(f'<tr>{cells}</tr>')
+    return f'''<section class="section" id="items" aria-label="Table">
   <div class="container">
-    <div class="hero__copy">
-      <span class="kicker">{esc(look)}</span>
-      <h1 id="hero-title" class="display">{headline}</h1>
-      <p class="lead">{subline}</p>
-      <div class="actions">
-        <a class="btn btn-primary" href="{esc(cta.get("href", "#features"))}">{esc(cta.get("label", "Get started"))}</a>
-        <a class="btn btn-secondary" href="{esc(secondary.get("href", "#faq"))}">{esc(secondary.get("label", "Learn more"))}</a>
-      </div>
-    </div>
-    {art}
-  </div>
-</section>
-<section class="section" id="features" aria-labelledby="features-title">
-  <div class="container">
-    <div class="section__head"><h2 id="features-title">Built around what people need</h2><p class="lead">Content, states and hierarchy are designed before decoration.</p></div>
-    <div class="bento">{''.join(feat_cards)}</div>
-  </div>
-</section>
-{f'<figure class="art-drop" data-art data-layout="cover" data-bleed="full" data-contrast="contained" aria-hidden="true"><img src="{esc(art_file)}" alt="" width="1440" height="640" loading="lazy"></figure>' if art_file else ''}
-{stats_html}
-{tabs_html(b.get("tabs"))}
-{calc}
-{faq_html}
-<section class="section" aria-labelledby="cta-title">
-  <div class="container">
-    <div class="cta-band">
-      <div><h2 id="cta-title">Ready to make the first version?</h2><p class="muted">Review the prototype, choose what to change and say final when it is right.</p></div>
-      <a class="btn" href="{esc(cta.get("href", "#top"))}">{esc(cta.get("label", "Get started"))}</a>
-    </div>
+    <div class="table-wrap"><table class="data-table">
+      <thead><tr>{head}</tr></thead>
+      <tbody>{''.join(body_rows)}</tbody>
+    </table></div>
   </div>
 </section>'''
-
-
-def footer_html(b, nav_items):
-    links = "".join(f'<a class="link-action" href="{esc(item.get("href", "#"))}">{esc(item.get("label", "Link"))}</a>' for item in nav_items[:4])
-    return f'''<footer class="site-footer"><div class="container footer-grid"><span>{esc(b.get("name", "Studio"))} — static prototype</span><nav class="cluster" aria-label="Footer">{links}</nav></div></footer>'''
 
 
 def main():
-    ap = argparse.ArgumentParser(description="Generate a static UI prototype from a brief.")
-    ap.add_argument("--brief", required=True)
-    ap.add_argument("--out", required=True)
-    ap.add_argument("--kind", choices=["landing", "app", "story"])
-    ap.add_argument("--layout", choices=["split", "centred", "editorial"])
-    ap.add_argument("--pwa", action="store_true")
-    ap.add_argument("--seed", default=None)
+    ap = argparse.ArgumentParser(description='Generate a neutral structural UI prototype from a user brief.')
+    ap.add_argument('--brief', required=True)
+    ap.add_argument('--out', required=True)
+    ap.add_argument('--pwa', action='store_true')
+    ap.add_argument('--seed', default=None)
     a = ap.parse_args()
     b = load(a.brief)
-    if not isinstance(b, dict):
-        print("scaffold: brief must be a JSON object", file=sys.stderr)
-        return 2
-    if a.kind:
-        b["kind"] = a.kind
-    if a.layout:
-        b["layout"] = a.layout
+    if a.seed is not None:
+        b['seed'] = a.seed
     if a.pwa:
-        b["pwa"] = True
-    kind = b.get("kind", "landing")
-    main_hex = b.get("main", "#0B5D4F")
-    mode = b.get("mode", "both")
-    surface = b.get("surface", "marketing" if kind == "landing" else "app")
-    density = b.get("density", "comfortable")
-    radius = b.get("radius", "friendly")
+        b['pwa'] = True
+
+    main_hex = b.get('main') or DEFAULT_MAIN
+    mode = b.get('mode') or 'both'
+    surface = b.get('surface') or 'app'
+    density = b.get('density') or 'comfortable'
+    radius = b.get('radius') or 'friendly'
     if not tok.HEX_RE.match(str(main_hex)):
-        print("scaffold: main must be a hex colour", file=sys.stderr)
+        print('scaffold: main must be a hex colour', file=sys.stderr)
+        return 2
+    if mode not in ('light', 'dark', 'both'):
+        print('scaffold: mode must be light, dark or both', file=sys.stderr)
+        return 2
+    if surface not in ('app', 'marketing') or density not in ('compact', 'comfortable', 'large') or radius not in ('sharp', 'friendly', 'pill'):
+        print('scaffold: invalid surface/density/radius', file=sys.stderr)
         return 2
     pal = tok.build_colors(str(main_hex))
-    themes = ["light", "dark"] if mode == "both" else [mode]
+    themes = ['light', 'dark'] if mode == 'both' else [mode]
     checks = tok.report(pal, themes)
-    low = [c for c in checks if not c["ok"]]
+    low = [c for c in checks if not c['ok']]
     if low:
         for c in low:
-            print(f"scaffold: token contrast low: {c}", file=sys.stderr)
+            print(f'scaffold: token contrast low: {c}', file=sys.stderr)
         return 2
     fonts = {
-        "sans": b.get("font_sans") or "system-ui, sans-serif",
-        "display": b.get("font_display") or b.get("font_sans") or "system-ui, sans-serif",
-        "mono": b.get("font_mono") or "ui-monospace, monospace",
-        "reason": b.get("font_reason") or "User brief",
+        'sans': b.get('font_sans') or 'system-ui, sans-serif',
+        'display': b.get('font_display') or b.get('font') or b.get('font_sans') or 'system-ui, sans-serif',
+        'mono': b.get('font_mono') or 'ui-monospace, monospace',
+        'reason': b.get('font_reason') or '',
     }
+
     out = Path(a.out)
     out.mkdir(parents=True, exist_ok=True)
-    css = tok.tokens_css(pal, mode, surface, density, radius, fonts)
-    (out / "tokens.css").write_text(css, encoding="utf-8")
-    (out / "components.css").write_text((SKILL / "assets" / "components.css").read_text(encoding="utf-8"), encoding="utf-8")
-    (out / "interactions.js").write_text((SKILL / "assets" / "interactions.js").read_text(encoding="utf-8"), encoding="utf-8")
+    (out / 'tokens.css').write_text(tok.tokens_css(pal, mode, surface, density, radius, fonts), encoding='utf-8')
+    (out / 'components.css').write_text((SKILL / 'assets' / 'components.css').read_text(encoding='utf-8'), encoding='utf-8')
+    (out / 'interactions.js').write_text((SKILL / 'assets' / 'interactions.js').read_text(encoding='utf-8'), encoding='utf-8')
 
-    colors = pal["dark"] if mode == "dark" else pal["light"]
+    colors = pal['dark'] if mode == 'dark' else pal['light']
     art_pal = art_palette(colors)
-    seed = a.seed or b.get("seed", 1)
-    name = b.get("name", "Studio")
-    icon_data = {"name": name, "idea": b.get("look") or b.get("description") or b.get("headline") or "product idea", "prompt": b.get("look", ""), "palette": art_pal, "style": b.get("type_style", ""), "font": b.get("font_display") or b.get("font") or fonts["display"], "tagline": b.get("tagline", "")}
+    seed = b.get('seed', 1)
+    name = str(b.get('name') or b.get('brand') or '').strip()
+    brand_name = name or str(b.get('headline') or b.get('description') or b.get('look') or 'Prototype').strip()
+    idea = str(b.get('look') or b.get('idea') or b.get('description') or b.get('headline') or brand_name)
+    icon_data = {
+        'name': brand_name,
+        'idea': idea,
+        'prompt': ' '.join(str(x) for x in (b.get('look'), b.get('headline'), idea) if x),
+        'palette': art_pal,
+        'font': fonts['display'],
+        'tagline': b.get('tagline', ''),
+    }
     try:
         logo_files, logo_meta = artmod.logo_bundle(icon_data, seed)
-        logo_kinds = {"icon.svg": "mark", "favicon.svg": "favicon", "wordmark.svg": "wordmark", "logo.svg": "logo"}
-        for fn, logo_kind in logo_kinds.items():
-            src = "mark.svg" if fn == "icon.svg" else fn
-            (out / fn).write_text(logo_files[src], encoding="utf-8")
-            errs, _ = artmod.check_svg(str(out / fn), logo_kind)
+        logo_assets = logo_meta.get('assets', {})
+        kinds = {'icon.svg': ('mark.svg', 'mark'), 'favicon.svg': ('favicon.svg', 'favicon'), 'wordmark.svg': ('wordmark.svg', 'wordmark'), 'logo.svg': ('logo.svg', 'logo')}
+        manifest_entries = []
+        for fn, (src, kind) in kinds.items():
+            (out / fn).write_text(logo_files[src], encoding='utf-8')
+            errs, _ = artmod.check_svg(str(out / fn), kind)
             if errs:
-                print(f"scaffold: logo check failed for {fn}: {errs}", file=sys.stderr)
+                print(f'scaffold: logo check failed for {fn}: {errs}', file=sys.stderr)
                 return 2
+            am = logo_assets.get(src, {})
+            manifest_entries.append(assets_check.asset_entry(
+                fn, am.get('kind', kind), am.get('source', 'procedural'),
+                am.get('license', 'project-owned'), am.get('origin', f'art.py procedural {kind} (seed {seed})'),
+                am.get('width', 96), am.get('height', 96), am.get('alt', f'{brand_name} {kind}')
+            ))
     except Exception as e:
-        print(f"scaffold: logo package failed: {e}", file=sys.stderr)
+        print(f'scaffold: logo package failed: {e}', file=sys.stderr)
         return 2
+
     art_files = []
-    art_info = {}
-    if kind == "story" or b.get("art"):
-        ab = b.get("art") if isinstance(b.get("art"), dict) else {}
-        ab = dict(ab)
-        ab.setdefault("prompt", b.get("look") or b.get("headline") or name)
-        ab.setdefault("palette", art_pal)
-        ab.setdefault("seed", seed)
-        seeds = ["1", "2", "3"] if kind == "story" else [str(seed)]
+    art_html = ''
+    if b.get('art'):
+        art_raw = b.get('art')
+        ab = dict(art_raw) if isinstance(art_raw, dict) else {'prompt': str(art_raw)}
+        ab.setdefault('prompt', b.get('look') or b.get('headline') or b.get('description') or brand_name)
+        ab.setdefault('palette', art_pal)
+        seeds = ab.get('seeds') if isinstance(ab.get('seeds'), list) and ab.get('seeds') else [ab.get('seed', seed)]
+        art_metas = []
         for i, s in enumerate(seeds):
-            fn = f"art-{i + 1}.svg"
-            meta = ensure_art(ab, s, out / fn, kind="backdrop")
+            svg, meta = artmod.backdrop_svg(ab, str(s))
+            fn = f'art-{i + 1}.svg'
+            (out / fn).write_text(svg, encoding='utf-8')
+            errs, _ = artmod.check_svg(str(out / fn), 'backdrop')
+            if errs:
+                print(f'scaffold: art check failed for {fn}: {errs}', file=sys.stderr)
+                return 2
             art_files.append(fn)
-            if not art_info:
-                art_info = {"alt": ab.get("alt", ""), "meta": meta}
-    nav = b.get("nav") or [{"label": "Product", "href": "#features"}, {"label": "How it works", "href": "#states"}, {"label": "FAQ", "href": "#faq"}]
-    if kind == "app":
-        main_inner = app_html(b, art_info)
-    else:
-        main_inner = story_html(b, art_files) if kind == "story" else landing_html(b, art_info, art_files[0] if art_files else None)
-    header = header_html(b, name, nav) if kind != "app" else ""
-    desc = b.get("description") or b.get("subline") or b.get("headline") or name
-    title = f"{name} — {b.get('headline', 'UI prototype')}"
-    canonical = f'<link rel="canonical" href="{esc(b["url"])}">\n' if b.get("url") else ""
-    pwa = bool(b.get("pwa"))
-    pwa_link = ""
+            art_metas.append((fn, meta))
+            manifest_entries.append(assets_check.asset_entry(
+                fn, 'backdrop', meta.get('source', 'procedural'), meta.get('license', 'project-owned'),
+                meta.get('origin', ''), meta.get('width', 1440), meta.get('height', 640), meta.get('alt', '')
+            ))
+        if art_metas:
+            fn, meta = art_metas[0]
+            user_alt = str(ab.get('alt') or '').strip()
+            if user_alt:
+                art_html = f'<figure class="art-drop" data-art data-layout="cover" data-bleed="full" data-contrast="contained"><img src="{esc(fn)}" alt="{esc(user_alt)}" width="{meta["width"]}" height="{meta["height"]}"></figure>'
+            else:
+                art_html = f'<figure class="art-drop" data-art data-layout="cover" data-bleed="full" data-contrast="contained" aria-hidden="true"><img src="{esc(fn)}" alt="" width="{meta["width"]}" height="{meta["height"]}"></figure>'
+
+    nav_items = _nav_items(b)
+    headline = str(b.get('headline') or '').strip()
+    subline = str(b.get('subline') or '').strip()
+    look = str(b.get('look') or '').strip()
+    cta_link = _link_btn(b.get('cta'), 'btn btn-primary')
+    sec_link = _link_btn(b.get('secondary'), 'btn btn-secondary')
+    actions = ''.join(x for x in (cta_link, sec_link) if x)
+
+    sections = {}
+    sections['features'] = _features_html(b.get('features'))
+    sections['stats'] = _stats_html(b.get('stats'))
+    tabs_html, tabs_meta = _tabs_html(b.get('tabs'))
+    sections['tabs'] = tabs_html
+    calc_html, calc_meta = _calculator_html(b.get('calculator'))
+    sections['calculator'] = calc_html
+    sections['faq'] = _faq_html(b.get('faq'))
+    sections['rows'] = _rows_html(b.get('rows'))
+    sections = {k: v for k, v in sections.items() if v}
+
+    order = b.get('order') if isinstance(b.get('order'), list) else []
+    seq = [x for x in order if x in sections]
+    seq += [x for x in DEFAULT_SECTIONS if x in sections and x not in seq]
+    body_sections = '\n'.join(sections[x] for x in seq)
+
+    has_hero = bool(headline or subline or look or actions)
+    hero_html = ''
+    if has_hero:
+        parts = []
+        if look:
+            parts.append(f'<span class="kicker">{esc(look)}</span>')
+        if headline:
+            parts.append(f'<h1 id="hero-title" class="display">{esc(headline)}</h1>')
+        if subline:
+            parts.append(f'<p class="lead">{esc(subline)}</p>')
+        if actions:
+            parts.append(f'<div class="actions">{actions}</div>')
+        aria = ' aria-labelledby="hero-title"' if headline else ' aria-label="Intro"'
+        hero_html = f'<section class="section" id="top"{aria}>\n  <div class="container stack">\n    ' + '\n    '.join(parts) + '\n  </div>\n</section>'
+    top_id = 'top' if has_hero else 'main'
+    h1_fallback = '' if headline else f'<h1 class="sr-only">{esc(b.get("name") or b.get("description") or b.get("look") or "Prototype")}</h1>'
+
+    header_html = ''
+    if name or nav_items:
+        brand = f'<a class="brand" href="#{top_id}"><img src="icon.svg" alt="" width="40" height="40"><span>{esc(name)}</span></a>' if name else ''
+        nav_html = f'<nav class="nav" aria-label="Primary">{_nav_links(nav_items)}</nav>' if nav_items else ''
+        header_html = f'<header class="site-header" data-auto-hide>\n  <div class="container site-header__inner">{brand}{nav_html}</div>\n</header>'
+    footer_html = ''
+    if name or nav_items:
+        fparts = []
+        if name:
+            fparts.append(f'<span>{esc(name)}</span>')
+        if nav_items:
+            fparts.append(f'<nav class="cluster" aria-label="Footer">{_nav_links(nav_items, "link-action")}</nav>')
+        footer_html = f'<footer class="site-footer"><div class="container footer-grid">{"".join(fparts)}</div></footer>'
+
+    title_text = f'{name} — {headline}' if name and headline else (headline or name or str(b.get('description') or look or 'Prototype').strip())
+    desc = str(b.get('description') or subline or headline or name or look or 'Prototype').strip()
+    canonical = f'<link rel="canonical" href="{esc(b["url"])}">\n' if str(b.get('url') or '').strip() else ''
+    pwa = bool(b.get('pwa'))
     html = f'''<!doctype html>
 <html lang="en" data-sw="{'true' if pwa else 'false'}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{esc(title)}</title>
+<title>{esc(title_text)}</title>
 <meta name="description" content="{esc(desc)}">
-<meta property="og:title" content="{esc(title)}">
+<meta property="og:title" content="{esc(title_text)}">
 <meta property="og:description" content="{esc(desc)}">
 <meta property="og:image" content="icon.svg">
 <meta name="twitter:card" content="summary">
-{canonical}{pwa_link}<link rel="icon" href="favicon.svg" type="image/svg+xml">
- <link rel="stylesheet" href="tokens.css">
- <link rel="stylesheet" href="components.css">
- <script src="interactions.js" defer></script>
- <style>
- :focus-visible{{outline:2px solid var(--color-focus);outline-offset:2px}}
- @media (prefers-reduced-motion: reduce){{
-   *{{transition-duration:1ms !important;animation-duration:1ms !important}}
- }}
- </style>
- </head>
+{canonical}<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="components.css">
+<script src="interactions.js" defer></script>
+<style>
+:focus-visible {{ outline: 2px solid var(--color-focus); outline-offset: 2px; }}
+@media (prefers-reduced-motion: reduce) {{
+  *, *::before, *::after {{ transition-duration: 1ms !important; animation-duration: 1ms !important; scroll-behavior: auto !important; }}
+}}
+</style>
+</head>
 <body>
-{header}
+<a class="skip-link" href="#main">Skip to content</a>
+{header_html}
 <main id="main">
-{main_inner}
-{dialog_html(name, desc) if kind != 'app' or True else ''}
+{h1_fallback}
+{hero_html}
+{art_html}
+{body_sections}
 </main>
-{footer_html(b, nav) if kind != 'app' else '<nav class="bottom-nav" aria-label="Mobile"><a href="#main" aria-current="page">Home</a><a href="#items">Items</a><a href="#states">States</a></nav>'}
+{footer_html}
 </body>
 </html>
 '''
-    (out / "index.html").write_text(html, encoding="utf-8")
+    (out / 'index.html').write_text(html, encoding='utf-8')
+
     if pwa:
         manifest = {
-            "name": name, "short_name": name[:12], "start_url": "./index.html", "display": "standalone",
-            "background_color": colors["bg"], "theme_color": colors["action"],
-            "icons": [{"src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any"}],
+            'name': brand_name,
+            'short_name': brand_name[:12],
+            'start_url': './index.html',
+            'display': 'standalone',
+            'background_color': colors['bg'],
+            'theme_color': colors['action'],
+            'icons': [{'src': 'icon.svg', 'sizes': 'any', 'type': 'image/svg+xml', 'purpose': 'any'}],
         }
-        (out / "manifest.webmanifest").write_text(json.dumps(manifest, indent=2), encoding="utf-8")
-        shell = ["index.html", "tokens.css", "components.css", "interactions.js", "icon.svg", "favicon.svg", "logo.svg", "wordmark.svg", "manifest.webmanifest"] + art_files
+        (out / 'manifest.webmanifest').write_text(json.dumps(manifest, indent=2) + '\n', encoding='utf-8')
+        shell = ['index.html', 'tokens.css', 'components.css', 'interactions.js', 'icon.svg', 'favicon.svg', 'logo.svg', 'wordmark.svg', 'manifest.webmanifest'] + art_files
         sw_js = """const CACHE = 'product-ui-shell-v1';
 const SHELL = %s;
 self.addEventListener('install', e => {
@@ -444,72 +494,66 @@ self.addEventListener('fetch', e => {
   );
 });
 """ % json.dumps(shell, indent=2)
-        (out / "sw.js").write_text(sw_js, encoding="utf-8")
-    flow_steps = [
-        {"action": "click", "selector": '[data-dialog-open="info-dialog"]'},
-        {"action": "expect", "selector": "#info-dialog", "visible": True},
-        {"action": "click", "selector": "#info-dialog [data-dialog-close]"},
-        {"action": "expect", "selector": "#info-dialog", "visible": False},
-    ]
-    if kind == "landing":
-        flow_steps += [
-            {"action": "click", "selector": "details.accordion-item summary"},
-            {"action": "wait", "ms": 320},
-            {"action": "expect", "selector": "details.accordion-item .accordion-body", "visible": True},
-            {"action": "click", "selector": "details.accordion-item summary"},
-            {"action": "wait", "ms": 150},
-            {"action": "expect", "selector": "details.accordion-item .accordion-body", "visible": False},
-        ]
-    if kind != "story":
-        flow_steps += [
-            {"action": "click", "selector": "#tab-empty"},
-            {"action": "expect", "selector": "#panel-empty", "visible": True},
-            {"action": "expect", "selector": "#panel-default", "visible": False},
-            {"action": "click", "selector": "#tab-default"},
-        ]
-    if b.get("calculator") and kind != "story":
-        calc = b["calculator"]
-        items = calc.get("items", [])
-        if items:
-            first = str(items[0].get("label", "item")).strip().lower().replace(" ", "-")
-            total = float(calc.get("total", 0))
-            amount = float(items[0].get("amount", 0))
-            fmt = lambda n: f"{n:,.0f}"
-            checked = bool(items[0].get("checked"))
-            flow_steps += [
-                {"action": "expect", "selector": "[data-calculator-output]", "text": fmt(total - amount if checked else total)},
-                {"action": "check", "selector": f"#calc-{first}", "checked": not checked},
-                {"action": "expect", "selector": "[data-calculator-output]", "text": fmt(total if checked else total - amount)},
-                {"action": "check", "selector": f"#calc-{first}", "checked": checked},
-                {"action": "expect", "selector": "[data-calculator-output]", "text": fmt(total - amount if checked else total)},
-            ]
-    flow = {"flows": [{"name": "interactive", "steps": flow_steps}]}
-    if b.get("calculator"):
-        import re as _re
-        old = (out / "index.html").read_text(encoding="utf-8")
-        labels = iter(str(it.get("label", "item")).strip().lower().replace(" ", "-") for it in b["calculator"].get("items", []))
-        new = _re.sub(r'data-calculator-item', lambda m: f'id="calc-{next(labels, "item")}" data-calculator-item', old, count=len(b["calculator"].get("items", [])))
-        (out / "index.html").write_text(new, encoding="utf-8")
-    (out / "flows.json").write_text(json.dumps(flow, indent=2), encoding="utf-8")
-    design = f"""# DESIGN.md (generated prototype brief)
+        (out / 'sw.js').write_text(sw_js, encoding='utf-8')
 
-Name: {name}
-Kind: {kind}
-Look words: {b.get('look', '')}
-Headline: {b.get('headline', '')}
-Conversion goal: {(b.get('cta') or {}).get('label', '')} -> {(b.get('cta') or {}).get('href', '')}
-Main colour / mode: {main_hex} / {mode}
-Surface / density / radius: {surface} / {density} / {radius}
-Fonts: {fonts['display']} (display), {fonts['sans']} (body), {fonts['mono']} (mono)
-Font reason: {fonts['reason']}
-Art: {b.get('art', {}).get('prompt', '') if isinstance(b.get('art'), dict) else ''}
-States: default, empty, loading, error (also hover/press/focus/disabled in components.css)
-Retention: none by default; add only if the brief asks.
-"""
-    (out / "DESIGN.md").write_text(design, encoding="utf-8")
-    print(f"scaffold: wrote {out}/index.html ({kind}); tokens: {len(checks)} contrast pairs ok", file=sys.stderr)
+    flow_steps = [{'action': 'expect', 'selector': 'main', 'visible': True}]
+    if tabs_meta and len(tabs_meta) >= 2:
+        first, second = tabs_meta[0]['slug'], tabs_meta[1]['slug']
+        flow_steps += [
+            {'action': 'click', 'selector': f'#tab-{second}'},
+            {'action': 'expect', 'selector': f'#panel-{second}', 'visible': True},
+            {'action': 'expect', 'selector': f'#panel-{first}', 'visible': False},
+            {'action': 'click', 'selector': f'#tab-{first}'},
+            {'action': 'expect', 'selector': f'#panel-{first}', 'visible': True},
+        ]
+    if sections.get('faq'):
+        flow_steps += [
+            {'action': 'click', 'selector': 'details.accordion-item summary'},
+            {'action': 'wait', 'ms': 320},
+            {'action': 'expect', 'selector': 'details.accordion-item .accordion-body', 'visible': True},
+            {'action': 'click', 'selector': 'details.accordion-item summary'},
+            {'action': 'wait', 'ms': 200},
+            {'action': 'expect', 'selector': 'details.accordion-item .accordion-body', 'visible': False},
+        ]
+    if calc_meta:
+        first = calc_meta[0]
+        want = not first['checked']
+        flow_steps += [
+            {'action': 'check', 'selector': f'#calc-{first["id"]}', 'checked': want},
+            {'action': 'expect', 'selector': f'#calc-{first["id"]}', 'checked': want},
+            {'action': 'check', 'selector': f'#calc-{first["id"]}', 'checked': first['checked']},
+        ]
+    (out / 'flows.json').write_text(json.dumps({'flows': [{'name': 'page', 'steps': flow_steps}]}, indent=2) + '\n', encoding='utf-8')
+
+    assets_check.write_manifest(out, manifest_entries)
+
+    style_profile = b.get('style_profile') if b.get('style_profile') in ('standard', 'strict') else 'standard'
+    design_lines = [
+        '# DESIGN.md (generated prototype brief)', '',
+        f'style-profile: {style_profile}',
+        f"Intake: {b.get('intake') or 'fast'}",
+        f"Assumptions: {b.get('assumptions') or 'not recorded'}",
+        f"Directions considered: {b.get('directions_considered') or 'not recorded'}",
+        f"Critique: {b.get('critique') or 'not run yet'}",
+    ]
+    for label, value in (
+        ('Name', name), ('Description', b.get('description')), ('Headline', headline), ('Subline', subline),
+        ('Look words', look), ('Main colour / mode', f'{main_hex} / {mode}'),
+        ('Surface / density / radius', f'{surface} / {density} / {radius}'),
+        ('Fonts', f"{fonts['display']} (display), {fonts['sans']} (body), {fonts['mono']} (mono)"),
+        ('Font reason', fonts['reason']), ('Order', ', '.join(seq)),
+    ):
+        if str(value or '').strip():
+            design_lines.append(f'{label}: {value}')
+    if b.get('art'):
+        ab = b.get('art') if isinstance(b.get('art'), dict) else {'prompt': str(b.get('art'))}
+        design_lines.append(f"Art: {ab.get('prompt') or b.get('look') or b.get('headline') or brand_name} (procedural art.py; seed {ab.get('seed', seed)})")
+    design_lines.append('Assets: assets/manifest.json (checked by scripts/assets_check.py)')
+    (out / 'DESIGN.md').write_text('\n'.join(design_lines) + '\n', encoding='utf-8')
+
+    print(f'scaffold: wrote {out}/index.html; tokens: {len(checks)} contrast pairs ok; assets: {len(manifest_entries)}', file=sys.stderr)
     return 0
 
 
-if __name__ == "__main__":
+if __name__ == '__main__':
     sys.exit(main())
