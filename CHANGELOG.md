@@ -3,6 +3,12 @@
 User-visible changes to this repo. Format follows Keep a Changelog; versions
 follow Semantic Versioning.
 
+## [1.0.2] - 2026-12-31
+
+### Changes
+
+
+
 ## [1.0.0] - 2026-12-28
 
 ### Changes
