@@ -7,7 +7,7 @@ loop. No network, no dependencies, and nothing to configure.
 
 - **New web product:** use `workplace` to write the plan-only `docs/workplace-plan.md` (surface, chosen stack, trust steps, evidence plan), then `grill-me` and `loop`. Prove UI changes with `browser-verify` and the UI risk-tier evidence gate.
 - **Existing project or open-source PR:** run `contribute`; it reads the repo's own conventions, runs the baseline first, keeps the diff scoped and uses the repo's PR format. `doctor` checks baseline, frozen oracle and owned paths.
-- **Hosts:** `sh scripts/host-install.sh omp <dest>`, `claude-code <dest>` or `plain <dest>` installs one host package. omp is verified; Claude Code install + guard smoke are verified, role routing unverified; other Markdown hosts are plain-path.
+- **Hosts:** `sh scripts/host-install.sh omp <dest>` or `plain <dest>` installs one host package. omp is verified; plain Markdown hosts use the plain-skills path and role routing is unverified.
 
 ## 1. Install
 
@@ -17,10 +17,10 @@ From the repository root:
 sh install.sh ~/.omp/agent/skills
 ```
 
-That copies every skill, the attribution files, the omp extras and the Claude
-Code guard. Add `--rules ~/.omp/agent/RULES.md` if you also want the short
-rules file. Start a new agent session so it discovers the skills; in that
-session, "list your skills" should show `tdd`, `code-review` and `loop`.
+That copies every skill, the attribution files and the omp extras. Add
+`--rules ~/.omp/agent/RULES.md` if you also want the short rules file. Start a
+new agent session so it discovers the skills; in that session, "list your
+skills" should show `tdd`, `code-review` and `loop`.
 
 Check what landed, and remove it again:
 
@@ -29,9 +29,8 @@ sh install.sh --list          # skill count, names and registered hooks
 sh install.sh --uninstall ~/.omp/agent/skills
 ```
 
-`--list` ends with the hooks: the omp pre-tool guard, the Claude Code
-`PreToolUse` guard and the repo's git pre-commit gate. Installing needs no
-network and no package manager.
+`--list` ends with the hooks: the omp pre-tool guard and the repo's git
+pre-commit gate. Installing needs no network and no package manager.
 
 ## 2. One skill alone on a toy repo
 

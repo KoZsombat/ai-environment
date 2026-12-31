@@ -6,7 +6,7 @@
 
 **Grill a vague request into a spec. Approve it. One loop builds, tests, reviews and proves it.**
 
-A portable operating kit for AI coding agents: 41 plain `SKILL.md` skills, a spec-first loop, `docs/` memory, a deterministic gate and a real benchmark. It works with omp, Claude Code or a plain Markdown skills directory. No network install, no runtime lock-in.
+A portable operating kit for AI coding agents: 41 plain `SKILL.md` skills, a spec-first loop, `docs/` memory, a deterministic gate and a real benchmark. It works with omp or a plain Markdown skills directory. No network install, no runtime lock-in.
 
 **[Landing page](https://kozsombat.github.io/ai-environment/) · [Quickstart](docs/QUICKSTART.md) · [GitHub](https://github.com/KoZsombat/ai-environment) · [Exemplars](docs/EXEMPLARS.md) · [Roadmap](TODO.md)**
 
@@ -50,7 +50,7 @@ Small change? Skip the loop and name `tdd`, `code-review` or `verify` directly.
 
 - **New web app:** run `workplace` to write the plan-only `docs/workplace-plan.md` (product surface, chosen stack and exact commands, trust-environment files, evidence plan) and hand it to `grill-me`/`loop`. `product-ui` runs the style question gate (including the site's explicit conversion goal), optional five-direction design board, Figma handoff validation, derived tokens, brand-mark and motion gates (sticky header, purposeful landing animation, reduced motion), mode-fidelity and colour-restraint gates (dark-only stays dark-only; no unrequested toggle, full-bleed hue per section or coloured accent stripe), art backdrops, stack routing, slop lint and 1440×900 and 390×844 screenshot proof with contrast/accessibility checks; compose it with `browser-verify` for flow video, console/network logs, accessibility tree, trace and Core Web Vitals. `check-evidence.sh --tier ui` refuses a claim without a visual plus log artifact.
 - **External open-source PR:** run `contribute`: read `CONTRIBUTING`, the PR template, CI config and commit history; run the repo's baseline before editing; keep the diff inside the issue; prove with the repo's own checks and evidence; open in the repo's format; fix CI/review comments without scope creep. The first external push/PR asks the human in the normal profile; auto/yolo allows task-safe pushes and PRs. Use `ship` to watch an open PR and `handoff` to resume an old PR or branch with credit intact.
-- **Hosts:** omp is fully verified (skills, hooks, launchers, role routing). Claude Code install and guard smoke are verified; role routing is unverified. Other Markdown hosts use the plain-skills path and are unverified for role routing. Zero-network fallback stays `sh install.sh <dir>`.
+- **Hosts:** omp is fully verified (skills, hooks, launchers, role routing). Plain Markdown hosts use the plain-skills path and are unverified for role routing. Zero-network fallback stays `sh install.sh <dir>`.
 
 ## Results (2026-12-15)
 
@@ -73,9 +73,9 @@ sh install.sh --list
 sh install.sh --uninstall ~/.omp/agent/skills
 ```
 
-`--no-omp` skips the omp hooks and launchers, `--no-claude` skips the Claude Code guard, `--force` replaces an existing folder. Plain folders, no symlinks, no network. Five minutes from here: [`docs/QUICKSTART.md`](docs/QUICKSTART.md).
+`--no-omp` skips the omp hooks and launchers, `--force` replaces an existing folder. Plain folders, no symlinks, no network. Five minutes from here: [`docs/QUICKSTART.md`](docs/QUICKSTART.md).
 
-Portability: omp - skills and extras verified, role routing flags verified; Claude Code - extras install verified, skills and role routing unverified; any other host - plain Markdown, role routing unverified.
+Portability: omp - skills and extras verified, role routing flags verified; any other host - plain Markdown, role routing unverified.
 
 ## Use it
 

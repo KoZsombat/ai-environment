@@ -12,8 +12,9 @@ The project declares its level in `AGENTS.md` as `autonomy: Ln`. The level is a 
 - L3 push and pull request; ask first for each action, never directly to `main` or `master`.
 - L4 merge, release and deploy; human only by default.
 
-Default L1. Raise it only after a clean checkpoint and a green verify. The `auto` profile raises
-what the runtime permits; it never lowers this list, and the approval list below still asks.
+Default L1. Raise it only after a clean checkpoint and a green verify. The `normal` profile asks
+before approval-class actions; the `auto` profile allows only its documented omp allowlist and
+keeps hard denials; PR merge still requires an explicit user request.
 
 ## Allowlist
 
@@ -23,14 +24,14 @@ what the runtime permits; it never lowers this list, and the approval list below
 
 ## Approvals
 
-Ask before anything irreversible or externally visible:
+In `normal`, ask before anything irreversible or externally visible (`auto` follows its allowlist):
 
 - deploy, release, send, publish, pay
 - delete or overwrite data the agent did not create
 - force-push, rewrite history, change a remote
 - new dependency, schema change, CI or permission change
 
-An optional guard shares one policy, `extras/guard/policy.js`, between omp (`extras/omp/hooks/pre/guard.js`) and Claude Code (`extras/claude-code/hooks/pre/guard.js`). It always blocks secret reads and `.env*` access, allowing only the `.env.example` basename. In the `normal` profile it asks before approval-class commands and denies them headless, and denies `eval` shell helpers. In the `auto` profile (`OMP_GUARD_PROFILE=auto` or omp `--yolo`/`--auto-approve`/`--approval-mode yolo`) it allows `eval` shell helpers, explicit non-default branch pushes including `--force-with-lease`, `gh pr create/edit/merge`, `gh workflow run` and `gh api` writes. Pushes to `main`/`master`, plain force-push, branch delete, tag push, `gh release`, `npm publish`, `docker push`, `terraform apply|destroy`, `kubectl apply|delete`, migrations, `rm -rf` on an absolute path and writes/destructive commands outside the project still ask or block. It is a guard, not a sandbox. The shared cases in `extras/guard/fixtures/cases.jsonl` cover every rule.
+The optional guard (`extras/guard/policy.js` + `extras/omp/hooks/pre/guard.js`) always blocks secret reads and `.env*` access, allowing only the `.env.example` basename. Normal asks before approval-class commands, denies them headless, and denies `eval` shell helpers. Auto (`OMP_GUARD_PROFILE=auto`, `--auto-approve`, or `--approval-mode yolo`) allows `eval`, explicit branch pushes including `--force-with-lease`, `gh pr create/edit/merge`, `gh workflow run`, and `gh api` writes; PR merge still needs an explicit user request by rule. Pushes to `main`/`master`, plain force-push, branch delete, tag push, `gh release`, `npm publish`, `docker push`, `terraform apply|destroy`, `kubectl apply|delete`, migrations, `rm -rf` on an absolute path and writes/destructive commands outside the project still ask or block. It is a guard, not a sandbox. Cases: `extras/guard/fixtures/cases.jsonl`.
 
 ## Checkpoints
 

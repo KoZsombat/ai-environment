@@ -13,7 +13,7 @@
 **Business model:** Open source, MIT; no lock-in and no network install.
 
 ## Target Audience
-**Target companies/people:** Developers and small product teams using AI coding agents (omp, Claude Code, plain Markdown hosts), plus students learning the loop and senior engineers evaluating it.
+**Target companies/people:** Developers and small product teams using AI coding agents (omp or plain Markdown hosts), plus students learning the loop and senior engineers evaluating it.
 **Decision-makers:** The developer or tech lead who owns the agent workflow.
 **Primary use case:** Turn a vague change request into a spec, build it, review it and prove it.
 **Landing page job:** Make developers, students and senior engineers want the repo enough to star it on GitHub in one scroll; show the real kit, loop and proof, then hand them a five-minute first run.

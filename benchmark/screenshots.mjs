@@ -16,7 +16,7 @@ const arg = (name, fallback) => {
 
 const label = arg("--label", "both-1");
 const app = path.resolve(arg("--app", `benchmark/runs/${label}/app`));
-const out = path.resolve(arg("--out", `benchmark/evidence/${label}`));
+const out = path.resolve(arg("--out", `benchmark/runs/screens/${label}`));
 const port = Number(arg("--port", "3410"));
 const base = `http://127.0.0.1:${port}`;
 

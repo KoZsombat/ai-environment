@@ -1,6 +1,6 @@
 ---
 name: code-review
-description: Review a diff on two axes, standards and spec, with parallel subagents. Use on a branch, PR, WIP or fixed-point review.
+description: Review a diff on two axes, standards and spec, with parallel subagents and a 1,000-line size gate. Use on a branch, PR, WIP or fixed-point review.
 ---
 
 # code-review
@@ -24,7 +24,13 @@ Use the commit, branch, tag or merge-base the user named. If none, ask. The diff
 
 Confirm the ref resolves and the diff is non-empty before spawning anything. A bad ref or empty diff fails here.
 
-## 2. Find the spec
+## 2. PR size
+
+Run `python3 <skill-dir>/scripts/pr_size.py --base <point>` (`<skill-dir>` is this skill's own directory; if Python is absent, run `git diff --numstat <point>...HEAD` and apply the same rule by hand: insertions + deletions, tests included, excluding lockfiles, generated paths/files, binaries and `docs/evidence/**`). At or under 1,000 changed lines passes.
+
+Over 1,000 changed lines blocks a clean verdict unless the diff is split or the PR/spec documents a `size:exception: <reason>`. On failure, report the script's breakdown and 2–3 concrete split options (path slices, commit slices or stacked PRs). Pass a documented reason as `--exception "<reason>"` and cite it in the review. No mandatory CI.
+
+## 3. Find the spec
 
 Look in this order:
 
@@ -33,7 +39,7 @@ Look in this order:
 3. A spec linked from the commit messages.
 4. Ask. If there is none, the Spec axis reports "no spec available".
 
-## 3. Find the standards
+## 4. Find the standards
 
 Search the repo for files that document how code should be written: `AGENTS.md`, `CLAUDE.md`, `CONTRIBUTING.md`, `CODING_STANDARDS.md`, lint configs. The repo standard always wins over the baseline below. Skip anything tooling already enforces.
 
@@ -56,7 +62,7 @@ Always carry this smell baseline (Fowler, *Refactoring*, ch. 3). Each is a judgm
 - **Middle Man:** a class or function that mostly delegates. Cut it and call the target.
 - **Refused Bequest:** a subclass ignores most of what it inherits. Use composition.
 
-## 4. Panel
+## 5. Panel
 
 Roles: `reviewer-a`, `reviewer-b`.
 
@@ -76,7 +82,7 @@ Each reviewer reports input tokens, output tokens and wall time. Print them per 
 
 After accepted findings are fixed, re-run the panel under the bounded budget in [references/review-loop.md](references/review-loop.md): default 2 rounds, stop on approval, and return to the human if review changes grow the PR.
 
-## 5. Blast radius
+## 6. Blast radius
 
 Listing the callers is not the check. Ask **what could break outside the diff**, and name **the one fact that makes the change safe**. Walk the failure path, then prove that fact at the cheapest level: a `file:line`, a script or test that calls the real code, or a repro in the running app.
 
@@ -89,13 +95,13 @@ The full procedure is [blast-radius.md](../interrogate/references/blast-radius.m
 
 **Finding bar.** Every finding names the concrete failure path (what input or event reaches what breaks), a severity (`critical`, `high`, `medium`, `low`), a `file:line`, and the cheapest proving check (command, test or repro). A finding without a failure path is downgraded to a question or dropped, with the reason stated.
 
-## 6. Run the axes
+## 7. Run the axes
 
 **Standards brief:** include both diff commands, the commit list, the standards files, the exemplar table, and the smell baseline. Report per file or hunk: (a) every documented-standard violation, citing the standard; (b) every baseline smell, named, with the hunk quoted; (c) every deviation from the golden file the change cites: name the pattern, the file and what differs. Mark documented breaches as hard; baseline smells and exemplar deviations are judgment calls, never hard failures. A change that cites no exemplar is not a finding. Under 400 words.
 
 **Spec brief:** include both diff commands, the commit list, and the spec contents. Report: (a) requirements missing or partial; (b) behavior not asked for; (c) requirements that look implemented but look wrong; (d) a changed behavior with no check at the right layer. Quote the spec line for each finding. Under 400 words.
 
-## 7. Verification evidence
+## 8. Verification evidence
 
 A diff is not proof. Check the evidence the change carries:
 
@@ -109,11 +115,11 @@ A diff is not proof. Check the evidence the change carries:
 
 A missing check is a finding, not a reason to run the whole suite inside review. Send it back to the verification step.
 
-## 8. Aggregate
+## 9. Aggregate
 
 Present the two reports under `## Standards` and `## Spec`, then the evidence findings under `## Evidence`. Do not merge or rerank the two axes; the separation is the point. Every finding carries its failure path, severity, `file:line` and proving check; an unproven finding is marked `unproven`. End with one line: total findings per axis and the worst issue within each axis.
 
-## 9. Human review
+## 10. Human review
 
 Agent review is useful, not sufficient. A human reviews a stake-dependent subset: the plan, the design, or the result. Say which part needs human eyes before merge.
 
@@ -125,5 +131,6 @@ Agent review is useful, not sufficient. A human reviews a stake-dependent subset
 ## Spec           N findings, worst: <one line>
 ## Evidence       N findings, missing checks
 ## Blast radius   the safety fact, its proof, risks left unproven
+## Size           N changed lines (limit 1000), split options or size:exception
 ## Human review   <what the human must check>
 ```

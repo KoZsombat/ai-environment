@@ -58,6 +58,7 @@ truth() { label=$1; shift; if "$@" >/dev/null 2>&1; then ok "$label"; else bad "
 
 # grill-me: structured form every round, first-grill model question, cleanup consent.
 truth "grill-me requires the structured question form every round" has_all skills/grill-me/SKILL.md 'structured question form' 'every round'
+truth "grill-me names the omp ask tool for its structured form" has_all skills/grill-me/SKILL.md 'in omp, call the `ask` tool' 'one `<form>` per round'
 truth "grill-me forbids mixing the numbered block with a structured form" has_all skills/grill-me/SKILL.md 'Never print the numbered block alongside it'
 truth "grill-me first grill asks the model roles" has_all skills/grill-me/SKILL.md "first round of a feature's first grill" 'Q1 for models'
 for role in implementer test-author reviewer-a reviewer-b; do
@@ -119,7 +120,7 @@ truth "extras README says global config enables notes for plain omp" has_all ext
 truth "models.md snapshot lists live roles" has_all models.md '| review |' '| learn |' '| commit |'
 truth "models.md mentions host aliases" has_all models.md 'cheap' 'tiny' 'judge'
 truth "models.md sets budget defaults: low single-file/typo, standard multi-file, high one-way" has_all models.md 'single-file/typo' 'low' 'multi-file' 'one-way'
-truth "context overlay still has no threshold cap" has_none extras/omp/profiles/context.yml 'thresholdPercent' 'thresholdTokens'
+truth "context overlay compacts at 50%" has_all extras/omp/profiles/context.yml 'experimentalContextManagement: true' 'thresholdPercent: 50'
 truth "rules stay at 20 lines or fewer and name context note" sh -c "test \$(wc -l < '$RULES') -le 20 && grep -Fq 'context note' '$RULES'"
 truth "verify.sh runs the loop trust test" has_all verify.sh 'tests/loop-trust-test.sh'
 

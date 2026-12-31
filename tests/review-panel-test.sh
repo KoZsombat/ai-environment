@@ -39,16 +39,16 @@ for role in reviewer-a reviewer-b; do
   fi
 done
 
-if row reviewer-a | grep -q 'review/claude'; then
-  ok "reviewer-a is review/claude"
+if row reviewer-a | grep -q 'code/deepseek'; then
+  ok "reviewer-a is code/deepseek"
 else
-  bad "reviewer-a does not name review/claude"
+  bad "reviewer-a does not name code/deepseek"
 fi
 
-if row reviewer-b | grep -q 'plan/gemini'; then
-  ok "reviewer-b is plan/gemini"
+if row reviewer-b | grep -q 'review/haiku'; then
+  ok "reviewer-b is review/haiku"
 else
-  bad "reviewer-b does not name plan/gemini"
+  bad "reviewer-b does not name review/haiku"
 fi
 
 if grep -Eq '^\|[[:space:]]*Role[[:space:]]*\|[[:space:]]*Model[[:space:]]*\|[[:space:]]*Family[[:space:]]*\|' "$MODELS" 2>/dev/null; then
@@ -213,7 +213,7 @@ if [ "${REVIEW_PANEL_MUTATE:-1}" = 1 ]; then
   fi
 
   copy
-  sed 's/| Google |/| Anthropic |/' "$tmp/models.md" >"$tmp/mutant" &&
+  sed 's/^| reviewer-b | `review\/haiku` | Anthropic |/| reviewer-b | `review\/haiku` | DeepSeek |/' "$tmp/models.md" >"$tmp/mutant" &&
     mv "$tmp/mutant" "$tmp/models.md"
   if run_mutant; then
     bad "check passes with both families set to one value"

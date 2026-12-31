@@ -6,7 +6,7 @@ MODELS="$ROOT/models.md"
 SKILL="$ROOT/skills/split-build/SKILL.md"
 
 model_ok() {
-  grep -q '| test-author | `review/claude` | Anthropic' "$MODELS" &&
+  grep -q '| test-author | `review/haiku` | Anthropic' "$MODELS" &&
     grep -q '| implementer | `code/deepseek` | DeepSeek' "$MODELS"
 }
 

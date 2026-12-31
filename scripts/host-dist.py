@@ -2,7 +2,7 @@
 """Host manifests, slash-command wrappers and invocation metadata checks.
 
 usage: host-dist.py check
-       host-dist.py build --host omp|claude-code --out DIR
+       host-dist.py build --host omp --out DIR
        host-dist.py metadata
 """
 import argparse
@@ -11,7 +11,7 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-HOSTS = ["omp", "claude-code"]
+HOSTS = ["omp"]
 
 
 def skills():

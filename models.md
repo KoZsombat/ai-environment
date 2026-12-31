@@ -66,12 +66,12 @@ From `~/.omp/agent/config.yml`; the runtime routes by role, not by a single mode
 | default | `commandcode/deepseek/deepseek-v4.1-flash` |
 | code | `commandcode/deepseek/deepseek-v4.1-flash` |
 | smol | `commandcode/recursive/flint-v1.0:free` |
-| slow | `commandcode/claude-sonnet-5-5:high` |
+| slow | `commandcode/claude-haiku-5-5:high` |
 | plan | `commandcode/google/gemini-4-carbon:high` |
-| review | `commandcode/claude-sonnet-5-5:high` |
+| review | `commandcode/claude-haiku-5-5:high` |
 | vision | `commandcode/google/gemini-3.8-flash` |
 | commit | `commandcode/deepseek/deepseek-v4.1-flash-fast` |
-| learn | `commandcode/claude-sonnet-5-5:high` |
+| learn | `commandcode/claude-haiku-5-5:high` |
 
 Host aliases in the same `modelRoles` keep the union: `cheap` and `tiny` -> `commandcode/recursive/flint-v1.0:free`, `judge` -> `commandcode/stealth/glyph-cluster:free`, and `smol` -> `@cheap`. These are configured, not probed: model ids are perishable and callability needs the opt-in probe. The routing policy above is the durable part.
 
@@ -81,8 +81,8 @@ Host aliases in the same `modelRoles` keep the union: `cheap` and `tiny` -> `com
 
 | Role | Model | Family | Effort | Slots |
 | --- | --- | --- | --- | --- |
-| reviewer-a | `review/claude` | Anthropic | high | 1 |
-| reviewer-b | `plan/gemini` | Google | high | 1 |
+| reviewer-a | `code/deepseek` | DeepSeek | high | 1 |
+| reviewer-b | `review/haiku` | Anthropic | high | 1 |
 
 Default panel size: 2 reviewers, one per family.
 
@@ -104,7 +104,7 @@ Family is read from the Family column, never guessed from a model id. A runtime 
 
 | Role | Model | Family | Effort |
 | --- | --- | --- | --- |
-| test-author | `review/claude` | Anthropic | high |
+| test-author | `review/haiku` | Anthropic | high |
 | implementer | `code/deepseek` | DeepSeek | high |
 
 The orchestrator may be either family. If only one family is available, do not run `split-build`: use `tdd` and disclose that the cross-family split was not met.
@@ -130,15 +130,15 @@ the app.
  default | DeepSeek | commandcode/deepseek/deepseek-v4.1-flash | standard | code | false
  code | DeepSeek | commandcode/deepseek/deepseek-v4.1-flash | standard | smol | false
  smol | Reflection | commandcode/recursive/flint-v1.0:free | low | - | false
- slow | Anthropic | commandcode/claude-sonnet-5-5:high | high | review | false
- review | Anthropic | commandcode/claude-sonnet-5-5:high | high | learn | false
- learn | Anthropic | commandcode/claude-sonnet-5-5:high | high | - | false
+ slow | Anthropic | commandcode/claude-haiku-5-5:high | high | review | false
+ review | Anthropic | commandcode/claude-haiku-5-5:high | high | learn | false
+ learn | Anthropic | commandcode/claude-haiku-5-5:high | high | - | false
  plan | Google | commandcode/google/gemini-4-carbon:high | high | vision | false
  vision | Google | commandcode/google/gemini-3.8-flash | low | - | false
  commit | DeepSeek | commandcode/deepseek/deepseek-v4.1-flash-fast | low | smol | false
- reviewer-a | Anthropic | commandcode/claude-sonnet-5-5:high | high | review | false
- reviewer-b | Google | commandcode/google/gemini-4-carbon:high | high | plan | false
- test-author | Anthropic | commandcode/claude-sonnet-5-5:high | high | reviewer-a | true
+ reviewer-a | DeepSeek | commandcode/deepseek/deepseek-v4.1-flash | high | code | false
+ reviewer-b | Anthropic | commandcode/claude-haiku-5-5:high | high | review | false
+ test-author | Anthropic | commandcode/claude-haiku-5-5:high | high | reviewer-b | true
  implementer | DeepSeek | commandcode/deepseek/deepseek-v4.1-flash | high | code | true
  benchmark-a | DeepSeek | commandcode/deepseek/deepseek-v4.1-flash | standard | code | false
  benchmark-b | Reflection | commandcode/reflection/beam-contributor:free | low | - | false
