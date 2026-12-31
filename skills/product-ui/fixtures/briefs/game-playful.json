@@ -2,13 +2,25 @@
   "name": "Mosslight",
   "kind": "landing",
   "description": "A short co-op puzzle adventure about carrying light through overgrown ruins.",
+  "look": "Two-player lantern game",
   "headline": "Guide a firefly through the overgrown ruins",
   "subline": "Two friends share one lantern, trade glow and bring the old orchard back to life.",
+  "references": [
+    {"site": "https://www.celestegame.com", "like": "warm minimal game pages with one clear hook", "dislike": "neon esports clutter"},
+    {"site": "https://www.animal-crossing.com", "like": "soft rounded shapes and gentle colour", "dislike": "mascot overload"}
+  ],
+  "hates": ["dark neon esports energy", "chunky 3D renders", "too many badges"],
   "main": "#D6336C",
   "mode": "light",
   "surface": "marketing",
   "density": "large",
   "radius": "pill",
+  "layout": "centred",
+  "features_layout": "grid",
+  "font_display": "'Trebuchet MS', 'Gill Sans', 'Avenir Next', sans-serif",
+  "font_sans": "'Avenir Next', 'Trebuchet MS', sans-serif",
+  "font_mono": "Menlo, Consolas, monospace",
+  "font_reason": "Rounded Trebuchet and Avenir keep the game page friendly; mono is reserved for states.",
   "cta": {"label": "Play the opening chapter", "href": "#features"},
   "secondary": {"label": "Meet the cast", "href": "#faq"},
   "nav": [
@@ -30,11 +42,7 @@
     {"name": "loading", "title": "Waking the grove", "body": "Growing moss and placing the fireflies."},
     {"name": "error", "title": "Save could not load", "body": "Your checkpoint file is unreadable. Start the chapter again or restore the backup."}
   ],
-  "art": {
-    "prompt": "Overgrown stone ruins at dusk with two tiny fireflies tracing a glowing path between moss-covered arches, warm amber and deep green, flat vector game illustration, playful rounded composition",
-    "alt": "Two glowing fireflies drifting between moss-covered stone arches in an evening grove.",
-    "seed": 33
-  },
+  "order": ["features", "tabs", "faq"],
   "seed": 33,
   "url": "https://mosslight.example/"
 }

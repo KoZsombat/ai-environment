@@ -2,19 +2,35 @@
   "name": "Harborboard",
   "kind": "app",
   "description": "Shared support inbox for small teams with saved views and reply timers.",
+  "look": "Shared support inbox",
   "headline": "Support requests grouped by what needs a reply first",
   "subline": "Pick a saved view, claim a conversation and see which threads are waiting on the team.",
+  "references": [
+    {"site": "https://www.front.com", "like": "shared inbox that still feels as simple as email", "dislike": "crowded toolbars"},
+    {"site": "https://linear.app", "like": "crisp list spacing and quick filters", "dislike": "playful confetti and emoji"}
+  ],
+  "hates": ["badge soup", "confetti", "giant empty dashboards"],
   "main": "#0F766E",
-  "mode": "dark",
+  "mode": "light",
   "surface": "app",
   "density": "compact",
   "radius": "friendly",
+  "layout": "topbar",
+  "font_display": "'Avenir Next', 'Segoe UI', sans-serif",
+  "font_sans": "'Avenir Next', 'Segoe UI', sans-serif",
+  "font_mono": "'SFMono-Regular', Menlo, Consolas, monospace",
+  "font_reason": "Avenir keeps the inbox friendly and plain; matching display and body make dense rows calm.",
   "cta": {"label": "Open the inbox", "href": "#items"},
   "secondary": {"label": "Preview inbox states", "href": "#states"},
   "nav": [
     {"label": "Inbox", "href": "#items"},
     {"label": "States", "href": "#states"},
-    {"label": "Team", "href": "#team"}
+    {"label": "Team", "href": "#stats"}
+  ],
+  "stats": [
+    {"value": "6", "label": "open conversations"},
+    {"value": "2", "label": "need a reply"},
+    {"value": "38 min", "label": "longest open reply"}
   ],
   "rows": [
     {"name": "Refund request from a returning customer", "status": "Needs reply", "value": "12 min"},
@@ -30,6 +46,7 @@
     {"name": "loading", "title": "Loading inbox", "body": "Syncing conversations from the shared mailbox."},
     {"name": "error", "title": "Mailbox disconnected", "body": "Reconnect the mailbox to resume syncing. Draft replies are kept locally."}
   ],
+  "order": ["stats", "tabs", "rows"],
   "seed": 9,
   "url": "https://harborboard.example/inbox"
 }

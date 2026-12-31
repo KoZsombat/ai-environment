@@ -10,13 +10,15 @@ their content, in a plain linear semantic document.
 
 Brief keys (all optional; anything absent is omitted from the page):
   name, description, headline, subline, look,
+  references:[{site,like,dislike}] / hates:[...] (recorded in DESIGN.md),
   main (#hex), mode (light|dark|both), surface (app|marketing),
   density (compact|comfortable|large), radius (sharp|friendly|pill),
-  cta:{label,href}, secondary:{label,href}, nav:[{label,href}],
+  layout (editorial|centred|split for marketing; topbar|sidebar for app),
+  features_layout (bento|grid), cta:{label,href}, secondary:{label,href}, nav:[{label,href}],
   features:[{title,body}], stats:[{value,label}], rows:[{...}],
   tabs:[{name,title,body}], calculator:{title,subtitle,total,currency,
   items:[{label,amount,checked}]}, faq:[{q,a}],
-  art:{prompt,palette,motifs,mood,composition,density,size,alt,seed,seeds},
+  art:{prompt,palette,motifs,mood,composition,density,size,alt,seed,seeds,placement:band|hero},
   pwa (bool), seed, url,
   font_sans, font_display, font_mono, font_reason,
   order:[section keys to reorder features|stats|tabs|calculator|faq|rows].
@@ -97,7 +99,7 @@ def _link_btn(item, cls):
     return f'<a class="{cls}" href="{esc(href)}">{esc(item["label"])}</a>'
 
 
-def _features_html(features):
+def _features_html(features, variant='bento'):
     items = [f for f in _dict_items(features) if str(f.get('title') or f.get('body') or '').strip()]
     if not items:
         return ''
@@ -106,25 +108,31 @@ def _features_html(features):
         title = f'<h2 class="card__title">{esc(f["title"])}</h2>' if str(f.get('title') or '').strip() else ''
         body = f'<p class="card__meta">{esc(f["body"])}</p>' if str(f.get('body') or '').strip() else ''
         cards.append(f'<article class="card">{title}{body}</article>')
+    grid = 'grid-2' if str(variant).lower() == 'grid' else 'bento'
     return f'''<section class="section" id="features" aria-label="Features">
   <div class="container">
-    <div class="bento">{''.join(cards)}</div>
+    <div class="{grid}">{''.join(cards)}</div>
   </div>
 </section>'''
 
 
-def _stats_html(stats):
+def _stats_grid(stats):
     items = [s for s in _dict_items(stats) if str(s.get('value') or s.get('label') or '').strip()]
-    if not items:
-        return ''
     cells = []
     for s in items:
         val = f'<span class="stat__value">{esc(s["value"])}</span>' if str(s.get('value') or '').strip() else ''
         lab = f'<span class="stat__label">{esc(s["label"])}</span>' if str(s.get('label') or '').strip() else ''
         cells.append(f'<div class="stat">{val}{lab}</div>')
+    return ''.join(cells)
+
+
+def _stats_html(stats):
+    cells = _stats_grid(stats)
+    if not cells:
+        return ''
     return f'''<section class="section" id="stats" aria-label="Stats">
   <div class="container">
-    <div class="stat-grid">{''.join(cells)}</div>
+    <div class="stat-grid">{cells}</div>
   </div>
 </section>'''
 
@@ -338,15 +346,19 @@ def main():
         print(f'scaffold: logo package failed: {e}', file=sys.stderr)
         return 2
 
+    layout = str(b.get('layout') or '').strip().lower()
+    hero_layout = layout if layout in ('editorial', 'centred', 'split') else ''
+    app_layout = layout if layout in ('topbar', 'sidebar') else ''
     art_files = []
     art_html = ''
+    art_metas = []
+    ab = {}
     if b.get('art'):
         art_raw = b.get('art')
         ab = dict(art_raw) if isinstance(art_raw, dict) else {'prompt': str(art_raw)}
         ab.setdefault('prompt', b.get('look') or b.get('headline') or b.get('description') or brand_name)
         ab.setdefault('palette', art_pal)
         seeds = ab.get('seeds') if isinstance(ab.get('seeds'), list) and ab.get('seeds') else [ab.get('seed', seed)]
-        art_metas = []
         for i, s in enumerate(seeds):
             svg, meta = artmod.backdrop_svg(ab, str(s))
             fn = f'art-{i + 1}.svg'
@@ -378,7 +390,7 @@ def main():
     actions = ''.join(x for x in (cta_link, sec_link) if x)
 
     sections = {}
-    sections['features'] = _features_html(b.get('features'))
+    sections['features'] = _features_html(b.get('features'), b.get('features_layout'))
     sections['stats'] = _stats_html(b.get('stats'))
     tabs_html, tabs_meta = _tabs_html(b.get('tabs'))
     sections['tabs'] = tabs_html
@@ -386,6 +398,10 @@ def main():
     sections['calculator'] = calc_html
     sections['faq'] = _faq_html(b.get('faq'))
     sections['rows'] = _rows_html(b.get('rows'))
+    stats_grid = _stats_grid(b.get('stats'))
+    stats_in_aside = bool(stats_grid) and hero_layout == 'split'
+    if stats_in_aside:
+        sections.pop('stats', None)
     sections = {k: v for k, v in sections.items() if v}
 
     order = b.get('order') if isinstance(b.get('order'), list) else []
@@ -393,36 +409,113 @@ def main():
     seq += [x for x in DEFAULT_SECTIONS if x in sections and x not in seq]
     body_sections = '\n'.join(sections[x] for x in seq)
 
+    is_app = surface == 'app'
+    art_placement = str(ab.get('placement') or 'band').strip().lower() if art_metas else ''
+    if art_metas and (art_placement == 'hero' or (hero_layout == 'split' and not stats_in_aside)):
+        art_html = ''
+
     has_hero = bool(headline or subline or look or actions)
+    parts = []
+    if look:
+        parts.append(f'<span class="kicker">{esc(look)}</span>')
+    if headline:
+        parts.append(f'<h1 id="hero-title" class="display">{esc(headline)}</h1>')
+    if subline:
+        parts.append(f'<p class="lead">{esc(subline)}</p>')
+    if actions:
+        parts.append(f'<div class="actions">{actions}</div>')
+    copy = '\n    '.join(parts)
+    aria = ' aria-labelledby="hero-title"' if headline else ' aria-label="Intro"'
     hero_html = ''
+    app_bar_html = ''
     if has_hero:
-        parts = []
-        if look:
-            parts.append(f'<span class="kicker">{esc(look)}</span>')
-        if headline:
-            parts.append(f'<h1 id="hero-title" class="display">{esc(headline)}</h1>')
-        if subline:
-            parts.append(f'<p class="lead">{esc(subline)}</p>')
-        if actions:
-            parts.append(f'<div class="actions">{actions}</div>')
-        aria = ' aria-labelledby="hero-title"' if headline else ' aria-label="Intro"'
-        hero_html = f'<section class="section" id="top"{aria}>\n  <div class="container stack">\n    ' + '\n    '.join(parts) + '\n  </div>\n</section>'
+        if is_app:
+            app_parts = []
+            if look:
+                app_parts.append(f'<span class="kicker">{esc(look)}</span>')
+            if headline:
+                app_parts.append(f'<h1 id="hero-title" class="display">{esc(headline)}</h1>')
+            if subline:
+                app_parts.append(f'<p class="lead">{esc(subline)}</p>')
+            app_copy = '\n      '.join(app_parts)
+            app_actions = f'<div class="actions">{actions}</div>' if actions else ''
+            if app_layout == 'topbar':
+                app_bar_html = f'<section class="section" id="top"{aria}>\n  <div class="container app-bar"><div class="stack">\n      {app_copy}\n  </div>{app_actions}</div>\n</section>'
+            else:
+                app_bar_html = f'<div class="app-bar"><div class="stack">\n      {app_copy}\n  </div>{app_actions}</div>'
+        elif hero_layout == 'split':
+            aside = ''
+            if stats_in_aside:
+                aside = f'<aside class="panel"><div class="stat-grid">{stats_grid}</div></aside>'
+            elif art_metas:
+                fn, meta = art_metas[0]
+                user_alt = str(ab.get('alt') or '').strip()
+                if user_alt:
+                    aside = f'<figure class="art-contained"><img src="{esc(fn)}" alt="{esc(user_alt)}" width="{meta["width"]}" height="{meta["height"]}"></figure>'
+                else:
+                    aside = f'<figure class="art-contained" aria-hidden="true"><img src="{esc(fn)}" alt="" width="{meta["width"]}" height="{meta["height"]}"></figure>'
+            if aside:
+                hero_html = f'<section id="top"{aria}>\n  <div class="container hero"><div class="hero__copy">\n    {copy}\n  </div>{aside}</div>\n</section>'
+            else:
+                hero_html = f'<section class="section" id="top"{aria}>\n  <div class="container stack">\n    {copy}\n  </div>\n</section>'
+        elif hero_layout in ('editorial', 'centred'):
+            hero_cls = f'hero hero--{hero_layout}'
+            if art_placement == 'hero' and art_metas:
+                fn, meta = art_metas[0]
+                user_alt = str(ab.get('alt') or '').strip()
+                if user_alt:
+                    media = f'<figure class="art-bg__media"><img src="{esc(fn)}" alt="{esc(user_alt)}" width="{meta["width"]}" height="{meta["height"]}"></figure>'
+                else:
+                    media = f'<figure class="art-bg__media" aria-hidden="true"><img src="{esc(fn)}" alt="" width="{meta["width"]}" height="{meta["height"]}"></figure>'
+                hero_html = f'<section class="{hero_cls} art-bg" id="top"{aria}>\n  {media}\n  <div class="art-bg__scrim" aria-hidden="true"></div>\n  <div class="container"><div class="hero__copy">\n    {copy}\n  </div></div>\n</section>'
+            else:
+                hero_html = f'<section class="{hero_cls}" id="top"{aria}>\n  <div class="container"><div class="hero__copy">\n    {copy}\n  </div></div>\n</section>'
+        else:
+            hero_html = f'<section class="section" id="top"{aria}>\n  <div class="container stack">\n    {copy}\n  </div>\n</section>'
     top_id = 'top' if has_hero else 'main'
     h1_fallback = '' if headline else f'<h1 class="sr-only">{esc(b.get("name") or b.get("description") or b.get("look") or "Prototype")}</h1>'
 
     header_html = ''
-    if name or nav_items:
+    if not (is_app and app_layout != 'topbar') and (name or nav_items):
         brand = f'<a class="brand" href="#{top_id}"><img src="icon.svg" alt="" width="40" height="40"><span>{esc(name)}</span></a>' if name else ''
         nav_html = f'<nav class="nav" aria-label="Primary">{_nav_links(nav_items)}</nav>' if nav_items else ''
         header_html = f'<header class="site-header" data-auto-hide>\n  <div class="container site-header__inner">{brand}{nav_html}</div>\n</header>'
     footer_html = ''
-    if name or nav_items:
+    if not is_app and (name or nav_items):
         fparts = []
         if name:
             fparts.append(f'<span>{esc(name)}</span>')
         if nav_items:
             fparts.append(f'<nav class="cluster" aria-label="Footer">{_nav_links(nav_items, "link-action")}</nav>')
         footer_html = f'<footer class="site-footer"><div class="container footer-grid">{"".join(fparts)}</div></footer>'
+
+    if is_app and app_layout != 'topbar':
+        side_brand = f'<a class="brand" href="#main"><img src="icon.svg" alt="" width="40" height="40"><span>{esc(name)}</span></a>' if name else ''
+        side_nav = f'<nav aria-label="Primary">{_nav_links(nav_items)}</nav>' if nav_items else ''
+        stage_html = f'''<div class="app-shell">
+  <aside class="sidebar">{side_brand}{side_nav}</aside>
+  <main id="main" class="app-main">
+{h1_fallback}
+{app_bar_html}
+{body_sections}
+  </main>
+</div>'''
+    elif is_app:
+        stage_html = f'''{header_html}
+<main id="main">
+{h1_fallback}
+{app_bar_html}
+{body_sections}
+</main>'''
+    else:
+        stage_html = f'''{header_html}
+<main id="main">
+{h1_fallback}
+{hero_html}
+{art_html}
+{body_sections}
+</main>
+{footer_html}'''
 
     title_text = f'{name} — {headline}' if name and headline else (headline or name or str(b.get('description') or look or 'Prototype').strip())
     desc = str(b.get('description') or subline or headline or name or look or 'Prototype').strip()
@@ -452,14 +545,7 @@ def main():
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
-{header_html}
-<main id="main">
-{h1_fallback}
-{hero_html}
-{art_html}
-{body_sections}
-</main>
-{footer_html}
+{stage_html}
 </body>
 </html>
 '''
@@ -547,7 +633,18 @@ self.addEventListener('fetch', e => {
             design_lines.append(f'{label}: {value}')
     if b.get('art'):
         ab = b.get('art') if isinstance(b.get('art'), dict) else {'prompt': str(b.get('art'))}
-        design_lines.append(f"Art: {ab.get('prompt') or b.get('look') or b.get('headline') or brand_name} (procedural art.py; seed {ab.get('seed', seed)})")
+        design_lines.append(f"Art: {ab.get('prompt') or b.get('look') or b.get('headline') or brand_name} (procedural art.py; seed {ab.get('seed', seed)}; placement {ab.get('placement') or 'band'})")
+    refs = b.get('references')
+    if isinstance(refs, list):
+        for ref in refs:
+            if isinstance(ref, dict) and any(str(ref.get(k) or '').strip() for k in ('site', 'url', 'like', 'dislike')):
+                bits = [str(ref.get(k) or '').strip() for k in ('site', 'url', 'like', 'dislike') if str(ref.get(k) or '').strip()]
+                design_lines.append('Reference: ' + ' | '.join(bits))
+    hates = b.get('hates')
+    if isinstance(hates, list) and any(str(h).strip() for h in hates):
+        design_lines.append('Hates: ' + ', '.join(str(h).strip() for h in hates if str(h).strip()))
+    elif isinstance(hates, str) and hates.strip():
+        design_lines.append('Hates: ' + hates.strip())
     design_lines.append('Assets: assets/manifest.json (checked by scripts/assets_check.py)')
     (out / 'DESIGN.md').write_text('\n'.join(design_lines) + '\n', encoding='utf-8')
 

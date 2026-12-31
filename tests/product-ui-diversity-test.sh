@@ -59,6 +59,33 @@ for b in "$BRIEFS"/*.json; do
 done
 truth "five diversity briefs present" test "$count" -eq 5
 
+# Prompts behave like normal client briefs: concrete references with likes/dislikes and hates.
+if python3 - "$BRIEFS" <<'PY' >/dev/null 2>&1
+import json, os, sys
+briefs = sys.argv[1]
+for name in sorted(os.listdir(briefs)):
+    if not name.endswith('.json'):
+        continue
+    b = json.load(open(os.path.join(briefs, name)))
+    refs = b.get('references')
+    if not isinstance(refs, list) or not refs:
+        raise SystemExit(f'{name}: missing references')
+    for ref in refs:
+        if not isinstance(ref, dict) or not (ref.get('like') or '').strip() or not (ref.get('dislike') or '').strip():
+            raise SystemExit(f'{name}: reference needs like and dislike')
+        if not (ref.get('site') or ref.get('url') or '').startswith('https://'):
+            raise SystemExit(f'{name}: reference needs an https site')
+    if not isinstance(b.get('hates'), list) or not b.get('hates'):
+        raise SystemExit(f'{name}: missing hates')
+    if not (b.get('font_reason') or '').strip():
+        raise SystemExit(f'{name}: missing font_reason')
+PY
+then
+  ok "diversity briefs carry reference likes/dislikes, hates and font reasons"
+else
+  bad "diversity briefs lack normal prompt detail (references, likes/dislikes, hates, font reasons)"
+fi
+
 # Structural divergence: token and HTML signatures, section/row counts, radii/density.
 if python3 - "$tmp" "$BRIEFS" <<'PY' >"$tmp/signatures.txt" 2>"$tmp/signatures.err"
 import hashlib, json, os, re, sys
@@ -138,7 +165,7 @@ parts = ['<!doctype html>', '<html lang="en"><head><meta charset="utf-8"><title>
          '<meta name="viewport" content="width=device-width, initial-scale=1">',
          '<style>body{margin:0;padding:24px;font:16px/1.5 system-ui,sans-serif;background:#f7f5ef;color:#18201f}h1{font-size:28px}h2{font-size:20px;margin-top:28px}figure{margin:12px 0}img{max-width:100%;height:auto;border:1px solid #d8d3c7}figcaption{font-size:14px}</style></head><body>',
          '<h1>Product-ui diversity contact sheet</h1>',
-         '<p>Five briefs rendered through the neutral scaffold; screenshots are 1440x900 desktop and 390x844 mobile from check.mjs. Test inputs only, not skill guidance.</p>']
+         '<p>Five briefs with normal reference notes rendered through the scaffold; screenshots are 1440x900 desktop and 390x844 mobile from check.mjs. Test inputs only, not skill guidance.</p>']
 for slug, headline, imgs in rows:
     parts.append(f'<h2>{html.escape(slug)} — {html.escape(str(headline))}</h2>')
     for f in imgs:

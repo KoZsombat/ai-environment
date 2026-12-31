@@ -2,7 +2,7 @@ ACCEPT: sh verify.sh
 exit 0
 skills-test.sh: 748 passed, 0 failed
 product-ui-test.sh: 208 passed, 0 failed
-product-ui-diversity-test.sh: 33 passed, 0 failed (browser skipped if Bun/Chrome absent)
-landing-site-test.sh: ok
+product-ui-diversity-test.sh: 34 passed, 0 failed (browser skipped if Bun/Chrome absent)
+landing-site-test.sh: 74 passed, 0 failed
 all remaining suites: 0 failed
 Raw log: docs/evidence/product-ui-open/verify.txt
