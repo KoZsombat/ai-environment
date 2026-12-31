@@ -1,0 +1,64 @@
+{
+  "name": "Harborboard",
+  "kind": "app",
+  "description": "Shared support inbox for small teams with saved views and reply timers.",
+  "look": "Shared support inbox",
+  "headline": "Support requests grouped by what needs a reply first",
+  "subline": "Pick a saved view, claim a conversation and see which threads are waiting on the team.",
+  "references": [
+    {"site": "https://www.front.com", "like": "shared inbox that still feels as simple as email", "dislike": "crowded toolbars"},
+    {"site": "https://linear.app", "like": "crisp list spacing and quick filters", "dislike": "playful confetti and emoji"},
+    {"site": "https://www.helpscout.com", "like": "human support tone and plain forms", "dislike": "dense feature grids"}
+  ],
+  "hates": ["badge soup", "confetti", "giant empty dashboards"],
+  "main": "#0F766E",
+  "mode": "light",
+  "surface": "app",
+  "density": "compact",
+  "radius": "friendly",
+  "layout": "topbar",
+  "font_display": "'Avenir Next', 'Segoe UI', sans-serif",
+  "font_sans": "'Avenir Next', 'Segoe UI', sans-serif",
+  "font_mono": "'SFMono-Regular', Menlo, Consolas, monospace",
+  "font_reason": "Avenir keeps the inbox friendly and plain; matching display and body make dense rows calm.",
+  "cta": {"label": "Open the inbox", "href": "#items"},
+  "secondary": {"label": "Preview inbox states", "href": "#states"},
+  "nav": [
+    {"label": "Inbox", "href": "#items"},
+    {"label": "States", "href": "#states"},
+    {"label": "Team", "href": "#stats"}
+  ],
+  "stats": [
+    {"value": "6", "label": "open conversations"},
+    {"value": "2", "label": "need a reply"},
+    {"value": "38 min", "label": "longest open reply"}
+  ],
+  "rows": [
+    {"name": "Refund request from a returning customer", "status": "Needs reply", "value": "12 min"},
+    {"name": "Export keeps timing out on large orders", "status": "Assigned to Maya", "value": "38 min"},
+    {"name": "Invoice address change", "status": "Waiting on customer", "value": "2 hr"},
+    {"name": "Login link arrived twice", "status": "Resolved", "value": "Yesterday"},
+    {"name": "API rate limit question", "status": "Needs reply", "value": "Yesterday"},
+    {"name": "Shipment missing tracking number", "status": "Waiting on carrier", "value": "2 days"}
+  ],
+  "column_labels": {"name": "Conversation", "status": "Waiting on", "value": "Last reply"},
+  "tabs": [
+    {"name": "default", "title": "My views", "body": "Two conversations need a reply and one is waiting on the customer."},
+    {"name": "empty", "title": "Inbox clear", "body": "Nothing is waiting on the team. New replies will appear here."},
+    {"name": "loading", "title": "Loading inbox", "body": "Syncing conversations from the shared mailbox."},
+    {"name": "error", "title": "Mailbox disconnected", "body": "Reconnect the mailbox to resume syncing. Draft replies are kept locally."}
+  ],
+  "order": ["stats", "tabs", "rows"],
+  "art": {
+    "file": "../art/saas-dashboard.svg",
+    "placement": "band",
+    "width": 1200,
+    "height": 180,
+    "alt": "A calm stack of support conversation cards with reply bubbles and status dots.",
+    "source": "owned",
+    "license": "project-owned",
+    "origin": "authored fixture illustration for Harborboard"
+  },
+  "seed": 9,
+  "url": "https://harborboard.example/inbox"
+}

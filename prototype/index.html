@@ -1,0 +1,373 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ai-environment: chase the idea, prove the build</title>
+  <meta name="description" content="A portable operating kit for AI coding agents: 41 plain Markdown skills, one spec-first loop and one verify gate. Open source, MIT.">
+  <!-- design-allow: token/raw-color theme-color needs a literal hex; matches --ui-bg in tokens.css -->
+  <meta name="theme-color" content="#071416">
+  <meta name="robots" content="index,follow">
+  <link rel="canonical" href="https://kozsombat.github.io/ai-environment/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="ai-environment">
+  <meta property="og:title" content="ai-environment: chase the idea, prove the build">
+  <meta property="og:description" content="A portable operating kit for AI coding agents: 41 plain Markdown skills, one spec-first loop and one verify gate. Open source, MIT.">
+  <meta property="og:url" content="https://kozsombat.github.io/ai-environment/">
+  <meta property="og:image" content="https://kozsombat.github.io/ai-environment/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="ai-environment: chase the idea, prove the build. A kid runs with a red kite across a pixel-art dusk meadow.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="ai-environment: chase the idea, prove the build">
+  <meta name="twitter:description" content="A portable operating kit for AI coding agents: 41 plain Markdown skills, one spec-first loop and one verify gate. Open source, MIT.">
+  <meta name="twitter:image" content="https://kozsombat.github.io/ai-environment/og.png">
+  <meta name="twitter:image:alt" content="ai-environment: chase the idea, prove the build. A kid runs with a red kite across a pixel-art dusk meadow.">
+  <link rel="preload" as="image" href="assets/hero-kite.svg" fetchpriority="high">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/fonts/archivo.css">
+  <link rel="stylesheet" href="assets/fonts/space-mono.css">
+  <link rel="stylesheet" href="tokens.css">
+  <link rel="stylesheet" href="components.css">
+  <link rel="stylesheet" href="styles.css">
+  <style>:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }</style>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "ai-environment",
+    "url": "https://kozsombat.github.io/ai-environment/",
+    "description": "A portable operating kit for AI coding agents: 41 plain Markdown skills, one spec-first loop and one verify gate.",
+    "applicationCategory": "DeveloperApplication",
+    "operatingSystem": "Any",
+    "license": "https://opensource.org/licenses/MIT",
+    "isAccessibleForFree": true,
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    },
+    "sameAs": "https://github.com/KoZsombat/ai-environment"
+  }
+  </script>
+</head>
+<body data-surface="landing">
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="brand" href="#top" aria-label="ai-environment, back to top">
+        <img src="assets/mark.svg" width="64" height="64" alt="ai-environment split kite mark in pixel art">
+        <span class="brand-name">ai-environment</span>
+      </a>
+      <nav class="nav" aria-label="Primary">
+        <a href="#story">Story</a>
+        <a href="#loop">How it works</a>
+        <a href="#skills">Skills</a>
+        <a href="#proof">Proof</a>
+      </nav>
+      <a class="header-star" href="https://github.com/KoZsombat/ai-environment" target="_blank" rel="noopener noreferrer" aria-label="Star ai-environment on GitHub">
+        <svg class="icon-star" viewBox="0 0 20 20" width="16" height="16" aria-hidden="true" focusable="false"><path d="M10 1.8l2.4 5 5.5.8-4 3.9.9 5.5L10 14.4 5.2 17l.9-5.5-4-3.9 5.5-.8z" fill="currentColor"/></svg>
+        <span class="star-label">Star on GitHub</span>
+        <span class="star-label-short" aria-hidden="true">Star</span>
+      </a>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" id="top" aria-labelledby="hero-title">
+      <figure class="hero-art" data-bleed="full">
+        <img src="assets/hero-kite.svg" width="1440" height="900" alt="Pixel-art dusk meadow: a kid runs with a red kite across hills under a low sun" fetchpriority="high" decoding="async">
+      </figure>
+      <div class="container hero-inner">
+        <div class="hero-copy">
+          <p class="eyebrow">Open-source operating kit for AI coding agents</p>
+          <h1 id="hero-title">
+            <span class="hero-line">Chase the idea.</span>
+            <span class="hero-line hero-accent">Prove the build.</span>
+          </h1>
+          <p class="hero-lead">Your agent has the spark. You still spend the evening checking its work. The environment supplies the missing process: 41 plain Markdown skills, one spec-first loop and one verify gate that decides done.</p>
+          <div class="hero-actions">
+            <a class="btn btn-star" href="https://github.com/KoZsombat/ai-environment" target="_blank" rel="noopener noreferrer">
+              <svg class="icon-star" viewBox="0 0 20 20" width="18" height="18" aria-hidden="true" focusable="false"><path d="M10 1.8l2.4 5 5.5.8-4 3.9.9 5.5L10 14.4 5.2 17l.9-5.5-4-3.9 5.5-.8z" fill="currentColor"/></svg>
+              Star on GitHub
+            </a>
+            <a class="hero-link" href="#loop">See how it works</a>
+          </div>
+          <ul class="hero-facts" aria-label="Kit facts at a glance" data-source="README.md and docs/QUICKSTART.md">
+            <li><strong>41</strong><span>plain Markdown skills</span></li>
+            <li><strong>5</strong><span>loop moves</span></li>
+            <li><strong>1</strong><span>verify gate</span></li>
+            <li><strong>MIT</strong><span>open source</span></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="section story" id="story" aria-labelledby="story-title">
+      <div class="container story-grid">
+        <div class="story-copy">
+          <p class="eyebrow">The kid and the wind</p>
+          <h2 id="story-title">You had the idea. Then you spent the night checking.</h2>
+          <p class="lead">You know the scene. The agent says the work is done. You open the diff, run the tests, find the edge it missed, and type the same request again.</p>
+          <p>Every useful build starts like a kid with a red kite: a spark, a run across the field and a spine that needs retaping. The idea is yours. Wanting it is not what keeps it in the air.</p>
+          <p>The wind, the string and the running line have to line up. ai-environment supplies what sits around the agent: plain Markdown skills, one spec-first loop, repo memory and a deterministic gate. The agent keeps the spark. You keep the judgment. The environment turns a request into a change you can check.</p>
+        </div>
+        <aside class="map-card pixel-panel" aria-labelledby="map-title">
+          <div class="map-head">
+            <img src="assets/mark.svg" width="64" height="64" alt="" loading="lazy" decoding="async">
+            <h3 id="map-title">What the environment adds</h3>
+          </div>
+          <dl class="map-list">
+            <div class="map-row">
+              <dt>Spark</dt>
+              <dd>You and the agent bring the idea and the tools.</dd>
+            </div>
+            <div class="map-row">
+              <dt>Wind</dt>
+              <dd>Skills supply the method: grill the request, build test first, review the diff, ship the change.</dd>
+            </div>
+            <div class="map-row">
+              <dt>String</dt>
+              <dd>A spec, repo memory and a log keep the work attached to the repo.</dd>
+            </div>
+            <div class="map-row">
+              <dt>Running line</dt>
+              <dd>The spec's <code>ACCEPT</code> command and <code>sh verify.sh</code> decide when it is done.</dd>
+            </div>
+          </dl>
+        </aside>
+      </div>
+    </section>
+
+    <figure class="wind-band" data-bleed="full">
+      <img src="assets/band-wind.svg" width="1600" height="360" alt="Pixel-art dunes with wind streaks and a red kite on a dusk horizon" loading="lazy" decoding="async">
+    </figure>
+
+    <section class="section kit" id="skills" aria-labelledby="kit-title">
+      <div class="container kit-grid">
+        <div class="kit-copy">
+          <p class="eyebrow">What's inside</p>
+          <h2 id="kit-title">Forty-one plain Markdown skills. One environment.</h2>
+          <p class="lead">A folder of plain Markdown files you can read, edit and install offline. 22 skills are adapted from eight MIT-licensed packs and 19 are original. The whole repo is MIT licensed, with no runtime lock-in.</p>
+          <p>The skills work with omp or any plain Markdown folder. Start with the three below, then borrow the rest when the work asks for them.</p>
+          <a class="text-link" href="https://github.com/KoZsombat/ai-environment#skills" target="_blank" rel="noopener noreferrer">Browse all 41 skills on GitHub</a>
+        </div>
+        <div class="skill-list" aria-label="Three task skills">
+          <article class="skill-card pixel-panel">
+            <h3><code>tdd</code></h3>
+            <p>Write the failing test first at the seam you agreed on, then make it pass with the smallest code change.</p>
+          </article>
+          <article class="skill-card pixel-panel">
+            <h3><code>code-review</code></h3>
+            <p>Review a diff against the repo standards and the spec, with findings backed by a check.</p>
+          </article>
+          <article class="skill-card pixel-panel">
+            <h3><code>loop</code></h3>
+            <p>Take an approved spec from grill to a verified change and keep the proof in the repo.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section loop" id="loop" aria-labelledby="loop-title">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">How it works</p>
+          <h2 id="loop-title">Five moves. One landing.</h2>
+          <p class="lead">A request becomes a spec before code. A human approves the scope. The loop builds test first and calls it done only when the command exits 0.</p>
+        </div>
+        <div class="loop-grid">
+          <ol class="loop-steps" data-source="README.md loop protocol and docs/QUICKSTART.md">
+            <li>
+              <span class="step-no" aria-hidden="true">01</span>
+              <div>
+                <h3>Grill</h3>
+                <p>Restate the idea, answer the open branches and write one spec with a single <code>ACCEPT</code> command.</p>
+              </div>
+            </li>
+            <li>
+              <span class="step-no" aria-hidden="true">02</span>
+              <div>
+                <h3>Approve</h3>
+                <p>A human signs the scope. <code>Status: ready</code> is the gate before any code.</p>
+              </div>
+            </li>
+            <li>
+              <span class="step-no" aria-hidden="true">03</span>
+              <div>
+                <h3>Build</h3>
+                <p>Test first at the named seam. Small tasks with owned paths.</p>
+              </div>
+            </li>
+            <li>
+              <span class="step-no" aria-hidden="true">04</span>
+              <div>
+                <h3>Verify</h3>
+                <p>Review the diff, run <code>ACCEPT</code>, open the real artifact and keep the evidence.</p>
+              </div>
+            </li>
+            <li>
+              <span class="step-no" aria-hidden="true">05</span>
+              <div>
+                <h3>Prove</h3>
+                <p>Done means <code>ACCEPT</code> exits 0 and <code>sh verify.sh</code> passes.</p>
+              </div>
+            </li>
+          </ol>
+
+          <div class="artifact pixel-panel" data-source="docs/QUICKSTART.md">
+            <div class="artifact-head">
+              <span class="artifact-label">Artifact: toy slug task</span>
+              <span class="badge">Status: done</span>
+            </div>
+            <div class="tabs" role="tablist" aria-label="Artifact views" data-tabs>
+              <button class="tab" type="button" id="tab-spec" role="tab" aria-selected="true" aria-controls="panel-spec">spec.md</button>
+              <button class="tab" type="button" id="tab-run" role="tab" aria-selected="false" aria-controls="panel-run" tabindex="-1">run</button>
+              <button class="tab" type="button" id="tab-gate" role="tab" aria-selected="false" aria-controls="panel-gate" tabindex="-1">gate</button>
+            </div>
+            <div class="tab-panel" id="panel-spec" role="tabpanel" aria-labelledby="tab-spec">
+              <pre><code># slug limit
+Status: ready
+ACCEPT: python3 -m unittest -q
+
+## Done when
+- slug("Hello World") == "hello-world"
+- a slug over 40 characters fails with a clear error</code></pre>
+            </div>
+            <div class="tab-panel" id="panel-run" role="tabpanel" aria-labelledby="tab-run" hidden>
+              <pre><code>$ python3 -m unittest -q
+...
+OK
+$ grep -E '^(Status:|ACCEPT:)' docs/specs/slug-limit.md
+Status: done
+ACCEPT: python3 -m unittest -q</code></pre>
+            </div>
+            <div class="tab-panel" id="panel-gate" role="tabpanel" aria-labelledby="tab-gate" hidden>
+              <pre><code># what sh verify.sh covers
+skill budgets and install
+model policy and change safety
+eval, benchmark plan and release
+guard suites
+# exit 0 is done</code></pre>
+            </div>
+            <p class="artifact-caption">The toy repo from the <a href="https://github.com/KoZsombat/ai-environment/blob/main/docs/QUICKSTART.md" target="_blank" rel="noopener noreferrer">quickstart</a>. The spec, log and evidence stay in the repo.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section proof" id="proof" aria-labelledby="proof-title">
+      <div class="container">
+        <div class="proof-head">
+          <p class="eyebrow">The proof</p>
+          <h2 id="proof-title">Proof, with its limits.</h2>
+          <p class="lead">The recorded 2026-12-15 run used DeepSeek <code>deepseek-v4.1-flash</code>, one model and 3 replicates per arm. Both tasks passed acceptance in both arms, so the token ratios compare equal outcomes.</p>
+        </div>
+        <div class="proof-stats" data-source="README.md benchmark results, recorded 2026-12-15">
+          <div class="stat pixel-panel">
+            <strong>11/11</strong>
+            <span>adherence probe answered every role</span>
+          </div>
+          <div class="stat pixel-panel">
+            <strong>0.80</strong>
+            <span>greenfield app token ratio, 3 runs</span>
+          </div>
+          <div class="stat pixel-panel">
+            <strong>0.65</strong>
+            <span>existing app token ratio, 3 runs</span>
+          </div>
+        </div>
+        <p class="proof-note">This is directional evidence from one model on one machine, not a universal benchmark.</p>
+        <p class="proof-note-link"><a class="text-link" href="https://github.com/KoZsombat/ai-environment#readme" target="_blank" rel="noopener noreferrer">Read the README results</a></p>
+      </div>
+    </section>
+
+    <section class="section start" id="start" aria-labelledby="start-title">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">Try it</p>
+          <h2 id="start-title">Try one skill. Then the loop.</h2>
+          <p class="lead">The walkthrough runs against a throwaway repo. Install the kit offline, prove <code>tdd</code> alone, then let <code>loop</code> take a toy task from spec to verified done.</p>
+        </div>
+        <div class="start-grid">
+          <div class="install-card pixel-panel">
+            <h3>Install</h3>
+            <p>One offline command copies the skills, attribution files and hooks. It needs no network or package manager.</p>
+            <div class="install-row">
+              <pre class="install-command"><code id="install-cmd">sh install.sh ~/.omp/agent/skills</code></pre>
+              <button class="copy-btn" type="button" data-copy="#install-cmd" data-copy-command data-copy-label="install command" aria-label="Copy install command">Copy</button>
+            </div>
+            <p class="copy-status" data-copy-status role="status" aria-live="polite">Copy puts the command on your clipboard.</p>
+            <p class="small">Prefer to read first? <a class="text-link" href="https://github.com/KoZsombat/ai-environment/blob/main/docs/QUICKSTART.md" target="_blank" rel="noopener noreferrer">Open the quickstart</a></p>
+          </div>
+
+          <ol class="start-steps" data-source="docs/QUICKSTART.md">
+            <li>
+              <span class="step-no" aria-hidden="true">01</span>
+              <div>
+                <h3>Prove one skill</h3>
+                <p>In a throwaway repo, ask:</p>
+                <blockquote class="prompt">Use the <code>tdd</code> skill. Make <code>python3 -m unittest -q</code> pass for <code>slug("Hello World") == "hello-world"</code>, with the smallest change.</blockquote>
+              </div>
+            </li>
+            <li>
+              <span class="step-no" aria-hidden="true">02</span>
+              <div>
+                <h3>Write the spec</h3>
+                <p>Ask for the next behavior:</p>
+                <blockquote class="prompt">Grill me about rejecting a slug longer than 40 characters. Write the spec, then show it to me.</blockquote>
+                <p>Read the spec. When you agree, reply: <code>Approved. Set Status: ready and use the loop.</code></p>
+              </div>
+            </li>
+            <li>
+              <span class="step-no" aria-hidden="true">03</span>
+              <div>
+                <h3>Let the loop land it</h3>
+                <p>The loop plans, builds test first, reviews the diff and runs <code>ACCEPT</code>. The spec is marked done only when that command exits 0.</p>
+              </div>
+            </li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <section class="finale" id="landing" aria-labelledby="landing-title">
+      <figure class="finale-art" data-bleed="full">
+        <img src="assets/finale-star.svg" width="1440" height="900" alt="Pixel-art night meadow with a large lime star, a kid raising a kite string, and a red kite" loading="lazy" decoding="async">
+      </figure>
+      <div class="container finale-inner">
+        <div class="finale-copy">
+          <p class="eyebrow">The landing</p>
+          <h2 id="landing-title">Pass the wind on.</h2>
+          <p class="finale-lead">If ai-environment saves you one evening of checking an agent's work, star the repository. A star is how the next builder finds the kit.</p>
+          <div class="finale-actions">
+            <a class="btn btn-star" href="https://github.com/KoZsombat/ai-environment" target="_blank" rel="noopener noreferrer">
+              <svg class="icon-star" viewBox="0 0 20 20" width="18" height="18" aria-hidden="true" focusable="false"><path d="M10 1.8l2.4 5 5.5.8-4 3.9.9 5.5L10 14.4 5.2 17l.9-5.5-4-3.9 5.5-.8z" fill="currentColor"/></svg>
+              Star on GitHub
+            </a>
+            <a class="text-link finale-link" href="https://github.com/KoZsombat/ai-environment/blob/main/docs/QUICKSTART.md" target="_blank" rel="noopener noreferrer">Read the quickstart</a>
+          </div>
+          <p class="finale-note">Open source under MIT. No account, no waitlist.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <img src="assets/mark.svg" width="64" height="64" alt="" loading="lazy" decoding="async">
+        <p>ai-environment. A portable operating kit for AI coding agents.</p>
+      </div>
+      <nav class="footer-nav" aria-label="Footer">
+        <a href="https://github.com/KoZsombat/ai-environment" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="https://github.com/KoZsombat/ai-environment#skills" target="_blank" rel="noopener noreferrer">All 41 skills</a>
+        <a href="https://github.com/KoZsombat/ai-environment/blob/main/docs/QUICKSTART.md" target="_blank" rel="noopener noreferrer">Quickstart</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script src="interactions.js" defer></script>
+</body>
+</html>

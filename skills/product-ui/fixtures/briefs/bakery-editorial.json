@@ -1,0 +1,60 @@
+{
+  "name": "Oak and Stone",
+  "kind": "landing",
+  "description": "Neighbourhood bakery baking long-fermented loaves and pastries each morning.",
+  "look": "Warm neighbourhood bakery",
+  "headline": "Bread baked before the street wakes",
+  "subline": "A small bakery working with stone-milled flour, overnight doughs and a short daily list.",
+  "references": [
+    {"site": "https://www.kingarthurbaking.com", "like": "warm practical baking detail and real recipes", "dislike": "crowded mega-menu"},
+    {"site": "https://www.cherrybombe.com", "like": "handmade food branding with a point of view", "dislike": "too much pink and cute"},
+    {"site": "https://www.theperfectloaf.com", "like": "deep sourdough detail with a warm personal voice", "dislike": "long recipe essays before the method"}
+  ],
+  "hates": ["clip-art croissants", "chalkboard gimmicks", "ordering clutter"],
+  "main": "#9A4A24",
+  "mode": "light",
+  "surface": "marketing",
+  "density": "large",
+  "radius": "friendly",
+  "layout": "editorial",
+  "font_display": "Georgia, 'Times New Roman', serif",
+  "font_sans": "'Avenir Next', 'Helvetica Neue', Arial, sans-serif",
+  "font_mono": "'Courier New', Courier, monospace",
+  "font_reason": "Georgia gives the bakery a printed-menu voice; Avenir keeps the daily list easy to scan.",
+  "cta": {"label": "See this week's bakes", "href": "#features"},
+  "secondary": {"label": "Read the baking notes", "href": "#faq"},
+  "nav": [
+    {"label": "The bakes", "href": "#features"},
+    {"label": "Baking notes", "href": "#faq"},
+    {"label": "Visit", "href": "#top"}
+  ],
+  "features": [
+    {"title": "Overnight country loaf", "body": "Stone-milled wheat and rye, fermented for sixteen hours and baked in the morning's first batch."},
+    {"title": "Cardamom morning buns", "body": "Rolled with cultured butter and cracked cardamom, glazed while still warm."},
+    {"title": "Saturday pastry table", "body": "A rotating pair of pastries made from the week's leftover starter and seasonal fruit."}
+  ],
+  "faq": [
+    {"q": "When do loaves come out?", "a": "The first batch leaves the oven before opening; the second is usually ready by mid-morning."},
+    {"q": "Can I reserve a loaf?", "a": "Yes. Call before the previous evening and we'll set one aside under your name until closing."},
+    {"q": "Do you mill your own flour?", "a": "We mill wheat and rye on site each week and buy the rest from a mill two towns away."}
+  ],
+  "tabs": [
+    {"name": "default", "title": "Today's counter", "body": "Country loaf, cardamom buns and a seeded rye are on the shelf now."},
+    {"name": "empty", "title": "Sold out", "body": "Today's list is finished. The next bake starts tomorrow at six."},
+    {"name": "loading", "title": "Checking the counter", "body": "Updating what is left from this morning's batch."},
+    {"name": "error", "title": "Counter list offline", "body": "We can't show today's shelf right now. Call the shop and we'll check by hand."}
+  ],
+  "order": ["features", "tabs", "faq"],
+  "art": {
+    "file": "../art/bakery-editorial.svg",
+    "placement": "band",
+    "width": 1200,
+    "height": 260,
+    "alt": "Amber sun over rolling wheat fields with a scored country loaf.",
+    "source": "owned",
+    "license": "project-owned",
+    "origin": "authored fixture illustration for Oak and Stone"
+  },
+  "seed": 21,
+  "url": "https://oakandstone.example/"
+}

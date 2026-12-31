@@ -1,0 +1,40 @@
+{
+  "flows": [
+    {
+      "name": "artifact tabs",
+      "steps": [
+        { "action": "expect", "selector": "#panel-spec", "visible": true },
+        { "action": "expect", "selector": "#panel-run", "visible": false },
+        { "action": "click", "selector": "#tab-run" },
+        { "action": "expect", "selector": "#panel-run", "visible": true },
+        { "action": "expect", "selector": "#panel-spec", "visible": false },
+        { "action": "click", "selector": "#tab-gate" },
+        { "action": "expect", "selector": "#panel-gate", "visible": true },
+        { "action": "expect", "selector": "#panel-run", "visible": false },
+        { "action": "click", "selector": "#tab-spec" },
+        { "action": "expect", "selector": "#panel-spec", "visible": true }
+      ]
+    },
+    {
+      "name": "install copy and star links",
+      "steps": [
+        { "action": "click", "selector": "[data-copy-command]" },
+        { "action": "wait", "ms": 200 },
+        { "action": "expect", "selector": "[data-toast]", "visible": true },
+        { "action": "expect", "selector": "a[href='https://github.com/KoZsombat/ai-environment']", "visible": true },
+        { "action": "expect", "selector": "a[href='https://github.com/KoZsombat/ai-environment#skills']", "visible": true }
+      ]
+    },
+    {
+      "name": "mobile reading order",
+      "viewport": { "width": 390, "height": 844, "mobile": true },
+      "steps": [
+        { "action": "expect", "selector": "h1", "visible": true },
+        { "action": "scroll", "y": 1200 },
+        { "action": "expect", "selector": "#loop", "visible": true },
+        { "action": "click", "selector": "#tab-gate" },
+        { "action": "expect", "selector": "#panel-gate", "visible": true }
+      ]
+    }
+  ]
+}

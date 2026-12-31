@@ -1,0 +1,39 @@
+{
+  "name": "Trellis Demo",
+  "description": "A clear demo landing page for a student money view.",
+  "headline": "Know what you can spend.",
+  "subline": "Reserve bills and big costs before you call money safe.",
+  "look": "calm, clear, trustworthy",
+  "main": "#0B5D4F",
+  "mode": "both",
+  "surface": "marketing",
+  "density": "comfortable",
+  "radius": "friendly",
+  "layout": "split",
+  "pwa": true,
+  "seed": 3,
+  "cta": {"label": "Create your account", "href": "#top"},
+  "secondary": {"label": "See how it works", "href": "#faq"},
+  "art": {
+    "prompt": "quiet botanical dusk hills",
+    "palette": ["#0B5D4F", "#F4EDE1", "#D6B992", "#081213"],
+    "motifs": "botanical,dunes",
+    "mood": "calm",
+    "composition": "horizon",
+    "density": "medium",
+    "style": "watercolor grain soft",
+    "seed": 7
+  },
+  "calculator": {
+    "title": "Watch the safe number move",
+    "subtitle": "Tick a bill to see what it reserves.",
+    "total": 320000,
+    "currency": "HUF",
+    "items": [
+      {"label": "Rent", "amount": 90000},
+      {"label": "Phone", "amount": 5000},
+      {"label": "Streaming", "amount": 3000},
+      {"label": "Books", "amount": 38000}
+    ]
+  }
+}

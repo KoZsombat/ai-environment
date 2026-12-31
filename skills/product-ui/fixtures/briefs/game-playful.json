@@ -1,0 +1,59 @@
+{
+  "name": "Mosslight",
+  "kind": "landing",
+  "description": "A short co-op puzzle adventure about carrying light through overgrown ruins.",
+  "look": "Two-player lantern game",
+  "headline": "Guide a firefly through the overgrown ruins",
+  "subline": "Two friends share one lantern, trade glow and bring the old orchard back to life.",
+  "references": [
+    {"site": "https://www.celestegame.com", "like": "warm minimal game pages with one clear hook", "dislike": "neon esports clutter"},
+    {"site": "https://www.animal-crossing.com", "like": "soft rounded shapes and gentle colour", "dislike": "mascot overload"},
+    {"site": "https://www.teamcherry.com.au", "like": "atmospheric illustration and generous negative space", "dislike": "tiny unreadable pages"}
+  ],
+  "hates": ["dark neon esports energy", "chunky 3D renders", "too many badges"],
+  "main": "#D6336C",
+  "mode": "light",
+  "surface": "marketing",
+  "density": "large",
+  "radius": "pill",
+  "layout": "centred",
+  "features_layout": "grid",
+  "font_display": "'Trebuchet MS', 'Gill Sans', 'Avenir Next', sans-serif",
+  "font_sans": "'Avenir Next', 'Trebuchet MS', sans-serif",
+  "font_mono": "Menlo, Consolas, monospace",
+  "font_reason": "Rounded Trebuchet and Avenir keep the game page friendly; mono is reserved for states.",
+  "cta": {"label": "Play the opening chapter", "href": "#features"},
+  "secondary": {"label": "Meet the cast", "href": "#faq"},
+  "nav": [
+    {"label": "How it plays", "href": "#features"},
+    {"label": "States", "href": "#states"},
+    {"label": "The cast", "href": "#faq"}
+  ],
+  "features": [
+    {"title": "Pass the lantern", "body": "One player carries the light while the other opens paths, then swap before the glow runs out."},
+    {"title": "Waking the orchard", "body": "Each restored arch relights a piece of the ruins and adds a new route to the next grove."}
+  ],
+  "faq": [
+    {"q": "How long is the opening chapter?", "a": "About twenty minutes for two players, with a checkpoint at each arch."},
+    {"q": "Can one person play?", "a": "Yes. The second firefly switches to a gentle guide you can steer with the same controls."}
+  ],
+  "tabs": [
+    {"name": "default", "title": "Chapter one", "body": "The lantern is lit and the first arch is open."},
+    {"name": "empty", "title": "No saves yet", "body": "Start a run to create your first lantern save."},
+    {"name": "loading", "title": "Waking the grove", "body": "Growing moss and placing the fireflies."},
+    {"name": "error", "title": "Save could not load", "body": "Your checkpoint file is unreadable. Start the chapter again or restore the backup."}
+  ],
+  "order": ["features", "tabs", "faq"],
+  "art": {
+    "file": "../art/game-playful.svg",
+    "placement": "band",
+    "width": 1200,
+    "height": 300,
+    "alt": "Two glowing fireflies carrying a warm lantern path between mossy stone arches at dusk.",
+    "source": "owned",
+    "license": "project-owned",
+    "origin": "authored fixture illustration for Mosslight"
+  },
+  "seed": 33,
+  "url": "https://mosslight.example/"
+}

@@ -1,52 +1,97 @@
 # Production floor
 
-A design is finished when it survives real content, a keyboard, a phone, a slow network and an empty database. Each line is pass or fail. Run before shipping anything real; `design_lint.py` and `shot.py` cover part of it.
+A design is finished when it survives real content, a keyboard, a phone, a slow network and an
+empty database. Each line is pass or fail, and this floor never bends. Run before shipping anything
+real; `design_lint.py` and `check.mjs` cover part of it, `assets_check.py` guards media, and
+`workflow.md` lists the exact commands. See `surfaces.md` for per-surface states and `critique.md`
+for the review loop.
 
 ## Semantics and access
-- One `h1`, headings in order, real landmarks (`header`, `nav`, `main`, `footer`). Every control is a `<button>`, `<a>`, or labelled form element. A skip link where there is repeated navigation.
-- Icon-only controls have `aria-label`; decorative icons `aria-hidden`. Images have `alt` (empty if decorative).
-- Focus visible on every interactive element; a sticky header never covers the focused element (`scroll-margin-top`, `scroll-padding-top`).
-- Toasts and inline validation announce through `aria-live="polite"`.
-- Text 4.5:1, large text and UI boundaries 3:1, meaning never colour alone.
+
+- One `h1` and headings in order; landmarks (`header`, `nav`, `main`, `footer`) are real elements.
+- Controls are `<button>`, `<a>` or labelled form elements; icon-only buttons have an accessible
+  name and decorative icons are hidden from assistive tech. Skip link where navigation repeats.
+- Images have `alt` (empty when decorative); SVGs are either labelled or marked decorative.
+- Visible focus on every interactive element; a sticky header never covers the focused element.
+- Text 4.5:1, large text and UI boundaries 3:1, meaning never carried by colour alone; 320px width
+  and 200% zoom reflow rather than clip.
+- Live validation, toasts and status changes announce politely; reduced-motion path produces a
+  composed static result.
 
 ## Forms
-- A visible clickable `<label>` per field. Correct `type`, `inputmode`, `autocomplete`, `enterkeyhint`; never block paste; spellcheck off on emails and codes.
-- Errors next to the field, naming the problem and the fix; focus the first error on submit. Submit stays enabled until the request starts, then shows progress. Warn before leaving with unsaved changes.
-- **Ask once:** never request data the product already knows (name/address/email from profile or a previous step); prefill, persist across sessions and allow editing. Each extra re-entry reads as a bug.
-- **Consent microcopy at data capture:** where legal/terms are required (sign-up, checkout, phone/email entry) place the small quiet line beside the action ("By continuing you agree to the Terms and Privacy Policy") with real links; its absence reads unfinished and untrustworthy.
-- **Consequence helper text:** below an input or action, say where it leads/who sees it ("This note appears on the client's invoice"), not just format hints; users stall when they can't predict the effect.
 
-## Content handling (test with the worst real string)
-- Very long names and emails, one-letter names, huge numbers, empty strings, zero rows, one row, thousands of rows. Use `truncate`, `line-clamp` or `overflow-wrap: anywhere`; truncating flex children get `min-width: 0`.
-- Every empty state names one next action and offers an exit route; no-result states offer Clear all/clear filters. Lists over about 50 rows are virtualised or use `content-visibility: auto`.
-- Never truncate decision-critical text; if space forces truncation, keep the full value available via tooltip, expand or detail view.
+- Visible clickable label per field; correct `type`, `inputmode`, `autocomplete` and `enterkeyhint`;
+  never block paste; spellcheck off for emails and codes; mobile inputs at 16px.
+- Errors sit beside the field, name the problem and fix, and focus the first error on submit. Submit
+  blocks duplicate clicks and shows progress inside the button.
+- Ask once: never request data the product already knows; prefill, persist and allow editing.
+- Consent and consequence microcopy sit beside the action where relevant, with real links.
+- Warn before leaving with unsaved changes; preserve input across validation and network failure.
+
+## Content stress
+
+- Test with the worst real string: very long names/emails, one-letter names, huge numbers, empty
+  strings, zero/one/many rows, right-to-left or accented text where the brief expects it.
+- Wrap or truncate deliberately; truncating flex children get `min-width: 0`; never truncate
+  decision-critical text without a tooltip, expand or detail route.
+- Every empty state explains what belongs here and offers one next action plus a way out; filtered
+  empty offers clear filters.
+- No placeholder names, lorem, invented statistics, fake reviews, fake logos or unscoped "loved by
+  teams" claims. Numbers carry unit, period and source; use `data-pending` only when data does not
+  exist yet.
 
 ## Media and performance
-- Every `<img>` has `width` and `height` (no layout shift), `loading="lazy"` below the fold, `fetchpriority="high"` for the hero image. Prefer a muted inline video loop to a GIF, with a poster and reduced-motion handling; a decorative loop over 5s needs a pause control.
-- **Responsive media:** supply `<picture>`/`<source media>` crops for desktop vs phone (vertical video/images for ≤600px); compress to display size, set aspect ratios, keep posters for videos, and never send one wide hero asset to a phone uncropped.
-- **Scroll-linked media:** short clips (≤8s) may advance with scroll (`currentTime` tied to progress, no autoplay); respect reduced motion with a still poster, never scroll-jack, pause when off-screen, and expose the same information in text. Test iOS Safari and low-power mode.
-- Self-host fonts with `font-display: swap` and a metric-compatible fallback; preconnect asset hosts; preload the critical font.
-- Works at 320px and on throttled 3G. No layout reads inside render.
+
+- Every `<img>` has `width` and `height`; below-the-fold media is lazy; the hero image is prioritised;
+  asset files are local and listed in `assets/manifest.json` with source, license, origin,
+  dimensions and alt; remote image URLs are rejected by `assets_check.py`.
+- Supply responsive crops or sizes for phone and desktop, compress to display size, keep aspect
+  ratios and never send one wide hero asset uncropped to a phone.
+- Video/GIF loops have a poster, muted defaults, a pause control when decorative and a static
+  reduced-motion path; no autoplay sound.
+- Self-host or safely link fonts with `font-display: swap` and a metric-compatible fallback; avoid
+  layout shift from late fonts.
+- Budgets: LCP ≤2.5s, INP ≤200ms, CLS ≤0.1 on throttled mobile; no layout reads inside render loops.
 
 ## Navigation and state
-- URLs reflect filters, tabs, pagination and open panels; back returns to the previous state and restores scroll. Links are `<a>`; destructive actions have undo or confirmation.
-- Every screen has a visible return path (mobile Settings closes in one tap).
-- **One product across screens:** repeated states (quota/limit, billing, errors, permissions, empty) use one shared pattern/component with exact counts and dates; compare screen 1 with screen 80 and remove seams. Use the flow like a real user for an hour and note each break.
-- **Instant data:** read from the local copy/cache immediately and write to the server in the background; never block navigation on a spinner when data can be shown stale, including a subtle refreshing marker. Core workspace actions should feel like pen-and-ink immediacy.
-- **Local-first where architecture allows:** cache workspace data, optimistic writes, sync in background, reconcile conflicts visibly on failure.
+
+- URLs reflect filters, tabs, pagination and open panels; back restores state and scroll position.
+- Destructive actions have undo or a named confirmation; optimistic UI only for low-risk reversible
+  actions, never for payments or deletion.
+- Loading feedback follows the wait: instant result, pressed state under a second, skeleton or
+  spinner for known/short waits, progress with cancel for long waits. Fix real speed first.
+- Every screen has a visible return path and a sensible focus landing point on navigation.
+- Offline, stale and partial data are stated honestly; retry is available and last known data stays
+  readable where safe.
 
 ## Platform and locale
-- `touch-action: manipulation`; 44px targets with 8px separation; `overscroll-behavior: contain` on sheets; `env(safe-area-inset-*)` on full-bleed layouts.
-- Dark themes set `color-scheme: dark`, style native selects, and match `theme-color` to the ground. No flash of wrong theme.
-- Dates and numbers through `Intl.DateTimeFormat` / `Intl.NumberFormat`; brand names and code tokens `translate="no"`; `…` not `...`; curly quotes in prose; non-breaking spaces in units and shortcut keys.
 
-## Break it on purpose
-Run the failure pass as a feature, not an afterthought: turn off the network mid-flow, fail the payment, empty every list, expire/revoke an invite, remove permissions. Each failure state must say what happened, what it affects, and the recovery action beside it (retry, check balance, contact support), keeping all entered data. Recovering well can leave users happier than before (service recovery paradox); a mute spinner or generic "Something went wrong" fails this pass.
+- Touch targets 44px with separation on touch; `touch-action: manipulation`; safe-area insets on
+  full-bleed layouts; `overscroll-behavior` contained on sheets.
+- `lang` matches content; dates, numbers, currency and relative times use the locale or are
+  explicitly labeled; do not hard-code English-only pluralisation where locale varies.
+- Dark themes set `color-scheme: dark`, match `theme-color` and avoid a flash of wrong theme.
+- Keyboard shortcuts do not override browser or assistive-tech shortcuts and are discoverable.
 
-## Continuous quality
-- **Dogfood:** use your own product as a user; fix the tiny friction you feel (resume/pause state, a key that should release, a label that confuses).
-- **Quality sessions:** one small quality fix per engineer per week (menu timing, tooltip delay, ellipsis, focus return). Small fixes are a first-class as features; ship when proud, not only on a date.
-- **Safe theming:** if users pick a theme, expose 2-3 safe inputs (accent, background, contrast) and derive the rest from the token ramp; never let raw colour freedom produce ugly/unreadable UI.
+## Failure probes
 
-## The last look
-Capture 1440, 390 and 320. Click every control, tab through the page, open every disclosure, submit every form empty, turn on reduced motion. A green static check with a broken interaction is still broken.
+- Load with JavaScript disabled where content allows; block images, fonts and third-party scripts
+  and confirm the page still communicates.
+- Throttle the network and go offline: confirm the error, retry and preserved input.
+- Submit forms empty, invalid, twice and with the back button; refresh mid-flow; open a deep link to
+  each state.
+- Zoom to 200% and shrink to 320px; tab through every interaction and confirm focus order and trap
+  behaviour in dialogs.
+- Probe empty, one-item, many-item and error datasets; confirm the same patterns hold across screens.
+
+## Continuous checks
+
+- `python3 scripts/design_lint.py` before and after each change; `--strict` when the project's
+  `DESIGN.md` sets `style-profile: strict`; waive only non-floor rules with a recorded reason.
+- `bun scripts/check.mjs` for 1440, 390, 320 and 200% proof with states and flows; keep its JSON or
+  frames as evidence; optional Playwright/Pillow tools skip cleanly when absent.
+- `python3 scripts/assets_check.py` for media manifest integrity and no remote URLs.
+- `sh verify.sh` (or the repository's verify command) is the single gate; record evidence under
+  `docs/evidence/<spec>/` when the workflow asks for it.
+- Re-run the checklist after any copy, data, route or asset change; a green earlier run does not
+  cover new content.

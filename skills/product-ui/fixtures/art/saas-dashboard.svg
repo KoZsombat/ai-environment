@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 180" width="1200" height="180" role="img" aria-label="A calm stack of support conversations with reply cards and status dots">
+<title>A calm stack of support conversations with reply cards and status dots</title>
+<rect width="1200" height="180" fill="#F1EFE6"/>
+<path d="M0 124 C200 92 400 120 600 108 C800 96 1000 112 1200 100 L1200 180 L0 180 Z" fill="#D8EFE9"/>
+<circle cx="142" cy="56" r="30" fill="#BFE3DB"/>
+<circle cx="1060" cy="48" r="18" fill="#F6C7A8"/>
+<circle cx="1104" cy="94" r="8" fill="#E9B44C"/>
+<circle cx="120" cy="116" r="6" fill="#0F766E" opacity=".45"/>
+<rect x="342" y="36" width="280" height="96" rx="16" fill="#FFFFFF" stroke="#B7D8D2" stroke-width="2" transform="rotate(-6 482 84)"/>
+<rect x="400" y="26" width="320" height="104" rx="18" fill="#FFFFFF" stroke="#0F766E" stroke-width="2"/>
+<circle cx="438" cy="64" r="16" fill="#0F766E"/>
+<circle cx="438" cy="60" r="5" fill="#D8F3EE"/>
+<path d="M426 72 Q438 82 450 72" fill="none" stroke="#D8F3EE" stroke-width="3" stroke-linecap="round"/>
+<rect x="466" y="54" width="150" height="9" rx="4.5" fill="#28413D"/>
+<rect x="466" y="74" width="202" height="7" rx="3.5" fill="#9AB5B0"/>
+<rect x="466" y="90" width="164" height="7" rx="3.5" fill="#9AB5B0"/>
+<rect x="636" y="48" width="64" height="22" rx="11" fill="#F28C6B"/>
+<rect x="650" y="56" width="36" height="6" rx="3" fill="#FFE7DD"/>
+<rect x="752" y="86" width="182" height="64" rx="16" fill="#0F766E" transform="rotate(5 843 118)"/>
+<circle cx="786" cy="116" r="10" fill="#D8F3EE" opacity=".85"/>
+<rect x="806" y="106" width="96" height="8" rx="4" fill="#D8F3EE"/>
+<rect x="806" y="124" width="132" height="7" rx="3.5" fill="#8CD3C8"/>
+<circle cx="958" cy="128" r="22" fill="#FFFFFF" stroke="#0F766E" stroke-width="2"/>
+<path d="M948 128 L955 136 L969 120" fill="none" stroke="#0F766E" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="300" cy="110" r="10" fill="#E9B44C"/>
+<circle cx="276" cy="134" r="6" fill="#F28C6B"/>
+<circle cx="996" cy="56" r="9" fill="#BFE3DB"/>
+</svg>

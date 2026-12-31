@@ -1,0 +1,63 @@
+{
+  "name": "Ledgerline",
+  "kind": "app",
+  "description": "Month-end reconciliation workspace for finance teams.",
+  "look": "Month-end reconciliation",
+  "headline": "Close the month with every entry matched",
+  "subline": "Compare bank activity with the ledger, resolve exceptions in place and leave a clean audit trail.",
+  "references": [
+    {"site": "https://www.ramp.com", "like": "clean finance dashboards and restrained contrast", "dislike": "oversold savings banners"},
+    {"site": "https://stripe.com", "like": "plain evidence tables and clear states", "dislike": "huge mega-menu"},
+    {"site": "https://mercury.com", "like": "calm dark finance typography and simple charts", "dislike": "mascot illustrations in finance"}
+  ],
+  "hates": ["crypto dashboard neon", "animated tickers", "chartjunk"],
+  "main": "#0B3D91",
+  "mode": "dark",
+  "surface": "app",
+  "density": "compact",
+  "radius": "sharp",
+  "layout": "sidebar",
+  "font_display": "'Avenir Next', 'Helvetica Neue', Arial, sans-serif",
+  "font_sans": "'Avenir Next', 'Helvetica Neue', Arial, sans-serif",
+  "font_mono": "'SFMono-Regular', Menlo, Consolas, monospace",
+  "font_reason": "A compact grotesk keeps the finance workspace calm; mono is only for dates and codes.",
+  "cta": {"label": "Open reconciliation", "href": "#items"},
+  "secondary": {"label": "Preview states", "href": "#states"},
+  "nav": [
+    {"label": "Reconciliation", "href": "#items"},
+    {"label": "States", "href": "#states"},
+    {"label": "Activity", "href": "#stats"}
+  ],
+  "stats": [
+    {"value": "4", "label": "entries matched today"},
+    {"value": "2", "label": "exceptions left for review"},
+    {"value": "5", "label": "entries in this period"}
+  ],
+  "rows": [
+    {"name": "March payroll transfer", "status": "Matched", "value": "Today"},
+    {"name": "Card processor settlement", "status": "Needs review", "value": "Today"},
+    {"name": "Bank fees", "status": "Excluded", "value": "Yesterday"},
+    {"name": "Supplier invoice 4471", "status": "Matched", "value": "Yesterday"},
+    {"name": "Refund batch", "status": "Awaiting receipt", "value": "Earlier"}
+  ],
+  "column_labels": {"name": "Entry", "status": "Match", "value": "When"},
+  "tabs": [
+    {"name": "default", "title": "Today's matches", "body": "Four entries matched automatically. Two exceptions remain for review."},
+    {"name": "empty", "title": "No exceptions", "body": "Every entry in this period is matched. Choose another period to continue."},
+    {"name": "loading", "title": "Loading bank feed", "body": "Fetching the latest statement lines."},
+    {"name": "error", "title": "Feed unavailable", "body": "The bank connection did not respond. Your review notes are saved; try again."}
+  ],
+  "order": ["stats", "tabs", "rows"],
+  "art": {
+    "file": "../art/fintech-data-app.svg",
+    "placement": "sidebar",
+    "width": 480,
+    "height": 400,
+    "alt": "Ledger rows joined by matching arcs while one exception stays highlighted in amber.",
+    "source": "owned",
+    "license": "project-owned",
+    "origin": "authored fixture illustration for Ledgerline"
+  },
+  "seed": 4,
+  "url": "https://ledgerline.example/reconcile"
+}

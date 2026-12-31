@@ -1,14 +1,16 @@
 #!/usr/bin/env python3
-"""product-ui lint: static check for AI-slop tells and UI quality basics.
+"""product-ui lint: deterministic slop + accessibility/UX defects only.
 
 Usage:
-  python design_lint.py <file-or-dir> [more paths] [--strict] [--json]
-  python design_lint.py src/ --report baseline.json     # save a baseline
-  python design_lint.py src/ --baseline baseline.json   # fail only on NEW findings (update mode)
+  python design_lint.py <file-or-dir> [more paths] [--strict] [--json] [--report FILE]
+                        [--allow rule1,rule2] [--style DESIGN.md] [--baseline FILE]
 
-Scans .html .htm .css .scss .jsx .tsx .js .ts .vue .svelte. Offline, no dependencies.
-Exit 0 = clean (or warnings only), 2 = failures (or new failures vs baseline). --strict makes warnings fail.
-Waive a line with:  design-allow: rule-id reason   (in a comment on that line or the line above)
+Offline, stdlib only. No style prescriptions: the rules cover copy/visual slop,
+dark patterns and accessibility/UX defects. Floor rules always fail and cannot be
+waived; taste warnings stay warnings unless --strict or a DESIGN.md line
+"style-profile: strict" is passed via --style. Exit 0 = no failures, exit 2 =
+failures (or warnings under strict). Waive a deliberate non-floor exception on the
+line or the line above with:  design-allow: <rule-id> <reason>
 """
 import argparse, bisect, json, os, re, sys
 from html.parser import HTMLParser
@@ -16,11 +18,10 @@ from html.parser import HTMLParser
 EXTS = {'.html', '.htm', '.css', '.scss', '.jsx', '.tsx', '.js', '.ts', '.vue', '.svelte'}
 SKIP = {'node_modules', '.git', 'dist', 'build', '.next', 'out', '.cache', '__pycache__'}
 EMOJI = re.compile('(?!(?:[\u2605\u2606\u2B50\u2729\u272D\u272E\u272F]))[\U0001F300-\U0001FAFF\u2600-\u27BF\u2B50\u2B06\u2705\u274C]')
-HEX = re.compile(r'#(?:[0-9a-fA-F]{8}|[0-9a-fA-F]{6}|[0-9a-fA-F]{3})\b')
 
 PROOF_MSG = 'Possibly invented stat. Source it (data-source), mark it data-pending, or remove it.'
 PROOF_BLOCK_MSG = 'Unsourced proof block (review/testimonial/rating). Add data-source, mark data-pending, or remove it.'
-COMMUNITY_MSG = 'Unsourced community/member count. Source it (data-source), mark it data-pending, or remove it.'
+COMMUNITY_MSG = 'Unsourced community/member count. Source it (data-source), mark data-pending, or remove it.'
 MANUAL_BREAK_MSG = 'Manual line break inside body copy; use a separate paragraph.'
 STREAK_GUILT_RE = (
     r"(?i)(?:\b(?:don(?:['’]|&(?:apos|rsquo);)t|do not)\s+(?:lose|break)\s+your\s+(?:\d+-?day\s+)?(?:streak|progress)\b"
@@ -29,15 +30,11 @@ STREAK_GUILT_RE = (
     r"|\blose\s+your\s+(?:\d+-?day\s+)?streak\b)"
 )
 RANDOM_REWARD_RE = r'(?i)\b(?:spin[\s-]+to[\s-]+win|loot\s*box(?:es)?|mystery\s+(?:box(?:es)?|drops?)|lucky\s+draws?|random\s+rewards?)\b'
-# Aggregate community-proof counts only (comma-grouped, k/m, or 3+ digits); a user's own
-# "1 member" or "2 active streaks" stays out.
 COMMUNITY_STAT_RE = (
     r'(?i)(?<![\w$\u20ac\u00a3#.-])(?:\d{1,3}(?:,\d{3})+|\d+(?:\.\d+)?\s*[km]|\d{3,})\+?\s+'
     r'(?:(?:active\s+)?(?:members|learners|students|users|streaks)|online)\b'
 )
 COMMUNITY_STAT_RX = re.compile(COMMUNITY_STAT_RE)
-# Numeric/availability claims plus invented social proof. Widths stay narrow enough to
-# miss UI counts such as "Showing all 6 projects" while catching the planted phrases.
 _QUAL = r'(?:\s+(?!(?:for|per|of|to|at|in|on|and|or|a|an|the|is|are|with|from|by|one|two|three|four|five|six|seven|eight|nine|ten)\b)[a-z][a-z-]*){0,2}'
 FAKE_STAT_RE = (
     r'(?i)trusted\s+by\b'
@@ -64,6 +61,10 @@ PROOF_HEAD_RX = re.compile(
 VOID = {'area', 'base', 'br', 'col', 'embed', 'hr', 'img', 'input', 'link', 'meta', 'param', 'source', 'track', 'wbr'}
 SKIP_TEXT = {'script', 'style', 'head', 'template', 'noscript'}
 HEADINGS = {'h1', 'h2', 'h3', 'h4', 'h5', 'h6'}
+GENERIC_BUTTONS = {'submit', 'get started', 'click here', 'learn more', 'read more', 'sign up', 'try it', 'try now'}
+SPACING_SCALE = {0, 1, 2, 4, 8, 12, 16, 24, 32, 48, 64, 96}
+GENERIC_FONTS = {'sans-serif', 'serif', 'monospace', 'cursive', 'fantasy', 'system-ui', '-apple-system', 'ui-sans-serif', 'ui-serif', 'ui-monospace', 'blinkmacsystemfont', 'segoe ui', 'inherit', 'initial', 'unset', 'revert'}
+LAYOUT_PROPS = {'width', 'height', 'top', 'left', 'right', 'bottom', 'margin', 'margin-top', 'margin-right', 'margin-bottom', 'margin-left', 'padding', 'padding-top', 'padding-right', 'padding-bottom', 'padding-left', 'max-height', 'min-height', 'flex-basis', 'grid-template-rows', 'grid-template-columns'}
 
 
 def _has_prov(attrs):
@@ -244,7 +245,16 @@ def _claim_blocks(root):
     return blocks
 
 
-def _check_markup_proof(path, text, lines, add):
+def _accessible_name(node):
+    if node.attrs.get('aria-label', '').strip() or node.attrs.get('aria-labelledby', '').strip() or node.attrs.get('title', '').strip():
+        return True
+    text = _node_text(node)
+    if text:
+        return True
+    return False
+
+
+def _markup_checks(path, text, add):
     builder = _TreeBuilder()
     try:
         builder.feed(text)
@@ -252,6 +262,7 @@ def _check_markup_proof(path, text, lines, add):
     except Exception:
         return
     root = builder.root
+    # provenance-aware fake stats / unsourced proof
     segs, flat, offsets = _flatten(root)
     for rx, rule, msg in (
         (FAKE_STAT_RX, 'slop/fake-stat', PROOF_MSG),
@@ -269,51 +280,229 @@ def _check_markup_proof(path, text, lines, add):
         bad = _proof_text_lines(node)
         if bad:
             add('slop/unsourced-proof', 'fail', node.line, PROOF_BLOCK_MSG)
-    def brs_in(node):
-        found = []
-        for ch in node.children:
-            if isinstance(ch, _Node):
-                if ch.tag == 'br':
-                    found.append(ch)
-                else:
-                    found.extend(brs_in(ch))
-        return found
-    def walk_p(node):
-        if node.tag in SKIP_TEXT:
-            return
-        if node.tag == 'p':
-            brs = brs_in(node)
-            if brs:
-                for br in brs:
-                    add('copy/manual-break', 'fail', br.line, MANUAL_BREAK_MSG)
-        for ch in node.children:
-            if isinstance(ch, _Node):
-                walk_p(ch)
-    walk_p(root)
 
-# (id, severity, regex, message, flags)
+    labels_for = set()
+    def collect_labels(n):
+        if n.tag == 'label' and n.attrs.get('for'):
+            labels_for.add(n.attrs['for'].strip())
+        for ch in n.children:
+            if isinstance(ch, _Node):
+                collect_labels(ch)
+    collect_labels(root)
+
+    primary_nodes = []
+    headings = []
+
+    def walk(n):
+        if n.tag in SKIP_TEXT:
+            return
+        tag = n.tag
+        if tag in HEADINGS:
+            headings.append((int(tag[1]), n.line))
+        if n.attrs.get('data-bleed', '').lower() == 'full':
+            st = n.attrs.get('style', '')
+            if re.search(r'(?<![\w-])(?:padding|margin)[a-z-]*\s*:\s*(?!0(?:px|rem|em|%)?\b)', st):
+                add('quality/full-bleed-padded', 'fail', n.line, 'Full-bleed art wrapper has inline padding/margin. Mark data-bleed="full" elements edge-to-edge with zero padding/margin.')
+            anc = n.parent
+            while anc is not None:
+                atoks = set(re.split(r'[\s_-]+', anc.attrs.get('class', '').lower()))
+                if atoks & {'container', 'narrow'}:
+                    add('quality/full-bleed-padded', 'fail', n.line, 'Full-bleed art wrapper is inside .container/.narrow. Move data-bleed="full" art outside padded containers.')
+                    break
+                anc = anc.parent
+        cls = n.attrs.get('class', '').lower()
+        if 'primary' in set(re.split(r'[\s_-]+', cls)) or n.attrs.get('data-variant', '').lower() == 'primary':
+            primary_nodes.append(n.line)
+        if tag == 'br' and n.parent is not None and n.parent.tag == 'p':
+            add('copy/manual-break', 'warn', n.line, MANUAL_BREAK_MSG)
+        if tag == 'img':
+            if 'alt' not in n.attrs:
+                add('quality/img-alt', 'fail', n.line, '<img> without alt (use alt="" if decorative).')
+            if 'width' not in n.attrs and 'height' not in n.attrs and 'style' not in n.attrs:
+                add('quality/img-size', 'warn', n.line, '<img> without width/height (layout shift).')
+        if tag in ('button', 'a') and (tag == 'button' or 'href' in n.attrs):
+            if not _accessible_name(n):
+                add('quality/unnamed-control', 'fail', n.line, f'Unnamed <{tag}> control. Add visible text or aria-label.')
+            button_text = _node_text(n).strip().lower()
+            if button_text in GENERIC_BUTTONS:
+                add('copy/generic-button', 'warn', n.line, f'Generic button label "{button_text}". Name the action instead.')
+        if tag == 'input':
+            typ = n.attrs.get('type', 'text').lower()
+            if typ not in ('hidden', 'submit', 'button', 'reset', 'image') and not _accessible_name(n) and not labels_for & {n.attrs.get('id', ''), n.attrs.get('name', '')}:
+                if n.attrs.get('placeholder') and not n.attrs.get('id'):
+                    add('quality/placeholder-label', 'warn', n.line, 'Input with placeholder but no id/label (placeholder is not a label).')
+            if typ in ('text', 'email', 'tel', 'url', 'password') and 'autocomplete' not in n.attrs:
+                add('form/autocomplete', 'warn', n.line, 'Input without autocomplete; allow autofill, paste and password managers.')
+        for ch in n.children:
+            if isinstance(ch, _Node):
+                walk(ch)
+    walk(root)
+
+    previous = None
+    for level, line in headings:
+        if previous is not None and level > previous + 1:
+            add('quality/heading-order', 'warn', line, f'Skipped heading level: h{previous} to h{level}.')
+        previous = level
+    if len(primary_nodes) > 1:
+        add('color/multiple-primary', 'warn', primary_nodes[1], f'Multiple primary controls in one view ({len(primary_nodes)}); keep one primary button per view.')
+
+
+def _style_blocks(text, is_css):
+    if is_css:
+        return [(0, text)]
+    return [(m.start(1), m.group(1)) for m in re.finditer(r'(?is)<style[^>]*>(.*?)</style>', text)]
+
+
+def _style_checks(text, is_css, add):
+    families, weights, sizes, radii, shadows = {}, {}, {}, {}, {}
+    spacing_seen = set()
+    layout_props_seen = set()
+
+    def line_at(pos):
+        return text.count('\n', 0, pos) + 1
+
+    for base, block in _style_blocks(text, is_css):
+        for m in re.finditer(r'(?<![\w-])(--[a-zA-Z0-9-]+|[a-zA-Z-]+)\s*:\s*([^;{}]+)', block):
+            key, val = m.group(1), m.group(2).strip()
+            if key.startswith('--'):
+                if key == '--radius' or key.startswith('--radius-'):
+                    sm = re.fullmatch(r'(\d*\.?\d+)(px|rem)', val)
+                    if sm:
+                        px = round(float(sm.group(1)) * (16 if sm.group(2) == 'rem' else 1), 2)
+                        if px > 0:
+                            radii.setdefault(px, line_at(base + m.start()))
+                continue
+            line = line_at(base + m.start())
+            if key == 'font-family' and 'var(' not in val and not re.search(r'\b(?:inherit|initial|unset|revert)\b', val):
+                first = val.split(',')[0].strip().strip('"\'')
+                low = first.lower()
+                if low and low not in GENERIC_FONTS:
+                    families.setdefault(first, line)
+            if key == 'font-weight' and re.fullmatch(r'\d{3}', val):
+                weights.setdefault(int(val), line)
+            if key == 'font-size':
+                sm = re.fullmatch(r'\s*(\d*\.?\d+)(px|rem)\s*', val)
+                if sm:
+                    px = round(float(sm.group(1)) * (16 if sm.group(2) == 'rem' else 1), 2)
+                    sizes.setdefault(px, line)
+            if key == 'border-radius' and 'var(' not in val and 'calc(' not in val:
+                for rm in re.finditer(r'(\d*\.?\d+)(px|rem)', val):
+                    px = round(float(rm.group(1)) * (16 if rm.group(2) == 'rem' else 1), 2)
+                    if px > 0 and px < 9999:
+                        radii.setdefault(px, line)
+            if key == 'box-shadow' and val.lower() not in ('none',) and 'var(' not in val:
+                shadows.setdefault(re.sub(r'\s+', ' ', val), line)
+            if key in ('padding', 'padding-top', 'padding-right', 'padding-bottom', 'padding-left', 'margin', 'margin-top', 'margin-right', 'margin-bottom', 'margin-left', 'gap', 'row-gap', 'column-gap'):
+                if not re.search(r'(?i)(calc|clamp|var|auto|%|em\b)', val):
+                    off = []
+                    for sm in re.finditer(r'(-?\d*\.?\d+)(px|rem)', val):
+                        px = abs(float(sm.group(1))) * (16 if sm.group(2) == 'rem' else 1)
+                        if abs(px - round(px)) < 0.01 and int(round(px)) not in SPACING_SCALE:
+                            off.append(f'{px:g}px')
+                    if off and (line, key) not in spacing_seen:
+                        spacing_seen.add((line, key))
+                        add('token/spacing-scale', 'warn', line, f'Off-scale spacing {" ".join(off)}; use 4/8/12/16/24/32/48/64/96.')
+            if key in ('transition', 'animation', 'transition-duration', 'animation-duration'):
+                for dm in re.finditer(r'(\d*\.?\d+)(ms|s)\b', val):
+                    ms = float(dm.group(1)) * (1000 if dm.group(2) == 's' else 1)
+                    if ms > 500:
+                        add('motion/duration-long', 'warn', line, f'Motion duration {ms:g}ms exceeds 500ms; keep product UI ≤300ms (modals ≤500ms).')
+                if re.search(r'(?<![\w-])ease-in(?!-out)\b', val):
+                    add('motion/ease-in', 'warn', line, 'Avoid ease-in transitions; use ease-out for enter/leave and ease-in-out on-screen.')
+                if key in ('transition', 'animation'):
+                    props = []
+                    for seg in val.split(','):
+                        for tok in seg.split():
+                            if re.fullmatch(r'[a-z-]+', tok) and tok not in ('ease', 'linear', 'infinite', 'alternate', 'normal', 'reverse', 'forwards', 'backwards', 'both', 'none', 'running', 'paused'):
+                                if tok in LAYOUT_PROPS:
+                                    props.append(tok)
+                    for p in dict.fromkeys(props):
+                        if (line, p) not in layout_props_seen:
+                            layout_props_seen.add((line, p))
+                            add('motion/layout-prop', 'warn', line, f'Transitioning "{p}" causes layout work; animate transform/opacity instead.')
+        # body-level typography checks from actual body selector blocks
+        for bm in re.finditer(r'(?is)(?<![\w-])body\s*\{([^}]*)\}', block):
+            bd = bm.group(1)
+            for dm in re.finditer(r'(?<![\w-])(font-size|line-height)\s*:\s*([^;]+)', bd):
+                k, v = dm.group(1), dm.group(2).strip()
+                line = line_at(base + bm.start(1))
+                if k == 'font-size':
+                    sm = re.fullmatch(r'(\d*\.?\d+)(px|rem)', v)
+                    if sm and float(sm.group(1)) * (16 if sm.group(2) == 'rem' else 1) < 14:
+                        add('type/body-size', 'fail', line, 'Body font-size below 14px; use 16px for reading or 14px for dense app UI.')
+                elif k == 'line-height':
+                    try:
+                        lh = float(v)
+                        if lh < 1.4 or lh > 1.8:
+                            add('type/line-height', 'warn', line, f'Body line-height {lh} outside ~1.4–1.8; use ~1.5 for body.')
+                    except ValueError:
+                        pass
+        # dot markers: bullet glyphs in generated content or small rounded pseudo-element dots
+        for rm in re.finditer(r'([^{}]+)\{([^{}]*)\}', block):
+            sel, body = rm.group(1), rm.group(2)
+            if re.search(r'::(?:before|after)', sel):
+                if re.search(r'content\s*:\s*["\'][^"\']*[•·▪●]', body):
+                    add('slop/dot-marker', 'warn', line_at(base + rm.start(2)), 'Decorative dot marker. Use plain text, lines or spacing instead.')
+                w = re.search(r'(?<![\w-])width\s*:\s*(?:[0-9]|1[0-6])px', body)
+                h = re.search(r'(?<![\w-])height\s*:\s*(?:[0-9]|1[0-6])px', body)
+                if w and h and re.search(r'border-radius\s*:', body):
+                    add('slop/dot-marker', 'warn', line_at(base + rm.start(2)), 'Small rounded pseudo-element dot marker. Remove it; use plain text, lines or spacing.')
+        # input control font size (mobile zoom)
+        for rm in re.finditer(r'([^{}]+)\{([^{}]*)\}', block):
+            sel, body = rm.group(1), rm.group(2)
+            if not re.search(r'(?:^|[,\s>])(?:input|select|textarea)(?:\b|\[)', sel):
+                continue
+            fm = re.search(r'(?<![\w-])font-size\s*:\s*([^;]+)', body)
+            if fm:
+                sm = re.fullmatch(r'\s*(\d*\.?\d+)(px|rem)\s*', fm.group(1).strip())
+                if sm and float(sm.group(1)) * (16 if sm.group(2) == 'rem' else 1) < 16:
+                    add('type/input-size', 'warn', line_at(base + rm.start(2)), 'Input font-size below 16px; iOS zooms and readability drops.')
+        # raw hex per line, excluding token custom-property lines and comments
+        offset = base
+        for raw_line in block.splitlines(keepends=True):
+            stripped = raw_line.strip()
+            scrub = re.sub(r'--[A-Za-z0-9-]+\s*:\s*[^;{}]+', '', raw_line)
+            scrub = re.sub(r'url\([^)]*\)', '', scrub)
+            if stripped.startswith('/*') or stripped.startswith('*') or stripped.startswith('//') or stripped.startswith('@'):
+                pass
+            elif re.search(r'#[0-9a-fA-F]{3,8}\b', scrub):
+                hx = re.search(r'#[0-9a-fA-F]{3,8}\b', scrub)
+                add('token/raw-color', 'warn', line_at(offset + hx.start()), f'Raw hex colour {hx.group(0)}; use a semantic token variable.')
+            offset += len(raw_line)
+    if len(families) > 2:
+        name, line = list(families.items())[2]
+        add('type/family-count', 'warn', line, f'{len(families)} font families declared ({", ".join(families)}); use at most 2 (+mono for code/data).')
+    if len(weights) > 3:
+        add('token/weight-scale', 'warn', max(weights.values()), f'{len(weights)} numeric weights declared ({", ".join(str(w) for w in sorted(weights))}); use 2–3.')
+    if len(sizes) > 6:
+        add('token/type-scale', 'warn', max(sizes.values()), f'{len(sizes)} fixed text sizes declared; use 5 app / 5–6 marketing sizes.')
+    if len(radii) > 1:
+        add('token/radius-scale', 'warn', max(radii.values()), f'{len(radii)} corner radii declared ({", ".join(f"{r:g}px" for r in sorted(radii))}); use one --radius value for the whole page.')
+    if len(shadows) > 2:
+        add('token/shadow-levels', 'warn', max(shadows.values()), f'{len(shadows)} distinct shadows; use at most 2 elevation levels.')
+
+
+# (id, severity, regex, message)
 LINE_RULES = [
-    ('slop/gradient-text', 'fail', r'background-clip\s*:\s*text|bg-clip-text|text-transparent', 'Gradient text. Use solid ink; get emphasis from weight or size.'),
-    ('slop/gradient', 'warn', r'(linear|radial|conic)-gradient\(|bg-gradient-to-|from-\w+-\d+', 'Decorative gradient. Allowed only as a masked fade, data encoding, or one deliberate hero glow.'),
+    ('slop/gradient-text', 'warn', r'background-clip\s*:\s*text|bg-clip-text|text-transparent', 'Gradient text. Use solid ink; get emphasis from weight or size.'),
+    ('slop/gradient', 'warn', r'(linear|radial|conic)-gradient\(|bg-gradient-to-', 'Decorative gradient. Allowed only as a masked fade, data encoding, or one deliberate hero field.'),
     ('slop/aurora', 'warn', r'blur\(\s*(4\d|[5-9]\d|\d{3,})px\)|blur-(3xl|2xl)', 'Large blur (aurora/glow blob).'),
     ('slop/glass', 'warn', r'backdrop-filter|backdrop-blur', 'Backdrop blur. Fine for a sticky header or tab bar; not decoration.'),
-    ('slop/pulse', 'fail', r'animate-(pulse|ping|bounce)|@keyframes\s+(pulse|ping|blink)|animation\s*:[^;]*\b(pulse|ping|blink)\b', 'Pulsing/blinking element. Animate only an in-flight process.'),
-    ('slop/transition-all', 'fail', r'transition\s*:\s*all\b|transition-all\b', 'transition: all. List the properties that change.'),
-    ('slop/hover-scale', 'fail', r':hover[^{]*\{[^}]*transform\s*:[^;}]*scale\(|hover:scale-', 'Hover scale. Use a tone step; keep scale for :active press feedback.'),
-    ('slop/purple', 'warn', r'#(?:[6-9a-f][0-9a-f]){0}(?:7c3aed|8b5cf6|a855f7|6d28d9|6366f1|4f46e5|a78bfa|9333ea|c084fc)\b|(?:purple|violet|indigo|fuchsia)-\d{3}', 'Default purple/indigo/violet. Choose an accent the subject earns.'),
-    ('slop/middle-dot', 'fail', r'\S\s[·•]\s\S|&middot;|&bull;', 'Middle-dot string joining words. Use commas, lines, or separate elements.'),
+    ('slop/purple', 'warn', r'#(?:7c3aed|8b5cf6|a855f7|6d28d9|6366f1|4f46e5|a78bfa|9333ea|c084fc)\b|(?:purple|violet|indigo|fuchsia)-\d{3}\b', 'Default purple/indigo palette. Choose an accent the subject earns or waive with a reason.'),
+    ('slop/pulse', 'warn', r'animate-(pulse|ping|bounce)|@keyframes\s+(pulse|ping|blink)|animation\s*:[^;]*\b(pulse|ping|blink)\b', 'Pulsing/blinking element. Animate only an in-flight process.'),
+    ('slop/transition-all', 'warn', r'transition\s*:\s*all\b|transition-all\b', 'transition: all. List the properties that change.'),
+    ('slop/hover-scale', 'warn', r':hover[^{]*\{[^}]*transform\s*:[^;}]*scale\(|hover:scale-', 'Hover scale. Use a tone step; keep scale for :active press feedback.'),
+    ('slop/middle-dot', 'warn', r'\S\s[·•]\s\S|&middot;|&bull;', 'Middle-dot string joining words. Use commas, lines, or separate elements.'),
+    ('slop/dot-marker', 'warn', r'[•▪●]|(?:content\s*:\s*["\'][^"\']*·|>\s*·\s*\S)', 'Dot marker or bullet separator. Remove it; use plain text, lines or spacing.'),
     ('slop/arrow-label', 'warn', r'>\s*[^<>{}\n]{2,40}\s*(→|&rarr;|->)\s*<', 'Arrow glued to a label. At most one, on the control that navigates away.'),
     ('slop/eyebrow', 'warn', r'tracking-(wider|widest)|letter-spacing\s*:\s*0?\.(1[2-9]|[2-9]\d*)em', 'Wide-tracked label. Uppercase eyebrows above headings are a template tell.'),
     ('slop/uppercase', 'warn', r'text-transform\s*:\s*uppercase|\buppercase\b', 'Uppercase text. Sentence case by default; only tiny status tokens.'),
     ('slop/tiny-text', 'fail', r'font-size\s*:\s*(?:[0-9]|1[01])(?:\.\d+)?px|text-\[(?:[0-9]|1[01])px\]', 'Text under 12px.'),
-    ('stack/tailwind-raw-color', 'fail', r'\b(?:bg|text|border(?:-[trblxy])?|ring|fill|stroke|from|via|to)-\[(?:#|rgb\(|hsl\(|oklch\()', 'Tailwind arbitrary raw colour. Use a theme token utility from @theme.'),
-    ('stack/tailwind-arbitrary-value', 'warn', r'\b[a-z][a-z0-9-]*-\[[^\]\s]+(?:\([^)]*\)[^\]\s]*)?\]', 'Tailwind arbitrary value; use a theme token or scale utility (documented exception only).'),
-    ('stack/tailwind-default-palette', 'warn', r'\b(?:bg|text|border(?:-[trblxy])?|ring|fill|stroke|from|via|to|divide)-(?:slate|gray|zinc|neutral|stone|red|orange|amber|yellow|lime|green|emerald|teal|cyan|sky|blue|indigo|violet|purple|fuchsia|pink|rose)-\d{2,3}\b', 'Default Tailwind palette class; use the project token utility from @theme.'),
-    ('slop/fake-stat', 'fail', FAKE_STAT_RE, PROOF_MSG),
     ('slop/streak-guilt', 'fail', STREAK_GUILT_RE, 'Loss-framed streak copy. State what happens plainly without guilt or threat.'),
     ('slop/random-reward', 'warn', RANDOM_REWARD_RE, 'Random reward mechanic. Show what the user earns, not a lottery.'),
+    ('slop/fake-stat', 'fail', FAKE_STAT_RE, PROOF_MSG),
     ('slop/unsourced-community', 'fail', COMMUNITY_STAT_RE, COMMUNITY_MSG),
-    ('copy/manual-break', 'fail', r'<p\b[^>]*>[^<]*<br\b', MANUAL_BREAK_MSG),
+    ('copy/manual-break', 'warn', r'<p\b[^>]*>[^<]*<br\b', MANUAL_BREAK_MSG),
     ('slop/fake-urgency', 'fail', r'(?i)only \d+ left|offer ends|limited time|countdown|hurry|last chance|selling fast', 'Fake urgency.'),
     ('slop/confirmshaming', 'fail', r"(?i)no thanks,? i (don'?t|like|hate|prefer)|i don'?t want to (save|win|succeed)", 'Confirmshaming decline copy. Use "Not now".'),
     ('slop/prechecked-upsell', 'fail', r'(?i)<input[^>]*type=["\']checkbox["\'][^>]*\bchecked\b[^>]*(upgrade|insurance|protect|premium|add-?on)|(?:upgrade|insurance|protect|premium|add-?on)[^>]*type=["\']checkbox["\'][^>]*\bchecked\b', 'Pre-checked upsell.'),
@@ -321,16 +510,21 @@ LINE_RULES = [
     ('slop/placeholder-copy', 'fail', r'(?i)lorem ipsum|john doe|jane doe|jane smith|example@example\.com|welcome back,? user|\bTODO:?\s*copy|\bacme (inc|corp)\b|feature (one|two|three)\b', 'Placeholder copy.'),
     ('slop/buzzwords', 'warn', r'(?i)\b(seamless(ly)?|supercharge|unleash|elevate your|revolutioni[sz]e|cutting-edge|next-gen(eration)?|game-?chang(er|ing)|world-class|effortless(ly)?|blazing[- ]fast|empower(s|ing)?|unlock the power|all-in-one|reimagine[d]?)\b', 'Buzzword copy. Say the mechanism.'),
     ('slop/copy-formula', 'warn', r"(?i)not just (a|an|the)? ?\w+,? it'?s|is dead\b|the future of\b|say goodbye to", 'Formulaic headline.'),
-    ('slop/outline-none', 'warn', r'outline\s*:\s*(none|0)\b|outline-none', 'Outline removed. Make sure :focus-visible provides a ring.'),
+    ('slop/outline-none', 'fail', r'outline\s*:\s*(none|0)\b|outline-none', 'Outline removed. Ensure :focus-visible provides a visible ring.'),
     ('quality/clickable-div', 'fail', r'<(div|span)\b[^>]*\bonClick\b(?![^>]*(role=|tabIndex|onKeyDown))|<(div|span)\b[^>]*\bonclick=(?![^>]*(role=|tabindex))', 'Clickable div/span without role and keyboard handler. Use <button> or <a>.'),
-    ('quality/img-alt', 'fail', r'<img\b(?![^>]*\balt\s*=)[^>]*>', '<img> without alt (use alt="" if decorative).'),
-    ('quality/img-size', 'warn', r'<img\b(?![^>]*\bwidth\s*=)(?![^>]*\bstyle=)[^>]*>', '<img> without width/height (layout shift).'),
     ('quality/zindex', 'warn', r'z-index\s*:\s*\d{4,}|z-\[?\d{4,}', 'Huge z-index. Use a z-index scale.'),
     ('quality/important', 'warn', r'!important', '!important. Fix specificity instead.'),
-    ('quality/placeholder-label', 'warn', r'<input\b(?![^>]*(aria-label|aria-labelledby|\bid=))[^>]*\bplaceholder=', 'Input with placeholder but no id/aria-label (placeholder is not a label).'),
 ]
 COMPILED = [(i, s, re.compile(p), m) for i, s, p, m in LINE_RULES]
-WAIVER = re.compile(r'design-allow:\s*([\w/\-,\s]+)')
+WAIVER = re.compile(r'design-allow:\s*(.*)')
+FLOOR = {
+    'quality/img-alt', 'quality/lang', 'quality/title', 'quality/viewport', 'quality/h1',
+    'quality/focus', 'quality/reduced-motion', 'quality/clickable-div', 'quality/unnamed-control', 'quality/full-bleed-padded',
+    'quality/meta-description', 'type/body-size', 'quality/reduced-motion-js',
+    'slop/fake-stat', 'slop/unsourced-proof', 'slop/unsourced-community', 'slop/fake-urgency',
+    'slop/confirmshaming', 'slop/prechecked-upsell', 'slop/placeholder-copy', 'slop/tiny-text',
+    'slop/streak-guilt',
+}
 
 
 def iter_files(paths):
@@ -349,77 +543,11 @@ def waived(lines, idx, rule):
     for j in (idx, idx - 1):
         if 0 <= j < len(lines):
             m = WAIVER.search(lines[j])
-            if m and (rule in m.group(1) or 'all' in m.group(1)):
-                return True
+            if m:
+                toks = re.findall(r'[A-Za-z0-9_-]+/[A-Za-z0-9_/-]+|\ball\b', m.group(1))
+                if rule in toks or 'all' in toks:
+                    return True
     return False
-
-
-CSS_URL_RE = re.compile(r"(?is)(?<![\w-])url\(\s*(?:\"([^\"]{1,500})\"|'([^']{1,500})'|([^)\"'\s]{1,500}))\s*\)")
-
-
-def _check_art_assets(path, text, add):
-    base = os.path.dirname(os.path.abspath(path))
-
-    def check_ref(value, line, what='art asset'):
-        value = (value or '').strip()
-        if not value or value.startswith(('data:', '#', 'var(', '{{')):
-            return
-        if re.match(r'^(?:https?:)?//', value, re.I):
-            add('quality/art-remote', 'fail', line, f'Remote image URL is refused for {what}: {value[:80]}')
-            return
-        candidate = value.split('?', 1)[0].split('#', 1)[0].replace('\\', '/')
-        if not os.path.isfile(os.path.join(base, candidate)):
-            add('quality/art-missing', 'fail', line, f'Local {what} not found: {value[:80]}')
-
-    for m in re.finditer(r'(?is)<img\b[^>]*>', text):
-        tag = m.group(0)
-        line = text[:m.start()].count('\n') + 1
-        for attr in ('src', 'srcset'):
-            am = re.search(r'(?is)\b' + attr + r'\s*=\s*["\']([^"\']+)["\']', tag)
-            if not am:
-                continue
-            if attr == 'srcset':
-                for part in am.group(1).split(','):
-                    bits = part.strip().split()
-                    if bits:
-                        check_ref(bits[0], line, 'image')
-            else:
-                check_ref(am.group(1), line, 'image')
-
-    for m in re.finditer(r'(?is)<[a-z][^>]*\bdata-art\s*=\s*["\'](scene|image|generate)["\'][^>]*>', text):
-        tag = m.group(0)
-        line = text[:m.start()].count('\n') + 1
-        mode = m.group(1).lower()
-        if not re.search(r'(?is)\bdata-focal\s*=\s*["\']\d{1,3}%\s+\d{1,3}%["\']', tag):
-            add('quality/art-contract', 'fail', line, 'Art backdrop needs data-focal="50% 40%" so the crop has a focal point.')
-        if not re.search(r'(?is)\bdata-contrast\s*=\s*["\'](?:scrim|panel|contained)["\']', tag):
-            add('quality/art-contract', 'fail', line, 'Art backdrop needs data-contrast="scrim|panel|contained" to state how text stays readable.')
-        has_role = bool(
-            re.search(r'(?is)\baria-hidden\s*=\s*["\']true["\']', tag)
-            or (re.search(r'(?is)\brole\s*=\s*["\']img["\']', tag) and re.search(r'(?is)\baria-label\s*=\s*["\'][^"\']+["\']', tag))
-        )
-        if not has_role:
-            following = text[m.end():m.end() + 900]
-            has_decorative_image = mode == 'image' and bool(
-                re.search(r'(?is)^<img\b', tag) and re.search(r'(?is)\balt\s*=', tag)
-                or re.search(r'(?is)<img\b[^>]*\balt\s*=', following)
-            )
-            if not has_decorative_image:
-                add('quality/art-role', 'fail', line, 'Art backdrop needs aria-hidden="true", role="img" + aria-label, or a local <img> with alt.')
-
-    ext = os.path.splitext(path)[1].lower()
-    css_chunks = []
-    if ext in ('.css', '.scss'):
-        css_chunks.append((text, 0))
-    else:
-        for sm in re.finditer(r'(?is)<style[^>]*>(.*?)</style>', text):
-            css_chunks.append((sm.group(1), text[:sm.start(1)].count('\n')))
-    for chunk, base_line in css_chunks:
-        for m in CSS_URL_RE.finditer(chunk):
-            value = next((g for g in m.groups() if g is not None), '').strip()
-            if not value or value.startswith(('data:', '#')):
-                continue
-            check_ref(value, base_line + chunk[:m.start()].count('\n') + 1, 'background asset')
 
 
 def check_file(path):
@@ -434,206 +562,98 @@ def check_file(path):
     is_html = ext in {'.html', '.htm'}
     is_css = ext in {'.css', '.scss'} or '<style' in text
 
-    def add(rule, sev, line, msg, advisory=False):
-        if not waived(lines, line - 1, rule):
-            out.append({'file': path, 'line': line, 'rule': rule, 'severity': sev, 'message': msg, 'advisory': advisory})
+    def add(rule, sev, line, msg):
+        if rule not in FLOOR and waived(lines, line - 1, rule):
+            return
+        out.append({'file': path, 'line': line, 'rule': rule, 'severity': sev, 'message': msg})
 
-    # token files may legitimately hold gradients/hex: skip gradient + raw colour checks inside :root blocks
     for n, line in enumerate(lines, 1):
         for rid, sev, rx, msg in COMPILED:
-            if rid in ('quality/clickable-div', 'quality/img-alt', 'quality/img-size', 'quality/placeholder-label') and not is_markup:
+            if rid == 'quality/clickable-div' and not is_markup:
                 continue
-            if rid.startswith('stack/tailwind-') and not is_markup:
-                continue
-            if rid == 'slop/fake-stat':
+            if rid in ('slop/fake-stat', 'slop/unsourced-community'):
                 if is_html:
-                    continue  # markup pages use the element/provenance-aware scan below
-                if re.search(r'\bdata-(?:source|pending)\b', line):
                     continue
-            if rid == 'slop/unsourced-community':
-                if is_html:
-                    continue  # markup pages use the element/provenance-aware scan below
                 if re.search(r'\bdata-(?:source|pending)\b', line):
                     continue
             if rid == 'copy/manual-break':
-                continue  # handled by the element/tree scan for markup below
-            hits = len(rx.findall(line)) if rid == 'slop/arrow-label' else (1 if rx.search(line) else 0)
+                continue
             if rid == 'quality/important' and re.search(r'(transition|animation|scroll-behavior)', line):
-                continue  # standard reduced-motion reset
+                continue
+            hits = len(rx.findall(line)) if rid == 'slop/arrow-label' else (1 if rx.search(line) else 0)
             for _ in range(hits):
                 add(rid, sev, n, msg)
         if is_markup and EMOJI.search(re.sub(r'<script[\s\S]*?</script>', '', line)):
             if not re.search(r'(?i)(aria-label|alt)=["\'][^"\']*$', line):
-                add('slop/emoji', 'fail', n, 'Emoji used as icon/decoration. Use one icon set.')
+                add('slop/emoji', 'fail', n, 'Emoji used as icon/decoration. Use one icon set or plain text.')
 
     if is_html:
-        _check_markup_proof(path, text, lines, add)
+        _markup_checks(path, text, add)
     elif is_markup:
         for pm in re.finditer(r'(?is)<p\b[^>]*>(.*?)</p>', text):
             if re.search(r'(?i)<br\b', pm.group(1)):
-                add('copy/manual-break', 'fail', text[:pm.start()].count('\n') + 1, MANUAL_BREAK_MSG)
-    if is_markup or is_css:
-        _check_art_assets(path, text, add)
+                add('copy/manual-break', 'warn', text[:pm.start()].count('\n') + 1, MANUAL_BREAK_MSG)
 
-    # arrow in more than one label -> escalate
-    arrows = [o for o in out if o['rule'] == 'slop/arrow-label']
-    if len(arrows) >= 2:
-        for o in arrows:
-            o['severity'] = 'fail'
-            o['message'] = 'Arrows on multiple labels. Keep at most one on the page.'
+    # outline:none is only a failure when no focus-visible ring replaces it
+    has_focus_ring = bool(re.search(r':focus-visible\s*\{[^}]*(outline|box-shadow)\s*:', text) or re.search(r'focus-visible:[a-z-]*(ring|outline)', text))
+    if has_focus_ring:
+        for o in out:
+            if o['rule'] == 'slop/outline-none':
+                o['severity'] = 'warn'
 
-    if ext in {'.html', '.htm'}:
+    if is_html:
         low = text.lower()
-        selects = list(re.finditer(r'(?is)<select\b[^>]*>', text))
-        if selects:
-            if not re.search(r'(?i)(?:appearance\s*:\s*none|appearance-none|appearance\s*:\s*base-select)', text):
-                add('quality/select-arrow', 'fail', text[:selects[0].start()].count('\n') + 1,
-                    'Select keeps the native arrow. Use appearance:none with a positioned chevron inset 14px and padding-right:40px.')
-            else:
-                for sm in selects:
-                    tag = sm.group(0)
-                    im = re.search(r'(?i)style=["\']([^"\']*)', tag)
-                    if not im:
-                        continue
-                    st = im.group(1)
-                    line = text[:sm.start()].count('\n') + 1
-                    if not re.search(r'(?i)appearance\s*:\s*none', st) and not re.search(r'(?i)appearance\s*:\s*none', text):
-                        add('quality/select-arrow', 'fail', line, 'Inline-styled select needs appearance:none + positioned chevron.')
-                    pr = re.search(r'(?i)padding-right\s*:\s*([0-9.]+)px', st)
-                    if pr and float(pr.group(1)) < 40:
-                        add('quality/select-arrow', 'fail', line,
-                            f'Select padding-right is {pr.group(1)}px; needs at least 40px so the chevron never sits against the edge.')
-                    if im and not re.search(r'(?i)padding(?:-right)?\s*:', st):
-                        add('quality/select-arrow', 'fail', line, 'Inline-styled select needs padding-right:40px for the chevron.')
-        if re.search(r'(?is)<hr\b[^>]*>\s*<hr\b', text):
-            hm = re.search(r'(?is)<hr\b[^>]*>\s*<hr\b', text)
-            add('quality/double-divider', 'fail', text[:hm.start()].count('\n') + 1,
-                'Two consecutive divider lines. Keep one rule between sections/rows.')
         if '<!doctype' not in low[:200]:
             add('quality/doctype', 'fail', 1, 'Missing <!doctype html>.')
         if not re.search(r'<html[^>]*\blang=', low):
             add('quality/lang', 'fail', 1, 'Missing lang on <html>.')
+        if not re.search(r'<title\b[^>]*>\s*[^<\s][^<]*</title>', low):
+            add('quality/title', 'fail', 1, 'Missing or empty <title>.')
         if 'name="viewport"' not in low and "name='viewport'" not in low:
             add('quality/viewport', 'fail', 1, 'Missing viewport meta.')
         h1 = len(re.findall(r'<h1\b', low))
-        if h1 != 1:
-            add('quality/h1', 'fail' if h1 == 0 else 'warn', 1, f'Expected one <h1>, found {h1}.')
+        if h1 == 0:
+            add('quality/h1', 'fail', 1, 'Expected one <h1>, found 0.')
+        elif h1 > 1:
+            add('quality/h1', 'warn', 1, f'Expected one <h1>, found {h1}.')
         if '<main' not in low:
             add('quality/landmark', 'warn', 1, 'No <main> landmark.')
-        if not re.search(r'<link[^>]+rel=["\']?icon\b', low):
-            add('quality/favicon', 'warn', 1, 'No favicon declared. Add a data-URI SVG icon matching the brand mark.')
-        m = re.search(r'(?is)<h1[^>]*>(.*?)</h1>', text)
-        if m:
-            words = len(re.sub(r'<[^>]+>', ' ', m.group(1)).split())
-            if words > 12:
-                add('copy/headline-long', 'fail', 1, f'H1 has {words} words. Aim for 3-7.')
-            elif words > 8:
-                add('copy/headline-long', 'warn', 1, f'H1 has {words} words. Aim for 3-7.')
-        for hm in re.finditer(r'(?is)<h[1-6]\b[^>]*>.*?</h[1-6]>', text):
-            if re.search(r'(?i)<(?:em|i)\b', hm.group(0)):
-                add('slop/italic-headline', 'fail', text[:hm.start()].count('\n') + 1, 'Italic emphasis word inside a heading. Keep the heading in one voice.')
-        for sm in re.finditer(r'(?is)<svg\b[^>]*preserveAspectRatio\s*=\s*["\']none["\'][^>]*>.*?</svg>', text):
-            if re.search(r'(?i)<circle\b', sm.group(0)):
-                add('quality/distorted-marker', 'fail', text[:sm.start()].count('\n') + 1, 'SVG uses preserveAspectRatio="none" with a <circle>; circles render as ovals. Use uniform scaling or a CSS dot.')
+        meta_tags = re.findall(r'<meta\b[^>]*>', low)
+        def meta_content(name):
+            for tag in meta_tags:
+                if re.search(r'(?:name|property)\s*=\s*["\']' + re.escape(name) + r'["\']', tag):
+                    cm = re.search(r'content\s*=\s*["\']([^"\']*)["\']', tag)
+                    if cm and cm.group(1).strip():
+                        return True
+            return False
+        if not meta_content('description'):
+            add('quality/meta-description', 'fail', 1, 'Missing meta description; add a specific share/search description.')
+        if not all(meta_content(k) for k in ('og:title', 'og:description', 'og:image', 'twitter:card')):
+            add('quality/social-meta', 'warn', 1, 'Missing Open Graph/Twitter meta (og:title, og:description, og:image, twitter:card).')
 
-    if is_css or is_markup:
-        if not re.search(r':focus-visible|focus-visible:|focus:ring|:focus\b', text) and (is_css or ext in {'.html', '.htm'}):
+    js_sources = []
+    if ext in {'.js', '.mjs', '.cjs', '.ts', '.jsx', '.tsx', '.vue', '.svelte'}:
+        js_sources.append((0, text))
+    elif is_markup:
+        for sm in re.finditer(r'(?is)<script\b[^>]*>(.*?)</script>', text):
+            js_sources.append((sm.start(1), sm.group(1)))
+    if js_sources and not re.search(r'prefers-reduced-motion|matchMedia\s*\([^)]*reduced', '\n'.join(s for _, s in js_sources), re.I):
+        for base_off, src in js_sources:
+            loop = re.search(r'\b(?:requestAnimationFrame|setInterval)\s*\(', src)
+            if loop:
+                line = text.count('\n', 0, base_off + loop.start()) + 1
+                add('quality/reduced-motion-js', 'fail', line, 'requestAnimationFrame/setInterval loop without a prefers-reduced-motion guard in the same file.')
+
+    font_only = is_css and not re.sub(r'@font-face\s*\{[^}]*\}', '', re.sub(r'/\*.*?\*/', '', text, flags=re.S)).strip()
+    if (is_css or is_markup) and not font_only:
+        if not re.search(r':focus-visible|:focus\b', text):
             add('quality/focus', 'fail', 1, 'No :focus-visible styles found.')
         has_motion = re.search(r'@keyframes|transition\s*:|animation\s*:|transition-|animate-', text)
         if has_motion and not re.search(r'prefers-reduced-motion|motion-reduce|motion-safe', text):
             add('quality/reduced-motion', 'fail', 1, 'Motion without a prefers-reduced-motion path.')
-        landing = bool(re.search(r'(?is)<body\b[^>]*\bdata-surface\s*=\s*["\']landing["\']', text))
-        if landing and not re.search(r'@keyframes\s+[\w-]+|animation\s*:', text):
-            add('quality/landing-motion', 'fail', 1, 'Landing page has no purposeful animation. Add one entrance/orbit/interaction motion and a reduced-motion path (references/motion.md).')
-        if landing and is_markup:
-            for lm in re.finditer(r'(?is)<a\b[^>]*\bhref\s*=\s*["\']([^"\']+)["\']', text):
-                href = lm.group(1).strip()
-                target = href.split('#', 1)[0].split('?', 1)[0].lower()
-                if target.endswith(('.md', '.markdown')):
-                    add('quality/markdown-download', 'fail', text[:lm.start()].count('\n') + 1,
-                        'Landing page links a raw Markdown file. Embed quickstart/skills/proof data in the page or link rendered HTML/external repo; no .md downloads (references/build-guide.md).')
-        if landing:
-            numbered = re.search(r'(?is)>\s*0?\d{1,2}\s*(?:/|·|\.)\s*[A-Za-z][^<]{0,40}<', text)
-            for am in re.finditer(r'(?is)<a\b[^>]*\bhref\s*=\s*["\']https?://[^"\']+["\'][^>]*>', text):
-                tag = am.group(0)
-                if not re.search(r'(?is)\btarget\s*=\s*["\']_blank["\']', tag):
-                    add('quality/external-link-target', 'fail', text[:am.start()].count('\n') + 1,
-                        'External link does not open in a new tab. Add target="_blank" and rel="noopener noreferrer" (references/premium.md).')
-                    break
-            numbered_step = re.search(r'(?is)\bclass\s*=\s*["\'][^"\']*\b(?:step-number|section-number|section-index)\b[^"\']*["\'][^>]*>\s*0?\d', text)
-            if numbered or numbered_step:
-                m = numbered or numbered_step
-                add('quality/numbered-section-label', 'fail', text[:m.start()].count('\n') + 1,
-                    'Numbered section/step label on a landing page. Use plain short names like "Quickstart" and let headings carry order; reserve numbers for real data (references/premium.md).')
-            mode_m = re.search(r'(?is)<html\b[^>]*\bdata-theme\s*=\s*["\'](dark|light)["\']', text)
-            if mode_m:
-                mode = mode_m.group(1).lower()
-                alt = 'light' if mode == 'dark' else 'dark'
-                alt_theme = re.search(r'(?is)data-theme\s*=\s*["\']' + alt + r'["\']', text)
-                auto_or_toggle = re.search(r'(?is)theme-toggle|prefers-color-scheme|content\s*=\s*["\']dark lig[ht]', text)
-                if alt_theme or auto_or_toggle:
-                    add('quality/unrequested-theme', 'fail', text[:mode_m.start()].count('\n') + 1,
-                        f'{mode}-only landing page includes an unrequested {alt} theme or theme switch. Build only the requested mode; remove the alternate theme CSS, toggle, query switch and prefers-color-scheme swap (references/premium.md).')
-            for sm in re.finditer(r'(?is)border-(?:left|right|top|bottom)\s*:\s*[2-9](?:\.\d+)?px\s+solid\s+([^;}\n]+)', text):
-                val = sm.group(1).strip()
-                if not re.search(r'(?is)var\(--border|transparent|currentcolor', val):
-                    add('quality/accent-stripe', 'fail', text[:sm.start()].count('\n') + 1,
-                        'Coloured accent stripe/border on a landing page. Use hairlines and put accent colour on type, CTA, links or data marks only (references/premium.md).')
-                    break
-        hm = re.search(r'(?is)<header\b([^>]*)>', text)
-        if hm and is_markup:
-            header_line = text[:hm.start()].count('\n') + 1
-            cls_m = re.search(r'(?is)\bclass\s*=\s*["\']([^"\']+)', hm.group(1))
-            header_classes = cls_m.group(1).split() if cls_m else []
-            css_chunks = []
-            for sm in re.finditer(r'(?is)<style[^>]*>(.*?)</style>', text):
-                css_chunks.append(sm.group(1))
-            if ext in ('.css', '.scss'):
-                css_chunks.append(text)
-            sticky = False
-            for chunk in css_chunks:
-                for rule in re.finditer(r'(?s)([^{}]+)\{([^{}]*)\}', chunk):
-                    sel, body = rule.group(1), rule.group(2)
-                    if not re.search(r'position\s*:\s*(?:sticky|fixed)', body):
-                        continue
-                    if re.search(r'(?i)\bheader\b', sel) or any(re.search(r'(?<![\w-])\.' + re.escape(c) + r'(?![\w-])', sel) for c in header_classes):
-                        sticky = True
-                        break
-                if sticky:
-                    break
-            if not sticky:
-                add('quality/sticky-header', 'fail' if landing else 'warn', header_line,
-                    'Top header is not sticky/fixed. Add position:sticky with a stuck state and scroll-margin-top (references/motion.md).', advisory=not landing)
+        _style_checks(text, is_css, add)
 
-    if is_css:
-        radii = set(re.findall(r'border-radius\s*:\s*([0-9.]+(?:px|rem))', text))
-        radii.discard('0px')
-        if len(radii) > 4:
-            add('token/radius-scale', 'warn', 1, f'{len(radii)} distinct radii ({", ".join(sorted(radii))}). Keep to at most 4.', advisory=True)
-        sizes = set(re.findall(r'font-size\s*:\s*([0-9.]+px)', text))
-        if len(sizes) > 9:
-            add('token/type-scale', 'warn', 1, f'{len(sizes)} distinct px font sizes. Use one scale.', advisory=True)
-        # raw hex outside token blocks
-        stripped = re.sub(r'(?s):root[^{]*\{.*?\}', '', text)
-        stripped = re.sub(r'(?s)\[data-theme[^\]]*\][^{]*\{.*?\}', '', stripped)
-        stripped = re.sub(r'(?s)@media[^{]*prefers-color-scheme[^{]*\{\s*:root[^{]*\{.*?\}\s*\}', '', stripped)
-        raw = HEX.findall(stripped)
-        if len(raw) > 6:
-            add('token/raw-color', 'warn', 1, f'{len(raw)} raw hex colours outside token blocks. Use variables.', advisory=True)
-        if re.search(r'(?i)(?<![\w-])background(?:-color)?\s*:\s*(#fff(?:fff)?|white)\s*;', stripped) and re.search(r'(?i)\bbody\b[^{]*\{[^}]*background(?:-color)?\s*:\s*(#fff(?:fff)?|white)', stripped):
-            add('quality/pure-white', 'warn', 1, 'Body is pure white. Tint toward the brand hue.')
-        if re.search(r'(?i)\bbody\b[^{]*\{[^}]*(?:color\s*:\s*(#000(?:000)?|black))', stripped):
-            add('quality/pure-black-text', 'warn', 1, 'Pure black text. Use a tinted near-black.')
-        # border + shadow on the same rule
-        for m in re.finditer(r'(?s)([^{}]+)\{([^{}]*)\}', stripped):
-            body = m.group(2)
-            if re.search(r'(?<![\w-])border(?:-color)?\s*:\s*[^;]*\d+px', body) and re.search(r'box-shadow\s*:\s*[^;]*\d+px\s+\d+px\s+\d+px', body):
-                add('slop/shadow-border', 'warn', stripped[:m.start()].count('\n') + 1, 'Border and blurred shadow on the same box. Use a ring inside the shadow stack or pick one.', advisory=True)
-                break
-
-    # repeated identical-card grid
-    if is_markup and len(re.findall(r'(?i)grid-cols-3|repeat\(3,\s*1fr\)|repeat\(auto-fit', text)) and len(re.findall(r'(?i)rounded-(xl|2xl|3xl)', text)) >= 3:
-        add('slop/card-grid', 'warn', 1, 'Likely three identical rounded cards in a grid. Vary size/structure or use a list/table.', advisory=True)
+    # arrow in more than one label -> escalate (warn only)
     return out
 
 
@@ -644,39 +664,40 @@ def main():
     ap.add_argument('--json', action='store_true')
     ap.add_argument('--report')
     ap.add_argument('--baseline')
-    ap.add_argument('--allow', default='', help='comma-separated rule ids to suppress (style overrides)')
-    ap.add_argument('--style', help='STYLE.md; reads a line like "allow: slop/gradient, slop/uppercase"')
+    ap.add_argument('--allow', default='', help='comma-separated non-floor rule ids to suppress')
+    ap.add_argument('--style', help='design brief; reads "allow: rule-id, ..." and "style-profile: standard|strict" (strict fails warnings)')
     a = ap.parse_args()
     allowed = {x.strip() for x in a.allow.split(',') if x.strip()}
+    strict_style = False
     if a.style and os.path.isfile(a.style):
         for ln in open(a.style, encoding='utf-8', errors='replace'):
             m = re.match(r'\s*allow:\s*(.+)$', ln)
             if m:
                 allowed |= {x.strip() for x in re.split(r'[,\s]+', m.group(1)) if '/' in x}
+            m = re.match(r'\s*style-profile:\s*(standard|strict)\b', ln, re.I)
+            if m and m.group(1).lower() == 'strict':
+                strict_style = True
+    strict = a.strict or strict_style
 
-    findings = []
-    n_files = 0
+    findings, n_files = [], 0
     for f in iter_files(a.paths):
         n_files += 1
         findings += check_file(f)
 
-    # floor rules can never be waived by a style profile
-    FLOOR = {'quality/img-alt', 'quality/focus', 'quality/reduced-motion', 'quality/clickable-div', 'quality/viewport', 'quality/lang',
-             'quality/art-remote', 'quality/art-missing', 'quality/art-contract', 'quality/art-role',
-             'slop/fake-stat', 'slop/unsourced-proof', 'slop/fake-urgency', 'slop/confirmshaming', 'slop/prechecked-upsell', 'slop/placeholder-copy', 'slop/tiny-text',
-             'slop/streak-guilt', 'slop/unsourced-community'}
     ignored = sorted(allowed & FLOOR)
     allowed -= FLOOR
     findings = [o for o in findings if o['rule'] not in allowed]
     if ignored:
-        print('note: floor rules cannot be waived by a style: ' + ', '.join(ignored), file=sys.stderr)
+        print('note: floor rules cannot be waived: ' + ', '.join(ignored), file=sys.stderr)
 
     if a.report:
-        json.dump(findings, open(a.report, 'w'), indent=2)
+        with open(a.report, 'w') as fh:
+            json.dump(findings, fh, indent=2)
 
     key = lambda o: (o['file'], o['rule'], o['message'])
     if a.baseline:
-        base = {key(o) for o in json.load(open(a.baseline))}
+        with open(a.baseline) as fh:
+            base = {key(o) for o in json.load(fh)}
         findings = [o for o in findings if key(o) not in base]
 
     fails = [o for o in findings if o['severity'] == 'fail']
@@ -687,13 +708,11 @@ def main():
     else:
         for o in sorted(findings, key=lambda o: (o['file'], o['line'])):
             tag = 'FAIL' if o['severity'] == 'fail' else 'warn'
-            adv = ' [advisory]' if o['advisory'] else ''
-            print(f"{tag} {o['file']}:{o['line']} {o['rule']}{adv}: {o['message']}")
+            print(f"{tag} {o['file']}:{o['line']} {o['rule']}: {o['message']}")
         scope = 'new ' if a.baseline else ''
         print(f"\n{n_files} files, {len(fails)} {scope}failures, {len(warns)} {scope}warnings")
 
-    bad = fails or (a.strict and warns)
-    sys.exit(2 if bad else 0)
+    sys.exit(2 if fails or (strict and warns) else 0)
 
 
 if __name__ == '__main__':

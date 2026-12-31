@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Motion loop fixture — Field Notes</title>
+<meta name="description" content="Motion-loop fixture: the floor passes except for an unguarded animation loop in script.">
+<meta property="og:title" content="Motion loop fixture — Field Notes">
+<meta property="og:description" content="Motion-loop fixture: valid floor except the unguarded script loop.">
+<meta property="og:image" content="mark.svg">
+<meta name="twitter:card" content="summary">
+<style>
+:root{--bg:#f7f5ef;--surface:#ffffff;--ink:#18201f;--muted:#55605c;--accent:#0b5d4f;--accent-strong:#094a3f;--line:#d8d3c7}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,sans-serif;background:var(--bg);color:var(--ink);font-size:16px;line-height:1.5}
+header,main,footer{max-width:1040px;margin:0 auto;padding:16px}
+h1{font-size:2rem;line-height:1.15;margin:24px 0 12px}
+h2{font-size:1.35rem;margin:24px 0 12px}
+button{min-height:44px;padding:0 16px;font:inherit;background:var(--accent);color:var(--surface);border:0;border-radius:8px;cursor:pointer;transition:background-color 160ms ease}
+button:hover{background:var(--accent-strong)}
+button:active{transform:translateY(1px)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:24px}
+[hidden]{display:none}
+@media (max-width:600px){header{flex-direction:column;align-items:flex-start}h1{font-size:1.6rem}}
+@media (prefers-reduced-motion: reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<header>
+<a href="/" aria-label="Field Notes home"><img src="mark.svg" alt="" width="44" height="44"></a>
+</header>
+<main id="main">
+<h1>Decisions your team can find</h1>
+<p>Field Notes keeps sources, decisions and open questions in one readable list.</p>
+<img src="mark.svg" alt="Field Notes mark: a folded page with a green corner." width="64" height="64">
+<div class="actions"><button type="button">Start a sample notebook</button></div>
+<section aria-labelledby="product-heading">
+<h2 id="product-heading">What you get</h2>
+<div class="card"><p>Each note stores the decision, the source and the date.</p></div>
+</section>
+</main>
+<footer><p>Field Notes product notes</p></footer>
+<script>
+function tick(now) {
+  document.body.dataset.tick = String(now);
+  requestAnimationFrame(tick);
+}
+requestAnimationFrame(tick);
+</script>
+</body>
+</html>

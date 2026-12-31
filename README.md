@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="docs/assets/logo.svg" alt="ai-environment logo" width="72" height="72">
+<img src="docs/assets/logo.svg" alt="ai-environment split kite mark logo" width="72" height="72">
 
 # ai-environment
 
@@ -11,7 +11,7 @@ A portable operating kit for AI coding agents: 41 plain `SKILL.md` skills, a spe
 **[Landing page](https://kozsombat.github.io/ai-environment/) · [Quickstart](docs/QUICKSTART.md) · [GitHub](https://github.com/KoZsombat/ai-environment) · [Exemplars](docs/EXEMPLARS.md) · [Roadmap](TODO.md)**
 
 ![skills](https://img.shields.io/badge/skills-41-3fb950?style=flat-square)
-![reference files](https://img.shields.io/badge/reference%20files-398-3fb950?style=flat-square)
+![skill files](https://img.shields.io/badge/skill%20files-419-3fb950?style=flat-square)
 ![runtime](https://img.shields.io/badge/runtime-any%20agent%20CLI-3fb950?style=flat-square)
 ![verified](https://img.shields.io/badge/verified-sh%20verify.sh-1f6feb?style=flat-square)
 
@@ -48,7 +48,7 @@ Small change? Skip the loop and name `tdd`, `code-review` or `verify` directly.
 
 ## Start here: web app or open-source PR
 
-- **New web app:** run `workplace` to write the plan-only `docs/workplace-plan.md` (product surface, chosen stack and exact commands, trust-environment files, evidence plan) and hand it to `grill-me`/`loop`. `product-ui` runs the style question gate (including the site's explicit conversion goal), optional five-direction design board, Figma handoff validation, derived tokens, brand-mark and motion gates (sticky header, purposeful landing animation, reduced motion), mode-fidelity and colour-restraint gates (dark-only stays dark-only; no unrequested toggle, full-bleed hue per section or coloured accent stripe), art backdrops, stack routing, slop lint and 1440×900 and 390×844 screenshot proof with contrast/accessibility checks; compose it with `browser-verify` for flow video, console/network logs, accessibility tree, trace and Core Web Vitals. `check-evidence.sh --tier ui` refuses a claim without a visual plus log artifact.
+- **New web app:** run `workplace` to write the plan-only `docs/workplace-plan.md` (product surface, chosen stack and exact commands, trust-environment files, evidence plan) and hand it to `grill-me`/`loop`. `product-ui` runs fast/deep look intake, brief-derived directions, contrast-checked tokens (with `--tailwind`/`--tonal` bridges), an editable `prototype/index.html` with the reusable kit, asset manifest and principle-based art/motion, restored existing-page/runtime/design-system tools, floor-versus-taste slop lint and 1440/390/320/200% screenshot proof with critique proxies; the loop copies the approved prototype into the real stack. Compose it with `browser-verify` for flow video, console/network logs, accessibility tree, trace and Core Web Vitals. `check-evidence.sh --tier ui` refuses a claim without a visual plus log artifact.
 - **External open-source PR:** run `contribute`: read `CONTRIBUTING`, the PR template, CI config and commit history; run the repo's baseline before editing; keep the diff inside the issue; prove with the repo's own checks and evidence; open in the repo's format; fix CI/review comments without scope creep. The first external push/PR asks the human in the normal profile; auto/yolo allows task-safe pushes and PRs. Use `ship` to watch an open PR and `handoff` to resume an old PR or branch with credit intact.
 - **Hosts:** omp is fully verified (skills, hooks, launchers, role routing). Plain Markdown hosts use the plain-skills path and are unverified for role routing. Zero-network fallback stays `sh install.sh <dir>`.
 
@@ -145,7 +145,7 @@ Runs the skill budgets, install, model policy, change safety, review panel, retr
 
 A green `verify` on `main` cuts the next release automatically: it prepends a generated `CHANGELOG.md` entry, tags the version and publishes the release. The latest `vX.Y.Z[-pre]` tag is the base; the changelog commit is `[skip ci]`, so it does not release itself.
 
-Release labels on the PR pick the bump: no label or `release:minor` bumps x.y.z+1; `release:major` bumps x.y+1.0 and zeroes z; `release:release` bumps x+1.0.0. `release:skip` merges without a release. While the latest tag is a prerelease, automatic release is suppressed; a promotion PR labeled `release:release` from the 0.x line cuts `v1.0.0-beta.1` automatically and publishes it as a prerelease. After graduation, cut stable `v1.0.0` with `gh workflow run release.yml -f bump=stable` (drops the prerelease suffix), then automatic releases resume. Manual dispatch accepts `patch|minor|major|release|stable`.
+Release labels on the PR pick the bump: no label or `release:minor` bumps x.y.z+1; `release:major` bumps x.y+1.0 and zeroes z; `release:release` bumps x+1.0.0. `release:skip` merges without a release. Stable `v1.0.0` shipped 2026-12-28; automatic releases resume on a green `main`, while a prerelease latest tag still suppresses automatic release. Manual dispatch accepts `patch|minor|major|release|stable` (use `stable` to drop a prerelease suffix).
 
 ## Compared
 

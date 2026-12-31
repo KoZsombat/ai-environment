@@ -6,11 +6,14 @@ Usage:
 Writes PNGs (light, and dark with --dark) and prints findings:
   horizontal overflow, console errors, failed requests, broken images,
   interactive elements smaller than 44px on touch widths, text smaller than 12px,
-  buttons/links with no accessible name, missing visible focus ring on first Tab stop.
-Requires: pip install playwright && playwright install chromium (already present in Claude's sandbox).
+  buttons/links with no accessible name, missing visible focus ring on first Tab stop,
+  and a first-viewport void ratio (needs Pillow).
+Optional dependencies: Playwright + Chromium and Pillow. When Playwright (or Pillow for
+the void ratio) is unavailable this tool prints a clear skip line and exits 0 instead
+of failing; findings exit 2. Requires: pip install playwright pillow && playwright install chromium.
 """
 import argparse, json, os, pathlib, sys
-from playwright.sync_api import sync_playwright
+
 
 def void_ratio(png, cols, rows):
     """Share of grid cells in the first viewport with almost no visual change (flat background, no ink).
@@ -55,11 +58,35 @@ JS = r"""
 """
 
 
+def load_playwright():
+    try:
+        from playwright.sync_api import sync_playwright
+        return sync_playwright
+    except Exception as exc:
+        first = str(exc).splitlines()[0] if str(exc) else exc.__class__.__name__
+        print('shot.py: skipped - Playwright is not installed (%s). Install with: pip install playwright && playwright install chromium' % first)
+        return None
+
+
 def run(url, out, widths, dark, full, wait=1500):
+    sync_playwright = load_playwright()
+    if sync_playwright is None:
+        return None
     pathlib.Path(out).mkdir(parents=True, exist_ok=True)
+    try:
+        from PIL import Image, ImageStat  # noqa: F401
+        has_pillow = True
+    except Exception:
+        has_pillow = False
+        print('shot.py: void ratio skipped - Pillow is not installed (pip install pillow)')
     findings = []
     with sync_playwright() as p:
-        b = p.chromium.launch()
+        try:
+            b = p.chromium.launch()
+        except Exception as exc:
+            first = str(exc).splitlines()[0] if str(exc) else exc.__class__.__name__
+            print('shot.py: skipped - Playwright Chromium browser could not launch (%s). Install with: playwright install chromium' % first)
+            return None
         schemes = ['light'] + (['dark'] if dark else [])
         for scheme in schemes:
             for w in widths:
@@ -112,5 +139,7 @@ if __name__ == '__main__':
     a = ap.parse_args()
     url = a.page if a.page.startswith('http') else 'file://' + os.path.abspath(a.page)
     f = run(url, a.out, a.widths, a.dark, a.full, a.wait)
+    if f is None:
+        sys.exit(0)
     print('\n' + ('\n'.join('- ' + x for x in f) if f else 'No runtime findings.'))
     sys.exit(2 if f else 0)

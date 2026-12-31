@@ -7,9 +7,10 @@ Reports the most-used font families, size/weight ladders, text and background co
 shadows, spacing values, and transition durations/easings. Use it to (a) learn an existing
 product's tokens in update mode, (b) measure a reference you can load, (c) check a build matches its style lock.
 --taste writes a static, self-contained taste canvas at <out>/<slug>/index.html (no JS needed).
+Playwright is an optional dependency: when it or a Chromium binary is missing the script prints a
+skip message and exits 0 instead of failing.
 """
 import argparse, collections, datetime, html, json, os, re, sys
-from playwright.sync_api import sync_playwright
 
 JS = r"""
 () => {
@@ -223,7 +224,7 @@ def build_taste_html(d, page, slug, width):
 
     swaps = [
         f"Swap the measured families ({join_vals(font_names, 4)}) for licensed or system fonts, then re-check the size and weight ladder.",
-        'Swap the palette for one main plus a derived accent from scripts/palette.py; treat measured shares as rhythm evidence, not values to clone.',
+        'Swap the palette for one main plus a derived accent from scripts/tokens.py; treat measured shares as rhythm evidence, not values to clone.',
         'Replace source copy and layout with the new product\'s real copy and a new composition plan from the brief; nothing in this canvas is a skeleton.',
         'Compress during the swap where the source exceeds house limits: family max 2, weights max 3, radii max 4, UI sizes max 5 plus up to 3 display sizes.',
     ]
@@ -540,24 +541,36 @@ h3{{font-size:.875rem;font-weight:600;margin:1.25rem 0 .5rem}}
 @media (prefers-reduced-motion:reduce){{.motion-dot{{transition:none}}.motion-track:hover .motion-dot{{transform:none}}}}
 """
 
+def skip(message):
+    print(f"inspect_styles: skipped ({message}); install Playwright or Chrome to audit a rendered page", file=sys.stderr)
+    return 0
+
+
 def main():
     ap=argparse.ArgumentParser(); ap.add_argument('page'); ap.add_argument('--width',type=int,default=1440); ap.add_argument('--json',action='store_true')
     ap.add_argument('--taste', metavar='SLUG', help='write a static taste canvas to <out>/<slug>/index.html')
     ap.add_argument('--out', metavar='DIR', default='taste', help='output root for --taste (default: taste)')
     a=ap.parse_args()
     url=a.page if a.page.startswith('http') else 'file://'+os.path.abspath(a.page)
-    with sync_playwright() as p:
-        try:
-            b=p.chromium.launch()
-        except Exception:
-            chrome=next((x for x in [os.environ.get('CHROME_PATH'), '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome', '/usr/bin/google-chrome', '/usr/bin/chromium', '/usr/bin/chromium-browser'] if x and os.path.exists(x)), None)
-            if not chrome: raise
-            b=p.chromium.launch(executable_path=chrome)
-        pg=b.new_page(viewport={'width':a.width,'height':900}); pg.goto(url,wait_until='load'); pg.wait_for_timeout(300)
-        r=pg.evaluate(JS)
-        taste=None
-        if a.taste: taste=pg.evaluate(TASTE_JS)
-        b.close()
+    try:
+        from playwright.sync_api import sync_playwright
+    except ImportError:
+        return skip('Playwright is not installed')
+    try:
+        with sync_playwright() as p:
+            try:
+                b=p.chromium.launch()
+            except Exception:
+                chrome=next((x for x in [os.environ.get('CHROME_PATH'), '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome', '/usr/bin/google-chrome', '/usr/bin/chromium', '/usr/bin/chromium-browser'] if x and os.path.exists(x)), None)
+                if not chrome: raise
+                b=p.chromium.launch(executable_path=chrome)
+            pg=b.new_page(viewport={'width':a.width,'height':900}); pg.goto(url,wait_until='load'); pg.wait_for_timeout(300)
+            r=pg.evaluate(JS)
+            taste=None
+            if a.taste: taste=pg.evaluate(TASTE_JS)
+            b.close()
+    except Exception as e:
+        return skip(f'Chromium unavailable: {type(e).__name__}: {e}')
     if a.taste:
         slug=re.sub(r'[^A-Za-z0-9._-]+','-',a.taste).strip('.-')
         if not slug:
