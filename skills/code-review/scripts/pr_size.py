@@ -4,8 +4,8 @@
 usage: pr_size.py [--base REF] [--head REF] [--max LINES] [--exception REASON]
 
 Counts `git diff --numstat base...head` insertions + deletions, tests included.
-Excludes binary entries, common lockfiles, generated paths/files and
-`docs/evidence/**`:
+Excludes binary entries, common lockfiles, generated paths/files, docs,
+migrations and `docs/evidence/**`:
 - lockfiles: package-lock.json, npm-shrinkwrap.json, bun.lock[b], yarn.lock,
   pnpm-lock.yaml, Cargo.lock, go.sum, go.work.sum, composer.lock,
   Gemfile.lock, poetry.lock, uv.lock, Pipfile.lock, flake.lock, pubspec.lock,
@@ -15,10 +15,13 @@ Excludes binary entries, common lockfiles, generated paths/files and
 - generated files: `*.min.*`, `*.map`, `*.generated.*`, `*.pb.go`,
   `*_pb2.py`
 - binaries: numstat `-` entries (counted as excluded files, 0 lines)
+- docs: `docs/**`, markdown/text extensions and doc file names
+- migrations: `migrations/`, `migration/`, `migrate/`, `alembic/` dirs and
+  migration-named files
 - evidence: `docs/evidence/**`
 
 Breakdown buckets: production (code extensions), tests (test paths/names),
-docs (docs/, markdown/text), other (remaining non-code files).
+other (remaining non-code files).
 
 Exit codes: 0 at or under --max (or over with a documented --exception
 reason), 1 over the limit, 2 error.
@@ -80,6 +83,19 @@ GENERATED_PATTERNS = (
 )
 
 EVIDENCE_PREFIX = "docs/evidence/"
+MIGRATION_DIRS = {"migrations", "migration", "migrate", "alembic"}
+MIGRATION_PATTERNS = (
+    "*migration*.sql",
+    "*migration*.py",
+    "*migration*.js",
+    "*migration*.ts",
+    "*migration*.rb",
+    "*migration*.go",
+    "*migration*.php",
+    "*migration*.java",
+    "*migration*.kt",
+    "v[0-9]*__*.sql",
+)
 
 CODE_EXTS = {
     ".py", ".sh", ".bash", ".zsh", ".js", ".mjs", ".cjs", ".jsx", ".ts",
@@ -154,6 +170,13 @@ def classify(path, binary):
     if any(fnmatch.fnmatch(name, pattern) for pattern in GENERATED_PATTERNS):
         return "excluded", "generated"
     lower_parts = [part.lower() for part in parts[:-1]]
+    ext = os.path.splitext(lower_name)[1]
+    if clean.startswith("docs/") or ext in DOC_EXTS or lower_name in DOC_NAMES:
+        return "excluded", "docs"
+    if any(part in MIGRATION_DIRS for part in lower_parts) or any(
+        fnmatch.fnmatch(lower_name, pattern) for pattern in MIGRATION_PATTERNS
+    ):
+        return "excluded", "migration"
     if any(part in {"test", "tests", "__tests__", "__specs__"} for part in lower_parts):
         return "tests", None
     stem_markers = ("test_", "_test.", ".test.", "_spec.", ".spec.")
@@ -163,9 +186,6 @@ def classify(path, binary):
         return "tests", None
     if lower_name.endswith("test.java") or lower_name.endswith("tests.swift"):
         return "tests", None
-    ext = os.path.splitext(lower_name)[1]
-    if clean.startswith("docs/") or ext in DOC_EXTS or lower_name in DOC_NAMES:
-        return "docs", None
     if ext in CODE_EXTS:
         return "production", None
     return "other", None
@@ -329,8 +349,8 @@ def run(args):
     except SizeError:
         raise
 
-    bucket_lines = {"production": 0, "tests": 0, "docs": 0, "other": 0}
-    bucket_files = {"production": 0, "tests": 0, "docs": 0, "other": 0}
+    bucket_lines = {"production": 0, "tests": 0, "other": 0}
+    bucket_files = {"production": 0, "tests": 0, "other": 0}
     excluded_lines = 0
     excluded_files = 0
     excluded_by_reason = defaultdict(lambda: [0, 0])  # reason -> [lines, files]
@@ -368,7 +388,7 @@ def run(args):
         f"tests {bucket_lines['tests']} included)"
     )
     print("Breakdown:")
-    for bucket in ("production", "tests", "docs", "other"):
+    for bucket in ("production", "tests", "other"):
         print(
             f"  {bucket}: {bucket_lines[bucket]} lines "
             f"({bucket_files[bucket]} files)"

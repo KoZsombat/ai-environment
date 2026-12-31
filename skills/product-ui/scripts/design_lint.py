@@ -351,6 +351,28 @@ def _style_blocks(text, is_css):
     if is_css:
         return [(0, text)]
     return [(m.start(1), m.group(1)) for m in re.finditer(r'(?is)<style[^>]*>(.*?)</style>', text)]
+def _rules(block):
+    # Equivalent to re.finditer(r'([^{}]+)\{([^{}]*)\}', block) but linear-time:
+    # the regex backtracks quadratically over long brace-free stretches of markup.
+    out = []
+    pos = 0
+    while True:
+        b = block.find('{', pos)
+        if b == -1:
+            break
+        close_before = block.rfind('}', pos, b)
+        start = pos if close_before == -1 else close_before + 1
+        if start == b:
+            pos = b + 1
+            continue
+        j = block.find('}', b + 1)
+        next_open = block.find('{', b + 1)
+        if j == -1 or (next_open != -1 and next_open < j):
+            pos = b + 1
+            continue
+        out.append((b + 1, block[start:b], block[b + 1:j]))
+        pos = j + 1
+    return out
 
 
 def _style_checks(text, is_css, add):
@@ -437,26 +459,25 @@ def _style_checks(text, is_css, add):
                             add('type/line-height', 'warn', line, f'Body line-height {lh} outside ~1.4–1.8; use ~1.5 for body.')
                     except ValueError:
                         pass
+        rules = _rules(block)
         # dot markers: bullet glyphs in generated content or small rounded pseudo-element dots
-        for rm in re.finditer(r'([^{}]+)\{([^{}]*)\}', block):
-            sel, body = rm.group(1), rm.group(2)
+        for s2, sel, body in rules:
             if re.search(r'::(?:before|after)', sel):
                 if re.search(r'content\s*:\s*["\'][^"\']*[•·▪●]', body):
-                    add('slop/dot-marker', 'warn', line_at(base + rm.start(2)), 'Decorative dot marker. Use plain text, lines or spacing instead.')
+                    add('slop/dot-marker', 'warn', line_at(base + s2), 'Decorative dot marker. Use plain text, lines or spacing instead.')
                 w = re.search(r'(?<![\w-])width\s*:\s*(?:[0-9]|1[0-6])px', body)
                 h = re.search(r'(?<![\w-])height\s*:\s*(?:[0-9]|1[0-6])px', body)
                 if w and h and re.search(r'border-radius\s*:', body):
-                    add('slop/dot-marker', 'warn', line_at(base + rm.start(2)), 'Small rounded pseudo-element dot marker. Remove it; use plain text, lines or spacing.')
+                    add('slop/dot-marker', 'warn', line_at(base + s2), 'Small rounded pseudo-element dot marker. Remove it; use plain text, lines or spacing.')
         # input control font size (mobile zoom)
-        for rm in re.finditer(r'([^{}]+)\{([^{}]*)\}', block):
-            sel, body = rm.group(1), rm.group(2)
+        for s2, sel, body in rules:
             if not re.search(r'(?:^|[,\s>])(?:input|select|textarea)(?:\b|\[)', sel):
                 continue
             fm = re.search(r'(?<![\w-])font-size\s*:\s*([^;]+)', body)
             if fm:
                 sm = re.fullmatch(r'\s*(\d*\.?\d+)(px|rem)\s*', fm.group(1).strip())
                 if sm and float(sm.group(1)) * (16 if sm.group(2) == 'rem' else 1) < 16:
-                    add('type/input-size', 'warn', line_at(base + rm.start(2)), 'Input font-size below 16px; iOS zooms and readability drops.')
+                    add('type/input-size', 'warn', line_at(base + s2), 'Input font-size below 16px; iOS zooms and readability drops.')
         # raw hex per line, excluding token custom-property lines and comments
         offset = base
         for raw_line in block.splitlines(keepends=True):

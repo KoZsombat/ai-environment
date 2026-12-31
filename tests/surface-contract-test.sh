@@ -31,6 +31,10 @@ for surface in cli api; do
   fi
   out=$(run_contract "$surface" 2>&1)
   status=$?
+  case "$surface" in
+    cli) cli_out=$out ;;
+    api) api_out=$out ;;
+  esac
   if [ "$status" -eq 0 ] && printf '%s\n' "$out" | grep -q "surface contract: PASS (surface=$surface)"; then
     ok "$surface: passes the shared conformance fixture"
   else
@@ -53,8 +57,6 @@ done
 
 # Two unrelated surfaces report different surfaces through the same fixture.
 if [ -f "$CHECK" ]; then
-  cli_out=$(run_contract cli 2>&1)
-  api_out=$(run_contract api 2>&1)
   if printf '%s\n' "$cli_out" | grep -q 'surface=cli' && \
      printf '%s\n' "$api_out" | grep -q 'surface=api'; then
     ok "cli and api are unrelated surfaces under one contract"

@@ -14,10 +14,10 @@ fail=0
 ok()  { pass=$((pass + 1)); printf 'ok    %s\n' "$1"; }
 bad() { fail=$((fail + 1)); printf 'FAIL  %s\n' "$1"; }
 
-if "$PYTHON" "$VAL" --skills-dir "$ROOT/skills" --readme "$ROOT/README.md" >/tmp/val-real.out 2>&1; then
+if "$PYTHON" "$VAL" --skills-dir "$ROOT/skills" --readme "$ROOT/README.md" >"$TMP/val-real.out" 2>&1; then
   ok "real skills pass structural validation"
 else
-  bad "real skills failed: $(cat /tmp/val-real.out)"
+  bad "real skills failed: $(cat "$TMP/val-real.out")"
 fi
 
 S="$TMP/skills"

@@ -2,7 +2,7 @@
 """Run agent eval cases in a fresh copy of a fixture repo.
 
 usage:
-  AGENT_CMD='omp -p' python eval/run.py [--case e1] [--list] [--timeout 300]
+  AGENT_CMD='omp -p' python eval/run.py [--case e1] [--list] [--jobs 4] [--timeout 300]
 
 Each case runs in its own temporary git repo. The agent gets the task and the
 case's skill name. A case may declare `turns` (strings or {prompt, forbid}
@@ -18,6 +18,8 @@ Each case writes eval/.artifacts/<id>.md with the prompts, outputs, tool calls,
 forbids, check and verdict. eval/bin is first on PATH, so the logging `gh` stub
 enforces offline runs; it appends each call to EVAL_TOOL_LOG.
 
+--jobs runs that many cases in parallel (default: min(cases, CPUs, 4); 1 runs
+serially). Each case already has its own temp repo, tool log and artifact.
 --cases runs a different case file. --results-dir writes one JSON record per run
 under <dir>/<date>/ with the model id, n, pass rate and per-case verdicts; an
 unmeasured dry run must pass --unmeasured and is labelled as such.
@@ -31,6 +33,7 @@ Environment:
 from __future__ import annotations
 
 import argparse
+import concurrent.futures
 import json
 import os
 import pathlib
@@ -48,6 +51,7 @@ FIXTURE = ROOT / "fixture"
 CASES = ROOT / "cases.jsonl"
 BIN = ROOT / "bin"
 ARTIFACTS = ROOT / ".artifacts"
+INVOKED_CWD = pathlib.Path.cwd()
 
 
 def load_cases(path: pathlib.Path = CASES) -> list[dict]:
@@ -175,10 +179,32 @@ def save_results(directory: pathlib.Path, cases_path: pathlib.Path, results: lis
     return path
 
 
+def agent_command(agent_cmd: str, repo: pathlib.Path) -> list[str]:
+    """Resolve a relative agent path against where the runner was invoked.
+
+    The agent runs with cwd set to the temp repo, so a path like
+    `eval/fake-agent.py` would not resolve there. Leave relative paths that
+    exist inside the temp repo alone; resolve the rest that exist in the
+    invocation directory to absolute paths.
+    """
+    command = shlex.split(agent_cmd)
+    resolved = []
+    for token in command:
+        if (
+            not os.path.isabs(token)
+            and (os.sep in token or (os.altsep is not None and os.altsep in token))
+            and not (repo / token).exists()
+        ):
+            candidate = INVOKED_CWD / token
+            if candidate.exists():
+                token = str(candidate.resolve())
+        resolved.append(token)
+    return resolved
+
+
 def run_case(case: dict, agent_cmd: str, timeout: int) -> dict:
     started = time.time()
-    command = shlex.split(agent_cmd)
-    if not command:
+    if not shlex.split(agent_cmd):
         lines = [f"# {case['id']}", "", "- verdict: FAIL", "- reason: AGENT_CMD is empty"]
         write_artifact(case, lines)
         return result(case, started, False, reason="AGENT_CMD is empty")
@@ -202,6 +228,7 @@ def run_case(case: dict, agent_cmd: str, timeout: int) -> dict:
             if not overlay.is_dir():
                 raise SystemExit(f"{case['id']}: fixture directory not found: {overlay}")
             shutil.copytree(overlay, repo, dirs_exist_ok=True)
+        command = agent_command(agent_cmd, repo)
         git(repo, "init", "-q")
         git(repo, "add", "-A")
         git(repo, "commit", "-qm", "baseline")
@@ -377,6 +404,41 @@ def run_case(case: dict, agent_cmd: str, timeout: int) -> dict:
         shutil.rmtree(work, ignore_errors=True)
 
 
+def run_case_safely(case: dict, agent_cmd: str, timeout: int) -> dict:
+    """Run one case; turn an unexpected exception into a per-case failure."""
+    started = time.time()
+    try:
+        return run_case(case, agent_cmd, timeout)
+    except (Exception, SystemExit) as error:
+        reason = str(error) or type(error).__name__
+        lines = [f"# {case['id']}", "", "- verdict: FAIL", f"- reason: {reason}"]
+        try:
+            write_artifact(case, lines)
+        except OSError:
+            pass
+        return result(
+            case,
+            started,
+            False,
+            reason=reason,
+            agent_exit=None,
+            agent_tail="",
+            changes="",
+            turns=0,
+        )
+
+
+def run_cases(cases: list[dict], agent_cmd: str, timeout: int, jobs: int) -> list[dict]:
+    """Run cases in input order, at most `jobs` at a time; results stay ordered."""
+    if jobs <= 1 or len(cases) <= 1:
+        return [run_case_safely(case, agent_cmd, timeout) for case in cases]
+    with concurrent.futures.ThreadPoolExecutor(max_workers=min(jobs, len(cases))) as pool:
+        futures = [
+            pool.submit(run_case_safely, case, agent_cmd, timeout) for case in cases
+        ]
+        return [future.result() for future in futures]
+
+
 def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("--case", action="append", nargs="+", default=[])
@@ -386,7 +448,14 @@ def main() -> int:
     parser.add_argument("--unmeasured", action="store_true", help="label the run unmeasured")
     parser.add_argument("--list", action="store_true")
     parser.add_argument("--timeout", type=int, default=300)
+    parser.add_argument(
+        "--jobs",
+        type=int,
+        help="cases to run at once (default: min(cases, CPUs, 4)); 1 runs serially",
+    )
     args = parser.parse_args()
+    if args.jobs is not None and args.jobs < 1:
+        raise SystemExit("--jobs must be at least 1")
 
     cases_path = pathlib.Path(args.cases) if args.cases else CASES
     cases = load_cases(cases_path)
@@ -404,7 +473,8 @@ def main() -> int:
     if not agent_cmd:
         raise SystemExit("set AGENT_CMD to a command that accepts a prompt")
 
-    results = [run_case(case, agent_cmd, args.timeout) for case in cases]
+    jobs = args.jobs if args.jobs is not None else max(1, min(len(cases), os.cpu_count() or 1, 4))
+    results = run_cases(cases, agent_cmd, args.timeout, jobs)
     failed = 0
     for case_result in results:
         status = "PASS" if case_result["pass"] else "FAIL"

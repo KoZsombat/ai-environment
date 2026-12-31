@@ -37,15 +37,16 @@ INSTALLED_COUNT=$(find "$TMP/skills" -mindepth 2 -maxdepth 2 -name SKILL.md | wc
 [ "$INSTALLED_COUNT" -eq "$SRC_COUNT" ]
 for d in "$ROOT"/skills/*/; do
   [ -f "$d/SKILL.md" ] || continue
-  name=$(basename "$d")
-  [ -f "$TMP/skills/$name/SKILL.md" ]
+  name=${d%/}
+  [ -f "$TMP/skills/${name##*/}/SKILL.md" ]
 done
 
 LIST=$(sh "$ROOT/install.sh" --list)
 [ "$(printf '%s\n' "$LIST" | head -1)" = "skills $SRC_COUNT" ]
 for d in "$ROOT"/skills/*/; do
   [ -f "$d/SKILL.md" ] || continue
-  printf '%s\n' "$LIST" | grep -qx "  $(basename "$d")"
+  name=${d%/}
+  printf '%s\n' "$LIST" | grep -qx "  ${name##*/}"
 done
 printf '%s\n' "$LIST" | grep -q '^hooks 2$'
 printf '%s\n' "$LIST" | grep -q 'omp .*guard\.js'

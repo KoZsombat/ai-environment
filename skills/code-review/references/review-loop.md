@@ -11,7 +11,7 @@ A bounded re-review loop after findings are fixed. Use it with the review panel 
 
 ## Round 1
 
-Send each reviewer the fixed point, base diff command, spec intent, out-of-scope, the checks already run and the PR-size gate result (`pr_size.py`: changed lines against 1,000, split options or documented `size:exception`). Ask for findings in this shape:
+Send each reviewer the fixed point, base diff command, spec intent, out-of-scope, the checks already run and the PR-size gate result (`pr_size.py`: changed lines against 1,000 with docs, migrations, lockfiles, generated files and binaries excluded, split options or documented `size:exception`). Ask for findings in this shape:
 
 ```text
 VERDICT: APPROVE or CHANGES

@@ -12,16 +12,16 @@ fail=0
 ok()  { pass=$((pass + 1)); printf 'ok    %s\n' "$1"; }
 bad() { fail=$((fail + 1)); printf 'FAIL  %s\n' "$1"; }
 
-if "$PYTHON" "$ROOT/scripts/host-dist.py" check >/tmp/host-check.out 2>&1; then
+if "$PYTHON" "$ROOT/scripts/host-dist.py" check >"$TMP/host-check.out" 2>&1; then
   ok "omp manifest passes parity checks"
 else
-  bad "host manifests failed: $(cat /tmp/host-check.out)"
+  bad "host manifests failed: $(cat "$TMP/host-check.out")"
 fi
-if "$PYTHON" "$ROOT/scripts/host-dist.py" metadata >/tmp/host-meta.out 2>&1 && \
-   grep -q '^router=explicit-only$' /tmp/host-meta.out && grep -q '^auto-route=user-and-model$' /tmp/host-meta.out; then
+if "$PYTHON" "$ROOT/scripts/host-dist.py" metadata >"$TMP/host-meta.out" 2>&1 && \
+   grep -q '^router=explicit-only$' "$TMP/host-meta.out" && grep -q '^auto-route=user-and-model$' "$TMP/host-meta.out"; then
   ok "invocation metadata names explicit-only router and user/model auto-route"
 else
-  bad "invocation metadata: $(cat /tmp/host-meta.out)"
+  bad "invocation metadata: $(cat "$TMP/host-meta.out")"
 fi
 
 count=$(find "$ROOT/skills" -name SKILL.md | wc -l | tr -d ' ')

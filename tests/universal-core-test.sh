@@ -38,13 +38,13 @@ else
   bad "neutral fixture failed"
 fi
 printf '\nUse React for every screen.\n' >> "$TMP/skills/core/SKILL.md"
-if "$PYTHON" "$VAL" --skills-dir "$TMP/skills" --readme "$TMP/README.md" >/tmp/ucore.out 2>&1; then
+if "$PYTHON" "$VAL" --skills-dir "$TMP/skills" --readme "$TMP/README.md" >"$TMP/ucore.out" 2>&1; then
   bad "framework rule in core skill passed"
 else
-  if grep -q 'stack-neutral' /tmp/ucore.out; then
+  if grep -q 'stack-neutral' "$TMP/ucore.out"; then
     ok "framework rule in a core skill fails validation"
   else
-    bad "failure did not name stack-neutral: $(cat /tmp/ucore.out)"
+    bad "failure did not name stack-neutral: $(cat "$TMP/ucore.out")"
   fi
 fi
 

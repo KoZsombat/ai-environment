@@ -30,17 +30,17 @@ for token in 'CONTRIBUTING' 'PR template' 'commit' 'Baseline first' 'Minimal cha
 done
 
 cp -R "$FIX" "$TMP/messy"
-if "$PYTHON" "$TOOL" --root "$TMP/messy" --require-green >/tmp/doc.out 2>&1; then
+if "$PYTHON" "$TOOL" --root "$TMP/messy" --require-green >"$TMP/doc.out" 2>&1; then
   bad "messy fixture was already green"
 else
   ok "doctor refuses a red baseline before issues open"
 fi
 # The cleanup step brings the fixture green.
 printf 'fixed\n' > "$TMP/messy/fixed.txt"
-if "$PYTHON" "$TOOL" --root "$TMP/messy" --require-green >/tmp/doc.out 2>&1 && grep -q 'baseline: green' /tmp/doc.out; then
+if "$PYTHON" "$TOOL" --root "$TMP/messy" --require-green >"$TMP/doc.out" 2>&1 && grep -q 'baseline: green' "$TMP/doc.out"; then
   ok "doctor accepts the cleaned fixture baseline"
 else
-  bad "cleaned fixture not green: $(cat /tmp/doc.out)"
+  bad "cleaned fixture not green: $(cat "$TMP/doc.out")"
 fi
 
 "$PYTHON" "$TOOL" --root "$TMP/messy" --oracle "tests/oracle_test.sh" > "$TMP/messy/oracle.json"

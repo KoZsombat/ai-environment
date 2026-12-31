@@ -23,12 +23,12 @@ git -C "$repo" commit --allow-empty -qm base
 cp "$ROOT/scripts/landing.py" "$repo/scripts/landing.py"
 chmod +x "$repo/scripts/landing.py"
 
-if "$PYTHON" "$TOOL" --root "$repo" start 7 >/tmp/land-start.out 2>&1 && \
+if "$PYTHON" "$TOOL" --root "$repo" start 7 >"$TMP/land-start.out" 2>&1 && \
    git -C "$repo" show-ref --verify --quiet refs/heads/spec/issue-7 && \
    [ -d "$repo/.worktrees/issue-7" ]; then
   ok "start creates the issue branch and worktree"
 else
-  bad "start failed: $(cat /tmp/land-start.out 2>/dev/null)"
+  bad "start failed: $(cat "$TMP/land-start.out" 2>/dev/null)"
 fi
 if "$PYTHON" "$TOOL" --root "$repo" start 7 >/dev/null 2>&1; then
   bad "start allowed a duplicate worktree"
@@ -46,10 +46,10 @@ printf 'verify=pass\n' > "$TMP/green.txt"
 printf 'verify=fail\n' > "$TMP/red.txt"
 printf 'enhancement\n' > "$TMP/labels.txt"
 printf 'one-way\n' > "$TMP/oneway.txt"
-if "$PYTHON" "$TOOL" --root "$repo" evaluate --checks "$TMP/green.txt" --evidence "$TMP/ev.txt" --labels "$TMP/labels.txt" >/tmp/land-eval.out 2>&1; then
+if "$PYTHON" "$TOOL" --root "$repo" evaluate --checks "$TMP/green.txt" --evidence "$TMP/ev.txt" --labels "$TMP/labels.txt" >"$TMP/land-eval.out" 2>&1; then
   ok "green checks plus evidence lands"
 else
-  bad "green gates did not land: $(cat /tmp/land-eval.out)"
+  bad "green gates did not land: $(cat "$TMP/land-eval.out")"
 fi
 if "$PYTHON" "$TOOL" evaluate --checks "$TMP/red.txt" --evidence "$TMP/ev.txt" --labels "$TMP/labels.txt" >/dev/null 2>&1; then
   bad "failing check landed"
@@ -70,11 +70,11 @@ fi
 # tracker.sh start delegates to the landing helper.
 printf 'tracker: none\nrepo: none\nmaintainers: none\nready_label: spec:ready\ntask_label: spec:task\nspecs: docs/specs\nevidence: docs/evidence\ndecisions: docs/decisions.md\ncontext: docs/CONTEXT.md\nstarter: README.md\n' > "$repo/docs/tracker.md"
 cp "$ROOT/scripts/tracker.sh" "$repo/scripts/tracker.sh"
-(cd "$repo" && sh scripts/tracker.sh start 8 >/tmp/land-tracker.out 2>&1)
+(cd "$repo" && sh scripts/tracker.sh start 8 >"$TMP/land-tracker.out" 2>&1)
 if git -C "$repo" show-ref --verify --quiet refs/heads/spec/issue-8 && [ -d "$repo/.worktrees/issue-8" ]; then
   ok "tracker.sh start creates branch and worktree"
 else
-  bad "tracker.sh start failed: $(cat /tmp/land-tracker.out 2>/dev/null)"
+  bad "tracker.sh start failed: $(cat "$TMP/land-tracker.out" 2>/dev/null)"
 fi
 
 printf 'pr1\npr2\npr3\n' > "$TMP/merged.txt"
