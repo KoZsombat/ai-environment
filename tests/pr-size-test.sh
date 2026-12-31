@@ -120,26 +120,27 @@ if [ "$code" -eq 0 ] && printf '%s\n' "$out" | grep -q '^PASS:'; then
 else
   bad "small diff blocked (exit $code)"
 fi
-check_out "small" "Changed lines: 3"
+check_out "small" "Changed lines: 2"
 
-# --- 3. Breakdown buckets: tests counted, docs and other separated.
+# --- 3. Breakdown buckets: tests and other counted, docs excluded.
 dir=$(new_repo buckets)
 mkdir -p "$dir/tests" "$dir/docs" "$dir/config"
 lines 500 >"$dir/app.py"
 lines 300 >"$dir/tests/app_test.py"
 lines 100 >"$dir/docs/guide.md"
 lines 100 >"$dir/config/settings.json"
-commit_all "$dir" 'mixed 1000'
+commit_all "$dir" 'mixed 900 counted plus docs'
 run_gate "$dir" --base main --head feature
 if [ "$code" -eq 0 ]; then
-  ok "mixed 1000 (500 production + 300 tests + 100 docs + 100 other) passes"
+  ok "mixed 900 counted (500 production + 300 tests + 100 other) + 100 docs excluded passes"
 else
-  bad "mixed 1000 blocked (exit $code)"
+  bad "mixed 900 counted blocked (exit $code)"
 fi
+check_out "buckets" "Changed lines: 900"
 check_out "buckets" "production: 500 lines"
 check_out "buckets" "tests: 300 lines"
-check_out "buckets" "docs: 100 lines"
 check_out "buckets" "other: 100 lines"
+check_out "buckets" "docs 100 lines/1 files"
 check_out "buckets" "tests 300 included"
 
 dir=$(new_repo tests-count-over)
@@ -187,6 +188,35 @@ else
   ok "lockfile not counted in path breakdown"
 fi
 
+# --- 4b. Docs and migrations are excluded from counted lines.
+dir=$(new_repo noncode-excluded)
+mkdir -p "$dir/docs" "$dir/db/migrations" "$dir/db/migrate" "$dir/alembic/versions" "$dir/src"
+lines 1000 >"$dir/app.py"
+lines 5000 >"$dir/docs/guide.md"
+lines 4000 >"$dir/README.md"
+lines 3000 >"$dir/db/migrations/0001_init.sql"
+lines 2500 >"$dir/db/migrate/20260101_create.rb"
+lines 2000 >"$dir/alembic/versions/abc.py"
+lines 1500 >"$dir/src/V1__seed.sql"
+commit_all "$dir" 'docs and migrations with 1000 app lines'
+run_gate "$dir" --base main --head feature
+if [ "$code" -eq 0 ]; then
+  ok "docs and migrations excluded from counted lines"
+else
+  bad "docs or migrations counted (exit $code)"
+fi
+check_out "noncode" "Changed lines: 1000"
+check_out "noncode" "docs"
+check_out "noncode" "migration"
+printf 'extra\n' >>"$dir/app.py"
+commit_all "$dir" 'one counted line over'
+run_gate "$dir" --base main --head feature
+if [ "$code" -eq 1 ]; then
+  ok "1001 counted lines + docs/migrations still fails"
+else
+  bad "1001 counted + docs/migrations exited $code, expected 1"
+fi
+
 # Exclusions do not hide real lines: adding 1 more counted line fails.
 dir=$(new_repo excluded-plus-one)
 mkdir -p "$dir/dist" "$dir/docs/evidence"
@@ -223,9 +253,9 @@ lines 200 >"$dir/docs/d.md"
 commit_all "$dir" 'slice four'
 run_gate "$dir" --base main --head feature
 if [ "$code" -eq 1 ]; then
-  ok "multi-commit 1250-line diff fails"
+  ok "multi-commit 1050-line diff (200 docs excluded) fails"
 else
-  bad "multi-commit 1250-line diff exited $code, expected 1"
+  bad "multi-commit 1050-line diff exited $code, expected 1"
 fi
 check_out "splits" "Split options:"
 check_out "splits" "1. Path slice:"
