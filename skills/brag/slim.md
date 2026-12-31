@@ -11,7 +11,6 @@ Usage: `/brag-slim [input] [options]`. Options (flags or plain language):
 | Option | Default |
 |---|---|
 | `--tone <preset or freeform>` | inferred; `default` if nothing clearly fits |
-| `--theme <direction>` | derived from project cues; overrides the visual world |
 | `--format landscape\|vertical\|square` | landscape (1920×1080; vertical 1080×1920, square 1080×1080), 30fps |
 | `--duration <s>` | about 20s |
 
@@ -30,7 +29,7 @@ If the input matches no type, or there's no input and the current directory isn'
 
 ### Project
 
-Read the code: the main page, styles (exact colors and fonts), README, routes and key components. Read [theme-world.md](references/theme-world.md) and find the product's own visual world: name/metaphor, logo/mark, illustrations, palette/type, copy cues and real UI. Source each cue to a file or section; if there is no usable cue, write `none — UI-derived look`. Do not invent a motif. The best material is the product **in use** — find its 2–3 beats: entry → key action → result.
+Read the code: the main page, styles (exact colors and fonts), README, routes and key components. The best material is the product **in use** — find its 2–3 beats: entry → key action → result.
 
 You have the source, so use it directly: import or render the project's real components, stylesheets, fonts, images and animations in the video instead of rebuilding them. If the components can't render outside their app (server components that need a database, router hooks), keep the real design system anyway: compile the project's own stylesheet with its own build tool, with the video's markup as the only content source, and mirror the components' markup with their class lists copied from the source. Rebuild visuals by hand only when neither works.
 
@@ -48,7 +47,7 @@ Get the site as a visitor sees it. Many sites build their page with JavaScript, 
 
 ### Then, for every input
 
-Before planning, answer: What is it (one sentence)? Who is it for, and what does it do for them? What sets it apart? What's the most impressive or funniest claim? What's the visual hook and what theme cues ground a visual world? What real UI or flow should be shown? What tone fits? What's the one-line share caption?
+Before planning, answer: What is it (one sentence)? Who is it for, and what does it do for them? What sets it apart? What's the most impressive or funniest claim? What's the visual hook? What real UI or flow should be shown? What tone fits? What's the one-line share caption?
 
 Everything gathered here can end up in a public video. Never carry secrets, API keys, tokens, internal hostnames or URLs, real customer or user names, email addresses, or other personal data into the plan, the video, or the share copy. If the real UI shows such data, swap in plausible fictional stand-ins and say so in the plan.
 
@@ -56,42 +55,19 @@ Also check the tools the build will need: a video encoder (ffmpeg), a headless b
 
 ## 2. Plan
 
-Write `brag-plan.md` and `composition-brief.md`: the angle, the hook, 2–3 highlights, the punchline, tone, visual identity, visual world, and a scene-by-scene storyboard with durations that sum to the target, with the music's tempo chosen now and every cut on a beat.
+Write `brag-plan.md`: the angle, the hook, 2–3 highlights, the punchline, tone, visual identity, and a scene-by-scene storyboard with durations that sum to the target, with the music's tempo chosen now and every cut on a beat.
 
 If the user points at one part — a new version, a new feature, one angle — make this the focus of the video.
 
 **Shape:** Hook (2–3s) → Reveal (2–4s) → 2–3 sharp highlights → Punchline/outro (2–4s). A starting shape, not a template.
-
-## 2.5 Theme world and pre-build questions
-
-Derive one product-grounded visual world and carry it through every scene; the world frames the real UI and readable copy. Both `brag-plan.md` and `composition-brief.md` carry this section with these exact labels:
-
-```markdown
-## Visual world
-- World: one sentence naming the concrete world + master motif, or `none — UI-derived look`
-- Theme sources: file/section per cue, or the `--theme` answer
-- Palette: exact project values used by the world
-- Type: display and body fonts
-- Texture/motion: material, grain, atmosphere, recurring motion
-- Continuity: how the world frames every scene without covering real UI or readable copy
-- New assets: none, or each built/generated asset + its theme cue
-- Pre-build confirmation: confirmed | assumptions recorded | skipped per invocation
-- Assumptions: none, or every inferred choice
-```
-
-Reuse product assets and CSS first. Build missing pieces with CSS/SVG/canvas or media-use generation only from a named theme cue; list them under `New assets`. Prefer CSS/SVG; use canvas or 3D only when existing assets or explicit cues justify it.
-
-Before building or generating any asset, ask one short pre-build question round with the host's structured question form when available, otherwise numbered questions: show the derived world and cues, every new asset, and every ungrounded claim or creative choice. Skip only when the invocation says "no questions" or fully specifies the world. Record answers; if unanswered, infer from product cues, write `assumptions recorded`, and mark every inference under `Assumptions`. Then run `sh <skill-dir>/scripts/check-theme.sh <output-dir>` and fix every failure before building.
 
 ## Creative laws
 
 - **Short.** 15–25 seconds; 18–22 is the sweet spot.
 - **Clear to a stranger.** After one viewing, someone who's never heard of it knows what it does, who it's for, and how to get it. Lead with that, not with how it's built.
 - **The hook is everything.** The first 2 seconds decide whether anyone keeps watching. Plan it first.
-- **Show the thing.** Reuse the real thing from the source — its UI, components, copy, images, videos and animations — rather than re-creating it. Rebuild only what you can't reuse. Prefer the working app doing its job over a landing page describing it. Small illustrative UI text is fine when showing the product in use (a filename, an "Exported" toast); invented claims, numbers, or testimonials are not. Product-grounded world elements may frame it, but generic filler may not replace it. If the product displays data about people (messages, contacts, followers, customer, health or finance records), show the real interface with obviously placeholder records, never rows from the project's database or exports: the video is made to be shared, and those people never agreed to be in it.
+- **Show the thing.** Reuse the real thing from the source — its UI, components, copy, images, videos and animations — rather than re-creating it. Rebuild only what you can't reuse. Prefer the working app doing its job over a landing page describing it. Small illustrative UI text is fine when showing the product in use (a filename, an "Exported" toast); invented claims, numbers, or testimonials are not. Never abstract filler. If the product displays data about people (messages, contacts, followers, customer, health or finance records), show the real interface with obviously placeholder records, never rows from the project's database or exports: the video is made to be shared, and those people never agreed to be in it.
 - **Specific.** It must feel made for this exact project. Use its own copy and claims; no generic SaaS language ("streamline your workflow" is banned).
-- **Theme world.** The product's own motif/environment frames every scene; never a generic motif, unrelated reference or filler.
-- **Theme transitions.** Every scene cut is a shared-element morph: a product element (ring, button, Pip, card/tile) matches the outgoing element, stays visible across the cut, and lands on its counterpart; never use a full-screen wash, shutter, flash or inserted cover.
 - **Readable.** Pace comes from motion and cuts, not from pulling text away early. Any line the viewer is meant to read stays fully visible and settled long enough to read it (roughly 0.3s per word), counted from when the whole line is on screen. Text that's only texture doesn't need to be read.
 - **Make it alive.** Things that appear one by one, simulated clicks, swipes, and typing beat static slides.
 - **Funny earns its place.** Humor comes from the project's own absurdity, not from trying.

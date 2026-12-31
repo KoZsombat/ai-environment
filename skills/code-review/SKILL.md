@@ -26,7 +26,7 @@ Confirm the ref resolves and the diff is non-empty before spawning anything. A b
 
 ## 2. PR size
 
-Run `python3 skills/code-review/scripts/pr_size.py --base <point>` (if Python is absent, run `git diff --numstat <point>...HEAD` and apply the same rule by hand: insertions + deletions, tests included, excluding lockfiles, generated paths/files, binaries and `docs/evidence/**`). At or under 1,000 changed lines passes.
+Run `python3 <skill-dir>/scripts/pr_size.py --base <point>` (`<skill-dir>` is this skill's own directory; if Python is absent, run `git diff --numstat <point>...HEAD` and apply the same rule by hand: insertions + deletions, tests included, excluding lockfiles, generated paths/files, binaries and `docs/evidence/**`). At or under 1,000 changed lines passes.
 
 Over 1,000 changed lines blocks a clean verdict unless the diff is split or the PR/spec documents a `size:exception: <reason>`. On failure, report the script's breakdown and 2–3 concrete split options (path slices, commit slices or stacked PRs). Pass a documented reason as `--exception "<reason>"` and cite it in the review. No mandatory CI.
 

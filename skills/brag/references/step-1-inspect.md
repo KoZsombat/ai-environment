@@ -84,18 +84,6 @@ After reading, answer all nine. Write these down before moving to Step 2.
    "none — landing-page only" and rely on the strongest visual (Q3) instead.
 ```
 
-## Extract the visual world
-
-Read [theme-world.md](theme-world.md). Before planning, name the product's own visual world and source every cue to the project:
-
-- **Name and metaphor:** the product name, tagline or docs language that implies a material, place, landscape, creature or physical system.
-- **Mark and art:** the logo, favicon, mascot, illustrations, patterns or textures already under `public/` or `assets/`.
-- **Design language:** palette, gradients, fonts, radius, borders, shadows and illustration style from CSS and screenshots.
-- **Copy cues:** repeated words, feature names and metaphors that describe how the product sees itself.
-- **Real product material:** the UI and flow that must stay central; the world frames it.
-
-Write one world sentence and one master motif. Mark each cue with its file or section. If there is no usable cue, write `none — UI-derived look`; do not invent one. If a cue is missing or ambiguous, list it for the Step 2 pre-build question round.
-
 ## Color extraction
 
 When reading CSS, look for custom properties like:
@@ -110,7 +98,7 @@ When reading CSS, look for custom properties like:
 
 If no custom properties exist, scan for the most-used colors in background, color, and border rules.
 
-Write down (and cite the CSS source; the world may use these values but must not replace them with generic colors):
+Write down:
 - Background color (exact value)
 - Primary text color
 - Accent/brand color

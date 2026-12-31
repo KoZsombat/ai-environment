@@ -1,8 +1,8 @@
-// Guard policy shared by the omp and Claude Code adapters.
+// Guard policy for the omp pre-tool hook.
 //
 // decide(event) -> { action, rule, reason } with action allow | ask | deny.
-// Event: { tool, input, cwd, ui, profile }. Adapters own no rules; they only
-// translate the decision into their runtime's hook protocol. An `ask` becomes
+// Event: { tool, input, cwd, ui, profile }. The adapter owns no rules; it only
+// translates the decision into omp's hook protocol. An `ask` becomes
 // a `deny` here when the runtime cannot prompt, so headless blocking is policy.
 
 const SECRETS = /(^|[\\/])(\.env(?!\.example$)(\..*)?|[^\\/]*\.(pem|key)|id_rsa[^\\/]*|\.npmrc|\.netrc|credentials[^\\/]*)$/i;

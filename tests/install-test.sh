@@ -69,7 +69,7 @@ HOME="$TMP/noskills" OMP_HOME="" OMP_BIN="" sh "$ROOT/install.sh" --no-skills >"
 [ -f "$TMP/noskills/.omp/guard/policy.js" ]
 [ ! -e "$TMP/noskills/.claude/agent/hooks/pre/guard.js" ]
 [ -x "$TMP/noskills/.local/bin/omp-auto" ]
-grep -q 'omp-auto' "$TMP/noskills.out" || true
+grep -q 'omp-auto' "$TMP/noskills.out"
 
 HOME="$TMP" OMP_HOME="" OMP_BIN="" sh "$ROOT/install.sh" --uninstall "$TMP/skills" >/dev/null
 [ ! -e "$TMP/.omp/profiles/auto.yml" ]

@@ -87,7 +87,7 @@ If you redistribute this skill set or a substantial part of it, keep this notice
 - Pinned commit: `51a7c5adb8d8dbd766882b12aa35dd167dfa358f`
 - License: MIT, Copyright (c) 2026 Shunit Haviv Hakimi
 - Vendored skill:
-  - `brag` from `skills/brag`, including `SKILL.md`, `slim.md`, `references/`, `scripts/`, and `assets/` (music, SFX and cue metadata). Local changes: compressed `SKILL.md` to this repo's description/body budgets, runtime-neutral skill path wording, invocation-time `scripts/check-tools.sh`, `assets/MANIFEST.md` for raw asset reachability, visual-world theme adoption, the pre-build question contract and `scripts/check-theme.sh`. Upstream media binaries are unmodified.
+  - `brag` from `skills/brag`, including `SKILL.md`, `slim.md`, `references/`, `scripts/`, and `assets/` (music, SFX and cue metadata). Local changes: compressed `SKILL.md` to this repo's description/body budgets, runtime-neutral skill path wording, invocation-time `scripts/check-tools.sh`, and `assets/MANIFEST.md` for raw asset reachability. Upstream media binaries are unmodified.
 - Bundled media, not covered by the MIT license above:
   - Music: "Happy Beats / Business Moves" (Vol. 1, 9, 10, 11, 12) by Sascha Ende (https://ende.app/en), licensed under CC BY 4.0. Credit: `Music: Sascha Ende, ende.app (CC BY 4.0)`. Full terms and track list in `skills/brag/assets/music/README.md`.
   - SFX: CC0 public domain sound effects from Kenney (https://kenney.nl/), recorded in `skills/brag/references/audio.md` and catalogued in `skills/brag/assets/sfx/sfx-analysis.md`.
@@ -115,7 +115,7 @@ If you redistribute this skill set or a substantial part of it, keep this notice
 - `bootstrap`, including the vendored `templates/starter/` and `templates/init.sh`
 - `workplace`, including `references/` and the starter gates it uses
 - `browser-verify`, including `references/scenarios.md` and `references/checklists.md`
-- `product-ui`, including compact workflow references and scripts, adapted from the user's design-skill draft at https://github.com/KoZsombat/design-skill commit `e9380690d872bea8511340291fef069245dcd00b` (no upstream license file; first-party source); rewritten as a compact research-driven front door with `references/{slop,craft,research,workflow}.md`, deterministic slop/a11y/UX `scripts/design_lint.py` and generic 1440/390 `scripts/check.mjs`; presets, exemplars, design-board/scaffold/token/Figma tools and old references removed
+- `product-ui`, including references, design-board/art/stack fixtures, assets and scripts, integrated from the user's design-skill draft at https://github.com/KoZsombat/design-skill commit `e9380690d872bea8511340291fef069245dcd00b` (no upstream license file; first-party source); local edits condense `SKILL.md` to this repo's budget, keep stack-neutral skill rules, add local Figma handoff (`references/figma.md`, `scripts/figma_handoff.py`), motion/sticky (`references/motion.md`), brand-mark (`references/brand-mark.md`, `scripts/brand_check.py`), mode-fidelity/colour-restraint/divider guidance and landing sticky/motion/unrequested-theme/accent-stripe lint gates, retain `references/checklist.md` and `references/verification.md`, and omit design-skill's repo-bound QA runners and tests
 - `contribute`
 - `security-review`, including `references/checklist.md` and `references/security_scan.py`
 - `audit`, including `references/security.md`, `references/performance.md`, `references/accessibility.md` and `references/data-dependencies.md`
