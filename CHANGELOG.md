@@ -3,6 +3,22 @@
 User-visible changes to this repo. Format follows Keep a Changelog; versions
 follow Semantic Versioning.
 
+## [1.1.0] - 2026-12-31
+
+### Changes
+
+- feat(release): add automatic bump recommendation and stale-run guard
+- fix(product-ui): remove stale Claude Code reference from prototype
+- fix(product-ui): reject malformed hex colours and use skill-dir paths
+- fix(kit): reconcile PR74 with brag and product-ui PRs
+- feat(product-ui): add authored fixture art and richer references
+- feat(product-ui): regenerate reference-led diversity fixtures and layouts
+- feat(product-ui): open modular skill revision and pixel kite landing prototype
+- Harden kit rules, permissions, models and review gates
+- Add upgraded product-ui skill and Daybreak landing prototype
+- feat(brag): require product-grounded visual world and shared-element morphs
+
+
 ## [1.0.0] - 2026-12-28
 
 ### Changes
