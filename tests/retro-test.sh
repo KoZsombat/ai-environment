@@ -13,15 +13,19 @@ fail=0
 ok() { pass=$((pass + 1)); printf 'ok    %s\n' "$1"; }
 bad() { fail=$((fail + 1)); printf 'FAIL  %s\n' "$1"; }
 
-# A temp repo with a deterministic identity, aside from the runner's GIT_*.
-env_git() { env -u GIT_DIR -u GIT_INDEX_FILE -u GIT_WORK_TREE -u GIT_PREFIX "$@"; }
+# A pre-commit hook exports GIT_DIR and friends; fixtures below make their own
+# repos, so strip inherited git context once for this test and its children.
+unset GIT_DIR GIT_INDEX_FILE GIT_WORK_TREE GIT_OBJECT_DIRECTORY GIT_COMMON_DIR \
+  GIT_NAMESPACE GIT_PREFIX GIT_ALTERNATE_OBJECT_DIRECTORIES GIT_CEILING_DIRECTORIES
+
+# A temp repo with a deterministic identity.
 new_repo() {
   mkdir -p "$1"
-  env_git git -C "$1" init -q
-  env_git git -C "$1" config user.name retro
-  env_git git -C "$1" config user.email retro@example.com
+  git -C "$1" init -q
+  git -C "$1" config user.name retro
+  git -C "$1" config user.email retro@example.com
 }
-commit() { env_git git -C "$1" add -A && env_git git -C "$1" commit -qm "${2:-commit}"; }
+commit() { git -C "$1" add -A && git -C "$1" commit -qm "${2:-commit}"; }
 
 TMP=$(mktemp -d)
 trap 'rm -rf "$TMP"' EXIT
@@ -280,7 +284,7 @@ EOF
   else
     bad "reflect mentioned ablation without the flag"
   fi
-  ( cd "$repo" && env_git git status --porcelain > "$TMP/after" )
+  ( cd "$repo" && git status --porcelain > "$TMP/after" )
   if cmp -s "$TMP/before" "$TMP/after"; then
     ok "reflect applies nothing"
   else

@@ -75,11 +75,11 @@ const chrome = [
 ].find(p => p && existsSync(p));
 if (!chrome) { console.error("CHROME_PATH not set and no Chrome/Chromium found"); process.exit(2); }
 
-const port = 9410 + Math.floor(Math.random() * 400);
 const profile = mkdtempSync(os.tmpdir() + "/ui-check-");
+const activePortFile = profile + "/DevToolsActivePort";
 const proc = spawn(chrome, [
   "--headless=new", "--disable-gpu", "--no-sandbox", "--hide-scrollbars", "--no-first-run",
-  "--disable-extensions", `--remote-debugging-port=${port}`, `--user-data-dir=${profile}`, "about:blank",
+  "--disable-extensions", "--remote-debugging-port=0", `--user-data-dir=${profile}`, "about:blank",
 ], { stdio: ["ignore", "ignore", "pipe"] });
 let chromeStderr = "", spawnError = null, exited = null;
 proc.stderr.on("data", d => { chromeStderr = (chromeStderr + d).slice(-2000); });
@@ -93,18 +93,29 @@ const chromeDetail = () => {
   return bits.length ? ` (${bits.join("; ")})` : "";
 };
 async function findTarget() {
+  // --remote-debugging-port=0 lets Chrome pick a free port, written to DevToolsActivePort
+  // in the profile dir, so concurrent check.mjs launches never collide.
   const deadline = Date.now() + 30000;
+  let port = null;
   while (Date.now() < deadline) {
     if (spawnError || exited) throw new Error("Chrome stopped before DevTools started" + chromeDetail());
-    try {
-      const r = await fetch(`http://127.0.0.1:${port}/json/list`);
-      if (r.ok) {
-        const list = await r.json();
-        const page = list.find(t => t.type === "page");
-        if (page) return page;
-      }
-    } catch {}
-    await sleep(150);
+    if (port === null) {
+      try {
+        const p = Number(readFileSync(activePortFile, "utf8").split(/\r?\n/)[0]);
+        if (Number.isInteger(p) && p > 0) port = p;
+      } catch {}
+    }
+    if (port !== null) {
+      try {
+        const r = await fetch(`http://127.0.0.1:${port}/json/list`);
+        if (r.ok) {
+          const list = await r.json();
+          const page = list.find(t => t.type === "page");
+          if (page) return page;
+        }
+      } catch {}
+    }
+    await sleep(40);
   }
   throw new Error("Chrome DevTools endpoint did not start within 30s" + chromeDetail());
 }
@@ -131,6 +142,10 @@ await send("Log.enable");
 await send("Network.enable");
 
 const noise = /(\[vite\]|\[hmr\]|webpack|hot-update|react devtools|download the react devtools)/i;
+const nextFrame = () => send("Runtime.evaluate", {
+  expression: "new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)))",
+  awaitPromise: true,
+}).catch(() => {});
 async function waitReady() {
   const deadline = Date.now() + Math.max(5000, waitMs + 4000);
   const selExpr = waitFor ? JSON.stringify(waitFor) : "null";
@@ -141,20 +156,25 @@ async function waitReady() {
     });
     const v = r.result?.result?.value;
     if (v && v.ready && v.sel) break;
-    await sleep(100);
+    await sleep(30);
   }
   if (waitFor) {
     const r = await send("Runtime.evaluate", { expression: `!!document.querySelector(${JSON.stringify(waitFor)})`, returnByValue: true });
     if (!r.result?.result?.value) console.error(`warning: --wait-for not found: ${waitFor}`);
   }
-  let last = -1, stable = 0;
+  let stable = 0;
   const netDeadline = Date.now() + 2500;
-  while (stable < 2 && Date.now() < netDeadline) {
-    const count = events.filter(e => e.method === "Network.requestWillBeSent").length;
-    if (count === last) stable++; else { stable = 0; last = count; }
-    await sleep(140);
+  while (stable < 3 && Date.now() < netDeadline) {
+    const inFlight = new Set();
+    for (const e of events) {
+      if (e.method === "Network.requestWillBeSent" && e.params?.type !== "WebSocket") inFlight.add(e.params?.requestId);
+      else if (e.method === "Network.loadingFinished" || e.method === "Network.loadingFailed") inFlight.delete(e.params?.requestId);
+    }
+    if (inFlight.size === 0) stable++; else stable = 0;
+    if (stable < 3) await sleep(40);
   }
   try { await send("Runtime.evaluate", { expression: "document.fonts && document.fonts.ready", awaitPromise: true, timeout: 1500 }); } catch {}
+  await nextFrame();
   await sleep(Math.min(waitMs, 900));
 }
 
@@ -781,7 +801,7 @@ if (showStates && statePanels.length) {
       events.length = 0;
       await send("Emulation.setDeviceMetricsOverride", { width, height, deviceScaleFactor: 1, mobile });
       await setState(name);
-      await sleep(200);
+      await nextFrame();
       const r = await send("Runtime.evaluate", { expression: `(${probeInPage.toString()})()`, returnByValue: true });
       const p = r.result?.result?.value || {};
       const hs = hardChecks(p, collectErrors(), collectNetFailures());
@@ -1036,7 +1056,8 @@ if (jsonPath) {
   }
 }
 try { ws.close(); } catch {}
+const exitedPromise = new Promise(r => { if (exited) r(); else proc.once("exit", r); });
 proc.kill();
-await sleep(150);
+await Promise.race([exitedPromise, sleep(1000)]);
 try { rmSync(profile, { recursive: true, force: true }); } catch {}
 process.exit(failed ? 1 : 0);

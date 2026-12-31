@@ -12,7 +12,7 @@ pass=0
 fail=0
 
 ok()  { pass=$((pass + 1)); printf 'ok    %s\n' "$1"; }
-bad() { fail=$((fail + 1)); printf 'FAIL  %s\n' "$1"; }
+bad()  { fail=$((fail + 1)); printf 'FAIL  %s\n' "$1"; [ "${PR_SIZE_FAIL_FAST:-0}" = 1 ] && exit 1; return 0; }
 
 if [ ! -f "$SCRIPT" ]; then
   bad "skills/code-review/scripts/pr_size.py exists"
@@ -313,7 +313,7 @@ if [ "${PR_SIZE_MUTATE:-1}" = 1 ]; then
   mkdir -p "$mutroot/skills/code-review/scripts" "$mutroot/tests"
   sed 's/total <= limit/True/' "$SCRIPT" >"$mutroot/skills/code-review/scripts/pr_size.py"
   cp "$0" "$mutroot/tests/pr-size-test.sh"
-  if ROOT="$mutroot" PR_SIZE_MUTATE=0 sh "$mutroot/tests/pr-size-test.sh" >/dev/null 2>&1; then
+  if ROOT="$mutroot" PR_SIZE_MUTATE=0 PR_SIZE_FAIL_FAST=1 sh "$mutroot/tests/pr-size-test.sh" >/dev/null 2>&1; then
     bad "test passes with an always-pass mutant"
   else
     ok "test catches an always-pass mutant"

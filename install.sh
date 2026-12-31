@@ -43,7 +43,9 @@ usage() {
 
 names() {
   for d in "$SKILLS"/*/; do
-    [ -f "$d/SKILL.md" ] && basename "$d"
+    [ -f "$d/SKILL.md" ] || continue
+    n=${d%/}
+    printf '%s\n' "${n##*/}"
   done
 }
 

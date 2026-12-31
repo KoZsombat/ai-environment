@@ -123,29 +123,24 @@ if [ -f "$CHECK" ]; then
   }
 
   prepare
-  sed 's/| diversity_required//' "$tmp/case/models.md" >"$tmp/m" && mv "$tmp/m" "$tmp/case/models.md"
+  sed 's/| diversity_required//' "$BASE/models.md" >"$tmp/m" && mv "$tmp/m" "$tmp/case/models.md"
   expect_fail "check fails when the table loses a column"
 
-  prepare
-  grep -v 'reviewer-b ' "$tmp/case/models.md" >"$tmp/m" && mv "$tmp/m" "$tmp/case/models.md"
+  grep -v 'reviewer-b ' "$BASE/models.md" >"$tmp/m" && mv "$tmp/m" "$tmp/case/models.md"
   expect_fail "check fails when a role referenced by a skill is missing"
 
-  prepare
-  sed 's/| DeepSeek |/| Anthropic |/g' "$tmp/case/models.md" >"$tmp/m" && mv "$tmp/m" "$tmp/case/models.md"
+  sed 's/| DeepSeek |/| Anthropic |/g' "$BASE/models.md" >"$tmp/m" && mv "$tmp/m" "$tmp/case/models.md"
   expect_fail "check fails when diversity roles share one family"
 
-  prepare
-  sed 's/| standard | code | false/| standard | ghost | false/' "$tmp/case/models.md" >"$tmp/m" && mv "$tmp/m" "$tmp/case/models.md"
+  sed 's/| standard | code | false/| standard | ghost | false/' "$BASE/models.md" >"$tmp/m" && mv "$tmp/m" "$tmp/case/models.md"
   expect_fail "check fails when a fallback names an unknown role"
 
-  prepare
   awk '/^[[:space:]]*```models/ { skip = 1; next }
     skip && /^[[:space:]]*```/ { skip = 0; next }
-    !skip { print }' "$tmp/case/models.md" >"$tmp/m" && mv "$tmp/m" "$tmp/case/models.md"
+    !skip { print }' "$BASE/models.md" >"$tmp/m" && mv "$tmp/m" "$tmp/case/models.md"
   expect_fail "check fails when the machine table is gone"
 
-  prepare
-  sed 's/^Portability: .*/Portability: changed/' "$tmp/case/README.md" >"$tmp/m" && mv "$tmp/m" "$tmp/case/README.md"
+  sed 's/^Portability: .*/Portability: changed/' "$BASE/README.md" >"$tmp/m" && mv "$tmp/m" "$tmp/case/README.md"
   expect_fail "check fails when the README claim drifts"
 fi
 

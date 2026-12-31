@@ -55,12 +55,15 @@ server.stderr.on("data", (chunk) => (logs += chunk.toString()));
 
 const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 async function waitForHealth() {
-  for (let i = 0; i < 240; i += 1) {
+  const started = Date.now();
+  let delay = 25;
+  while (Date.now() - started < 120_000) {
     try {
       const response = await fetch(`${base}/api/health`);
       if (response.ok) return;
     } catch {}
-    await sleep(500);
+    await sleep(delay);
+    delay = Math.min(500, delay * 2);
   }
   throw new Error("health timeout");
 }
@@ -137,12 +140,13 @@ try {
     }
 
     const accounts = await (await fetch(`${base}/api/accounts`)).json();
-    const transactions = {};
-    for (const account of accounts.accounts) {
-      transactions[account.id] = await (
-        await fetch(`${base}/api/accounts/${account.id}/transactions`)
-      ).json();
-    }
+    const entries = await Promise.all(
+      accounts.accounts.map(async (account) => [
+        account.id,
+        await (await fetch(`${base}/api/accounts/${account.id}/transactions`)).json(),
+      ])
+    );
+    const transactions = Object.fromEntries(entries);
     writeFileSync(
       path.join(out, "api.json"),
       JSON.stringify({ accounts, transactions }, null, 2)

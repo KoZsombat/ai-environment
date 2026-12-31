@@ -193,25 +193,33 @@ def parse_omp(path: pathlib.Path) -> dict:
 
 
 def source_stats(path: pathlib.Path) -> dict:
+    skipped = {"node_modules", ".next", ".git", "data"}
+    if any(part in skipped for part in path.parts):
+        return {"files": 0, "lines": 0, "bytes": 0, "suffixes": {}}
     files = 0
     lines = 0
     bytes_ = 0
     suffixes: dict[str, int] = {}
-    for item in path.rglob("*"):
-        if not item.is_file():
-            continue
-        if any(part in {"node_modules", ".next", ".git", "data"} for part in item.parts):
-            continue
-        if item.suffix in {".db", ".db-wal", ".db-shm"}:
-            continue
-        files += 1
-        bytes_ += item.stat().st_size
-        if item.suffix in {".ts", ".tsx", ".js", ".jsx", ".mjs", ".cjs", ".css", ".md", ".json", ".html"}:
-            try:
-                lines += len(item.read_text(encoding="utf-8", errors="replace").splitlines())
-            except OSError:
-                pass
-        suffixes[item.suffix or "<none>"] = suffixes.get(item.suffix or "<none>", 0) + 1
+    text_suffixes = {".ts", ".tsx", ".js", ".jsx", ".mjs", ".cjs", ".css", ".md", ".json", ".html"}
+    for dirpath, dirnames, filenames in os.walk(path):
+        dirnames[:] = [name for name in dirnames if name not in skipped]
+        for name in filenames:
+            if name in skipped:
+                continue
+            item = pathlib.Path(dirpath, name)
+            if not item.is_file():
+                continue
+            suffix = item.suffix
+            if suffix in {".db", ".db-wal", ".db-shm"}:
+                continue
+            files += 1
+            bytes_ += item.stat().st_size
+            if suffix in text_suffixes:
+                try:
+                    lines += len(item.read_text(encoding="utf-8", errors="replace").splitlines())
+                except OSError:
+                    pass
+            suffixes[suffix or "<none>"] = suffixes.get(suffix or "<none>", 0) + 1
     return {"files": files, "lines": lines, "bytes": bytes_, "suffixes": suffixes}
 
 

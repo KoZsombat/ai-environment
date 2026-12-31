@@ -175,8 +175,8 @@ if command -v bun >/dev/null 2>&1 && has_chrome; then
     python3 -m http.server "$port" --bind 127.0.0.1 --directory "$SITE" >"$tmp/server.log" 2>&1 &
     srv=$!
     i=0
-    until curl -fsS "http://127.0.0.1:$port/" >/dev/null 2>&1 || [ "$i" -ge 50 ]; do i=$((i + 1)); sleep 0.2; done
-    if bun "$SKILL/check.mjs" --url "http://127.0.0.1:$port/" --scheme dark --out "$tmp/ui" >"$tmp/check.txt" 2>&1; then
+    until curl -fsS "http://127.0.0.1:$port/" >/dev/null 2>&1 || [ "$i" -ge 100 ]; do i=$((i + 1)); sleep 0.05; done
+    if bun "$SKILL/check.mjs" --url "http://127.0.0.1:$port/" --scheme dark --out "$tmp/ui" --wait 0 >"$tmp/check.txt" 2>&1; then
       ok "check.mjs renders the page"
       truth "render check passes 1440x900" grep -q 'desktop 1440x900 dark: ok' "$tmp/check.txt"
       truth "render check passes 390x844" grep -q 'mobile 390x844 dark: ok' "$tmp/check.txt"

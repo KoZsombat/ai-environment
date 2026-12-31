@@ -30,13 +30,13 @@ if grep -qi 'never assume a browser' "$ROOT/skills/loop/SKILL.md" && \
 else
   bad "missing no-browser / no-driver wording"
 fi
-if "$PYTHON" "$CHECK" "$TMP/no-such-adapter" >/tmp/usurf.out 2>&1; then
+if "$PYTHON" "$CHECK" "$TMP/no-such-adapter" >"$TMP/usurf.out" 2>&1; then
   bad "missing adapter passed"
 else
-  if grep -qi 'no driver' /tmp/usurf.out; then
+  if grep -qi 'no driver' "$TMP/usurf.out"; then
     ok "missing adapter reports no driver rather than passing"
   else
-    bad "missing adapter output: $(cat /tmp/usurf.out)"
+    bad "missing adapter output: $(cat "$TMP/usurf.out")"
   fi
 fi
 

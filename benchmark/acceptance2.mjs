@@ -50,14 +50,39 @@ function stop(child) {
 
 async function waitForHealth(timeoutMs = 180_000) {
   const started = Date.now();
+  let delay = 25;
   while (Date.now() - started < timeoutMs) {
     try {
       const response = await fetch(`${base}/api/health`);
       if (response.ok) return;
     } catch {}
-    await sleep(500);
+    await sleep(delay);
+    delay = Math.min(500, delay * 2);
   }
   throw new Error(`health check timed out after ${timeoutMs}ms`);
+}
+
+async function waitForServerStop(child, timeoutMs = 10_000) {
+  if (child && child.exitCode === null && child.signalCode === null) {
+    await new Promise((resolve) => {
+      const timer = setTimeout(finish, timeoutMs);
+      function finish() {
+        clearTimeout(timer);
+        child.off("exit", finish);
+        resolve();
+      }
+      child.once("exit", finish);
+    });
+  }
+  const started = Date.now();
+  while (Date.now() - started < timeoutMs) {
+    try {
+      await fetch(`${base}/api/health`);
+    } catch {
+      return;
+    }
+    await sleep(25);
+  }
 }
 
 async function json(method, url, body) {
@@ -353,9 +378,10 @@ try {
   });
 
   await check("persistence, including the idempotency record", async () => {
-    stop(server);
+    const previous = server;
+    stop(previous);
     server = null;
-    await sleep(1500);
+    await waitForServerStop(previous);
     server = start();
     await waitForHealth();
     const from = await account(ginaId);

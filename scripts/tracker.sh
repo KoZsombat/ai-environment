@@ -55,33 +55,60 @@ workdir() {
   printf '%s' "$TMP"
 }
 
-config_value() {
-  sed -n "s/^$1:[[:space:]]*//p" "$CONFIG" | sed 's/[[:space:]]*$//' | head -n 1
-}
-
 load_config() {
   [ -f "$CONFIG" ] || die "missing config: docs/tracker.md"
-  bad=$(awk -v keys=" $KEYS " '
+  parsed=$(awk -v keys=" $KEYS " -v order="$KEYS" '
     /^[A-Za-z_][A-Za-z0-9_-]*:/ {
-      name = $0
+      line = $0
+      name = line
       sub(/:.*/, "", name)
-      if (index(keys, " " name " ") == 0) { print name; exit }
+      if (index(keys, " " name " ") == 0) {
+        print "ERR unknown key in docs/tracker.md: " name
+        bad = 1
+        exit
+      }
+      if (!(name in seen)) {
+        value = line
+        sub(/^[^:]*:[[:space:]]*/, "", value)
+        sub(/[[:space:]]*$/, "", value)
+        seen[name] = 1
+        vals[name] = value
+      }
+    }
+    END {
+      if (bad) exit
+      n = split(order, names, " ")
+      for (i = 1; i <= n; i++) {
+        name = names[i]
+        if (!(name in seen) || vals[name] == "") {
+          print "ERR missing key in docs/tracker.md: " name
+          exit
+        }
+      }
+      for (i = 1; i <= n; i++) print vals[names[i]]
     }
   ' "$CONFIG")
-  [ -z "$bad" ] || die "unknown key in docs/tracker.md: $bad"
-  for key in $KEYS; do
-    [ -n "$(config_value "$key")" ] || die "missing key in docs/tracker.md: $key"
-  done
-  tracker=$(config_value tracker)
-  repo=$(config_value repo)
-  maintainers=$(config_value maintainers)
-  ready_label=$(config_value ready_label)
-  task_label=$(config_value task_label)
-  specs=$(config_value specs)
-  evidence=$(config_value evidence)
-  decisions=$(config_value decisions)
-  context=$(config_value context)
-  starter=$(config_value starter)
+  case "$parsed" in
+    ERR*) die "${parsed#ERR }" ;;
+  esac
+  i=0
+  while IFS= read -r value; do
+    i=$((i + 1))
+    case "$i" in
+      1) tracker=$value ;;
+      2) repo=$value ;;
+      3) maintainers=$value ;;
+      4) ready_label=$value ;;
+      5) task_label=$value ;;
+      6) specs=$value ;;
+      7) evidence=$value ;;
+      8) decisions=$value ;;
+      9) context=$value ;;
+      10) starter=$value ;;
+    esac
+  done <<EOF
+$parsed
+EOF
   case "$tracker" in
     github | none) ;;
     *) die "tracker must be github or none, got: $tracker" ;;

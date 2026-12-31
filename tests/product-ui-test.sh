@@ -450,7 +450,21 @@ png_dim() {
   python3 -c 'import struct,sys; d=open(sys.argv[1],"rb").read(24); assert d[:8]==b"\x89PNG\r\n\x1a\n"; print(*struct.unpack(">II", d[16:24]))' "$1" 2>/dev/null
 }
 if command -v bun >/dev/null 2>&1 && has_chrome; then
-  if bun "$SKILL/scripts/check.mjs" "$FIX/clean.html" --scheme dark --out "$tmp/ui" --states --json "$tmp/ui/report.json" --frames 0,100 >"$tmp/check.txt" 2>&1; then
+  # Independent browser/render runs write to distinct dirs; launch together with --wait 0
+  # (readiness is polled via readyState, network idle, fonts and rAF), then report in order.
+  bun "$SKILL/scripts/check.mjs" "$FIX/clean.html" --scheme dark --out "$tmp/ui" --states --json "$tmp/ui/report.json" --frames 0,100 --wait 0 >"$tmp/check.txt" 2>&1 &
+  pid_clean=$!
+  bun "$SKILL/scripts/check.mjs" "$FIX/bad.html" --scheme dark --out "$tmp/ui-bad" --json "$tmp/ui-bad/report.json" --wait 0 >"$tmp/check-bad.txt" 2>&1 &
+  pid_bad=$!
+  bun "$SKILL/scripts/check.mjs" "$tmp/proto/index.html" --scheme light --out "$tmp/proto-ui" --states --flows "$tmp/proto/flows.json" --wait 0 >"$tmp/proto-check.txt" 2>&1 &
+  pid_proto=$!
+  python3 "$SKILL/scripts/render_asset.py" "$tmp/art/backdrop-1.svg" --out "$tmp/art/backdrop.png" --width 720 --height 320 >/dev/null 2>"$tmp/render-err.txt" &
+  pid_render=$!
+  wait "$pid_clean"; clean_rc=$?
+  wait "$pid_bad"; bad_rc=$?
+  wait "$pid_proto"; proto_rc=$?
+  wait "$pid_render"; render_rc=$?
+  if [ "$clean_rc" -eq 0 ]; then
     ok "check.mjs renders the clean fixture with states, json and frames"
     truth "render check passes 1440x900" grep -q 'desktop 1440x900 dark: ok' "$tmp/check.txt"
     truth "render check passes 390x844" grep -q 'mobile 390x844 dark: ok' "$tmp/check.txt"
@@ -472,7 +486,7 @@ if command -v bun >/dev/null 2>&1 && has_chrome; then
   else
     bad "check.mjs failed on the clean fixture: $(tail -n 3 "$tmp/check.txt" | tr '\n' ' ')"
   fi
-  if bun "$SKILL/scripts/check.mjs" "$FIX/bad.html" --scheme dark --out "$tmp/ui-bad" --json "$tmp/ui-bad/report.json" >"$tmp/check-bad.txt" 2>&1; then
+  if [ "$bad_rc" -eq 0 ]; then
     bad "check.mjs accepted the bad fixture"
   else
     ok "check.mjs rejects the bad fixture"
@@ -528,7 +542,7 @@ EOF
   else
     ok "check.mjs rejects invalid --frames"
   fi
-  if bun "$SKILL/scripts/check.mjs" "$tmp/proto/index.html" --scheme light --out "$tmp/proto-ui" --states --flows "$tmp/proto/flows.json" >"$tmp/proto-check.txt" 2>&1; then
+  if [ "$proto_rc" -eq 0 ]; then
     ok "check.mjs proves the scaffold page and interactions"
     truth "scaffold check passes 1440/390/320/zoom" sh -c "grep -q 'desktop 1440x900 light: ok' '$tmp/proto-check.txt' && grep -q 'mobile 390x844 light: ok' '$tmp/proto-check.txt' && grep -q 'narrow 320x568 light: ok' '$tmp/proto-check.txt' && grep -q 'zoom-200 720x450 light: ok' '$tmp/proto-check.txt'"
     truth "scaffold check reports no failures" sh -c "! grep -q 'FAIL' '$tmp/proto-check.txt'"
@@ -536,7 +550,7 @@ EOF
   else
     bad "check.mjs failed on the scaffold: $(tail -n 4 "$tmp/proto-check.txt" | tr '\n' ' ')"
   fi
-  if python3 "$SKILL/scripts/render_asset.py" "$tmp/art/backdrop-1.svg" --out "$tmp/art/backdrop.png" --width 720 --height 320 >/dev/null 2>"$tmp/render-err.txt"; then
+  if [ "$render_rc" -eq 0 ]; then
     ok "render_asset.py rasterizes a procedural SVG to PNG"
     truth "rendered PNG is true 720x320" test "$(png_dim "$tmp/art/backdrop.png")" = "720 320"
   else
