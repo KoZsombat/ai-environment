@@ -92,8 +92,8 @@ has_line() {
 }
 
 out=$(plan_run)
-if has_line "$out" 'bump=patch' && has_line "$out" 'next=v0.7.3'; then
-  ok "a plain PR plans a patch bump"
+if has_line "$out" 'bump=patch' && has_line "$out" 'next=v0.7.3' && has_line "$out" 'skip_label=true'; then
+  ok "a plain PR with no commits plans no release"
 else
   bad "plain PR plan: $out"
 fi
@@ -168,16 +168,77 @@ else
   bad "post-stable plan: $out"
 fi
 
+# Release bump suggestion from commits since the latest tag.
+suggest_repo="$tmp/suggest-repo"
+mkdir -p "$suggest_repo"
+cd "$suggest_repo"
+git init -q
+git config user.email test@example.com
+git config user.name test
+git commit --allow-empty -qm 'fix: seed'
+git tag v1.2.3
+
+out=$(sh "$ROOT/scripts/release-suggest.sh")
+if has_line "$out" 'bump=skip' && has_line "$out" 'next=none'; then
+  ok "suggestions skip when there are no commits since the latest tag"
+else
+  bad "empty suggestion: $out"
+fi
+
+git commit --allow-empty -qm 'fix: repair'
+out=$(sh "$ROOT/scripts/release-suggest.sh")
+if has_line "$out" 'bump=minor' && has_line "$out" 'next=v1.2.4'; then
+  ok "maintenance commits recommend a patch target"
+else
+  bad "maintenance suggestion: $out"
+fi
+
+git commit --allow-empty -qm 'feat(ui): add panel'
+out=$(sh "$ROOT/scripts/release-suggest.sh")
+if has_line "$out" 'bump=major' && has_line "$out" 'next=v1.3.0'; then
+  ok "a feature commit recommends a middle target"
+else
+  bad "feature suggestion: $out"
+fi
+out=$(printf '' | sh "$ROOT/scripts/release-plan.sh" workflow_run)
+if has_line "$out" 'bump=major' && has_line "$out" 'next=v1.3.0' && has_line "$out" 'skip_label=false'; then
+  ok "an unlabeled PR infers the bump from commits since the latest tag"
+else
+  bad "inferred plan: $out"
+fi
+
+git commit --allow-empty -qm 'fix: change contract' -m 'BREAKING CHANGE: old API removed'
+out=$(sh "$ROOT/scripts/release-suggest.sh")
+if has_line "$out" 'bump=release' && has_line "$out" 'next=v2.0.0' && printf '%s\n' "$out" | grep -q '^reason=breaking change:'; then
+  ok "a BREAKING CHANGE body recommends a first-number target"
+else
+  bad "breaking suggestion: $out"
+fi
+
+git tag v2.0.0
+git commit --allow-empty -qm 'feat!: drop the legacy adapter'
+out=$(sh "$ROOT/scripts/release-suggest.sh")
+if has_line "$out" 'bump=release' && has_line "$out" 'next=v3.0.0'; then
+  ok "a bang breaking subject recommends a first-number target"
+else
+  bad "subject breaking suggestion: $out"
+fi
+
 workflow="$ROOT/.github/workflows/release.yml"
 if grep -q 'scripts/release-plan.sh' "$workflow" && grep -q -- '--prerelease' "$workflow"; then
   ok "release workflow uses the release plan and marks prerelease releases"
 else
   bad "release workflow does not use release-plan.sh or --prerelease"
 fi
-if grep -q 'release:release' "$ROOT/README.md" && grep -q 'x.y+1.0' "$ROOT/README.md" && grep -q 'release:skip' "$ROOT/README.md"; then
-  ok "README documents the new release mapping and release:skip"
+if grep -q 'rev-parse origin/main' "$workflow" && grep -q 'steps.current.outputs.skip' "$workflow"; then
+  ok "release workflow skips stale verify runs"
 else
-  bad "README does not document the new release mapping"
+  bad "release workflow does not guard against stale verify runs"
+fi
+if grep -q 'release-suggest.sh' "$ROOT/README.md" && grep -q 'x.y+1.0' "$ROOT/README.md" && grep -q 'release:skip' "$ROOT/README.md" && grep -q 'automatically' "$ROOT/README.md"; then
+  ok "README documents automatic releases and bump recommendation"
+else
+  bad "README does not document automatic releases and bump recommendation"
 fi
 
 printf '%s passed, %s failed\n' "$pass" "$fail"

@@ -35,6 +35,17 @@ jobs:
           fetch-depth: 0
           ref: ${{ github.event_name == 'workflow_run' && github.event.workflow_run.head_sha || github.sha }}
 
+      - name: Skip when this verify run is stale
+        id: current
+        if: github.event_name == 'workflow_run'
+        run: |
+          git fetch origin main
+          if [ "$(git rev-parse HEAD)" != "$(git rev-parse origin/main)" ]; then
+            echo "skip=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "skip=false" >> "$GITHUB_OUTPUT"
+          fi
+
       - name: Plan the release
         id: plan
         env:
@@ -88,7 +99,7 @@ jobs:
           fi
 
       - name: Open and merge the release PR
-        if: steps.release.outputs.skip != 'true' && steps.head.outputs.skip != 'true' && steps.plan.outputs.skip_prerelease != 'true' && steps.exists.outputs.skip != 'true'
+        if: steps.release.outputs.skip != 'true' && steps.head.outputs.skip != 'true' && steps.current.outputs.skip != 'true' && steps.plan.outputs.skip_prerelease != 'true' && steps.exists.outputs.skip != 'true'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |

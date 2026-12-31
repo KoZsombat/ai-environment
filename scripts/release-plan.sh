@@ -12,7 +12,7 @@ case "$mode" in
   workflow_run)
     labels=$(cat || true)
     skip_label=false
-    bump=patch
+    bump=""
     if printf '%s\n' "$labels" | grep -qx 'release:release'; then
       bump=release
     elif printf '%s\n' "$labels" | grep -qx 'release:major'; then
@@ -22,6 +22,16 @@ case "$mode" in
     fi
     if printf '%s\n' "$labels" | grep -qx 'release:skip'; then
       skip_label=true
+      bump=patch
+    fi
+    if [ -z "$bump" ]; then
+      suggestion=$(sh "$HERE/release-suggest.sh" 2>/dev/null || true)
+      suggested_bump=$(printf '%s\n' "$suggestion" | sed -n 's/^bump=//p' | head -n 1)
+      case "$suggested_bump" in
+        minor|major|release) bump=$suggested_bump ;;
+        skip) bump=patch; skip_label=true ;;
+        *) bump=patch ;;
+      esac
     fi
     next=$(sh "$HERE/next-version.sh" "$bump")
     if [ "$bump" = release ] && [ "$next" = "v1.0.0" ]; then

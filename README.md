@@ -143,9 +143,7 @@ Runs the skill budgets, install, model policy, change safety, review panel, retr
 
 ## Releases
 
-A green `verify` on `main` cuts the next release automatically: it prepends a generated `CHANGELOG.md` entry, tags the version and publishes the release. The latest `vX.Y.Z[-pre]` tag is the base; the changelog commit is `[skip ci]`, so it does not release itself.
-
-Release labels on the PR pick the bump: no label or `release:minor` bumps x.y.z+1; `release:major` bumps x.y+1.0 and zeroes z; `release:release` bumps x+1.0.0. `release:skip` merges without a release. Stable `v1.0.0` shipped 2026-12-28; automatic releases resume on a green `main`, while a prerelease latest tag still suppresses automatic release. Manual dispatch accepts `patch|minor|major|release|stable` (use `stable` to drop a prerelease suffix).
+A green `verify` on `main` cuts the next release automatically: it prepends a generated `CHANGELOG.md` entry, opens and merges the release PR, tags the version and publishes the release. The PR's explicit `release:*` label overrides the bump; without one, `scripts/release-suggest.sh` reads commits since the latest tag and recommends a bump (breaking change `!:`/`BREAKING CHANGE:` → `release`, `feat` → `major`, maintenance → `minor`). `release:skip` suppresses the release. The current semantics are intentional: `patch`/`minor` bump x.y.z+1; `major` bumps x.y+1.0 and zeroes z; `release` bumps x+1.0.0. The latest `vX.Y.Z[-pre]` tag is the base; the changelog commit is `[skip ci]`, so it does not release itself. Stable `v1.0.0` shipped 2026-12-28; while a prerelease latest tag is highest, automatic releases stay suppressed. Manual dispatch still accepts `patch|minor|major|release|stable` (use `stable` to drop a prerelease suffix).
 
 ## Compared
 
