@@ -27,8 +27,8 @@ Capture before judging; never critique only the HTML or a single desktop frame.
 ## Deterministic proxies
 
 ```sh
-bun skills/product-ui/scripts/check.mjs prototype/index.html --scheme light --out proof/ --states --json proof/check.json
-python3 skills/product-ui/scripts/critique.py --check proof/check.json --lint proof/lint.json --out proof/critique.md
+bun <skill-dir>/scripts/check.mjs prototype/index.html --scheme light --out proof/ --states --json proof/check.json
+python3 <skill-dir>/scripts/critique.py --check proof/check.json --lint proof/lint.json --out proof/critique.md
 ```
 
 `check.mjs --json` records headings, CTA counts, section count, unique type sizes, first-viewport density proxy, motion count, hard/report findings and failure counts per viewport. `critique.py` prints that scorecard; its `--lint` input adds lint fail/warn counts. These are measurements to point your eyes at: they do not rank beauty, do not assign a taste score, and a clean proxy report never replaces looking. The report-only heuristics (first-viewport halo, radius/divider family, art placement, sticky-header collision, icon centering, app-home showcase) are hints for your eye, not hard failures.

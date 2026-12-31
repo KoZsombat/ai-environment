@@ -233,6 +233,11 @@ if python3 "$SKILL/scripts/tokens.py" --main "not-a-colour" --out "$tmp/bad.css"
 else
   ok "tokens.py rejects an invalid colour"
 fi
+if python3 "$SKILL/scripts/tokens.py" --main "#12345" --out "$tmp/bad.css" >/dev/null 2>&1; then
+  bad "tokens.py accepted a malformed five-digit hex colour"
+else
+  ok "tokens.py rejects a malformed five-digit hex colour"
+fi
 if python3 "$SKILL/scripts/tokens.py" --main "#0b5d4f" --mode light --tailwind >"$tmp/tw.css" 2>"$tmp/tw.err"; then
   ok "tokens.py emits a Tailwind v4 theme bridge"
   truth "tailwind bridge uses @theme inline and non-cyclic ui source variables" sh -c "grep -q '@theme inline' '$tmp/tw.css' && grep -q -- '--color-bg: var(--ui-bg);' '$tmp/tw.css' && ! grep -q -- '--color-bg: var(--color-bg)' '$tmp/tw.css' && grep -q '8/8 contrast pairs ok' '$tmp/tw.err'"

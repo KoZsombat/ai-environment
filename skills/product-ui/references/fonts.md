@@ -31,8 +31,8 @@ Typography is a look decision with a technical contract. Choose families for a r
 ## Commands
 
 ```sh
-python3 skills/product-ui/scripts/fonts.py --look "warm editorial quiet" --pair
-python3 skills/product-ui/scripts/fonts.py --look "technical developer dashboard"
-python3 skills/product-ui/scripts/fonts.py --list
-python3 skills/product-ui/scripts/fonts.py --download Fraunces --out assets/fonts --weights 400,500,600
+python3 <skill-dir>/scripts/fonts.py --look "warm editorial quiet" --pair
+python3 <skill-dir>/scripts/fonts.py --look "technical developer dashboard"
+python3 <skill-dir>/scripts/fonts.py --list
+python3 <skill-dir>/scripts/fonts.py --download Fraunces --out assets/fonts --weights 400,500,600
 ```

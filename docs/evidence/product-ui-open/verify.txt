@@ -161,7 +161,7 @@ ok    principles: no skill named outside Related lines
 ok    principles: every Related clause carries a fallback
 ok    product-ui: name matches the directory
 ok    product-ui: description is 22 words
-ok    product-ui: body is 61 lines
+ok    product-ui: body is 63 lines
 ok    product-ui: marked original
 ok    product-ui: no runtime or stack token
 ok    product-ui: no skill named outside Related lines
@@ -755,7 +755,7 @@ ok    self-test: a Related clause without a fallback is caught
 753 passed, 0 failed
 ok    product-ui exists
 ok    product-ui description is compact (22 words)
-ok    product-ui body is compact (61 lines, target <=150)
+ok    product-ui body is compact (63 lines, target <=150)
 ok    product-ui names its upstream draft
 ok    product-ui names the source commit
 ok    product-ui has a Related line with five fallback clauses
@@ -868,6 +868,7 @@ ok    tokens.py supports dark-only mode
 ok    dark-only tokens emit no prefers-color-scheme media rule
 ok    dark-only tokens declare dark-only note
 ok    tokens.py rejects an invalid colour
+ok    tokens.py rejects a malformed five-digit hex colour
 ok    tokens.py emits a Tailwind v4 theme bridge
 ok    tailwind bridge uses @theme inline and non-cyclic ui source variables
 ok    tokens.py emits a same-hue tonal set
@@ -962,7 +963,7 @@ ok    scaffold flow passes calculator interaction
 ok    render_asset.py rasterizes a procedural SVG to PNG
 ok    rendered PNG is true 720x320
 
-208 passed, 0 failed
+209 passed, 0 failed
 ok    bakery-editorial: scaffold runs
 ok    bakery-editorial: floor lint passes
 ok    bakery-editorial: zero floor failures
@@ -2428,7 +2429,7 @@ PASS  e1  0.1s
 PASS  e2  0.1s
 PASS  e3  0.1s
 PASS  e4  0.1s
-PASS  e5  0.2s
+PASS  e5  0.1s
 PASS  t8-alone-tdd  0.1s
 PASS  t8-alone-verify  0.1s
 PASS  t8-alone-review  0.1s
@@ -2464,12 +2465,12 @@ ok: e5 passes again
 ok    12 tasks covered by 28 cases
 benchmark-modes-test: ok
 agent-lab selftest: ok
-✔ shared fixtures drive the Claude Code adapter (2780.4595ms)
-✔ bad input still exits 0 with one JSON object (27.783958ms)
-✔ shared fixtures drive the omp adapter (3.163667ms)
-✔ ask blocks when the user refuses (0.093792ms)
-✔ ask shows the reason and the command to confirm (0.0795ms)
-✔ omp yolo flags select the auto profile (0.14325ms)
+✔ shared fixtures drive the Claude Code adapter (2725.178458ms)
+✔ bad input still exits 0 with one JSON object (28.659083ms)
+✔ shared fixtures drive the omp adapter (3.199125ms)
+✔ ask blocks when the user refuses (0.087583ms)
+✔ ask shows the reason and the command to confirm (0.078042ms)
+✔ omp yolo flags select the auto profile (0.109541ms)
 ℹ tests 6
 ℹ suites 0
 ℹ pass 6
@@ -2477,4 +2478,4 @@ agent-lab selftest: ok
 ℹ cancelled 0
 ℹ skipped 0
 ℹ todo 0
-ℹ duration_ms 2848.34775
+ℹ duration_ms 2795.940292

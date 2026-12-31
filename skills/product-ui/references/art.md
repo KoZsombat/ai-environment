@@ -65,8 +65,8 @@ python3 scripts/art.py check art/backdrop-1.svg --kind backdrop
 Check a prototype or single page:
 
 ```sh
-python3 skills/product-ui/scripts/assets_check.py prototype/
-python3 skills/product-ui/scripts/assets_check.py prototype/index.html --manifest prototype/assets/manifest.json
+python3 <skill-dir>/scripts/assets_check.py prototype/
+python3 <skill-dir>/scripts/assets_check.py prototype/index.html --manifest prototype/assets/manifest.json
 ```
 
 It scans HTML `img` `src`/`srcset`, `link rel=icon`, inline `style` and CSS `url()`; rejects remote URLs; verifies every referenced local file exists and has one manifest entry with all required fields. Exit 0 = valid, exit 2 = named findings. If a real owned asset is added, list it in the manifest with its true license/origin/dimensions instead of substituting the procedural fallback.

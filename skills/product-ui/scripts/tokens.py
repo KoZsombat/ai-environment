@@ -23,7 +23,7 @@ Contrast failures exit 2. See skills/product-ui/references/systems.md.
 import argparse, colorsys, json, os, re, sys
 
 GOLDEN_ANGLE = 137.5
-HEX_RE = re.compile(r'^#[0-9a-fA-F]{3,8}$')
+HEX_RE = re.compile(r'^#(?:[0-9a-fA-F]{3}|[0-9a-fA-F]{4}|[0-9a-fA-F]{6}|[0-9a-fA-F]{8})$')
 SPACING = [(1, 4), (2, 8), (3, 12), (4, 16), (6, 24), (8, 32), (12, 48), (16, 64), (24, 96)]
 RADIUS = {
     'sharp': 4,

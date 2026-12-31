@@ -143,9 +143,12 @@ fi
 # Optional evidence: a simple in-repo contact sheet and screenshots for the PR proof exception.
 if [ -n "${EVIDENCE_DIR:-}" ] && command -v bun >/dev/null 2>&1 && has_chrome; then
   mkdir -p "$EVIDENCE_DIR/shots"
-  python3 - "$tmp" "$BRIEFS" "$EVIDENCE_DIR" <<'PY'
+  python3 - "$tmp" "$BRIEFS" "$EVIDENCE_DIR" "$ROOT" <<'PY'
 import html, json, os, shutil, sys
-tmp, briefs, out = sys.argv[1], sys.argv[2], sys.argv[3]
+tmp, briefs, out, root = sys.argv[1], sys.argv[2], sys.argv[3], sys.argv[4]
+def shown(path):
+    path = os.path.abspath(path)
+    return os.path.relpath(path, root) if path.startswith(root + os.sep) else path
 rows = []
 for name in sorted(os.listdir(briefs)):
     if not name.endswith('.json'):
@@ -172,9 +175,13 @@ for slug, headline, imgs in rows:
         parts.append(f'<figure><img src="shots/{html.escape(slug)}/{html.escape(f)}" alt="{html.escape(slug)} {html.escape(f)}"><figcaption>{html.escape(f)}</figcaption></figure>')
 parts.append('</body></html>')
 open(os.path.join(out, 'contact-sheet.html'), 'w', encoding='utf-8').write('\n'.join(parts) + '\n')
-print('contact sheet:', os.path.join(out, 'contact-sheet.html'))
+print('contact sheet:', shown(os.path.join(out, 'contact-sheet.html')))
 PY
-  ok "diversity contact sheet written to $EVIDENCE_DIR"
+  case "$EVIDENCE_DIR" in
+    "$ROOT"/*) shown_dir=${EVIDENCE_DIR#"$ROOT"/} ;;
+    *) shown_dir=$EVIDENCE_DIR ;;
+  esac
+  ok "diversity contact sheet written to $shown_dir"
 fi
 
 printf '\n%s passed, %s failed\n' "$pass" "$fail"
