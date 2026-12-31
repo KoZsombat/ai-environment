@@ -87,7 +87,7 @@ If you redistribute this skill set or a substantial part of it, keep this notice
 - Pinned commit: `51a7c5adb8d8dbd766882b12aa35dd167dfa358f`
 - License: MIT, Copyright (c) 2026 Shunit Haviv Hakimi
 - Vendored skill:
-  - `brag` from `skills/brag`, including `SKILL.md`, `slim.md`, `references/`, `scripts/`, and `assets/` (music, SFX and cue metadata). Local changes: compressed `SKILL.md` to this repo's description/body budgets, runtime-neutral skill path wording, invocation-time `scripts/check-tools.sh`, and `assets/MANIFEST.md` for raw asset reachability. Upstream media binaries are unmodified.
+  - `brag` from `skills/brag`, including `SKILL.md`, `slim.md`, `references/`, `scripts/`, and `assets/` (music, SFX and cue metadata). Local changes: compressed `SKILL.md` to this repo's description/body budgets, runtime-neutral skill path wording, invocation-time `scripts/check-tools.sh`, `assets/MANIFEST.md` for raw asset reachability, visual-world theme adoption, the pre-build question contract and `scripts/check-theme.sh`. Upstream media binaries are unmodified.
 - Bundled media, not covered by the MIT license above:
   - Music: "Happy Beats / Business Moves" (Vol. 1, 9, 10, 11, 12) by Sascha Ende (https://ende.app/en), licensed under CC BY 4.0. Credit: `Music: Sascha Ende, ende.app (CC BY 4.0)`. Full terms and track list in `skills/brag/assets/music/README.md`.
   - SFX: CC0 public domain sound effects from Kenney (https://kenney.nl/), recorded in `skills/brag/references/audio.md` and catalogued in `skills/brag/assets/sfx/sfx-analysis.md`.

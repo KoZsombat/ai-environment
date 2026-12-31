@@ -1,11 +1,11 @@
 ---
 name: brag
-description: Turn the project into a shareable launch video with music, motion and copy through Hyperframes. Use for /brag or "make a launch video".
+description: Turn projects into launch videos with music, motion, their visual world and copy via Hyperframes. Use for /brag or "make a launch video".
 ---
 
 # brag
 
-> Adapted from [latent-spaces/brag](https://github.com/latent-spaces/brag/blob/51a7c5adb8d8dbd766882b12aa35dd167dfa358f/skills/brag/SKILL.md), MIT, (c) 2026 Shunit Haviv Hakimi. Changes: compressed to local description/body budgets, runtime-neutral skill path and invocation wording, bundled-tool check at invocation, vendor manifest, attribution rows. Media assets keep their own licenses; see `NOTICE.md`.
+> Adapted from [latent-spaces/brag](https://github.com/latent-spaces/brag/blob/51a7c5adb8d8dbd766882b12aa35dd167dfa358f/skills/brag/SKILL.md), MIT, (c) 2026 Shunit Haviv Hakimi. Changes: compressed to local description/body budgets, runtime-neutral skill path and invocation wording, bundled-tool check at invocation, vendor manifest, attribution rows, visual-world theme adoption and pre-build question contract. Media assets keep their own licenses; see `NOTICE.md`.
 
 Related: `verify` (fallback: inspect the rendered video and poster and share copy yourself before saying done)
 
@@ -24,13 +24,14 @@ Before inspecting the project, parse the complete invocation. `--voice` enables 
 ```
 /brag
 /brag --tone chaotic
-/brag --tone polished --format vertical
+/brag --theme "sunlit workshop" --format vertical
 /brag this. Make it feel like a ridiculous startup launch.
 ```
 
 | Option | Values | Default |
 |---|---|---|
 | `--tone` | preset or freeform description | inferred |
+| `--theme` | freeform world direction | derived from project cues |
 | `--format` | `landscape`, `vertical`, `square` | `landscape` |
 | `--duration` | seconds | auto (15-25s) |
 | `--no-music` | flag | music on |
@@ -44,6 +45,8 @@ Voice is opt-in: with `--voice`, use Kokoro via Hyperframes only, no provider-se
 
 Narration (when `--voice`) complements the visuals, does not read visible text, matches scene pacing, sounds natural and conversational, moves smoothly between scenes, and stays concise and specific to the product.
 
+`--theme` overrides the derived visual world; without it, derive one from the project's own cues. `--tone` still controls energy and pacing.
+
 ## Output directory
 
 Default output goes to `brag-output/`. If it already exists, or the user asks for a fresh run without overwriting, use `brag-output-YYYY-MM-DD-HHmmss/`. Generate the timestamp at the start and use it for every output path in that run: plan, brief, composition, render and share copy.
@@ -54,28 +57,34 @@ Default output goes to `brag-output/`. If it already exists, or the user asks fo
 
 ## Step 1: Inspect the project
 
-**Read:** [references/step-1-inspect.md](references/step-1-inspect.md)
+**Read:** [references/step-1-inspect.md](references/step-1-inspect.md), [references/theme-world.md](references/theme-world.md)
 
-Scan the project directory and extract what the brag video needs. **Gate:** you can answer all 9 questions in the planning rubric.
+Scan the project directory and extract what the brag video needs, including the product's theme cues. **Gate:** you can answer all 9 questions in the planning rubric and name the theme cues, or write `none — UI-derived look`.
 
 ## Step 2: Plan and storyboard
 
 **Read:** [references/step-2-plan.md](references/step-2-plan.md)
 
-Write `<output-dir>/brag-plan.md`. Answer the planning rubric, commit to a creative angle, and write the beat-by-beat storyboard with scenes, text, timing, transitions and SFX cues. When music is selected, add compact `Music cue guidance`: read the bundled track's cue preset under `<skill-dir>/assets/music/cues/` ([assets/music/README.md](assets/music/README.md)), otherwise note cues will be detected at composition time (see [references/audio.md](references/audio.md)). Cue metadata is optional timing guidance only; story, readability, pacing and product clarity stay primary.
+Write `<output-dir>/brag-plan.md`. Answer the planning rubric, commit to a creative angle, derive the [`## Visual world`](references/theme-world.md) section, and write the beat-by-beat storyboard with scenes, text, timing, transitions and SFX cues. When music is selected, add compact `Music cue guidance`: read the bundled track's cue preset under `<skill-dir>/assets/music/cues/` ([assets/music/README.md](assets/music/README.md)), otherwise note cues will be detected at composition time (see [references/audio.md](references/audio.md)). Cue metadata is optional timing guidance only; story, readability, pacing and product clarity stay primary.
 
-**Gate:** `<output-dir>/brag-plan.md` exists with a full storyboard; scene durations sum to 15–25 seconds, or the explicit `--duration`.
+**Pre-build question round:** after drafting the plan and before Step 3 or generating any asset, run the one short [theme-world question round](references/theme-world.md): show the derived world, every new asset and any ungrounded claim; use the host's structured question form when available, otherwise numbered questions. Skip only when the invocation says "no questions" or fully specifies the world. Record answers, or infer from product cues and mark assumptions.
+
+**Gate:** `<output-dir>/brag-plan.md` exists with a full storyboard and a `## Visual world` section with a pre-build confirmation; scene durations sum to 15–25 seconds, or the explicit `--duration`.
 
 ## Step 3: Hand off to Hyperframes
 
 **Read:** [references/step-3-compose.md](references/step-3-compose.md)
 **Read:** [references/audio.md](references/audio.md)
 
-Use the Hyperframes workflow — `hyperframes` (contract, `references/format.md`, `references/motion.md`, `references/look.md`), `hyperframes-cli`, `hyperframes-registry`, and `media-use` for audio. Skip the Hyperframes storyline step: do not read `references/types/*` or `references/story.md`, do not propose storylines, do not write `SPEC.md`; the brag plan and composition brief replace them, including the LOOK line `references/look.md` asks for. Also skip its `usage`, `history`, `feedback` and REVIEW.md steps; `check` is brag's gate. Do not route into its generic launch-video workflow.
+Carry the plan's `## Visual world` into the composition brief and every scene; the world frames real UI and readable copy, never replaces them.
+
+Use the Hyperframes workflow — `hyperframes` (contract, `references/format.md`, `references/motion.md`, `references/look.md`), `hyperframes-cli`, `hyperframes-registry`, and `media-use` for audio. Skip the Hyperframes storyline step: do not read `references/types/*` (except `references/types/3d.md` when the visual world calls for canvas/3D) or `references/story.md`, do not propose storylines, do not write `SPEC.md`; the brag plan and composition brief replace them, including the LOOK line `references/look.md` asks for. Also skip its `usage`, `history`, `feedback` and REVIEW.md steps; `check` is brag's gate. Do not route into its generic launch-video workflow.
 
 Write the composition brief and use Hyperframes to create the video implementation in `<output-dir>/composition/`. `/brag` owns product angle, source material, storyboard, tone, format, audio selection, music cue guidance and delivery expectations. Hyperframes owns composition structure, exact animation timing, animation mechanics, runtime choices, linting rules and the render workflow. SFX planning guidance is [assets/sfx/sfx-analysis.md](assets/sfx/sfx-analysis.md).
 
-**Gate:** `npx hyperframes check` passes with zero errors inside `<output-dir>/composition/` (the single browser gate before render).
+Run `sh <skill-dir>/scripts/check-theme.sh <output-dir>` after writing the brief and fix every failure before the Hyperframes check.
+
+**Gate:** `sh <skill-dir>/scripts/check-theme.sh <output-dir>` exits 0 and `npx hyperframes check` passes with zero errors inside `<output-dir>/composition/` (the single browser gate before render).
 
 ## Step 4: Validate, render and deliver
 
@@ -106,7 +115,8 @@ Always allow a freeform creative direction to refine or override the preset.
 - **Short.** 15–25 seconds; not one second more without a reason. An explicit `--duration` is that reason: scenes sum to the number the user asked for, and the plan says so. Narration does not extend the window.
 - **Readable.** Keep pace high through motion and cuts, never by flashing text. Every readable line holds long enough: a short label ~0.8s settled, a sentence ~0.3s per word. Fast-in, then hold; never fast-in, then gone.
 - **Specific.** The video must feel made for this exact project, not any project.
-- **Show the thing.** At least one scene displays actual UI, copy or a key visual from the product; no abstract filler. If the product displays data about people (messages, contacts, followers, customer, health or finance records), show the real interface with obviously placeholder records, never rows from the project's database or exports: the video is made to be shared, and those people never agreed to be in it.
+- **Theme world.** The product's own visual world frames every scene; never a generic motif, unrelated reference or filler.
+- **Show the thing.** At least one scene displays actual UI, copy or a key visual from the product; product-grounded world elements may frame it, but generic filler may not replace it. If the product displays data about people (messages, contacts, followers, customer, health or finance records), show the real interface with obviously placeholder records, never rows from the project's database or exports: the video is made to be shared, and those people never agreed to be in it.
 - **No generic SaaS language.** "Streamline your workflow" is banned; use the project's actual copy and claims.
 - **The hook is everything.** The first 2 seconds determine whether someone keeps watching; plan the hook first.
 - **Funny earns its place.** Humor comes from the project's absurdity, not from trying to be funny.

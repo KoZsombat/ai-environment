@@ -123,7 +123,7 @@ That is the working psychology: your decisions are signed, the agent prepares an
 
 - **Spec and build:** `grill-me`, `in-your-own-words`, `planning-and-task-breakdown`, `tdd`, `ponytail`, `split-build`, `swarm`, `bootstrap`, `workplace`, `contribute`, `prototype`, `domain-modeling`.
 - **Review and prove:** `code-review`, `audit`, `slop-audit`, `interrogate`, `debate`, `council`, `verify`, `browser-verify`, `product-ui`, `security-review`, `diagnosing-bugs`, `retro`, `create-verification-skill`.
-- **Delivery and handoff:** `ship`, `handoff`, `brag` (short shareable launch video with music, motion and copy; Hyperframes, FFmpeg and Node 22 are required only when invoked).
+- **Delivery and handoff:** `ship`, `handoff`, `brag` (short shareable launch video with music, motion, a product-grounded visual world and copy; Hyperframes, FFmpeg and Node 22 are required only when invoked).
 - **Learn and write:** `research`, `teach`, `socratic-tutor`, `unslop`, `humanizer`, `marketing-council`, `writing-for-agents`, `principles`.
 - **Run:** `loop`, `router`, `auto-route`, `agent-lab`, `routines`.
 
