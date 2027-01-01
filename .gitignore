@@ -10,14 +10,14 @@ __pycache__/
 *.pyc
 .pytest_cache/
 
-eval/.artifacts/
+dev/eval/.artifacts/
 
 # Benchmark: track result JSON only, never app copies or raw event logs.
-benchmark/runs/*
-!benchmark/runs/*/
-benchmark/runs/**/*
-!benchmark/runs/**/*/
-!benchmark/runs/README.md
-!benchmark/runs/**/summary.json
-!benchmark/runs/**/metrics.json
-!benchmark/runs/**/acceptance.json
+dev/benchmark/runs/*
+!dev/benchmark/runs/*/
+dev/benchmark/runs/**/*
+!dev/benchmark/runs/**/*/
+!dev/benchmark/runs/README.md
+!dev/benchmark/runs/**/summary.json
+!dev/benchmark/runs/**/metrics.json
+!dev/benchmark/runs/**/acceptance.json

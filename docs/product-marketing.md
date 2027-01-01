@@ -27,7 +27,7 @@
 **Differentiation:** One small portable set covering the whole request-to-done loop with deterministic checks and recorded evidence.
 **Market context:** A portable operating layer for agent-driven software work, not a framework or hosted service. Evaluate against ecc.tools: the repo and site must feel more impressive, carry more explanation, real data and story, and make the star action obvious.
 **Why customers choose it:** It works with any Markdown skills host, installs offline, and gates claims with checks instead of prose.
-**Visual direction:** Dark-only, comfortable density, neon-lime accent `#D3F064` over a sepia and deep-teal watercolor world; one continuous scroll-film chase (the kid runs with a red kite across a painted meadow, the wind and sky shift, and the story lands on a glowing star with the GitHub action and install command); transparent wordmark header, no cards, numbered steps, dots or decorative lines. Display type is self-hosted expanded Archivo (SIL OFL). Full brief and tokens live in `website/STYLE.md`.
+**Visual direction:** Dark-only, comfortable density, neon-lime accent `#D3F064` over a sepia and deep-teal watercolor world; one continuous scroll-film chase (the kid runs with a red kite across a painted meadow, the wind and sky shift, and the story lands on a glowing star with the GitHub action and install command); transparent wordmark header, no cards, numbered steps, dots or decorative lines. Display type is self-hosted expanded Archivo (SIL OFL). Full brief and tokens live in `dev/website/STYLE.md`.
 
 ## Customer Language
 **How they describe the problem:**

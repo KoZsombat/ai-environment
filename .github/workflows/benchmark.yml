@@ -47,7 +47,7 @@ jobs:
         if: steps.gate.outputs.ok == 'true'
         run: |
           set -eu
-          python benchmark/run.py --plan > benchmark-plan.json
+          python dev/benchmark/run.py --plan > benchmark-plan.json
           python -c 'import json; cells = json.load(open("benchmark-plan.json")); assert len(cells) == 12, len(cells); print("plan:", len(cells), "cells")'
       - name: Build the run matrix
         id: matrix
@@ -84,7 +84,7 @@ jobs:
         with:
           python-version: "3.12"
       - name: Install benchmark harness dependencies
-        run: npm install --prefix benchmark
+        run: npm install --prefix dev/benchmark
       - name: Run both arms for this model and task
         env:
           COMMAND_CODE_API_KEY: ${{ secrets.COMMAND_CODE_API_KEY }}
@@ -95,7 +95,7 @@ jobs:
           set -eu
           slug=$(printf '%s' "$MODEL" | tr '/:' '__')
           for mode in vanilla both; do
-            python benchmark/run.py \
+            python dev/benchmark/run.py \
               --task "$TASK" \
               --model "$MODEL" \
               --mode "$mode" \
@@ -107,5 +107,5 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: benchmark-task${{ matrix.task }}-${{ strategy.job-index }}
-          path: benchmark/runs/
+          path: dev/benchmark/runs/
           retention-days: 14

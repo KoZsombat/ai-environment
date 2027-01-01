@@ -1,0 +1,64 @@
+{
+  "assets": [
+    {
+      "path": "assets/mark.svg",
+      "kind": "mark",
+      "source": "owned",
+      "license": "MIT",
+      "origin": "Pixel redraw of the ai-environment split kite mark from dev/website/assets/mark.svg",
+      "width": 64,
+      "height": 64,
+      "alt": "ai-environment split kite mark in pixel art"
+    },
+    {
+      "path": "assets/favicon.svg",
+      "kind": "favicon",
+      "source": "owned",
+      "license": "MIT",
+      "origin": "Pixel favicon derived from the ai-environment split kite mark",
+      "width": 64,
+      "height": 64,
+      "alt": "ai-environment split kite favicon"
+    },
+    {
+      "path": "assets/hero-kite.svg",
+      "kind": "hero-art",
+      "source": "generated",
+      "license": "MIT",
+      "origin": "Original pixel scene generated for the ai-environment landing prototype",
+      "width": 1440,
+      "height": 900,
+      "alt": "Pixel-art dusk meadow: a kid runs with a red kite across hills under a low sun"
+    },
+    {
+      "path": "assets/band-wind.svg",
+      "kind": "band-art",
+      "source": "generated",
+      "license": "MIT",
+      "origin": "Original pixel-band generated for the ai-environment landing prototype",
+      "width": 1600,
+      "height": 360,
+      "alt": "Pixel-art dunes with wind streaks and a red kite on a dusk horizon"
+    },
+    {
+      "path": "assets/finale-star.svg",
+      "kind": "finale-art",
+      "source": "generated",
+      "license": "MIT",
+      "origin": "Original pixel scene generated for the ai-environment landing prototype",
+      "width": 1440,
+      "height": 900,
+      "alt": "Pixel-art night meadow with a large lime star, a kid raising a kite string, and a red kite"
+    },
+    {
+      "path": "assets/pixel-tile.svg",
+      "kind": "background-pattern",
+      "source": "generated",
+      "license": "MIT",
+      "origin": "Original tileable pixel pattern generated for the ai-environment landing prototype",
+      "width": 64,
+      "height": 64,
+      "alt": "Subtle pixel tile pattern for dark section backgrounds"
+    }
+  ]
+}
