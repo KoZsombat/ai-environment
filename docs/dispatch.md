@@ -66,15 +66,15 @@ Verified means checked on this machine or by a test in this repo. Unverified mea
 
 | Capability | omp | Plain Markdown host |
 | --- | --- | --- |
-| Skills install | verified by `tests/install-test.sh` | plain `SKILL.md` folders; no installer assumption |
-| Extras and hooks | verified by `tests/install-test.sh` | none assumed |
+| Skills install | verified by `dev/tests/install-test.sh` | plain `SKILL.md` folders; no installer assumption |
+| Extras and hooks | verified by `dev/tests/install-test.sh` | none assumed |
 | Role routing | flags verified: `--model`, `--smol`, `--slow`, `--plan`; role-to-model resolution not probed | no role routing; resolve from the table by hand |
 | Model and family visible | unverified | prints `unknown` |
-| Token and wall accounting | `--mode json` writes `message_end` events; interactive sessions write `message` under `~/.omp/agent/sessions/<project>/` with nested `message.role` and `message.usage`; sum the transcript and child logs on stdin to `sh scripts/usage.sh -` (or pass a log) to print total tokens, cost and wall; parser covered by `tests/usage-test.sh` | `not measured` |
+| Token and wall accounting | `--mode json` writes `message_end` events; interactive sessions write `message` under `~/.omp/agent/sessions/<project>/` with nested `message.role` and `message.usage`; sum the transcript and child logs on stdin to `sh scripts/usage.sh -` (or pass a log) to print total tokens, cost and wall; parser covered by `dev/tests/usage-test.sh` | `not measured` |
 | Subagents | not verified here | assume none; run serially |
 | Probe | `--probe` with `MODELS_PROBE_CMD`; opt-in only | same |
 
-`scripts/usage.sh` was checked against an `omp --mode json` event log from omp 19.6.1 and an interactive omp session transcript from omp 19.8.14; `tests/usage-test.sh` covers the parser offline. `sh scripts/models-check.sh --probe` calls `MODELS_PROBE_CMD <model>` for every role and fails when a model does not answer. It is never part of `verify.sh` or `install.sh`, and it needs credentials, so run it by hand.
+`scripts/usage.sh` was checked against an `omp --mode json` event log from omp 19.6.1 and an interactive omp session transcript from omp 19.8.14; `dev/tests/usage-test.sh` covers the parser offline. `sh scripts/models-check.sh --probe` calls `MODELS_PROBE_CMD <model>` for every role and fails when a model does not answer. It is never part of `verify.sh` or `install.sh`, and it needs credentials, so run it by hand.
 
 Target repos resolve `models.md` and this contract from the copies installed beside the loop skill; a stale copy is not authority, so refresh it with `sh install.sh --force <skills-dir>` after pulling and verify the resolved family. One-family split-build cause: stale installed loop or missing target role table.
 

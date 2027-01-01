@@ -14,4 +14,4 @@ Promote after the change is proven: verify green, review passed, then add the ro
 | --- | --- | --- | --- |
 | skill body | `skills/verify/SKILL.md` | source line, one job, numbered steps ending on a criterion, evidence names | `f391142` |
 | original skill | `skills/split-build/SKILL.md` | `> Original to this repo.`, a serial fallback for every fan-out | `40d45b4` |
-| install smoke test | `tests/install-test.sh` | a throwaway HOME, one assertion per installed artifact, no network | `40d45b4` |
+| install smoke test | `dev/tests/install-test.sh` | a throwaway HOME, one assertion per installed artifact, no network | `40d45b4` |

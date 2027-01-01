@@ -85,7 +85,7 @@ Do not write to the repo root or the skill folder unless the user asks.
 ## Test it
 
 ```bash
-sh tests/skills-test.sh
+sh dev/tests/skills-test.sh
 ```
 
 The test checks the budget, frontmatter, source lines, forbidden runtime and stack tokens, the skill count, the README index, reference reachability and the rules line count. It also fails on a skill named outside a `Related:` line (except in `loop` and `router`, and the source line) and on a `Related:` clause without a `fallback:`, with a self-test that proves both checks catch a violation. Then run the skill on a real task. A step that never changed an outcome is decoration; a description that never got matched means the wording is wrong.

@@ -17,6 +17,15 @@ A portable operating kit for AI coding agents: 41 plain `SKILL.md` skills, a spe
 
 </div>
 
+## What's in this repo
+
+| Path | Role |
+| --- | --- |
+| `install.sh`, `skills/`, `rules/`, `extras/`, `models.md`, `licenses/`, `NOTICE.md` | Download and install: `install.sh` copies these into your host |
+| `templates/`, `docs/QUICKSTART.md` | Starter repository and five-minute walkthrough |
+| `docs/`, `scripts/`, `hooks/`, `verify.sh`, `AGENTS.md`, `TODO.md` | Project memory, repository checks and helpers |
+| `dev/` | Maintainer-only tooling: `tests/`, `eval/`, `benchmark/`, `website/`, `prototype/` |
+
 ## The loop
 
 ```mermaid
@@ -63,7 +72,7 @@ Benchmark, DeepSeek `deepseek-v4.1-flash`, 3 replicates per arm, both tasks, bot
 | 1, greenfield app | 3 | 3/3 both | 1.11M tokens, 284.9 s, $0.030 | 1.39M, 293.0 s, $0.034 | 0.80 |
 | 2, existing app | 3 | 3/3 both | 1.25M, 352.4 s, $0.031 | 1.92M, 366.9 s, $0.046 | 0.65 |
 
-Both tasks saved tokens at equal acceptance; no cell hit the overbuild guard (>30% more tokens with the same acceptance). The earlier n=1 smoke (2026-12-14) is history: task 1 lost 1.95M to 0.54M, task 2 saved 1.66M to 2.45M; the prompt changed since then, so do not compare across runs. The second family is unmeasured: free Reflection failed acceptance in 3 s and Gemini Flash was stopped on cost. Wall is one machine, contention included. Sources: `benchmark/runs/v2-task1-deepseek-both/`, `benchmark/runs/v2-task2-deepseek-both/`; rules in `benchmark/CHECKLIST.md`.
+Both tasks saved tokens at equal acceptance; no cell hit the overbuild guard (>30% more tokens with the same acceptance). The earlier n=1 smoke (2026-12-14) is history: task 1 lost 1.95M to 0.54M, task 2 saved 1.66M to 2.45M; the prompt changed since then, so do not compare across runs. The second family is unmeasured: free Reflection failed acceptance in 3 s and Gemini Flash was stopped on cost. Wall is one machine, contention included. Sources: `dev/benchmark/runs/v2-task1-deepseek-both/`, `dev/benchmark/runs/v2-task2-deepseek-both/`; rules in `dev/benchmark/CHECKLIST.md`.
 
 ## Install
 
@@ -139,7 +148,7 @@ Adapted copies with local edits: `brag`, `code-review`, `create-verification-ski
 sh verify.sh
 ```
 
-Runs the skill budgets, install, model policy, change safety, review panel, retro, tracker, feature-map, eval, benchmark plan, release scripts and both guard suites. The git pre-commit hook and CI run the same command. `eval/` holds the deterministic cases and the on-demand adherence suite; `benchmark/` holds the tasks, raw runs and checklist.
+Runs the skill budgets, install, model policy, change safety, review panel, retro, tracker, feature-map, eval, benchmark plan, release scripts and both guard suites. The git pre-commit hook and CI run the same command. `dev/eval/` holds the deterministic cases and the on-demand adherence suite; `dev/benchmark/` holds the tasks, raw runs and checklist.
 
 ## Releases
 

@@ -4,12 +4,12 @@ Detailed open work for `skills/product-ui`. Summarized and linked from [`TODO.md
 
 Goal: one brief + one stack declaration produces working UI in that stack with the same tokens, style gate, design floor and honest verification. Verified end to end in this repo: single-file HTML/CSS/JS, the Tailwind v4 plain multi-file fixture, and the design-board pipeline. Existing React/Next/Astro/Svelte/Vue projects get edit routing plus their own checks and `check.mjs --url`; Tailwind v3, Vue/Svelte runtimes, React Native, Jetpack Compose, SwiftUI and Flutter stay guidance-only until fixtures and evidence exist.
 
-Verdict: strong style/verification skill for static HTML and Tailwind v4, not yet a proven universal/comparative best. Recent revisions closed skill-level gaps: Figma handoff phase, motion/sticky-header rules, brand-mark checker, conversion-goal plan gate, mode fidelity, colour restraint, numbered-label and external-link gates, and matching tests/fixtures.
+Verdict: strong style/verification skill for static HTML and Tailwind v4, not yet a proven universal/comparative best. Recent revisions closed skill-level gaps: Figma handoff phase, motion/sticky-header rules, brand-mark checker, conversion-goal plan gate, mode fidelity, colour restraint, numbered-label and external-link gates, and matching dev/tests/fixtures.
 
 ### Now / done (2026-12-28)
 
 - [x] Product-ui gates landed with tests and negative fixtures: Figma handoff (`references/figma.md`, `scripts/figma_handoff.py`), motion/sticky (`references/motion.md`), brand mark (`references/brand-mark.md`, `scripts/brand_check.py`), landing lint gates (`sticky-header`, `landing-motion`, `markdown-download`, `unrequested-theme`, `accent-stripe`, `numbered-section-label`, `external-link-target`), conversion-goal `plan_check.py --new` requirement, and updated checklist/template/premium/build-guide docs.
-- [x] Skill contract/docs/TODO/README/NOTICE updated; `tests/product-ui-test.sh` proves the new phases and negative cases.
+- [x] Skill contract/docs/TODO/README/NOTICE updated; `dev/tests/product-ui-test.sh` proves the new phases and negative cases.
 
 ### Stack contract and parity (P0)
 

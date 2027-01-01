@@ -344,12 +344,15 @@ def cells(line: str) -> list[str]:
 
 
 def case_ids(path: pathlib.Path) -> set[str] | None:
-    """Load eval case ids from the nearest eval/cases.jsonl, if any."""
+    """Load eval case ids from the nearest eval/cases.jsonl or dev/eval/cases.jsonl, if any."""
     cases = None
     for parent in (path.resolve().parent, *path.resolve().parent.parents):
-        candidate = parent / "eval" / "cases.jsonl"
-        if candidate.is_file():
-            cases = candidate
+        for parts in (("eval", "cases.jsonl"), ("dev", "eval", "cases.jsonl")):
+            candidate = parent.joinpath(*parts)
+            if candidate.is_file():
+                cases = candidate
+                break
+        if cases is not None:
             break
     if cases is None:
         return None

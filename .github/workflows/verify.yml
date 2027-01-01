@@ -19,9 +19,9 @@ jobs:
         run: sh verify.sh
       - name: Check benchmark scripts
         run: |
-          node --check benchmark/acceptance.mjs
-          node --check benchmark/acceptance2.mjs
-          python -m py_compile benchmark/run.py benchmark/report.py benchmark/quality.py benchmark/workflow.py
+          node --check dev/benchmark/acceptance.mjs
+          node --check dev/benchmark/acceptance2.mjs
+          python -m py_compile dev/benchmark/run.py dev/benchmark/report.py dev/benchmark/quality.py dev/benchmark/workflow.py
 
   install-smoke:
     runs-on: ubuntu-latest

@@ -26,9 +26,7 @@ templates/      starter repo and init.sh
 scripts/        tracker, usage, release, models-check, prune-specs
 hooks/          pre-commit gate for this repo
 extras/         omp profiles, launchers and the shared safety guard
-tests/          shell test suites run by verify.sh
-eval/           deterministic cases and adherence suite
-benchmark/      tasks, raw runs and publication checklist
+dev/            maintainer-only tooling: tests/, eval/, benchmark/, prototype/, website/
 TODO.md         current gaps and open work
 ```
 
@@ -36,7 +34,7 @@ TODO.md         current gaps and open work
 
 ```text
 sh verify.sh              # the one gate: skills, install, models, safety, tracker, eval, benchmark plan, hooks
-sh tests/skills-test.sh   # skill budget/index check
+sh dev/tests/skills-test.sh   # skill budget/index check
 sh install.sh --list      # skills and hooks installed from a target directory
 sh install.sh ~/.omp/agent/skills
 ```

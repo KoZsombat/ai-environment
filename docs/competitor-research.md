@@ -35,9 +35,9 @@ Portable operating kit for AI coding agents: plain Markdown skills, `docs/` stat
 
 ### 3. Skill behaviour evaluation (existing gap, sharpen it)
 - **Observed:** BMad Toolsmith includes `bmad-eval` to measure whether skills work; Superpowers' `writing-skills` includes a testing methodology.
-- **Ours:** `eval/` covers routing, adherence and benchmark cases; per-skill behaviour under pressure and record/regrade are not observed.
+- **Ours:** `dev/eval/` covers routing, adherence and benchmark cases; per-skill behaviour under pressure and record/regrade are not observed.
 - **Inference:** routing coverage is not enough to prove a skill changes behaviour when it matters.
-- **Implication:** add on-demand pressure fixtures and record/regrade cases to existing `eval/` rather than a second harness. Mapped to TODO "Engineering checklists and skill behaviour evals".
+- **Implication:** add on-demand pressure fixtures and record/regrade cases to existing `dev/eval/` rather than a second harness. Mapped to TODO "Engineering checklists and skill behaviour evals".
 
 ### 4. Host matrix, task execution and orchestration (existing gap, confirm scope)
 - **Observed:** Superpowers, OpenSpec and Addy advertise broad harness support and install paths; BMad ships a deterministic loop orchestrator and TUI; Superpowers describes subagent-driven development; Task Master persists tasks with dependencies, PRD parsing and `next` over MCP/CLI.
